@@ -3,7 +3,7 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/'],
+      disallow: ['/api/', '/r/'],
     },
     sitemap: 'https://www.ai-seo-company.pl/sitemap.xml',
   };

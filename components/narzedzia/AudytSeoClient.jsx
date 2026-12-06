@@ -14,6 +14,7 @@ import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { DEMO, PANEL_API, wywolajNarzedzie } from '@/lib/narzedziaApi';
+import { useLinkOsobisty } from '@/lib/narzedzia/linkOsobisty';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { AUDYT, cena } from '@/lib/narzedziaLiczby';
 import { useParametrUrl, zapiszParametry } from '@/lib/narzedzia/parametrUrl';
@@ -364,6 +365,8 @@ export default function AudytSeoClient() {
   const emailBramki = useRef('');
   // ?url= tylko wypełnia pole (Z-06); audyt startuje dopiero po kliknięciu (limit IP).
   useParametrUrl(['url'], ({ url }) => setAdres(url));
+  // ?r=<kod>: osobisty link z follow-upu (trasa /r/<kod>); wizytę zgłasza skrypt, start audytu to osobny etap.
+  const zglosAudytLinku = useLinkOsobisty();
   useEffect(() => {
     if (DEMO || typeof window === 'undefined') return undefined;
     const wynikId = new URLSearchParams(window.location.search).get('wynik')?.trim();
@@ -402,6 +405,7 @@ export default function AudytSeoClient() {
     setStan({ status: 'loading', blad: null, id: null, podglad: null, pelny: null, historia: null });
     zapiszParametry({ url, wynik: null });
     track('narzedzie_start', { narzedzie: 'audyt_seo', zakres, urzadzenie });
+    zglosAudytLinku();
     const r = await wywolajNarzedzie('audyt_seo', { url, zakres, urzadzenie, nick: String(fd.get('nick') || ''), lang: en ? 'en' : 'pl' });
     if (!r.ok) return setStan((s) => ({ ...s, status: 'error', blad: r.blad }));
     if (r.id && !DEMO) zapiszParametry({ url, wynik: r.id });

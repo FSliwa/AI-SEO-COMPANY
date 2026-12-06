@@ -327,10 +327,21 @@ export default async function RootLayout({ children, params }) {
             window.__aiscInternal = __aiscInternal;
             if (window.__aiscTracking) {
               var __gaCfg = __aiscInternal ? { traffic_type: 'internal' } : {};
+              var __adsCfg = { allow_enhanced_conversions: true };
+              /* Osobisty link z follow-upu prospektingu (/r/<kod> -> audyt z ?url=<domena firmy>&r=<kod>):
+                 do Google nie idzie ani kod, ani domena firmy. Znacznik ustawia lib/narzedzia/linkOsobisty.js. */
+              try {
+                var __loc = new URL(location.href);
+                if (window.__aiscLinkOsobisty || __loc.searchParams.has('r')) {
+                  __loc.searchParams.delete('r');
+                  __loc.searchParams.delete('url');
+                  __gaCfg.page_location = __adsCfg.page_location = __loc.toString();
+                }
+              } catch (e) {}
               gtag('config', 'G-WVVRW8FP30', __gaCfg);
               gtag('config', '${GA4_ADS_ID}', __gaCfg);
               if (!__aiscInternal) {
-                gtag('config', '${GOOGLE_ADS_ID}', { allow_enhanced_conversions: true });
+                gtag('config', '${GOOGLE_ADS_ID}', __adsCfg);
               }
             }
           `}
