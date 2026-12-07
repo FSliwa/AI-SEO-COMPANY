@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --experimental-https",
-    "build": "NEXT_PUBLIC_ZBUDOWANO=$(date -u +%Y-%m-%dT%H:%M:%SZ) next build",
+    "build": "node scripts/trwale/trasa-r.mjs && NEXT_PUBLIC_ZBUDOWANO=$(date -u +%Y-%m-%dT%H:%M:%SZ) next build && node scripts/trwale/trasa-r.mjs --po-buildzie",
     "start": "next start",
     "lint": "eslint",
     "sync:gsc": "node --env-file=.env.local scripts/sync-gsc-realizacje.mjs",

@@ -37,3 +37,7 @@ Po zrealizowaniu każdego zadania lub odpowiedzi dla użytkownika MUSISZ wykona�
   - `node scripts/kontrola-stronyDe.mjs --publikacja` oraz `npm run test:sitemap` przy zmianach routingu/metadanych.
   - `npm run wydanie` (wymaga czystego commita przed uruchomieniem; jeśli `lib/lastmod.json` się zmieni, zacommituj go przed `git push`).
   - **Test manualny w przeglądarce (`browser` subagent)** na desktopie (`1440x900`) i telefonie (`390x844`) potwierdzający `0` błędów konsoli, brak poziomego overflow i poprawne działanie interakcji.
+
+## Trasa /r/<kod> (osobiste linki z maili, od 7.12.2026)
+- `app/[locale]/r/[kod]/route.js` obsługuje linki `https://ai-seo-company.pl/r/<kod>` z maili już wysłanych do firm. Nie usuwaj jej, nie zmieniaj adresu ani celu (darmowy audyt `/narzedzia/audyt-seo`) i nie blokuj jej w middleware. `npm run build` sprawdza ją skryptem `scripts/trwale/trasa-r.mjs` przed buildem i po nim.
+- Wyłączenie śledzenia wejść: zmienna `LINKI_OSOBISTE=wylaczone` na Vercelu i ponowne wdrożenie. Trasa działa dalej, tylko przekierowuje na audyt bez kodu i domeny.

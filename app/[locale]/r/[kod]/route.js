@@ -5,6 +5,9 @@ import { PANEL_URL } from '@/lib/narzedziaApi';
 // Kod i domenę zna panel (repo panelu: lib/linki.ts). Ta trasa niczego nie zapisuje: wizytę zgłasza dopiero skrypt
 // na stronie audytu (lib/narzedzia/linkOsobisty.js, parametr r), więc skanery poczty, które tylko pobierają adres,
 // nie liczą się jako wizyty. Nieznany kod albo awaria panelu: audyt bez wpisanej domeny (r zostaje, panel go odrzuci).
+// NIE USUWAĆ tej trasy: linki z kodami są w mailach już wysłanych (strażnik: scripts/trwale/trasa-r.mjs w npm run build).
+// Wyłącznik bez psucia linków: zmienna środowiskowa LINKI_OSOBISTE=wylaczone na Vercelu (i ponowne wdrożenie): trasa
+// przekierowuje wtedy na audyt bez kodu i bez domeny, nie pyta panelu, a skrypt strony nie ma czego zgłosić.
 export const dynamic = 'force-dynamic';
 
 const KOD = /^[a-z0-9]{6,12}$/;
@@ -31,7 +34,8 @@ export async function GET(request, { params }) {
   const { kod: surowy } = await params;
   const kod = String(surowy || '').toLowerCase();
   const cel = new URL(AUDYT, request.url);
-  if (KOD.test(kod)) {
+  const wylaczone = process.env.LINKI_OSOBISTE === 'wylaczone';
+  if (KOD.test(kod) && !wylaczone) {
     const d = await domena(kod);
     if (d) cel.searchParams.set('url', d);
     cel.searchParams.set('r', kod);
