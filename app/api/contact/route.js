@@ -140,7 +140,7 @@ export async function POST(request) {
     // comma-separated list. Kept as two variables rather than one so that setting
     // RESEND_TO_EMAIL in the hosting environment cannot silently drop the second
     // recipient. Deduplicated, so the same address listed twice still gets one copy.
-    const primaryTo = process.env.RESEND_TO_EMAIL || 'f.sliwa@ai-signals-company.pl';
+    const primaryTo = process.env.RESEND_TO_EMAIL || 'f.sliwa@ai-seo-company.pl';
     const additionalTo = process.env.RESEND_TO_EMAIL_CC || 'filipsliwa.business.contact@gmail.com';
 
     const toEmails = [...new Set(
