@@ -42,7 +42,7 @@ import './szablony.css';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { LASTMOD, pierwszaPublikacja } from '@/lib/lastmod';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { PANEL_DEMO_URL, panelDemoUrl } from '@/lib/panel';
 import { hrefJesliOpublikowana, wpisPublikacji } from '@/lib/publikacja';
 import { BASE, ENDPOINT_WZORU_RAPORTU, RODZIC_OKRUSZKOW, faqRaportu, hrefSprawdzarki, stronaNarzedzia } from '@/lib/narzedzia';
 import { STRONY_NARZEDZI_EN, faqRaportuEn } from '@/lib/narzedziaGeneratorRaport.en';
@@ -597,31 +597,31 @@ function RaportEn() {
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/przeglad.webp"
+                src="/images/panel/en/przeglad.webp"
                 alt="Monthly overview in the client portal demo: the account manager's comment in three parts and tiles with customer inquiries, clicks from Google, keywords in the top 3 and the average position"
                 width={1600}
                 height={1025}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
-              <figcaption className="sz-przypis">Monthly overview in the client portal. Sample data; the demo interface is in Polish.</figcaption>
+              <figcaption className="sz-przypis">Monthly overview in the client portal (sample data).</figcaption>
             </figure>
             <p className="sz-akapit">
               The Reports tab holds the monthly PDF reports and the starting audit. The PDF repeats what you see in the portal and adds the team&apos;s comment. So the report is not the only place with data: you can check the numbers at any time, without waiting for the end of the month.
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/raporty.webp"
+                src="/images/panel/en/raporty.webp"
                 alt="Reports tab in the client portal demo: a list of monthly PDF reports with the number of inquiries and clicks, plus the starting audit, each with a download button"
                 width={1600}
                 height={1025}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
-              <figcaption className="sz-przypis">List of PDF reports in the client portal. Sample data; the demo interface is in Polish.</figcaption>
+              <figcaption className="sz-przypis">List of PDF reports in the client portal (sample data).</figcaption>
             </figure>
             <p className="sz-akapit">
-              <a href={PANEL_DEMO_URL} className="sz-link" data-cta="raport_demo">Open the portal demo without logging in</a> and go to the Overview and Reports tabs.
+              <a href={panelDemoUrl('en')} className="sz-link" data-cta="raport_demo">Open the portal demo without logging in</a> and go to the Overview and Reports tabs.
             </p>
           </section>
 

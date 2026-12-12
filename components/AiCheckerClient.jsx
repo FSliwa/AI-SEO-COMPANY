@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
 import { Link } from '../i18n/routing';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import AppleFaq from '@/components/service/AppleFaq';
 import WebAppSchema from '@/components/WebAppSchema';
 import Contact from '@/components/Contact';
@@ -206,7 +206,7 @@ export default function AiCheckerClient() {
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Link href={HREF_AUDYT} className="btn btn-primary" data-cta="ai_check_offer">{en ? `AI visibility audit: ${AUDYT_EUR} net` : `Audyt widoczności w AI: ${AUDYT_PLN} netto`}</Link>
-              <a href={PANEL_DEMO_URL} className="btn btn-secondary" data-cta="ai_check_demo">{en ? 'See the panel demo' : 'Zobacz demo panelu'}</a>
+              <a href={panelDemoUrl(en ? 'en' : 'pl')} className="btn btn-secondary" data-cta="ai_check_demo">{en ? 'See the panel demo' : 'Zobacz demo panelu'}</a>
             </div>
           </div>
           {/* LW1 (PLAN-v2 6.0): autor i data = LASTMOD strony (lib/lastmod.js). Z-01 pkt 5: pod ofertą. */}

@@ -18,7 +18,7 @@ import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
 import { wpisDe, maWersjeDe } from '@/lib/stronyDe';
 import { PREISE } from '@/lib/de/uslugiGemeinsam';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import { eur } from '@/lib/formatDe';
 import {
   STAND_WECHSEL_DE,
@@ -209,7 +209,7 @@ export default function SeoAgenturWechselnDe() {
           <a href="#kontakt" className="btn btn-primary" data-cta="de_wechsel_termin" data-plan="przeglad-agencji">
             Kostenlosen 30-Minuten-Check buchen
           </a>
-          <a href={PANEL_DEMO_URL} className="btn btn-secondary" rel="noopener" data-cta="de_wechsel_demo">
+          <a href={panelDemoUrl('de')} className="btn btn-secondary" rel="noopener" data-cta="de_wechsel_demo">
             Live-Demo des Kundenportals ansehen
           </a>
         </div>

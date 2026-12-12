@@ -26,7 +26,7 @@ import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { PANEL_DEMO_URL, panelDemoUrl } from '@/lib/panel';
 import { hrefWJezyku } from '@/lib/linkiEn';
 
 const SCIEZKA = '/pozycjonowanie-wizytowki-google';
@@ -401,7 +401,7 @@ export default function WizytowkaClient({ faqData }) {
             <p style={akapit}>
               What else the{' '}
               <Link href="/panel-klienta" style={link}>49-point measurement in the client portal</Link> shows is described on a separate page. You can also see the grid in the{' '}
-              <a href={PANEL_DEMO_URL} data-cta="wizytowka_demo" style={link}>demo portal</a> (in Polish) without logging in.
+              <a href={panelDemoUrl('en')} data-cta="wizytowka_demo" style={link}>demo portal</a> without logging in.
             </p>
           ) : (
             <p style={akapit}>

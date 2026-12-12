@@ -5,7 +5,7 @@ import { Reveal } from './ScrollReveal';
 import { sectionId } from '@/lib/anchors';
 import { hash } from '@/lib/anchors';
 import { Link } from '../i18n/routing';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import kosm from './KosmetykaSekcji.module.css';
 
 export default function Pricing({ isMainContent = false }) {
@@ -237,7 +237,7 @@ export default function Pricing({ isMainContent = false }) {
         <Reveal className="pricing-panel-links">
           <Link href="/panel-klienta" data-cta="pricing_panel_page">{lang === 'pl' ? 'Co widzisz w panelu klienta' : 'What you see in the client portal'}</Link>
           <span aria-hidden="true"> · </span>
-          <a href={PANEL_DEMO_URL} data-cta="pricing_panel_demo">{lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'} →</a>
+          <a href={panelDemoUrl(lang)} data-cta="pricing_panel_demo">{lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'} →</a>
         </Reveal>
       </div>
     </Wrapper>

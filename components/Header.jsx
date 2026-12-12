@@ -18,7 +18,7 @@ import './HeaderMenu.css';
 
 // Logowanie do paneli (klient i administrator) to osobna aplikacja na subdomenie.
 // NEXT_PUBLIC_PANEL_URL pozwala lokalnie wskazać panel na localhost.
-import { PANEL_DEMO_URL, PANEL_LOGIN_URL } from '@/lib/panel';
+import { panelDemoUrl, panelLoginUrl } from '@/lib/panel';
 
 // Czas zamkniecia menu (ms): musi byc rowny przejsciu w components/HeaderMenu.css (.menu-ov, 240 ms).
 const CZAS_ZAMKNIECIA_MENU = 260;
@@ -508,18 +508,18 @@ export default function Header() {
                 dodatkowo link do wynikow wdrozen z danymi GSC (wpis tylko w PL).
                 Widocznosc od 1200 px bez zmian (globals.css). */}
             <div className="header-award-badges">
-              {lang !== 'de' && (<a href={PANEL_DEMO_URL} className="badge-pill badge-pill--link" data-cta="header_panel_demo" style={{
+              <a href={panelDemoUrl(lang)} className="badge-pill badge-pill--link" data-cta="header_panel_demo" style={{
                 color: naJasnym ? 'var(--color-text-muted)' : 'rgba(255,255,255,0.85)',
                 background: naJasnym ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255,255,255,0.1)',
                 borderColor: naJasnym ? 'var(--color-border)' : 'rgba(255,255,255,0.2)',
-                transition: 'all 0.7s ease'
-              }}>{tr(lang, 'Demo panelu klienta', 'Client portal demo')}</a>)}
+                transition: 'color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease'
+              }}>{x('Demo panelu klienta', 'Client portal demo', 'Live-Demo')}</a>
               {lang === 'pl' && (
                 <Link href="/blog/wyniki-wdrozen-seo-2026" className="badge-pill badge-pill--link" style={{
                   color: naJasnym ? 'var(--color-text-muted)' : 'rgba(255,255,255,0.85)',
                   background: naJasnym ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255,255,255,0.1)',
                   borderColor: naJasnym ? 'var(--color-border)' : 'rgba(255,255,255,0.2)',
-                  transition: 'all 0.7s ease'
+                  transition: 'color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease'
                 }}>Wyniki 5 domen · dane GSC</Link>
               )}
             </div>
@@ -600,11 +600,10 @@ export default function Header() {
                 wobec „Wyceń projekt”, więc obrys zamiast wypełnienia. Na telefonie
                 zostaje sama ikona 44x44, bo „Wyceń projekt” jest tam ukryty
                 i nagłówek ma miejsce tylko na ikony (17.10.2026). */}
-            {lang !== 'de' && (
             <a
-              href={PANEL_LOGIN_URL}
+              href={panelLoginUrl(lang)}
               className="header-login-btn"
-              aria-label={tr(lang, 'Zaloguj się do panelu klienta', 'Log in to the client portal')}
+              aria-label={x('Zaloguj się do panelu klienta', 'Log in to the client portal', 'Im Kundenportal anmelden')}
               style={{
                 color: naJasnym ? 'var(--color-text-dark)' : '#FFFFFF',
                 borderColor: naJasnym ? 'var(--color-border)' : 'rgba(255,255,255,0.35)',
@@ -613,9 +612,8 @@ export default function Header() {
               }}
             >
               <UserIcon />
-              <span className="header-login-label">{tr(lang, 'Zaloguj się', 'Log in')}</span>
+              <span className="header-login-label">{x('Zaloguj się', 'Log in', 'Login')}</span>
             </a>
-            )}
 
             {/* Header Hire Us Pill Button. Na stronach bez sekcji kontaktu
                 (regulamin, cookies) klikniecie zmienialo tylko adres na
@@ -793,7 +791,7 @@ export default function Header() {
             <div className="menu-akcje">
               <Link href={homeHash('kontakt', lang)} onClick={goToContact} data-cta="menu" className="menu-cta">{tr(lang, 'Darmowa Wycena', 'Free Quote')}</Link>
               <Link href={homeHash('kontakt', lang)} onClick={goToContact} data-cta="menu" className="menu-przycisk">{tr(lang, 'Kontakt', 'Contact')}</Link>
-              {!de && <a href={PANEL_LOGIN_URL} onClick={closeMenu} className="menu-przycisk">{tr(lang, 'Logowanie do panelu', 'Portal login')}</a>}
+              <a href={panelLoginUrl(lang)} onClick={closeMenu} className="menu-przycisk">{x('Logowanie do panelu', 'Portal login', 'Portal-Login')}</a>
             </div>
             <div className="menu-kontakt">
               <div className="menu-kontakt-poz">

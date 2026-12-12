@@ -15,7 +15,7 @@ import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
 import { Link } from '../i18n/routing';
 import { hash, sectionId } from '@/lib/anchors';
 import { hrefJesliOpublikowana, SPRAWDZARKA_DZIALA } from '@/lib/publikacja';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { PANEL_DEMO_URL, panelDemoUrl } from '@/lib/panel';
 import { BIURO, adresLinia } from '@/lib/firma';
 
 // Oferta GEO dla małych firm (zadanie 2.2 planu przewagi, decyzja D6: audyt 990 zł zaliczany
@@ -526,8 +526,8 @@ export default function GeoPageClient() {
               ))}
             </RevealStagger>
             <Reveal style={{ textAlign: 'center' }}>
-              <Image src="/images/panel/ai.webp" alt={t.shotAlt} width={1600} height={1025} sizes="(max-width: 800px) 100vw, 560px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
-              <a href={PANEL_DEMO_URL} data-cta="geo_demo" style={{ display: 'inline-block', marginTop: '1rem', fontWeight: 600, textDecoration: 'underline' }}>{t.demo} →</a>
+              <Image src={pl ? '/images/panel/ai.webp' : '/images/panel/en/ai.webp'} alt={t.shotAlt} width={1600} height={1025} sizes="(max-width: 800px) 100vw, 560px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
+              <a href={panelDemoUrl(lang)} data-cta="geo_demo" style={{ display: 'inline-block', marginTop: '1rem', fontWeight: 600, textDecoration: 'underline' }}>{t.demo} →</a>
             </Reveal>
           </div>
         </div>

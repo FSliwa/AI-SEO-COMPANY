@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Reveal, RevealStagger, RevealItem } from './ScrollReveal';
 import { Link } from '../i18n/routing';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import { PANEL_WARSTWY } from '@/lib/panelShowcaseDane';
 
 // Ikony kart perlowych po prawej (20x20 pod pojemnik 42x42) - kolejnosc jak w `items`.
@@ -159,7 +159,7 @@ export default function PanelShowcase({ locale: propLocale }) {
           <h2>{t.h2}</h2>
           <p>{t.lead}</p>
           <div className="panel-akcje">
-            <a href={PANEL_DEMO_URL} className="w-przycisk w-przycisk--glowny panel-cta-glowny" data-cta="home_panel_demo">
+            <a href={panelDemoUrl(lang)} className="w-przycisk w-przycisk--glowny panel-cta-glowny" data-cta="home_panel_demo">
               <span>{t.ctaDemo}</span>
               <span className="panel-cta-strzalka" aria-hidden="true">→</span>
             </a>

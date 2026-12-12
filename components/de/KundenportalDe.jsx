@@ -54,7 +54,7 @@ export default function KundenportalDe() {
     ],
     screenshot: {
       '@type': 'ImageObject',
-      url: 'https://www.ai-seo-company.pl/images/panel/przeglad.webp',
+      url: 'https://www.ai-seo-company.pl/images/panel/en/przeglad.webp',
       width: 1600,
       height: 1025,
     },
@@ -96,7 +96,7 @@ export default function KundenportalDe() {
           </div>
           <div style={{ marginTop: '1.75rem' }}>
             <Image
-              src="/images/panel/przeglad.webp"
+              src="/images/panel/en/przeglad.webp"
               alt="Übersichtsansicht im Kundenportal mit Beispieldaten"
               width={1600}
               height={1025}

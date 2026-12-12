@@ -12,7 +12,7 @@ import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '../i18n/routing';
 import { hash } from '@/lib/anchors';
 import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { CHECKLIST, CHECKLIST_COUNT, CONTRACT_CHECKS, FAQ, STEPS } from '@/lib/agencySwitch';
 import { LASTMOD } from '@/lib/lastmod';
@@ -169,7 +169,7 @@ export default function AgencySwitchClient() {
               )}
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <a href={kontakt} onClick={preselectReview} className="btn btn-primary" data-cta="switch_review">{t('Umów przegląd', 'Book a review')}</a>
-                <a href={PANEL_DEMO_URL} className="btn btn-secondary" data-cta="switch_demo">{t('Zobacz demo panelu', 'See the portal demo')}</a>
+                <a href={panelDemoUrl(locale)} className="btn btn-secondary" data-cta="switch_demo">{t('Zobacz demo panelu', 'See the portal demo')}</a>
               </div>
             </div>
           </Reveal>

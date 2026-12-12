@@ -13,7 +13,7 @@ import Byline from '@/components/Byline';
 import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
-import { PANEL_DEMO_URL } from '@/lib/panel';
+import { panelDemoUrl } from '@/lib/panel';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 
 // Podstrona panelu klienta (zadanie 1.1 planu przewagi). Opisuje tylko to, co panel
@@ -35,18 +35,18 @@ const features = {
     { img: '/images/panel/dane.webp', title: 'Twoje dane do pobrania i dla Twojego AI', text: 'Wszystko z panelu pobierzesz w CSV albo JSON. Token tylko do odczytu podłącza dane do arkusza, własnego skryptu albo do Claude przez MCP. Token widzi wyłącznie dane Twojej firmy.' },
   ],
   en: [
-    { img: '/images/panel/przeglad.webp', title: 'Overview: enquiries, goal and traffic', text: 'Form, phone and email enquiries, a monthly goal with a forecast, clicks and impressions from Google Search Console, and a note from your account manager: what happened, why, and what comes next.' },
-    { img: '/images/panel/pozycje.webp', title: 'Keyword positions with our work on the timeline', text: 'Every keyword position week by week. The chart marks when we published content or earned a link, so cause and effect are easy to connect.' },
-    { img: '/images/panel/dzialania.webp', title: 'Work log', text: 'Every task with its date, result, hours and the person responsible. Package hours add up as we go.' },
-    { img: '/images/panel/zmiany.webp', title: 'Site changes in plain language', text: 'AI reads the history of changes in your site code and writes a short summary. The team reviews it before publishing, so you see what changed and why.' },
-    { img: '/images/panel/akceptacje.webp', title: 'Items to approve', text: 'Articles, photos and changes waiting for your decision. Approve or request changes in one click, and the team is notified straight away.' },
-    { img: '/images/panel/raporty.webp', title: 'PDF reports', text: 'Monthly reports and the starting audit in one place, stored privately and available to download at any time.', dopisek: 'raporty' },
-    { img: '/images/panel/ai.webp', title: 'Weekly visibility in ChatGPT and AI', text: 'Every Monday we ask ChatGPT, Perplexity, Gemini and Google AI overviews the questions your customers ask. You see how many answers mention your company, who the models recommend instead and which sites they use. Included in SEO Premium or added to SEO Standard.', dopisek: 'ai' },
-    { img: '/images/panel/mapy.webp', title: 'Google Maps from 49 points', text: 'People see different Maps results depending on where they stand. We check your Business Profile position on a 7×7 grid around your address every 14 days.', dopisek: 'mapy' },
-    { img: '/images/panel/linki.webp', title: 'Every link we earn', text: 'Each link with the linking page, date and type. A weekly check confirms the link is still live. The list stays with you after we stop working together.' },
-    { img: '/images/panel/wiadomosci.webp', title: 'Messages and alerts', text: 'Every request has its own thread, and the team response time is shown in the portal. Alerts flag a 30% drop in clicks, a drop in a key phrase and 14 days without a new work log entry.' },
-    { img: '/images/panel/faktury.webp', title: 'Invoices, plan and cancellation', text: 'Invoices with due dates and payment status, ready to download as PDF. You change your plan in the portal and get an email confirmation straight away. You cancel by email or with a button in the portal (company owner account).' },
-    { img: '/images/panel/dane.webp', title: 'Your data, ready for your own AI', text: 'Download everything in the portal as CSV or JSON. A read-only token connects the data to a spreadsheet, your own script or Claude through MCP. The token sees only your company data.' },
+    { img: '/images/panel/en/przeglad.webp', title: 'Overview: enquiries, goal and traffic', text: 'Form, phone and email enquiries, a monthly goal with a forecast, clicks and impressions from Google Search Console, and a note from your account manager: what happened, why, and what comes next.' },
+    { img: '/images/panel/en/pozycje.webp', title: 'Keyword positions with our work on the timeline', text: 'Every keyword position week by week. The chart marks when we published content or earned a link, so cause and effect are easy to connect.' },
+    { img: '/images/panel/en/dzialania.webp', title: 'Work log', text: 'Every task with its date, result, hours and the person responsible. Package hours add up as we go.' },
+    { img: '/images/panel/en/zmiany.webp', title: 'Site changes in plain language', text: 'AI reads the history of changes in your site code and writes a short summary. The team reviews it before publishing, so you see what changed and why.' },
+    { img: '/images/panel/en/akceptacje.webp', title: 'Items to approve', text: 'Articles, photos and changes waiting for your decision. Approve or request changes in one click, and the team is notified straight away.' },
+    { img: '/images/panel/en/raporty.webp', title: 'PDF reports', text: 'Monthly reports and the starting audit in one place, stored privately and available to download at any time.', dopisek: 'raporty' },
+    { img: '/images/panel/en/ai.webp', title: 'Weekly visibility in ChatGPT and AI', text: 'Every Monday we ask ChatGPT, Perplexity, Gemini and Google AI overviews the questions your customers ask. You see how many answers mention your company, who the models recommend instead and which sites they use. Included in SEO Premium or added to SEO Standard.', dopisek: 'ai' },
+    { img: '/images/panel/en/mapy.webp', title: 'Google Maps from 49 points', text: 'People see different Maps results depending on where they stand. We check your Business Profile position on a 7×7 grid around your address every 14 days.', dopisek: 'mapy' },
+    { img: '/images/panel/en/linki.webp', title: 'Every link we earn', text: 'Each link with the linking page, date and type. A weekly check confirms the link is still live. The list stays with you after we stop working together.' },
+    { img: '/images/panel/en/wiadomosci.webp', title: 'Messages and alerts', text: 'Every request has its own thread, and the team response time is shown in the portal. Alerts flag a 30% drop in clicks, a drop in a key phrase and 14 days without a new work log entry.' },
+    { img: '/images/panel/en/faktury.webp', title: 'Invoices, plan and cancellation', text: 'Invoices with due dates and payment status, ready to download as PDF. You change your plan in the portal and get an email confirmation straight away. You cancel by email or with a button in the portal (company owner account).' },
+    { img: '/images/panel/en/dane.webp', title: 'Your data, ready for your own AI', text: 'Download everything in the portal as CSV or JSON. A read-only token connects the data to a spreadsheet, your own script or Claude through MCP. The token sees only your company data.' },
   ],
 };
 
@@ -102,8 +102,8 @@ const faq = [
   {
     question: 'Co z danymi po zakończeniu współpracy?',
     questionEn: 'What happens to the data when we stop working together?',
-    answer: 'Raporty PDF pobierasz w każdej chwili, także przed odejściem. Wszystkie dane z panelu (pozycje, zapytania, dziennik prac, linki, widoczność w AI) eksportujesz do CSV albo JSON jednym kliknięciem. Search Console, Analytics i wizytówka Google są na Twoich kontach, więc historia danych zostaje u Ciebie. Szczegóły w zasadach uczciwej umowy poniżej.',
-    answerEn: 'You can download the PDF reports at any time, including before you leave. Everything in the portal (positions, enquiries, work log, links, AI visibility) exports to CSV or JSON in one click. Search Console, Analytics and your Google Business Profile are in your accounts, so the data history stays with you. See the fair contract rules below.'
+    answer: 'Raporty PDF pobierasz w każdej chwili, także przed odejściem. Wszystkie dane z panelu (pozycje, zapytania, dziennik prac, linki, widoczność w AI) eksportujesz do CSV albo JSON jednym kliknięciem. Search Console, Analytics i wizytówka Google są na Twoich kontach, więc historia danych zostaje u Ciebie. Szczegóły w zasadach uczciwej umowy powyżej.',
+    answerEn: 'You can download the PDF reports at any time, including before you leave. Everything in the portal (positions, enquiries, work log, links, AI visibility) exports to CSV or JSON in one click. Search Console, Analytics and your Google Business Profile are in your accounts, so the data history stays with you. See the fair contract rules above.'
   },
 ];
 
@@ -180,7 +180,7 @@ export default function PanelPageClient() {
               </p>
             )}
             <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-              <a href={PANEL_DEMO_URL} className="hero-btn-primary" data-cta="panel_page_demo">
+              <a href={panelDemoUrl(lang)} className="hero-btn-primary" data-cta="panel_page_demo">
                 {lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'}
               </a>
               <a href={hash('kontakt', lang)} className="hero-btn-secondary" data-cta="panel_page_quote">
@@ -189,7 +189,7 @@ export default function PanelPageClient() {
             </div>
           </Reveal>
           <Reveal style={{ marginTop: '3rem' }}>
-            <Image src="/images/panel/przeglad.webp" alt={lang === 'pl' ? 'Przegląd w panelu klienta na danych przykładowych' : 'Client portal overview with sample data'} width={1600} height={1025} priority sizes="(max-width: 1100px) 100vw, 1060px" style={{ width: '100%', maxWidth: '1060px', height: 'auto', display: 'block', margin: '0 auto', borderRadius: '16px', boxShadow: 'none', border: '1px solid var(--w-linia)' }} />
+            <Image src={lang === 'en' ? '/images/panel/en/przeglad.webp' : '/images/panel/przeglad.webp'} alt={lang === 'pl' ? 'Przegląd w panelu klienta na danych przykładowych' : 'Client portal overview with sample data'} width={1600} height={1025} priority sizes="(max-width: 1100px) 100vw, 1060px" style={{ width: '100%', maxWidth: '1060px', height: 'auto', display: 'block', margin: '0 auto', borderRadius: '16px', boxShadow: 'none', border: '1px solid var(--w-linia)' }} />
           </Reveal>
         </div>
       </section>
@@ -219,7 +219,7 @@ export default function PanelPageClient() {
                   : 'The portal works in your phone browser without installing an app. You can check recent enquiries and pending approvals in two minutes.'}
               </p>
             </div>
-            <Image src="/images/panel/przeglad-telefon.webp" alt={lang === 'pl' ? 'Panel klienta na telefonie (dane przykładowe)' : 'Client portal on a phone (sample data)'} width={780} height={1688} sizes="(max-width: 760px) 70vw, 300px" style={{ width: '100%', maxWidth: '300px', height: 'auto', justifySelf: 'center', borderRadius: '24px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
+            <Image src={lang === 'en' ? '/images/panel/en/przeglad-telefon.webp' : '/images/panel/przeglad-telefon.webp'} alt={lang === 'pl' ? 'Panel klienta na telefonie (dane przykładowe)' : 'Client portal on a phone (sample data)'} width={780} height={1688} sizes="(max-width: 760px) 70vw, 300px" style={{ width: '100%', maxWidth: '300px', height: 'auto', justifySelf: 'center', borderRadius: '24px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
           </Reveal>
         </div>
       </section>
@@ -234,29 +234,34 @@ export default function PanelPageClient() {
                 : 'A comparison with the reporting you will find at SEO agencies, based on a review of the price lists and service descriptions of 17 agencies in Poland (as of 25 October 2026). The middle column is a simplified typical portal that mainly shows keyword positions; some agencies offer more.'}
             </p>
           </Reveal>
-          <Reveal className="tabela-przewijana" style={{ marginTop: '2rem', overflowX: 'auto', background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none' }}>
-            <table style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '0.98rem', lineHeight: 1.45 }}>
-              <thead>
-                <tr style={{ background: 'var(--w-papier-2)' }}>
-                  {compare.head[lang].map((h, i) => (
-                    <th key={h} scope="col" style={{ textAlign: 'left', padding: '1rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: i === 3 ? 'var(--w-pomarancz-tekst)' : 'var(--w-tusz)', fontWeight: 600 }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {compare.rows.map((r) => (
-                  <tr key={r.pl}>
-                    <th scope="row" style={{ textAlign: 'left', padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', fontWeight: 600, color: 'var(--w-tusz)' }}>{r[lang]}</th>
-                    <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.pdf[lang === 'pl' ? 0 : 1]}</td>
-                    <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.typ[lang === 'pl' ? 0 : 1]}</td>
-                    <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: '#047857', fontWeight: 600 }}>{lang === 'pl' ? 'tak' : 'yes'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <Reveal style={{ marginTop: '2rem' }}>
+            <div style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', overflow: 'hidden', boxShadow: 'none' }}>
+              <div className="tabela-przewijana" role="region" aria-labelledby="porownanie" tabIndex={0} style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                <table style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '0.98rem', lineHeight: 1.45 }}>
+                  <thead>
+                    <tr style={{ background: 'var(--w-papier-2)' }}>
+                      {compare.head[lang].map((h, i) => (
+                        <th key={h} scope="col" style={{ textAlign: 'left', padding: '1rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: i === 3 ? 'var(--w-pomarancz-tekst)' : 'var(--w-tusz)', fontWeight: 600 }}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {compare.rows.map((r) => (
+                      <tr key={r.pl}>
+                        <th scope="row" style={{ textAlign: 'left', padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', fontWeight: 600, color: 'var(--w-tusz)' }}>{r[lang]}</th>
+                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.pdf[lang === 'pl' ? 0 : 1]}</td>
+                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.typ[lang === 'pl' ? 0 : 1]}</td>
+                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: '#047857', fontWeight: 600 }}>{lang === 'pl' ? 'tak' : 'yes'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p className="tabela-wskazowka" aria-hidden="true" />
           </Reveal>
           <Reveal style={{ display: 'flex', justifyContent: 'center', marginTop: '1.75rem' }}>
-            <a href={PANEL_DEMO_URL} className="btn btn-primary" data-cta="panel_page_compare_demo">{lang === 'pl' ? 'Sprawdź to w demo' : 'Check it in the demo'}</a>
+            <a href={panelDemoUrl(lang)} className="btn btn-primary" data-cta="panel_page_compare_demo">{lang === 'pl' ? 'Sprawdź to w demo' : 'Check it in the demo'}</a>
           </Reveal>
         </div>
       </section>
@@ -267,7 +272,7 @@ export default function PanelPageClient() {
             <Reveal style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', padding: 'clamp(1.75rem, 5vw, 3rem)', boxShadow: 'none' }}>
               <h2 id="jak-sprawdzic-panel" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.15rem)', fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: '1rem', color: 'var(--w-tusz)' }}>Jak sprawdzić panel agencji przed podpisaniem umowy: 6 pytań</h2>
               <p style={{ margin: '0 0 1.25rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', fontSize: '1.05rem' }}>
-                Przed podpisaniem umowy poproś agencję o dostęp do panelu na danych przykładowych i przejdź sześć pytań poniżej. Nasz panel sprawdzisz od razu w <a href={PANEL_DEMO_URL} data-cta="panel_page_checklist_demo" style={podkreslenie}>demo bez logowania</a>.
+                Przed podpisaniem umowy poproś agencję o dostęp do panelu na danych przykładowych i przejdź sześć pytań poniżej. Nasz panel sprawdzisz od razu w <a href={panelDemoUrl(lang)} data-cta="panel_page_checklist_demo" style={podkreslenie}>demo bez logowania</a>.
               </p>
               <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.9rem', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>
                 {pytaniaPanelu.map((p) => (
