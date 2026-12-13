@@ -3544,7 +3544,8 @@ aside[id][tabindex="-1"]:focus {
 }
 
 .asterisk,
-.ico-ne {
+.ico-ne,
+.pricing-kicker-gwiazdka {
   display: inline-block !important;
   flex: none;
   width: 1em;
@@ -3558,6 +3559,12 @@ aside[id][tabindex="-1"]:focus {
   background-color: currentColor;
   -webkit-mask: var(--ico-ast) center / 100% 100% no-repeat;
   mask: var(--ico-ast) center / 100% 100% no-repeat;
+}
+
+/* Cennik: gwiazdka 0.82rem w kolorze pomarańczowym (wyglad.css). */
+.pricing-kicker-gwiazdka {
+  font-size: 0.82rem;
+  color: var(--w-pomarancz);
 }
 
 .ico-ne {
