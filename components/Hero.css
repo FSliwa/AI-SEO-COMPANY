@@ -866,12 +866,10 @@ a.hn-karta--panel:hover {
     padding-top: 84px !important;
   }
 
+  /* Na mobile zostaje tylko kafelek Panel klienta 24/7 -
+     kafelek audyt i 6 narzędzi są ukryte (za dużo na wąskim ekranie). */
   .hn-scena-gora {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hn-karta--eko {
-    margin-top: 0;
+    display: none;
   }
 
   .hn-przeplyw {
@@ -879,7 +877,7 @@ a.hn-karta--panel:hover {
   }
 
   .hn-scena-dol {
-    margin-top: 18px;
+    margin-top: 0;
     padding-right: 0;
     flex-direction: column;
     gap: 12px;

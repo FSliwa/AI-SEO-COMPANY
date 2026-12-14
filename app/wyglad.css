@@ -1884,7 +1884,9 @@ section#contact.contact {
 }
 
 /* Poziomice na pseudoelemencie - mozna je przesuwac transformacja
-   (animacja w sekcji RUCH na koncu pliku) bez przemalowywania sekcji. */
+   (animacja w sekcji RUCH na koncu pliku) bez przemalowywania sekcji.
+   20.11.2026: usunieto gorna wstega (kontury-cennik-gora.svg) - zostaje
+   tylko dolna, bo gorna nad naglowkiem sekcji przeszkadzala. */
 .pricing::before {
   content: '';
   position: absolute;
@@ -1892,7 +1894,6 @@ section#contact.contact {
   z-index: -1;
   pointer-events: none;
   background:
-    url('/images/wyglad/kontury-cennik-gora.svg') no-repeat 0 0 / 100% var(--w-sekcja),
     url('/images/wyglad/kontury-cennik-dol.svg') no-repeat 0 100% / 100% var(--w-sekcja);
 }
 
@@ -6510,21 +6511,12 @@ label:has(> input[type="checkbox"]) { min-height: 44px; display: flex; align-ite
 }
 
 @media (max-width: 767.98px) {
+  /* Na mobile .realizacje-os (oś z zakładkami) jest głównym mechanizmem
+     nawigacji - pasek pigułek .realizacje-skroty dubluje nazwy klientów,
+     więc go ukrywamy. */
   .realizacje-skroty {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .realizacje-skroty::-webkit-scrollbar {
     display: none;
   }
-  .realizacje-skrot,
-  .realizacje-skrot-live {
-    flex: none;
-  }
-  .realizacje-skrot-live {
-    margin-left: 0;
   }
 }
 
