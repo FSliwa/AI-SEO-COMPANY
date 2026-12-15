@@ -6517,7 +6517,6 @@ label:has(> input[type="checkbox"]) { min-height: 44px; display: flex; align-ite
   .realizacje-skroty {
     display: none;
   }
-  }
 }
 
 /* 1b. Górny pasek okna na kafelkach mozaiki (.portfolio-mosaic-tile) */
