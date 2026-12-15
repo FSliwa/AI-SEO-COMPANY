@@ -876,6 +876,14 @@ a.hn-karta--panel:hover {
     display: none;
   }
 
+  /* Bez górnej sceny kafelek panelu nie może się centrować pionowo
+     w pustej przestrzeni - przyciągamy go do góry, żeby odstęp
+     między mikrotekstem a kafelkiem był taki sam jak dawniej. */
+  .hn-scena {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
   .hn-scena-dol {
     margin-top: 0;
     padding-right: 0;
