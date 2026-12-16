@@ -33,7 +33,7 @@ const RECZNE = {
   '/porownania/agencja-seo-czy-freelancer': { pl: 'freelancer seo', en: 'seo agency vs freelancer' },
   '/blog/google-ai-mode-jak-sie-pojawic': { pl: 'google ai mode' },
   '/blog/landing-page-tworzenie-cms-hosting-cena': { pl: 'landing page' },
-  '/blog/seo-techniczne-dane-strukturalne-javascript-hreflang': { pl: 'seo techniczne' },
+  '/blog/aktualizacje-algorytmu-google-seo': { pl: 'aktualizacje algorytmu google' },
   '/blog/how-long-does-seo-take': { en: 'how long does seo take' },
   '/narzedzia/seo-audit-example': { en: 'seo audit example' },
   '/pozycjonowanie-wordpress': { pl: 'pozycjonowanie WordPress', en: 'WordPress SEO services' },

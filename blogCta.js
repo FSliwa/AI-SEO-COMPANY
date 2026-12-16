@@ -157,7 +157,7 @@ export const KLASTER_WPISU = {
   '/blog/google-ai-mode-jak-sie-pojawic': 'ai',
   '/blog/agencja-seo-czy-google-ads': 'audyt',
   '/blog/landing-page-tworzenie-cms-hosting-cena': 'web',
-  '/blog/seo-techniczne-dane-strukturalne-javascript-hreflang': 'audyt',
+  '/blog/aktualizacje-algorytmu-google-seo': 'audyt',
   // bez klastra (#kontakt): mailchimp-vs-getresponse, vwo-vs-optimizely-porownanie,
   // seo-for-saas-startups-playbook, multi-location-seo-scale-local-visibility,
   // best-marketing-attribution-tools-for-2026

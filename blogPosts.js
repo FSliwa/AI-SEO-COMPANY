@@ -20,26 +20,26 @@
 import { hreflangDe, maWersjeDe } from './stronyDe';
 
 export const blogPosts = [
-  // 23.11.2026: SEO techniczne - dane strukturalne, JavaScript, hreflang i migracje (tylko PL, dokument AISEO_SEO_techniczne_1).
-  // readMinPl z tekstu artykułu (~200 słów/min). Obraz karty: ciemna szklana fasada (Unsplash 1526289034009,
+  // 16.12.2026: Aktualizacje algorytmu Google - wpływ na SEO i co robić po spadku (tylko PL, dokument AISEO_Aktualizacje_algorytmu_Google_1).
+  // readMinPl z tekstu artykułu (~200 słów/min). Obraz karty: ciemny piasek z falami (Unsplash 1533134486753,
   // wcześniej nieużywany) jako WebP pod opisową nazwą. bezGlownej: true jak przy B1 i F9, żeby karta
   // „Agencja SEO czy Google Ads?” została w trójce na stronie głównej (strażnik fraz).
   {
-    date: '2026-11-23',
-    displayDatePl: '23 Listopada 2026',
-    displayDateEn: 'November 23, 2026',
-    tagPl: 'Techniczne SEO',
-    tagEn: 'Technical SEO',
-    titlePl: 'SEO techniczne: dane strukturalne, JavaScript i hreflang',
+    date: '2026-12-16',
+    displayDatePl: '16 Grudnia 2026',
+    displayDateEn: 'December 16, 2026',
+    tagPl: 'Strategia SEO',
+    tagEn: 'SEO Strategy',
+    titlePl: 'Aktualizacje algorytmu Google: co robić po spadku w SEO',
     titleEn: '',
-    descPl: 'SEO techniczne w praktyce: dane strukturalne Schema.org, renderowanie JavaScript, hreflang i plan migracji strony bez utraty ruchu z Google.',
+    descPl: 'Aktualizacje algorytmu Google: rodzaje, jak je śledzić, jak diagnozować spadek widoczności i co poprawić w SEO. Tabele, checklista, mity i fakty.',
     descEn: '',
-    slug: '/blog/seo-techniczne-dane-strukturalne-javascript-hreflang',
-    related: ['/blog/technical-seo-audit-checklist', '/blog/tag-kanoniczny-seo-jak-wdrozyc-w-2026', '/blog/core-web-vitals-a-pozycje-google'],
+    slug: '/blog/aktualizacje-algorytmu-google-seo',
+    related: ['/blog/technical-seo-audit-checklist', '/blog/jak-zoptymalizowac-strone-pod-google-ai-overviews', '/blog/core-web-vitals-a-pozycje-google', '/blog/content-gap-analysis'],
     cta: 'audyt',
-    readMinPl: 20,
-    image: '/images/ciemna-szklana-fasada-budynku.webp',
-    heroImage: '/images/ciemna-szklana-fasada-budynku.webp',
+    readMinPl: 21,
+    image: '/images/fale-ciemnego-piasku.webp',
+    heroImage: '/images/fale-ciemnego-piasku.webp',
     bezGlownej: true,
     enOnly: false,
     plOnly: true
@@ -258,7 +258,7 @@ export const blogPosts = [
     descPl: 'Jak zrobić audyt techniczny SEO, który kończy się listą napraw: crawl, indeksacja, progi Core Web Vitals i kryteria binarne zamiast ocen na oko.',
     descEn: 'Run a technical SEO audit that ends in a prioritized fix list: crawl, indexability, Core Web Vitals thresholds, and schema that still earns a result.',
     slug: '/blog/technical-seo-audit-checklist',
-    related: ['/blog/tag-kanoniczny-seo-jak-wdrozyc-w-2026', '/blog/core-web-vitals-a-pozycje-google', '/blog/audyt-ux-strony'],
+    related: ['/blog/tag-kanoniczny-seo-jak-wdrozyc-w-2026', '/blog/aktualizacje-algorytmu-google-seo', '/blog/core-web-vitals-a-pozycje-google', '/blog/audyt-ux-strony'],
     cta: 'audyt',
     readMinPl: 13, readMinEn: 16,
     // Karty per jezyk, zeby uniknac duplikatow grafik na listingach:
@@ -303,7 +303,7 @@ export const blogPosts = [
     descPl: 'Jak przeprowadzić analizę luk contentowych kończącą się backlogiem z priorytetami: wybór konkurentów, siedem typów luk, scoring i kwartalne powtórki.',
     descEn: 'Run a content gap analysis that ends in a prioritized roadmap: competitor selection, seven gap types, scoring by impact and effort, and quarterly re-runs.',
     slug: '/blog/content-gap-analysis',
-    related: ['/blog/analiza-konkurencji-seo-przewodnik', '/blog/brand-storytelling-patterns', '/blog/link-building-b2b-dla-marketerow-strategie-i-checklista'],
+    related: ['/blog/analiza-konkurencji-seo-przewodnik', '/blog/aktualizacje-algorytmu-google-seo', '/blog/brand-storytelling-patterns', '/blog/link-building-b2b-dla-marketerow-strategie-i-checklista'],
     cta: 'audyt',
     readMinPl: 14, readMinEn: 29,
     image: '/images/abstract-emerald-liquid-marble.webp',

@@ -81,8 +81,8 @@ const BLOG_WPISY = {
   'how-long-does-seo-take': ['narzedzie-audyt-seo', EN],
   'agencja-seo-czy-google-ads': ['zapytanie-ofertowe-seo', PL],
   'landing-page-tworzenie-cms-hosting-cena': ['brief-strony', PL],
-  // Technika -> checklista SEO
-  'seo-techniczne-dane-strukturalne-javascript-hreflang': ['checklista-seo', PL],
+  // Diagnoza spadku po aktualizacji -> checklista SEO
+  'aktualizacje-algorytmu-google-seo': ['checklista-seo', PL],
   // Pozostałe tematy (RODO, analityka, CRO, e-mail marketing) -> domyślna checklista SEO
   'rodo-na-stronie-internetowej': ['checklista-seo', PL],
   'konfiguracja-zdarzen-gtm-ga4-poradnik': ['checklista-seo', PL],
