@@ -34,14 +34,14 @@ function locationOf(el) {
 }
 
 // 23.12.2026: typ strony dla pierwszego page_view. Moduł wykonuje się przed efektami next/script, więc
-// layout zdąży go odczytać i ustawić przez gtag('set') przed gtag('config').
+// skrypt z layoutu odczyta go przy wysyłce pierwszego page_view.
 if (typeof window !== 'undefined') window.__aiscPageType = pageType(window.location.pathname);
 
 export default function AnalyticsEvents() {
   const pathname = usePathname();
 
   // 18.11.2026 (audyt B1, para do przełączenia konta): jedno page_view na zmianę trasy po stronie klienta.
-  // Pierwsze wejście pomija: początkowe page_view wysyła gtag('config') z layoutu. Zależność tylko od
+  // Pierwsze wejście pomija: początkowe page_view wysyła skrypt GA z layoutu. Zależność tylko od
   // pathname, więc history.replaceState z samym ?query (narzędzia: zapiszParametry) niczego nie wysyła.
   // Adres bez query (origin + pathname); tytuł z document.title po chwili, bo Next podmienia go po commicie.
   const poprzedniaSciezka = useRef(null);
@@ -52,8 +52,6 @@ export default function AnalyticsEvents() {
     }
     if (poprzedniaSciezka.current === pathname) return undefined;
     poprzedniaSciezka.current = pathname;
-    // Zdarzenia automatyczne GA4 (scroll, click, form_start) też dostają typ bieżącej strony.
-    window.gtag?.('set', { page_type: pageType(window.location.pathname) });
     const t = setTimeout(() => {
       track('page_view', {
         page_location: `${window.location.origin}${window.location.pathname}`,

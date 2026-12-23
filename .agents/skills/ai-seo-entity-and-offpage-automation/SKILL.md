@@ -41,6 +41,8 @@ Before reporting **any** code conclusion, schema/entity issue, analytics diagnos
   2. Suppresses `gtag('config', GOOGLE_ADS_ID)` and `gtag('event', 'conversion', ...)` in `Contact.jsx` so internal form tests never pollute Google Ads conversion bidding.
 - Pair this with GA4 `Define internal traffic` (office IP `77.89.99.243`) and switching Data Filter `Internal Traffic` from `Testing` to `Active`.
 
+- **First `page_view` with `page_type` (2026-12-23)**: `gtag('set', { page_type })` does NOT reach the automatic `page_view`. The layout script uses `send_page_view: false` and sends one `page_view` with `send_to` for both GA4 properties. After any change, intercept `/g/collect` in Playwright and check `ep.page_type`; checking `dataLayer` alone gave a false pass.
+
 ## 4. Browser Sandbox Uploads, Protected Auth Hosts & Anti-Bot Compliance
 - **`browser_sandbox/uploads/` Lifecycle Trap**: Files staged in `<Artifact Directory Path>/browser_sandbox/uploads/<filename>` (such as `ai-seo-company-logo.png` for LinkedIn Company Page creation) are **automatically wiped on cross-domain navigation and on subagent turn exit**. Always re-copy `ai-seo-company-logo.png` into `browser_sandbox/uploads/` immediately BEFORE calling `invoke_subagent` or `send_message` to resume LinkedIn creation, and keep LinkedIn in its own dedicated subagent that does not navigate to other domains first.
 - **Protected Auth Hosts (`accounts.google.com`)**: Antigravity's browser blocks agent navigation/actions on `accounts.google.com`. Ask the user to sign into Google / LinkedIn / Bing directly in the Antigravity browser pane (or re-consent `/admin/integracje` in their regular browser for GSC API), then resume the paused subagent via `send_message`.

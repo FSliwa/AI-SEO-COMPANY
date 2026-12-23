@@ -325,7 +325,6 @@ export default async function RootLayout({ children, params }) {
             var __aiscInternal = false;
             try { __aiscInternal = localStorage.getItem('aisc_internal') === '1'; } catch (e) {}
             window.__aiscInternal = __aiscInternal;
-            if (window.__aiscPageType) gtag('set', { page_type: window.__aiscPageType });
             if (window.__aiscTracking) {
               var __gaCfg = __aiscInternal ? { traffic_type: 'internal' } : {};
               var __adsCfg = { allow_enhanced_conversions: true };
@@ -339,8 +338,15 @@ export default async function RootLayout({ children, params }) {
                   __gaCfg.page_location = __adsCfg.page_location = __loc.toString();
                 }
               } catch (e) {}
+              /* Pierwsze page_view wysyłamy sami, z typem strony (gtag('set') nie przekazuje własnych
+                 parametrów do automatycznego page_view; sprawdzone na żądaniach /g/collect 23.12.2026). */
+              __gaCfg.send_page_view = false;
               gtag('config', 'G-WVVRW8FP30', __gaCfg);
               gtag('config', '${GA4_ADS_ID}', __gaCfg);
+              var __pv = { send_to: ['G-WVVRW8FP30', '${GA4_ADS_ID}'] };
+              if (window.__aiscPageType) __pv.page_type = window.__aiscPageType;
+              if (__aiscInternal) __pv.traffic_type = 'internal';
+              gtag('event', 'page_view', __pv);
               if (!__aiscInternal) {
                 gtag('config', '${GOOGLE_ADS_ID}', __adsCfg);
               }
