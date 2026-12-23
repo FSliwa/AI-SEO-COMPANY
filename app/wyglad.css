@@ -5308,28 +5308,50 @@ body:has(.hero) .header:not(.scrolled) :focus-visible {
 }
 
 @media (max-width: 767px) {
+  /* 23.12.2026: przejscie hero -> oferta na telefonie. Przy background-size: 100% jasna dolina
+     chmur miala 15 % szerokosci ekranu (ok. 59 px przy 393 px), a loga z pigulka siegaly 103 px:
+     staly juz na gorach, wiec trzymala je bezowa podkladka urywajaca sie twarda krawedzia tuz pod
+     pigulka. Stala szerokosc grafiki 860 px (jak na tablecie) daje doline ok. 130 px i grzbiet
+     w chmurach na ok. 130-180 px, tak samo na kazdym telefonie. Rytm: plakietka 64, loga 20,
+     pigulka 106, etykieta sekcji. */
+  .gory-oferta {
+    background-size: 860px auto;
+    background-position: 62% top;
+  }
+
+  /* Gora: ta sama mgla co dol hero (zero szwu). Dol: granat pod naglowkiem i wstepem (kontrast na
+     jasnych grzbietach). z-index 0: pod trescia oferty (.services ma 1, #uslugi nizej). */
+  .gory-oferta::before {
+    z-index: 0;
+    height: 653px;
+    background:
+      linear-gradient(180deg, rgb(245, 238, 233) 0, rgba(245, 238, 233, 0.8) 40px, rgba(245, 238, 233, 0) 128px),
+      linear-gradient(180deg, rgba(10, 19, 55, 0) 168px, rgba(10, 19, 55, 0.5) 226px, rgba(10, 19, 55, 0.66) 420px, rgba(10, 19, 55, 0.4) 100%);
+  }
+
+  .gory-oferta > #uslugi {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Chmury zaczynaja sie pod plakietka hero, a nie na niej. */
+  .styk-mgla {
+    --s: 170px;
+    top: -34px;
+  }
+
+  .chmury-dryf {
+    top: -34px;
+  }
+
   .gory-klienci {
     display: block;
     padding-top: 28px;
   }
 
-  /* Na telefonie pasmo gor jest nizsze i ciemnieje tuz pod hero: pas mgly
-     (jak .styk-mgla) pod logotypami trzyma kontrast bez zmiany ich koloru. */
-  .gory-klienci::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: -28px;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(240, 230, 224, 0) 0%, rgba(240, 230, 224, 0.9) 22%, rgba(240, 230, 224, 0.9) 72%, rgba(240, 230, 224, 0) 100%);
-  }
-
   .gory-oferta .gory-klienci + .services,
   .gory-oferta .gory-klienci + #uslugi {
-    padding-top: 72px !important;
+    padding-top: 104px !important;
   }
 
   .hero-klienci {

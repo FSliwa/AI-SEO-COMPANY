@@ -864,6 +864,8 @@ a.hn-karta--panel:hover {
 @media (max-width: 719.98px) {
   .hero.hero--narz {
     padding-top: 84px !important;
+    /* 23.12.2026: 82 px mgly pod plakietka + 28 px paska klientow dawaly 118 px pustki nad logami. */
+    --hn-dol: 28px;
   }
 
   /* Na mobile zostaje tylko kafelek Panel klienta 24/7 -
