@@ -277,7 +277,7 @@ export default function MakietaStronaDe() {
         <ul style={s.lista}>
           <li><strong>Staniax zeigt das Angebot ohne Scrollen:</strong> Statt eines bildschirmfüllenden Skulpturenfotos stehen Kernleistung, Angebots-Button, Telefonnummer und drei Vertrauensfakten direkt im ersten Sichtfeld.</li>
           <li><strong>Madame Thai holt Reservierung und Standort nach oben:</strong> Der Reservierungsbutton trägt die Telefonnummer, und Adresse sowie Öffnungszeiten sind auch mobil sofort lesbar.</li>
-          <li><strong>Faktentreue gegenüber dem Quelltext:</strong> Gründungsjahr 1993, technische Angaben, Telefonnummern und Öffnungszeiten stammen unverändert aus dem HTML der Kundenwebsites; das Modell hat keine erfundenen Zahlen ergänzt.</li>
+          <li><strong>Faktentreue gegenüber dem Quelltext:</strong> Angaben wie „seit 1993“, technische Daten, Telefonnummern und Öffnungszeiten stammen unverändert aus dem HTML der Kundenwebsites; das Modell hat keine erfundenen Zahlen ergänzt.</li>
           <li><strong>Beibehaltene Hauptüberschrift:</strong> In beiden Fällen übernahm das Tool die vorhandene H1-Überschrift als klaren Anker für den Einstieg.</li>
         </ul>
         <h3 style={s.h3}>Was bei der echten Entwicklung ergänzt werden muss</h3>

@@ -89,7 +89,7 @@ const DECYZJA_PL = [
   {
     id: 'zostac-gutenberg',
     stan: 'Lekki motyw blokowy (Gutenberg / własny motyw), 8-15 zadbanych wtyczek, redakcja często publikuje wpisy',
-    sciezka: `Optymalizacja WordPressa w pakiecie SEO Standard (od ${fmtPl(CENY.seoStandard.pln)} zł/mies.) lub Premium (${fmtPl(CENY.seoPremium.pln)} zł/mies.)`,
+    sciezka: `Optymalizacja WordPressa w pakiecie SEO Standard (od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.) lub Premium (${fmtPl(CENY.seoPremium.pln)} zł netto/mies.)`,
     dlaczego: 'Brak kosztu przebudowy strony; po uporządkowaniu cache, indeksacji i JSON-LD serwis osiąga zielone Core Web Vitals i zachowuje wygodny edytor dla zespołu',
   },
   {
@@ -116,7 +116,7 @@ const DECYZJA_EN = [
   {
     id: 'zostac-gutenberg',
     stan: 'Lean Gutenberg or custom PHP theme, 8-15 maintained plugins, active editorial blog team',
-    sciezka: `Optimize existing WordPress in SEO Standard (from €${fmtEn(CENY.seoStandard.eur)}/mo) or Premium (€${fmtEn(CENY.seoPremium.eur)}/mo)`,
+    sciezka: `Optimize existing WordPress in SEO Standard (from €${fmtEn(CENY.seoStandard.eur)} net/mo) or Premium (€${fmtEn(CENY.seoPremium.eur)} net/mo)`,
     dlaczego: 'Fastest ROI with zero rebuild disruption; tuning Redis, page cache, sitemap rules and JSON-LD passes Core Web Vitals while keeping your familiar editor',
   },
   {
@@ -183,7 +183,7 @@ const CENNIK_EN = [
     opcja: 'SEO Standard (ongoing WordPress SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
     umowa: 'Monthly rolling contract, 1-month notice',
-    zakres: 'Technical WordPress fixes, up to 20 keywords, 2 content pieces & 2 links/mo, Google Business Profile, 24/7 client portal (optional weekly AI tracking: +€115/mo)',
+    zakres: 'Technical WordPress fixes, up to 20 keywords, 2 content pieces & 2 links/mo, Google Business Profile, 24/7 client portal (optional weekly AI tracking: +€115 net/mo)',
   },
   {
     id: 'wp-premium',

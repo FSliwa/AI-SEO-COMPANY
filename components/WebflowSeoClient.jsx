@@ -89,7 +89,7 @@ const KIEDY_PL = [
   {
     id: 'wf-zostac',
     sytuacja: 'Strona SaaS lub B2B w 1 języku (do kilkuset podstron), dział marketingu sprawnie buduje landing page w Webflow Designerze',
-    rekomendacja: `Rozwój SEO bezpośrednio na Webflow (SEO Standard od ${fmtPl(CENY.seoStandard.pln)} zł/mies. lub Premium ${fmtPl(CENY.seoPremium.pln)} zł/mies.)`,
+    rekomendacja: `Rozwój SEO bezpośrednio na Webflow (SEO Standard od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies. lub Premium ${fmtPl(CENY.seoPremium.pln)} zł netto/mies.)`,
     powod: 'Szybki CDN bez łatania wtyczek PHP; po uporządkowaniu kolekcji CMS, JSON-LD i treści serwis bardzo dobrze zdobywa pozycje i cytowania w AI',
   },
   {
@@ -110,7 +110,7 @@ const KIEDY_EN = [
   {
     id: 'wf-zostac',
     sytuacja: 'Single-language B2B or SaaS site (up to a few hundred URLs) where marketers ship pages fast inside Webflow Designer',
-    rekomendacja: `Scale directly on Webflow (SEO Standard from €${fmtEn(CENY.seoStandard.eur)}/mo or Premium €${fmtEn(CENY.seoPremium.eur)}/mo)`,
+    rekomendacja: `Scale directly on Webflow (SEO Standard from €${fmtEn(CENY.seoStandard.eur)} net/mo or Premium €${fmtEn(CENY.seoPremium.eur)} net/mo)`,
     powod: 'Fast global CDN with zero PHP maintenance; once CMS templates, JSON-LD and citable copy are dialed in, Webflow ranks and earns AI mentions reliably',
   },
   {
@@ -140,7 +140,7 @@ const CENNIK_PL = [
     opcja: 'Pakiet SEO Standard (stałe pozycjonowanie Webflow)',
     kwota: `od ${fmtPl(CENY.seoStandard.pln)} zł netto / mies.`,
     warunki: 'Umowa miesięczna, wypowiedzenie 1 mies.',
-    zakres: 'Optymalizacja techniczna w Webflow, do 20 fraz, 2 rozbudowane treści i 2 linki/mies., wizytówka Google, panel 24/7 (pomiar AI opcjonalnie +490 zł/mies.)',
+    zakres: 'Optymalizacja techniczna w Webflow, do 20 fraz, 2 rozbudowane treści i 2 linki/mies., wizytówka Google, panel 24/7 (pomiar AI opcjonalnie +490 zł netto/mies.)',
   },
   {
     id: 'wf-premium',
@@ -171,7 +171,7 @@ const CENNIK_EN = [
     opcja: 'SEO Standard (ongoing Webflow SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
     warunki: 'Monthly rolling contract, 1-month notice',
-    zakres: 'Direct Webflow implementation, up to 20 keywords, 2 content assets & 2 links/mo, Google Business Profile, 24/7 portal (optional AI tracking: +€115/mo)',
+    zakres: 'Direct Webflow implementation, up to 20 keywords, 2 content assets & 2 links/mo, Google Business Profile, 24/7 portal (optional AI tracking: +€115 net/mo)',
   },
   {
     id: 'wf-premium',

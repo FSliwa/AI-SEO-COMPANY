@@ -130,7 +130,7 @@ const MOSAIC = [
     alt: 'Sekcja hero strony głównej TQL - wdrożenia norm ISO, nagłówek o wdrażaniu systemów ISO i przygotowaniu do certyfikacji oraz liczby klientów',
     altEn: 'Hero section of the TQL ISO implementation homepage - ISO management system implementation and certification headline with client figures' },
   { src: '/projects/mosaic/sta-a-v4.webp', srcEn: '/projects/mosaic/sta-a-en3.webp', w: 1200, h: 800, domena: 'staniax.pl', gsc: 'staniax',
-    alt: 'Sekcja „Kim jesteśmy" strony Staniax - metalizacja próżniowa, 25 lat doświadczenia', altEn: 'About section of the Staniax vacuum metallization website' },
+    alt: 'Sekcja „Kim jesteśmy" strony Staniax - metalizacja próżniowa, ponad 25 lat doświadczenia', altEn: 'About section of the Staniax vacuum metallization website' },
   { src: '/projects/mosaic/own-blog-pl8.webp', srcEn: '/projects/mosaic/own-blog-en7.webp', w: 1200, h: 840, domena: 'ai-seo-company.pl/blog', metaPl: 'BAZA WIEDZY', metaEn: 'KNOWLEDGE HUB',
     alt: 'Blog AI SEO COMPANY - artykuły o SEO i web designie, lista najnowszych artykułów', altEn: 'AI SEO COMPANY blog - articles on SEO and web design, list of the latest articles' },
   { src: '/projects/mosaic/fix-a-v2.webp', w: 1200, h: 520, domena: 'stefbud.com', gsc: 'stefbud',
