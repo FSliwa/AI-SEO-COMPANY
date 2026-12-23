@@ -105,10 +105,10 @@ export default function WhyUs({ isMainContent = false }) {
       kickerNum: '01',
       kickerKat: t3('ARCHITEKTURA', 'ARCHITECTURE', 'ARCHITEKTUR'),
       mikro: lang === 'de'
-        ? ['SLA-Garantie: 99,9%', 'Reaktionszeit: <15 Min.']
+        ? ['SLA-Garantie: 99,9%', 'Reaktionszeit: ≤ 24 Std.']
         : lang === 'pl'
-          ? ['Gwarancja SLA: 99,9%', 'Czas reakcji: <15 min']
-          : ['SLA Guarantee: 99.9%', 'Response: <15 min'],
+          ? ['Gwarancja SLA: 99,9%', 'Czas reakcji: ≤ 24 h']
+          : ['SLA Guarantee: 99.9%', 'Response: ≤ 24 h'],
       tag: t3('PANEL KLIENTA', 'CLIENT PORTAL', 'KUNDENPORTAL'),
       metric: '24/7',
       title: t3('Wyniki widoczne codziennie', 'Results you can see every day', 'Ergebnisse täglich im Blick'),
