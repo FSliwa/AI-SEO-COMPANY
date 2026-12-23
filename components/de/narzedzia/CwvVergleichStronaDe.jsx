@@ -59,7 +59,7 @@ const FAQ_DE = [
   {
     id: 'wie-berechnet-sich-der-conversion-verlust',
     question: 'Wie berechnet der Rechner die entgangenen mobilen Anfragen in Euro?',
-    answer: 'Das Modell stützt sich auf die gemeinsame Studie von Google und Deloitte („Milliseconds Make Millions“), nach der jede Verbesserung der mobilen Ladezeit um 0,1 Sekunden die Conversion-Rate im Handel um 8,4 % und bei Dienstleistungen um 10,1 % anhob. Wir vergleichen Ihr reales LCP und INP mit unserer Next.js-Referenz (1,15 s) und deckeln den Abzug konservativ als kaufmännische Orientierung.',
+    answer: 'Das Modell stützt sich auf die gemeinsame Studie von Google und Deloitte („Milliseconds Make Millions“), nach der jede Verbesserung der mobilen Ladezeit um 0,1 Sekunden die Conversion-Rate im Handel um 8,4 % und in der Reisebranche um 10,1 % anhob. Wir vergleichen Ihr reales LCP und INP mit unserer Next.js-Referenz (1,15 s) und deckeln den Abzug konservativ als kaufmännische Orientierung.',
   },
   {
     id: 'wie-funktioniert-booster-pack-null-euro',

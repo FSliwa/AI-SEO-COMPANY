@@ -147,7 +147,7 @@ export default async function RaportyAiHubPage({ params }) {
         {
           id: 'warum-keine-agenturnamen',
           question: 'Warum nennen Ihre öffentlichen Berichte keine konkurrierenden Agenturen beim Namen?',
-          answer: 'Gemäß lauterkeitsrechtlichen Grundsätzen (u. a. Art. 16 u.z.n.k. / UWG) und unserer Redaktionsrichtlinie werten wir ausschließlich aggregierte technische Regeln, Quellenkategorien und anonymisierte Domain-Hashes aus - ohne Wettbewerber namentlich zu benoten.',
+          answer: 'Gemäß lauterkeitsrechtlichen Grundsätzen (Art. 16 des polnischen Gesetzes gegen unlauteren Wettbewerb; in Deutschland § 6 UWG) und unserer Redaktionsrichtlinie werten wir ausschließlich aggregierte technische Regeln, Quellenkategorien und anonymisierte Domain-Hashes aus - ohne Wettbewerber namentlich zu benoten.',
         },
         {
           id: 'welche-lizenz-gilt',

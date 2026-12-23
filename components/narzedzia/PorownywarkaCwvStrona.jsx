@@ -68,7 +68,7 @@ const FAQ_PL = [
   {
     id: 'jak-liczony-wyciek-konwersji',
     question: 'Skąd pochodzi wzór na utracone zapytania z telefonów w kalkulatorze pod tabelą?',
-    answer: 'Model opiera się na wspólnym badaniu Google i firmy doradczej Deloitte („Milliseconds Make Millions”), w którym przeanalizowano dziesiątki milionów sesji mobilnych: skrócenie czasu ładowania o każde 0,1 sekundy zwiększało współczynnik konwersji o 8,4% w handlu i 10,1% w usługach. Nasz kalkulator porównuje zmierzone LCP i INP Twojej domeny ze wzorcem Next.js (1,15 s) i nakłada ostrożny limit maksymalny, żeby wynik stanowił realistyczną orientację biznesową, a nie obietnicę przychodu.',
+    answer: 'Model opiera się na wspólnym badaniu Google i firmy doradczej Deloitte („Milliseconds Make Millions”), w którym przeanalizowano dziesiątki milionów sesji mobilnych: skrócenie czasu ładowania o każde 0,1 sekundy zwiększało współczynnik konwersji o 8,4% w handlu i 10,1% w turystyce. Nasz kalkulator porównuje zmierzone LCP i INP Twojej domeny ze wzorcem Next.js (1,15 s) i nakłada ostrożny limit maksymalny, żeby wynik stanowił realistyczną orientację biznesową, a nie obietnicę przychodu.',
   },
   {
     id: 'na-czym-polega-booster-pack',
@@ -96,7 +96,7 @@ const FAQ_EN = [
   {
     id: 'how-mobile-conversion-leak-is-calculated',
     question: 'How do you estimate lost mobile enquiries in the calculator?',
-    answer: 'The formula references the joint Google and Deloitte study ("Milliseconds Make Millions"), which found across millions of mobile sessions that every 0.1 s improvement in mobile load speed lifted conversion rates by 8.4% in retail and 10.1% in travel and services. We measure the gap between your live LCP/INP and our 1.15 s Next.js benchmark with a conservative cap so you get a grounded commercial estimate.',
+    answer: 'The formula references the joint Google and Deloitte study ("Milliseconds Make Millions"), which found across millions of mobile sessions that every 0.1 s improvement in mobile load speed lifted conversion rates by 8.4% in retail and 10.1% in travel. We measure the gap between your live LCP/INP and our 1.15 s Next.js benchmark with a conservative cap so you get a grounded commercial estimate.',
   },
   {
     id: 'how-booster-pack-zero-upfront-works',

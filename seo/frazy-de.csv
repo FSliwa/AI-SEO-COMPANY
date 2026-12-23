@@ -1,13 +1,13 @@
 fraza,wol_DE,wol_AT,wol_CH,wolumen_suma,cpc_usd_max,konkurencja_ads,klaster,intencja,typ_strony,url_docelowy,status,zrodlo,uwagi
 google unternehmensprofil,12100,0,0,12100,7.81,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),seed/lista,DACH-lokalność nie pasuje do Warszawy; poradnik
 seo agentur,3600,590,590,4780,31.92,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
-webdesign agentur,2900,390,480,3770,16.49,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur,2900,390,480,3770,16.49,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 seo agentur münchen,2400,210,10,2620,27.68,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 geo agentur,1300,880,70,2250,23.01,MEDIUM,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 llms.txt,1600,210,210,2020,1.69,LOW,llms,narzędzie,narzędzie,/de/tools/llms-txt-generator,nowa (wersja DE),autosugestia Google; fraza strony: /narzedzia/generator-llms-txt,
 seo agentur wien,210,1600,10,1820,11.47,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 generative engine optimization,1300,170,210,1680,10.26,MEDIUM,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),"autosugestia Google; fraza strony: /en/ai-search-optimization,/pozycjonowanie-w-ai","""geo"" w DE często = geografia; potwierdzić SERP"
-domain authority checker,1300,0,0,1300,4.36,,da,narzędzie,narzędzie,/de/tools/domain-autoritaet-pruefen,nowa (wersja DE),fraza strony: /en/tools/domain-authority-checker,
+domain authority checker,1300,0,0,1300,4.36,,da,narzędzie,narzędzie,/de/tools/domain-authority-checker,nowa (wersja DE),fraza strony: /en/tools/domain-authority-checker,
 keyword recherche,1300,0,0,1300,6.25,,t-keyword,informacyjna,szablon,/de/tools/keyword-recherche-vorlage,nowa (wersja DE),seed/lista,
 seo berater,1000,140,110,1250,20.37,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 geo optimierung,1000,140,90,1230,13.58,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
@@ -25,7 +25,7 @@ ai seo,720,0,0,720,23.04,,_inne,,,,pominięta,"fraza strony: /en/ai-search-optim
 canonical tag,720,0,0,720,1.51,,_inne,,,,pominięta,fraza strony: /en/blog/canonical-tag-seo-guide-2026,nieprzypisane
 local seo freelancer,590,10,10,610,8.96,HIGH,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 seo agentur hamburg,590,10,10,610,22.98,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website relaunch,480,70,40,590,16.6,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch,480,70,40,590,16.6,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 geo agentur münchen,390,170,10,570,49.79,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 geo agentur wien,170,390,10,570,6.35,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo vs geo,390,70,90,550,6.41,MEDIUM,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),"autosugestia Google; fraza strony: /en/comparisons/seo-vs-geo,/porownania/seo-vs-geo","""geo"" w DE często = geografia; potwierdzić SERP"
@@ -93,10 +93,10 @@ webdesign agentur köln,140,10,10,160,8.36,MEDIUM,_miasta,,,,pominięta,autosuge
 seo agentur regensburg,140,10,0,150,18.57,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo berater hamburg,140,0,10,150,1.24,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo berater stuttgart,140,0,10,150,4.26,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website relaunch agentur,110,10,30,150,46.19,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch agentur,110,10,30,150,46.19,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 seo agentur aschaffenburg,140,0,0,140,9.09,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur wiesbaden,140,0,0,140,7.82,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website relaunch seo,90,10,40,140,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch seo,90,10,40,140,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 b2b seo,140,0,0,140,0,,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),seed/lista,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 seo preise,140,0,0,140,6.39,,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),seed/lista,
 geo optimierung website,110,10,10,130,11.62,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
@@ -113,7 +113,7 @@ seo polen,110,10,10,130,27.72,HIGH,polen,komercyjna,usługa,/de/seo-agentur-pole
 webdesign agentur augsburg,110,10,10,130,3.84,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur basel,10,10,110,130,19.72,HIGH,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur düsseldorf,110,10,10,130,7.02,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur schweiz,10,10,110,130,16.44,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur schweiz,10,10,110,130,16.44,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 local seo tool,90,10,20,120,8.11,HIGH,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 seo agentur bonn,110,10,0,120,15.93,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur chemnitz,110,10,0,120,2.33,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -150,7 +150,7 @@ ki seo optimierung,70,10,10,90,17.05,HIGH,geoagentur,komercyjna,usługa/hub,/de/
 ki sichtbarkeitscheck,70,10,10,90,19.29,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 linkaufbau agentur,70,10,10,90,24.03,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 local seo checker,70,10,10,90,12.06,MEDIUM,audit-kostenlos,narzędzie,narzędzie,/de/tools/kostenloser-seo-audit,nowa (wersja DE),autosugestia Google,SERP: Sistrix/Seobility/Ryte (narzędzia z DR 70+); przewaga: AI-sichtbarkeit w audycie
-relaunch einer website,70,10,10,90,17.23,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+relaunch einer website,70,10,10,90,17.23,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 seo agentur böblingen,70,10,10,90,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur darmstadt,90,0,0,90,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur kiel,90,0,0,90,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -177,7 +177,7 @@ seo audit service,50,10,20,80,0,LOW,audit-kostenlos,narzędzie,narzędzie,/de/to
 webdesign agentur kiel,70,10,0,80,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 local seo münchen,50,10,10,70,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 local seo report,50,10,10,70,2.29,MEDIUM,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
-responsive webdesign agentur,50,10,10,70,6.16,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+responsive webdesign agentur,50,10,10,70,6.16,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 seo agentur aachen,70,0,0,70,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur in der nähe,50,10,10,70,21.99,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur kassel,50,10,10,70,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -188,12 +188,12 @@ webdesign agentur aschaffenburg,70,0,0,70,0,LOW,_miasta,,,,pominięta,autosugest
 webdesign agentur bern,10,10,50,70,5.11,HIGH,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur bremen,50,10,10,70,2.35,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur chemnitz,70,0,0,70,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur deutschland,50,10,10,70,12.59,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur deutschland,50,10,10,70,12.59,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur freiburg,50,10,10,70,7.66,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur kassel,50,10,10,70,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur luzern,10,10,50,70,5.06,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur rosenheim,50,10,10,70,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website relaunch checkliste,50,10,10,70,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch checkliste,50,10,10,70,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 canonical tag seo,70,0,0,70,2.95,,_inne,,,,pominięta,fraza strony: /en/blog/canonical-tag-seo-guide-2026,nieprzypisane
 interne verlinkung seo,70,0,0,70,0,,t-links,informacyjna,szablon,/de/tools/interne-verlinkung-vorlage,nowa (wersja DE),seed/lista,
 linkaufbau,70,0,0,70,17.14,,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),seed/lista,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -232,7 +232,7 @@ local seo tipps,30,10,10,50,0,LOW,lokal,komercyjna,usługa/poradnik,/de/google-u
 onpage seo checkliste,30,10,10,50,7.81,MEDIUM,audit-kostenlos,narzędzie,narzędzie,/de/tools/kostenloser-seo-audit,nowa (wersja DE),autosugestia Google,SERP: Sistrix/Seobility/Ryte (narzędzia z DR 70+); przewaga: AI-sichtbarkeit w audycie
 page seo audit,30,10,10,50,8.02,MEDIUM,audit,komercyjna,usługa,/de/seo-audit,nowa (wersja DE),autosugestia Google,
 redaktionsplan social media vorlage kostenlos,30,10,10,50,4.91,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
-relaunch website aktivierung,30,10,10,50,5.55,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+relaunch website aktivierung,30,10,10,50,5.55,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 seo agentur bamberg,40,0,10,50,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agentur digitaleffects gmbh,30,10,10,50,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 seo agentur für kleine unternehmen,30,10,10,50,2.24,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -256,24 +256,24 @@ seo audit tool online,40,0,10,50,8.3,HIGH,audit-kostenlos,narzędzie,narzędzie,
 seo betreuung kosten,30,10,10,50,0,LOW,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 seo für lokale unternehmen,40,10,0,50,0,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 seo ki kostenlos,30,10,10,50,8.49,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
-seo relaunch checkliste,30,10,10,50,5.22,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+seo relaunch checkliste,30,10,10,50,5.22,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 top seo agentur,30,10,10,50,0,HIGH,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 webdesign agentur bochum,40,0,10,50,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur braunschweig,50,0,0,50,2.75,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur braunschweig,50,0,0,50,2.75,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur essen,40,10,0,50,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur esslingen,50,0,0,50,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur ulm,50,0,0,50,10.84,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur vorarlberg,10,30,10,50,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur vorarlberg,10,30,10,50,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 content gap analyse,50,0,0,50,0,,_inne,,,,pominięta,seed/lista,nieprzypisane
-konkurrenzanalyse seo,50,0,0,50,0,,t-competitor,informacyjna,szablon,/de/tools/konkurrenzanalyse-vorlage,nowa (wersja DE),seed/lista,
-konkurrenzanalyse vorlage,50,0,0,50,0,,t-competitor,informacyjna,szablon,/de/tools/konkurrenzanalyse-vorlage,nowa (wersja DE),seed/lista,
+konkurrenzanalyse seo,50,0,0,50,0,,t-competitor,informacyjna,szablon,/de/tools/wettbewerbsanalyse-vorlage,nowa (wersja DE),seed/lista,
+konkurrenzanalyse vorlage,50,0,0,50,0,,t-competitor,informacyjna,szablon,/de/tools/wettbewerbsanalyse-vorlage,nowa (wersja DE),seed/lista,
 best seo audit tool free,20,10,10,40,3.59,HIGH,audit-kostenlos,narzędzie,narzędzie,/de/tools/kostenloser-seo-audit,nowa (wersja DE),autosugestia Google,SERP: Sistrix/Seobility/Ryte (narzędzia z DR 70+); przewaga: AI-sichtbarkeit w audycie
 beste seo agentur schweiz,10,0,30,40,7.33,LOW,auswahl,komercyjna,porównanie,/de/vergleiche/seo-agentur-auswaehlen,nowa (wersja DE),autosugestia Google,
-beste webdesign agentur deutschland,20,10,10,40,6.52,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+beste webdesign agentur deutschland,20,10,10,40,6.52,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 content plan vorlage excel,20,10,10,40,2,HIGH,t-redaktion,informacyjna,szablon,/de/tools/redaktionsplan-vorlage,nowa (wersja DE),autosugestia Google,
 content plan vorlage kostenlos,20,10,10,40,2.39,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 einmalige seo optimierung kosten,20,10,10,40,6.15,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
-ferras branding agentur webdesign employer branding,10,20,10,40,12.18,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+ferras branding agentur webdesign employer branding,10,20,10,40,12.18,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 generative engine optimization how to dominate ai search,20,10,10,40,8.52,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 ki für seo,20,10,10,40,14.6,HIGH,kiseo,informacyjna,poradnik,/de/blog/ki-fuer-seo,nowa (wersja DE),autosugestia Google,intencja = narzędzia AI do SEO (inna niż GEO)
 ki sichtbarkeit erhöhen,20,10,10,40,23.93,MEDIUM,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
@@ -295,7 +295,7 @@ local seo tracker,20,10,10,40,0,,lokal,komercyjna,usługa/poradnik,/de/google-un
 local seo wien,10,30,0,40,3.79,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 local seo yoast,20,10,10,40,1.65,MEDIUM,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 lohnt sich seoul,20,10,10,40,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
-premium webdesign agentur,20,10,10,40,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+premium webdesign agentur,20,10,10,40,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 redaktionsplan vorlage 2026,20,10,10,40,0,HIGH,t-redaktion,informacyjna,szablon,/de/tools/redaktionsplan-vorlage,nowa (wersja DE),autosugestia Google,
 redaktionsplan vorlage excel,20,10,10,40,2.18,LOW,t-redaktion,informacyjna,szablon,/de/tools/redaktionsplan-vorlage,nowa (wersja DE),autosugestia Google,
 seo agentur aargau,10,0,30,40,10.42,MEDIUM,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -333,17 +333,17 @@ seo vs geo vs aeo,20,10,10,40,0,LOW,seo-vs-geo,informacyjna,porównanie,/de/verg
 seoschmiede ki,20,10,10,40,0,MEDIUM,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 was kostet eine seo agentur,20,10,10,40,0,LOW,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 was kostet seo im monat,20,10,10,40,17.17,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
-webdesign agentur hanau,40,0,0,40,4.44,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur hanau,40,0,0,40,4.44,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur ludwigsburg,40,0,0,40,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur lübeck,30,10,0,40,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur preise,20,10,10,40,6.9,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 webdesign agentur regensburg,30,10,0,40,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur st gallen,10,0,30,40,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur thüringen,20,10,10,40,5.15,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur wallenhorst,30,10,0,40,5.12,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur thüringen,20,10,10,40,5.15,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur wallenhorst,30,10,0,40,5.12,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur würzburg,30,0,10,40,2.44,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website relaunch bedeutung,20,10,10,40,4,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-website relaunch projektplan,20,10,10,40,7.03,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch bedeutung,20,10,10,40,4,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch projektplan,20,10,10,40,7.03,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 wie lange dauert es bis seo maßnahmen greifen,20,10,10,40,0,LOW,dauer,informacyjna,poradnik,/de/blog/wie-lange-dauert-seo,nowa (wersja DE),autosugestia Google,
 polnische suchmaschine,40,0,0,40,0,,polen,komercyjna,usługa,/de/seo-agentur-polen,nowa (wersja DE),seed/lista,wolumen znikomy; trafna intencja; nie robić stron per kategoria
 seo ki tools,40,0,0,40,9.69,,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),seed/lista,"""geo"" w DE często = geografia; potwierdzić SERP"
@@ -364,7 +364,7 @@ geo agentur deutschland,10,10,10,30,69.02,MEDIUM,geoagentur,komercyjna,usługa/h
 geo optimierung bedeutung,10,10,10,30,3.7,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 google ki seo,10,10,10,30,6.95,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 interne verlinkung wordpress,10,10,10,30,0,LOW,t-links,informacyjna,szablon,/de/tools/interne-verlinkung-vorlage,nowa (wersja DE),autosugestia Google,
-joofy webdesign agentur göttingen,20,10,0,30,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+joofy webdesign agentur göttingen,20,10,0,30,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 ki für seo optimierung,10,10,10,30,11.09,MEDIUM,kiseo,informacyjna,poradnik,/de/blog/ki-fuer-seo,nowa (wersja DE),autosugestia Google,intencja = narzędzia AI do SEO (inna niż GEO)
 ki für seo texte,10,10,10,30,0,HIGH,kiseo,informacyjna,poradnik,/de/blog/ki-fuer-seo,nowa (wersja DE),autosugestia Google,intencja = narzędzia AI do SEO (inna niż GEO)
 ki seo geo,10,10,10,30,6.93,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
@@ -436,8 +436,8 @@ local seo wordpress,10,10,10,30,7.42,MEDIUM,lokal,komercyjna,usługa/poradnik,/d
 lohnt sich seo,10,10,10,30,0,LOW,dauer,informacyjna,poradnik,/de/blog/wie-lange-dauert-seo,nowa (wersja DE),autosugestia Google,
 lohnt sich yoast seo premium,10,10,10,30,0,MEDIUM,dauer,informacyjna,poradnik,/de/blog/wie-lange-dauert-seo,nowa (wersja DE),autosugestia Google,
 polene seoul,10,10,10,30,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
-professionelle webdesign agentur,10,10,10,30,14.57,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-projektplan website relaunch vorlage,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+professionelle webdesign agentur,10,10,10,30,14.57,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+projektplan website relaunch vorlage,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 redaktionsplan vorlage 2025,10,10,10,30,0,,t-redaktion,informacyjna,szablon,/de/tools/redaktionsplan-vorlage,nowa (wersja DE),autosugestia Google,
 seo agentur appenzell,10,0,20,30,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 seo agentur erfahrungen,10,10,10,30,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -502,19 +502,19 @@ webdesign agentur aachen,20,10,0,30,5.83,MEDIUM,_miasta,,,,pominięta,autosugest
 webdesign agentur bielefeld,20,10,0,30,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur erfurt,30,0,0,30,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 webdesign agentur frankfurt am main,30,0,0,30,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur für kleine unternehmen,20,10,0,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur gründen,10,10,10,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur für kleine unternehmen,20,10,0,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur gründen,10,10,10,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur heilbronn,30,0,0,30,3.86,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur konstanz,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur konstanz,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur kosten,10,10,10,30,4.05,HIGH,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
-webdesign agentur rostock,30,0,0,30,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur seo,10,10,10,30,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur rostock,30,0,0,30,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur seo,10,10,10,30,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur zug,10,0,20,30,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-website konzeption und relaunch,10,10,10,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website konzeption und relaunch,10,10,10,30,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 website launch announcement,10,10,10,30,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
-website relaunch was ist das,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch was ist das,10,10,10,30,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 wie lange dauert es von seoul nach busan,10,10,10,30,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
-wordpress website relaunch,10,10,10,30,13.71,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+wordpress website relaunch,10,10,10,30,13.71,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 yoast local seo plugin,10,10,10,30,0,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 yoast seo kosten,10,10,10,30,3.16,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 yoast seo premium kosten,10,10,10,30,3.57,HIGH,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
@@ -537,7 +537,7 @@ jin ki joo seo kang joon,10,0,10,20,0,,_szum,,,,pominięta,autosugestia Google,"
 jtl seo agentur,10,10,0,20,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 ki seon gyeom run on,10,0,10,20,0,,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 ki sichtbarkeit testen,10,10,0,20,14.04,HIGH,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
-lastenheft website relaunch,10,10,0,20,5.54,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+lastenheft website relaunch,10,10,0,20,5.54,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 linkaufbau agentur münchen,10,0,10,20,0,,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 llms txt vscode,10,10,0,20,0,,llms,narzędzie,narzędzie,/de/tools/llms-txt-generator,nowa (wersja DE),autosugestia Google,
 local seo academy,10,0,10,20,2.54,HIGH,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
@@ -578,7 +578,7 @@ local seo uk,10,10,0,20,0,,lokal,komercyjna,usługa/poradnik,/de/google-unterneh
 local seo wikipedia,10,0,10,20,0,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 local seo youtube,10,0,10,20,0,LOW,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 park ki seo,10,0,10,20,0,LOW,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
-projektmanagement website relaunch,10,10,0,20,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+projektmanagement website relaunch,10,10,0,20,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 redaktionsplan vorlage kostenlos,10,10,0,20,0,MEDIUM,kosten,komercyjna,poradnik,/de/seo-kosten,nowa (wersja DE),autosugestia Google,
 semrush audit seo,0,10,10,20,0,,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 seo agentur dachau,20,0,0,20,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -647,21 +647,21 @@ seo texte schreiben lassen kosten,10,0,10,20,0,MEDIUM,kosten,komercyjna,poradnik
 seo vs geo business impact,10,0,10,20,0,,seo-vs-geo,informacyjna,porównanie,/de/vergleiche/seo-vs-geo,nowa (wersja DE),autosugestia Google,
 shin seul ki seo do ah,10,0,10,20,0,,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 webdesign agentur darmstadt,20,0,0,20,6,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur fellbach,20,0,0,20,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur hessen,10,10,0,20,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur fellbach,20,0,0,20,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur hessen,10,10,0,20,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur osnabrück,20,0,0,20,11.85,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur passau,10,10,0,20,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur speyer,20,0,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur tirol,10,10,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur waiblingen,20,0,0,20,5.47,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur passau,10,10,0,20,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur speyer,20,0,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur tirol,10,10,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur waiblingen,20,0,0,20,5.47,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur winterthur,0,0,20,20,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur wuppertal,20,0,0,20,6.98,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-website relaunch ankündigung beispiel,10,10,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-website relaunch definition,10,10,0,20,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur wuppertal,20,0,0,20,6.98,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch ankündigung beispiel,10,10,0,20,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+website relaunch definition,10,10,0,20,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 yext local seo,10,0,10,20,0,LOW,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 yoast seo audit,10,0,10,20,0,,audit,komercyjna,usługa,/de/seo-audit,nowa (wersja DE),autosugestia Google,
 core web vitals optimieren,20,0,0,20,4.04,,_inne,,,,pominięta,seed/lista,nieprzypisane
-domain autorität,20,0,0,20,0,,da,narzędzie,narzędzie,/de/tools/domain-autoritaet-pruefen,nowa (wersja DE),seed/lista,
+domain autorität,20,0,0,20,0,,da,narzędzie,narzędzie,/de/tools/domain-authority-checker,nowa (wersja DE),seed/lista,
 seo audit checkliste,20,0,0,20,4.82,,audit,komercyjna,usługa,/de/seo-audit,nowa (wersja DE),seed/lista,
 seo für startups,20,0,0,20,0,,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),seed/lista,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
 basic seo audit,10,0,0,10,0,,audit,komercyjna,usługa,/de/seo-audit,nowa (wersja DE),autosugestia Google,
@@ -723,7 +723,7 @@ local seo website design,10,0,0,10,0,LOW,lokal,komercyjna,usługa/poradnik,/de/g
 local seo website optimization,10,0,0,10,0,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 local seo what is it,10,0,0,10,0,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
 local seo yucaipa,10,0,0,10,0,,lokal,komercyjna,usługa/poradnik,/de/google-unternehmensprofil-optimieren,nowa (wersja DE),autosugestia Google,DACH-lokalność nie pasuje do Warszawy; poradnik
-relaunch external website,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+relaunch external website,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 rezensionen für webdesign agentur hamburg,10,0,0,10,0,,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 sco ki baithak kahan hui,0,0,10,10,0,,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 seo agentur aalen,10,0,0,10,0,LOW,agentur,komercyjna,usługa,/de (strona główna DE),nowa (wersja DE),autosugestia Google,"głowa rynku DACH: agencje lokalne z DR 60+, CPC wysokie"
@@ -790,27 +790,27 @@ seo uitbesteden kosten,10,0,0,10,3.67,MEDIUM,kosten,komercyjna,poradnik,/de/seo-
 seo vs google ads which is better,10,0,0,10,0,,vs,komercyjna,porównanie,/de/vergleiche/seo-oder-google-ads,nowa (wersja DE),autosugestia Google,
 sev ki sabji recipe,10,0,0,10,0,,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 soro seo vs google ads,10,0,0,10,0,,vs,komercyjna,porównanie,/de/vergleiche/seo-oder-google-ads,nowa (wersja DE),autosugestia Google,
-topshop website relaunch,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur coburg,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur duisburg,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur erlangen,10,0,0,10,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur fürth,10,0,0,10,5.15,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur gießen,10,0,0,10,4.34,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur göttingen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur krefeld,10,0,0,10,14.79,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur leonberg,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur lüneburg,10,0,0,10,2.42,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur oberösterreich,0,10,0,10,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur offenbach,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur paderborn,10,0,0,10,8.41,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+topshop website relaunch,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur coburg,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur duisburg,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur erlangen,10,0,0,10,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur fürth,10,0,0,10,5.15,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur gießen,10,0,0,10,4.34,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur göttingen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur krefeld,10,0,0,10,14.79,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur leonberg,10,0,0,10,0,,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur lüneburg,10,0,0,10,2.42,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur oberösterreich,0,10,0,10,0,HIGH,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur offenbach,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur paderborn,10,0,0,10,8.41,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 webdesign agentur potsdam,10,0,0,10,2.08,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-webdesign agentur recklinghausen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur saarland,10,0,0,10,3.42,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur schorndorf,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur siegen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur trier,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur tübingen,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
-webdesign agentur winnenden,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign (+ Relaunch-Checkliste jako szablon),nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur recklinghausen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur saarland,10,0,0,10,3.42,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur schorndorf,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur siegen,10,0,0,10,0,LOW,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur trier,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur tübingen,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
+webdesign agentur winnenden,10,0,0,10,0,MEDIUM,webdesign,komercyjna,usługa,/de/webdesign-agentur,nowa (wersja DE),autosugestia Google,SERP: lokalne agencje; relaunch = szablon migracji
 website ki seo kaise kare,10,0,0,10,0,,geoagentur,komercyjna,usługa/hub,/de/ki-suchoptimierung (hub GEO DE),nowa (wersja DE),autosugestia Google,"""geo"" w DE często = geografia; potwierdzić SERP"
 website relaunch augsburg,10,0,0,10,0,HIGH,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 website relaunch hamburg,10,0,0,10,0,MEDIUM,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -827,4 +827,4 @@ seo reporting vorlage,10,0,0,10,0,,_inne,,,,pominięta,seed/lista,nieprzypisane
 seo retainer,10,0,0,10,0,,_inne,,,,pominięta,fraza strony: /en/comparisons/pay-for-results-vs-monthly-retainer,nieprzypisane
 webdesign agentur polen,10,0,0,10,0,,polen,komercyjna,usługa,/de/seo-agentur-polen,nowa (wersja DE),seed/lista,wolumen znikomy; trafna intencja; nie robić stron per kategoria
 webdesign polen,10,0,0,10,0,,polen,komercyjna,usługa,/de/seo-agentur-polen,nowa (wersja DE),seed/lista,wolumen znikomy; trafna intencja; nie robić stron per kategoria
-wettbewerbsanalyse seo,10,0,0,10,0,,t-competitor,informacyjna,szablon,/de/tools/konkurrenzanalyse-vorlage,nowa (wersja DE),seed/lista,
+wettbewerbsanalyse seo,10,0,0,10,0,,t-competitor,informacyjna,szablon,/de/tools/wettbewerbsanalyse-vorlage,nowa (wersja DE),seed/lista,

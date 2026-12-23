@@ -837,7 +837,7 @@ function ArticleAnalizaLukContentowych({ locale }) {
                 </table>
               </div>
 
-              <p><strong>Atrybucja.</strong> Porównaj 60 dni przed i po aktualizacji, ale zawsze wobec grupy kontrolnej - stron z tego samego obszaru, których nie ruszałeś. To jedyne, co oddziela efekt Twojej pracy od aktualizacji algorytmu i sezonowości. Czytaj też trend rok do roku, bo większość branż ma sezonowy kształt, przy którym płaski miesiąc wygląda na zastój, choć nim nie jest.</p>
+              <p><strong>Atrybucja.</strong> Porównaj 60 dni przed i po aktualizacji, ale zawsze wobec grupy kontrolnej - stron z tego samego obszaru, których nie ruszałeś. To jedyne, co oddziela efekt Twojej pracy od <Link href="/blog/aktualizacje-algorytmu-google-seo">aktualizacji algorytmu Google</Link> i sezonowości. Czytaj też trend rok do roku, bo większość branż ma sezonowy kształt, przy którym płaski miesiąc wygląda na zastój, choć nim nie jest.</p>
 
               <h2 id="gdzie-zespoly-faktycznie-utykaja">Gdzie zespoły faktycznie utykają</h2>
 

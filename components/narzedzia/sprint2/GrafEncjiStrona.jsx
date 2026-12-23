@@ -65,7 +65,7 @@ const FAQ_PL = [
   {
     id: 'czy-json-ld-gwarantuje-rich-snippets',
     question: 'Czy wdrożenie grafu encji @graph gwarantuje gwiazdki w wynikach Google?',
-    answer: 'Nie - i Google wyraźnie rozdziela te dwie kwestie. Rozszerzone wyniki ( np. FAQ lub okruszki BreadcrumbList) podlegają osobnym zasadom widoczności w SERP, natomiast głównym celem grafu <code>Organization + Person + Service + sameAs</code> jest jednoznaczne zrozumienie tożsamości, specjalizacji i wiarygodności E-E-A-T firmy przez wyszukiwarki oraz silniki AI.',
+    answer: 'Nie - i Google wyraźnie rozdziela te dwie kwestie. Rozszerzone wyniki (np. okruszki BreadcrumbList) podlegają osobnym zasadom widoczności w SERP, natomiast głównym celem grafu <code>Organization + Person + Service + sameAs</code> jest jednoznaczne zrozumienie tożsamości, specjalizacji i wiarygodności E-E-A-T firmy przez wyszukiwarki oraz silniki AI.',
   },
   {
     id: 'gdzie-wkleic-wygenerowany-kod-graph',

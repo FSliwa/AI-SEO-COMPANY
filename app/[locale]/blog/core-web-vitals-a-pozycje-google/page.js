@@ -150,7 +150,7 @@ export default async function ArticleCwvPage({ params }) {
               
               <h2 id="dlaczego-przejmowac-sie">Why should you care about Core Web Vitals at all?</h2>
               <p>Loading speed is no longer just a nice addition - it has become a requirement. According to a 2017 Google/SOASTA study (mobile data), going from 1 to 3 seconds of load time raises the probability of a bounce by 32% (<a href="https://web.archive.org/web/20251226035614/https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/" target="_blank" rel="noopener noreferrer">Think with Google (archive)</a>).</p>
-              <p>Moreover, the Google algorithm rewards websites in organic search results that are lightweight and flawlessly coded. A faster site means a lower crawl budget cost, which favors faster indexing of new content on your blog or offer subpages.</p>
+              <p>Google says its core ranking systems look to reward content that provides a good page experience, and Core Web Vitals are part of that assessment. They do not replace relevant content. A faster server also lets the crawler fetch more pages in the same time, which matters mostly on large sites (crawl budget).</p>
 
               <h2 id="kluczowe-wskazniki">Key indicators (CWV Metrics) and their optimization</h2>
               <ul style={{ listStyle: 'none' }}>
@@ -248,7 +248,7 @@ export default async function ArticleCwvPage({ params }) {
                 Szybkość ładowania przestała być tylko miłym dodatkiem - stała się wymogiem. Według badania Google i SOASTA z 2017 roku (dane mobilne) wydłużenie ładowania strony z 1 do 3 sekund zwiększa prawdopodobieństwo odrzucenia o 32% (<a href="https://web.archive.org/web/20251226035614/https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/" target="_blank" rel="noopener noreferrer">Think with Google (archiwum)</a>).
               </p>
               <p>
-                Co więcej, algorytm Google premiuje w bezpłatnych wynikach wyszukiwania serwisy, które są lekkie i bezbłędnie zakodowane. Szybsza strona oznacza mniejszy koszt tzw. crawl budget, co sprzyja szybszej indeksacji nowych treści na Twoim blogu czy podstronach ofertowych.
+                Google podaje, że jego podstawowe systemy rankingowe starają się nagradzać treści, z których wygodnie się korzysta, a Core Web Vitals są częścią tej oceny. Nie zastąpią jednak trafnej treści. Szybszy serwer pozwala też robotowi pobrać więcej stron w tym samym czasie, co ma znaczenie głównie w dużych serwisach (crawl budget).
               </p>
 
               <h2 id="kluczowe-wskazniki">

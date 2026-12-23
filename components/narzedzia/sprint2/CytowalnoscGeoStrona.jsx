@@ -34,14 +34,14 @@ const URL_EN = `${BASE}/en/tools/geo-citability-checker`;
 
 const ZRODLA_PL = [
   { url: 'https://arxiv.org/abs/2311.09735', nazwa: 'Aggarwal et al. (Princeton, Georgia Tech, Allen AI, KDD 2024): GEO - Generative Engine Optimization (wpływ statystyk, cytatów i struktury na widoczność w silnikach AI)', data: '2026-11-22' },
-  { url: 'https://developers.google.com/search/docs/appearance/ai-features', nazwa: 'Google Search Central: Funkcje AI w wyszukiwarce (AI Overviews i AI Mode) a struktura treści witryny', data: '2026-11-22' },
+  { url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', nazwa: 'Google Search Central: Funkcje AI w wyszukiwarce (AI Overviews i AI Mode) a struktura treści witryny', data: '2026-11-22' },
   { url: 'https://developers.openai.com/api/docs/bots', nazwa: 'OpenAI: OAI-SearchBot i pobieranie fragmentów źródeł w ChatGPT Search', data: '2026-11-22' },
   { url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', nazwa: 'Perplexity Docs: Indeksowanie dokumentów HTML i cytowanie źródeł przez PerplexityBot', data: '2026-11-22' },
 ];
 
 const ZRODLA_EN = [
   { url: 'https://arxiv.org/abs/2311.09735', nazwa: 'Aggarwal et al. (Princeton, Georgia Tech, Allen AI, KDD 2024): GEO - Generative Engine Optimization', data: '2026-11-22' },
-  { url: 'https://developers.google.com/search/docs/appearance/ai-features', nazwa: 'Google Search Central: AI features (AI Overviews & AI Mode) and your website', data: '2026-11-22' },
+  { url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', nazwa: 'Google Search Central: AI features (AI Overviews & AI Mode) and your website', data: '2026-11-22' },
   { url: 'https://developers.openai.com/api/docs/bots', nazwa: 'OpenAI: OAI-SearchBot and source retrieval in ChatGPT Search', data: '2026-11-22' },
   { url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', nazwa: 'Perplexity Docs: HTML document indexing and source attribution', data: '2026-11-22' },
 ];

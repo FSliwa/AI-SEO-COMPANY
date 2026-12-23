@@ -95,7 +95,7 @@ const TEKSTY = {
     h2Dalej: 'Gdy wynik pokaże problem',
     dalejA: 'Błędy w audycie, zablokowany bot albo brak firmy w odpowiedziach modeli to sygnał, od którego zaczyna się praca, a nie jej koniec. Błędy strony naprawiamy w',
     linkAudytPlatny: 'audycie SEO',
-    dalejB: ', a w usłudze pozycjonowania w AI co miesiąc w raporcie (co tydzień w panelu za dopłatą 490 zł netto miesięcznie) mierzymy obecność firmy w ChatGPT, Perplexity, Gemini i przeglądzie AI Google i pracujemy nad źródłami, z których korzystają modele. Szczegóły i ceny opisujemy na stronie',
+    dalejB: ', a w usłudze pozycjonowania w AI co tydzień (w cenie SEO Premium, w SEO Standard za dopłatą 490 zł netto miesięcznie) mierzymy obecność firmy w ChatGPT, Perplexity, Gemini i przeglądzie AI Google i pracujemy nad źródłami, z których korzystają modele. Szczegóły i ceny opisujemy na stronie',
     linkGeo: 'pozycjonowanie w AI',
     ceny: (h) => (
       <>
@@ -113,7 +113,7 @@ const TEKSTY = {
     lead: (wzory) => `Enter your website address and the free SEO audit checks it against ${AUDYT.regul} rules. Below you will find the other free SEO tools and AI tools and ${wzory} templates to download. No sign-up.`,
     poAudycie: 'What the audit checks, how we calculate the score and what it does not check are described on the page of the',
     linkAudyt: 'free SEO audit',
-    odpowiedz: 'Here you will find 13 free online tools and 18 templates from AI SEO COMPANY: a 1-100 SEO audit, AI visibility checker, 15-bot AI crawler tester, Core Web Vitals (CrUX) comparison, GEO citability checker, 301 & hreflang inspector, IndexNow generator, JSON-LD entity graph validator, Local NAP & QR generator, domain authority checker, SEO loss calculator, AI redesign mockup and llms.txt generator.',
+    odpowiedz: 'Here you will find 13 free online tools and 17 templates from AI SEO COMPANY: a 1-100 SEO audit, AI visibility checker, 15-bot AI crawler tester, Core Web Vitals (CrUX) comparison, GEO citability checker, 301 & hreflang inspector, IndexNow generator, JSON-LD entity graph validator, Local NAP & QR generator, domain authority checker, SEO loss calculator, AI redesign mockup and llms.txt generator.',
     h2Narzedzia: 'Online tools',
     pNarzedzia: 'The tools complement free Google SEO tools, namely Search Console and Analytics. The audit collects the errors on your pages in one scored report, the checker shows whether ChatGPT and other models name your business, the calculator estimates the profit you lose without a top 3 position, and the generator tests whether language model bots can reach your website. For each tool we say what you see right away and what only after you enter your email.',
     grupy: { seo: 'Website and SEO', ai: 'AI visibility' },

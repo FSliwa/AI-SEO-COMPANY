@@ -209,7 +209,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
                       wariant: <>Audyt SEO w <Link href="/cennik-pozycjonowania" style={linkSekcji}>pakiecie pozycjonowania</Link></>,
                       cena: 'w cenie pakietu od 1 900 zł/mies.',
                       czas: 'na starcie współpracy',
-                      zakres: 'ten sam zakres, a do tego wdrożenie poprawek',
+                      zakres: 'ten sam zakres, a do tego wdrożenie poprawek: podstawowych w SEO Standard, pełnych w SEO Premium',
                     },
                     {
                       id: 'ai',

@@ -137,9 +137,9 @@ const FAQ = [
     id: 'kto-widzi-reklamy-w-chatgpt',
     idEn: 'who-sees-ads-in-chatgpt',
     question: 'Którzy użytkownicy widzą reklamy w ChatGPT, a które plany są od nich wolne?',
-    answer: 'Według komunikatów OpenAI reklamy obejmują zalogowanych pełnoletnich użytkowników (18+) korzystających z bezpłatnego planu Free oraz tańszego planu Go, z wyłączeniem tematów wrażliwych takich jak zdrowie czy polityka. Płatne subskrypcje Plus, Pro, Business, Enterprise oraz Edu pozostają bez reklam.',
+    answer: 'Według komunikatów OpenAI reklamy mogą zobaczyć użytkownicy bezpłatnego planu Free oraz tańszego planu Go, a także osoby niezalogowane; konta rozpoznane jako należące do osób poniżej 18 lat reklam nie widzą. W Europejskim Obszarze Gospodarczym i w Szwajcarii reklamy na start nie są personalizowane. Emisja odbywa się z wyłączeniem tematów wrażliwych takich jak zdrowie czy polityka. Płatne subskrypcje Plus, Pro, Business, Enterprise oraz Edu pozostają bez reklam.',
     questionEn: 'Which ChatGPT users see ads, and which subscription tiers stay ad-free?',
-    answerEn: 'According to OpenAI announcements, ads apply to logged-in adult users (18+) on the Free and low-cost Go tiers, excluding sensitive topics such as health or politics. Paid subscriptions - Plus, Pro, Business, Enterprise, and Edu - remain ad-free.',
+    answerEn: 'According to OpenAI announcements, ads may appear for users on the Free and low-cost Go tiers and in logged-out sessions; accounts identified as under 18 see no ads. In the European Economic Area and Switzerland, ads are not personalized at launch. Ads run excluding sensitive topics such as health or politics. Paid subscriptions - Plus, Pro, Business, Enterprise, and Edu - remain ad-free.',
   },
   {
     id: 'ile-kosztuja-reklamy-w-chatgpt',
@@ -171,7 +171,7 @@ const DATA_ODCZYTU = '2026-11-23';
 
 const ZRODLA_PL = [
   {
-    url: 'https://help.openai.com/en/articles/20001047-ads-in-chatgpt',
+    url: 'https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt',
     nazwa: 'OpenAI Help Center: Ads in ChatGPT (zasady niezależności odpowiedzi, oznaczeń i prywatności)',
     data: DATA_ODCZYTU,
   },
@@ -199,7 +199,7 @@ const ZRODLA_PL = [
 
 const ZRODLA_EN = [
   {
-    url: 'https://help.openai.com/en/articles/20001047-ads-in-chatgpt',
+    url: 'https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt',
     nazwa: 'OpenAI Help Center: Ads in ChatGPT (answer independence, labeling, and privacy principles)',
     data: DATA_ODCZYTU,
   },
@@ -306,7 +306,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
 
               <div className="article-content">
                   <AnswerBox etykieta="Short answer">
-                    ChatGPT Ads are clearly labeled sponsored units shown below answers or during image generation to logged-in adult users on Free and Go plans. OpenAI confirms ads never alter organic AI answers, and paid tiers (Plus, Pro, Business, Enterprise) stay ad-free - meaning B2B brands still need organic GEO citations first.
+                    ChatGPT Ads are clearly labeled sponsored units shown below answers or during image generation to users on Free and Go plans. OpenAI confirms ads never alter organic AI answers, and paid tiers (Plus, Pro, Business, Enterprise) stay ad-free - meaning B2B brands still need organic GEO citations first.
                   </AnswerBox>
 
                   <p className="lead">
@@ -324,7 +324,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
                   <ul>
                     <li><strong>Answer independence:</strong> In <em>Our approach to advertising and expanding access to ChatGPT</em> (16 January 2026), OpenAI stated that ads do not influence the answers ChatGPT gives. Sponsored units are served by a separate system and cannot buy mentions inside the generated prose.</li>
                     <li><strong>Visual separation and explicit labeling:</strong> Sponsored placements appear visually distinct from the model&apos;s reply (such as recommendation cards directly beneath an answer, product-feed cards, or visual banners while an image is generating) and carry a clear sponsored/ad label.</li>
-                    <li><strong>Free and Go tiers only (18+):</strong> Ads target logged-in adults on the Free and low-cost Go tiers. Paid subscriptions - Plus, Pro, Business, Enterprise, and Edu - remain ad-free, and sensitive topics (such as health or politics) are excluded.</li>
+                    <li><strong>Free and Go tiers only (18+):</strong> Ads may appear for users on the Free and low-cost Go tiers and in logged-out sessions, but not for accounts identified as under 18. Paid subscriptions - Plus, Pro, Business, Enterprise, and Edu - remain ad-free, and sensitive topics (such as health or politics) are excluded.</li>
                     <li><strong>Conversation privacy and intent targeting:</strong> OpenAI states it does not sell raw user chat logs to advertisers. Campaigns match conversational context and commercial intent, while users can turn off ad personalization or clear ad data in settings.</li>
                     <li><strong>Separate search crawler controls:</strong> In its crawler documentation (<code>platform.openai.com/docs/bots</code>), OpenAI separates <code>OAI-SearchBot</code> (used to surface links and citations in ChatGPT Search) from <code>GPTBot</code> (model training).</li>
                   </ul>
@@ -466,7 +466,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
                   <ul>
                     <li><strong>Niezależność odpowiedzi modelu (answer independence):</strong> W oficjalnym komunikacie <em>Our approach to advertising and expanding access to ChatGPT</em> (16 stycznia 2026 r.) OpenAI zadeklarowało, że reklamy nie wpływają na treść odpowiedzi generowanych przez ChatGPT. System reklamowy działa niezależnie od modelu konwersacyjnego i nie pozwala kupić wzmianki wewnątrz akapitu odpowiedzi.</li>
                     <li><strong>Wyraźne oznaczenie i separacja wizualna:</strong> Formaty sponsorowane są wizualnie oddzielone od odpowiedzi (np. jako karty rekomendacji bezpośrednio pod wygenerowaną odpowiedzią tekstową, karty z katalogów produktowych lub kreacje wyświetlane w trakcie generowania obrazu) i zawsze mają czytelną etykietę reklamy / materiału sponsorowanego.</li>
-                    <li><strong>Tylko plany Free i Go (18+) oraz wykluczenia tematyczne:</strong> Reklamy są wyświetlane zalogowanym, pełnoletnim użytkownikom (18+) w bezpłatnym planie Free i niskokosztowym planie Go. Płatne plany - Plus, Pro, Business, Enterprise oraz Edu - pozostają wolne od reklam. OpenAI wyklucza też emisję przy wrażliwych tematach, takich jak zdrowie czy polityka.</li>
+                    <li><strong>Tylko plany Free i Go (18+) oraz wykluczenia tematyczne:</strong> Reklamy mogą zobaczyć użytkownicy bezpłatnego planu Free i niskokosztowego planu Go oraz osoby niezalogowane, ale nie konta osób poniżej 18 lat. Płatne plany - Plus, Pro, Business, Enterprise oraz Edu - pozostają wolne od reklam. OpenAI wyklucza też emisję przy wrażliwych tematach, takich jak zdrowie czy polityka.</li>
                     <li><strong>Prywatność rozmów i kierowanie kontekstem:</strong> OpenAI podkreśla, że nie sprzedaje reklamodawcom zapisów rozmów użytkowników. Dopasowanie opiera się na kontekście i intencji zapytania (tzw. sygnałach kontekstowych oraz feedach produktowych), a użytkownik może wyłączyć personalizację reklam w ustawieniach konta.</li>
                     <li><strong>Osobne sterowanie robotem wyszukiwarki:</strong> W dokumentacji technicznej (<code>platform.openai.com/docs/bots</code>) OpenAI rozdziela robota <code>OAI-SearchBot</code> (odpowiadającego za cytowania i linki w wyszukiwarce ChatGPT) od <code>GPTBot</code> (zbierającego dane do treningu modeli).</li>
                   </ul>

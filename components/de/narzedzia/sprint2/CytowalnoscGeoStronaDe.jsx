@@ -33,7 +33,7 @@ const jesli = (klucz) => (maWersjeDe(klucz) ? klucz : null);
 
 const ZRODLA_DE = [
   { url: 'https://arxiv.org/abs/2311.09735', nazwa: 'Aggarwal et al. (Princeton, Georgia Tech, Allen AI, KDD 2024): GEO - Generative Engine Optimization (Englisch)', data: '2026-11-22' },
-  { url: 'https://developers.google.com/search/docs/appearance/ai-features', nazwa: 'Google Search Central: KI-Funktionen in der Suche (AI Overviews & AI Mode) und Seitenstruktur', data: '2026-11-22' },
+  { url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', nazwa: 'Google Search Central: KI-Funktionen in der Suche (AI Overviews & AI Mode) und Seitenstruktur', data: '2026-11-22' },
   { url: 'https://developers.openai.com/api/docs/bots', nazwa: 'OpenAI: OAI-SearchBot und Quellenextraktion in ChatGPT Search (Englisch)', data: '2026-11-22' },
   { url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', nazwa: 'Perplexity Docs: Indexierung und Quellenangaben durch PerplexityBot (Englisch)', data: '2026-11-22' },
 ];

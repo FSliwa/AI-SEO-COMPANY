@@ -168,7 +168,7 @@ export default function KiKostenDe() {
           </RevealStagger>
           <Reveal style={{ marginTop: '1.25rem' }}>
             <p lang="de" style={tekstStyl}>
-              Zwei technische Vorarbeiten erledigen Sie bei uns sogar komplett kostenlos: Prüfen Sie den Zugang von 12 KI-Bots im{' '}
+              Zwei technische Vorarbeiten erledigen Sie bei uns sogar komplett kostenlos: Prüfen Sie den Zugang von 15 KI-Bots im{' '}
               <Verweis schluessel="/narzedzia/tester-robotow-ai-robots-txt">KI-Crawler- &amp; robots.txt-Prüfer</Verweis>{' '}
               und erstellen Sie Ihre Strukturdatei im <Verweis schluessel="/narzedzia/generator-llms-txt">kostenlosen llms.txt Generator</Verweis>.
             </p>

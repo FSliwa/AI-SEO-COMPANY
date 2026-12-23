@@ -135,7 +135,7 @@ const WYNIKI_GSC_PL = [
     klient: 'Staniax (staniax.pl) - produkcja i usługi przemysłowe B2B',
     okres: '21.08 - 20.11.2026 (92 dni, Google Search Console)',
     liczby: '233 kliknięcia · 8 967 wyświetleń · średnia pozycja 8,5',
-    wniosek: 'Start od zerowej widoczności organicznej: budowa dedykowanej architektury usług przemysłowych (metalizacja próżniowa, lakierowanie UV) i wersji językowych pod kontrakty z Polski, Niemiec i USA.',
+    wniosek: 'Budowa dedykowanej architektury usług przemysłowych (metalizacja próżniowa, lakierowanie UV) i wersji językowych pod kontrakty z Polski, Niemiec i USA.',
   },
   {
     id: 'gsc-stefbud',
@@ -172,7 +172,7 @@ const FAQ_PL = [
   {
     id: 'ile-kosztuje-pozycjonowanie-mazowsze',
     question: 'Ile kosztuje pozycjonowanie strony firmy z województwa mazowieckiego?',
-    answer: `Nasze stawki są jawne i takie same dla całego regionu: pakiet SEO Standard zaczyna się od ${fmtPl(CENY.seoStandard.pln)} zł netto miesięcznie (umowa miesięczna, w cenie strona + prowadzenie Profilu Firmy w Google, 2 treści i 2 linki/mies. oraz panel klienta 24/7), a rozbudowany pakiet SEO Premium z cotygodniowym pomiarem widoczności w ChatGPT i AI kosztuje ${fmtPl(CENY.seoPremium.pln)} zł netto miesięcznie. Jeśli potrzebujesz od razu nowej, szybkiej strony w Next.js, w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies., min. 3 mies.) budujemy ją za 0 zł opłaty startowej.`,
+    answer: `Nasze stawki są jawne i takie same dla całego regionu: pakiet SEO Standard zaczyna się od ${fmtPl(CENY.seoStandard.pln)} zł netto miesięcznie (umowa miesięczna, w cenie optymalizacja strony + prowadzenie Profilu Firmy w Google, 2 treści i 2 linki/mies. oraz panel klienta 24/7), a rozbudowany pakiet SEO Premium z cotygodniowym pomiarem widoczności w ChatGPT i AI kosztuje ${fmtPl(CENY.seoPremium.pln)} zł netto miesięcznie. Jeśli potrzebujesz od razu nowej, szybkiej strony w Next.js, w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies., min. 3 mies.) budujemy ją za 0 zł opłaty startowej.`,
   },
   {
     id: 'czy-mozemy-spotkac-sie-osobiscie-w-warszawie',

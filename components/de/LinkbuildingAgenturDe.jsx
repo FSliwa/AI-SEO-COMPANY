@@ -79,7 +79,7 @@ export default function LinkbuildingAgenturDe() {
         <Hero
           kicker="White-Hat Linkbuilding · Digital PR SEO"
           h1={w?.h1 ?? 'Linkbuilding Agentur für B2B: Redaktionelle Backlinks ohne Spam-Risiko'}
-          lead="Wir verkaufen keine PBN-Pakete, keine Katalogeinträge und keine gemieteten Verweise. Bei uns entstehen Backlinks eingebettet in Ihre monatliche SEO-Betreuung durch linkwürdige Studien, kostenlose Tools und persönlichen Redaktions-Outreach - dauerhaft auf Ihrem Domainkonto."
+          lead="Wir verkaufen keine PBN-Pakete, keine Katalogeinträge und keine gemieteten Verweise. Bei uns entstehen Backlinks eingebettet in Ihre monatliche SEO-Betreuung durch linkwürdige Studien, kostenlose Tools und persönlichen Redaktions-Outreach und verweisen dauerhaft auf Ihre Domain."
           cta="Linkbuilding im Paket anfragen"
         />
 

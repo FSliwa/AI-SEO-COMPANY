@@ -158,7 +158,7 @@ export function LokalneNapStronaDe() {
                   rows={[
                     { id: 'relevanz', faktor: 'Relevanz', fehler: 'Zu allgemeine Hauptkategorie & leerer Leistungsbereich', praxis: 'Präzise Kategorien gespiegelt durch eigene Leistungs-Unterseiten' },
                     { id: 'entfernung', faktor: 'Standort & NAP', fehler: 'Abweichende Telefonnummer in Footer, JSON-LD und Verzeichnissen', praxis: 'Exakt identische PostalAddress, Rufnummer & GeoCoordinates überall' },
-                    { id: 'bekanntheit', faktor: 'Bekanntheit & Bewertungen', fehler: 'Alte Bewertungen ohne laufende Neuzugänge oder Antworten', praxis: 'Kontinuierliche 5★-Bewertungen per QR-Aufsteller + fachliche Antworten' },
+                    { id: 'bekanntheit', faktor: 'Bekanntheit & Bewertungen', fehler: 'Alte Bewertungen ohne laufende Neuzugänge oder Antworten', praxis: 'Kontinuierliche echte Bewertungen per QR-Aufsteller + fachliche Antworten' },
                   ]}
                   przypis="Quellen: Google Unternehmensprofil-Hilfe und Google Search Central (LocalBusiness)."
                 />

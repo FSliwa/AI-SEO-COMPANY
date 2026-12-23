@@ -63,7 +63,7 @@ const ZRODLA_DE = [
     data: ZRODLA_KALKULATORA[0].data,
   },
   {
-    url: 'https://www.sistrix.de/news/warum-fast-alles-was-du-ueber-google-ctr-wusstest-nicht-mehr-stimmt/',
+    url: 'https://www.sistrix.com/blog/why-almost-everything-you-knew-about-google-ctr-is-no-longer-valid/',
     nazwa: 'SISTRIX: Warum fast alles, was du über Google-CTR wusstest, nicht mehr stimmt (über 80 Mio. Keywords, klassische mobile Klickraten vor AI Overviews: Platz 1 28,5 %, Platz 2 15,7 %, Platz 3 11,0 %)',
     data: '2026-11-20',
   },

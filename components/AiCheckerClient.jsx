@@ -323,7 +323,7 @@ export default function AiCheckerClient() {
                     Sprawdź, czy plik robots.txt nie blokuje botów OAI-SearchBot i PerplexityBot. Blokada wyklucza stronę z cytowań tych narzędzi.
                     {HREF_N1 && <> Dostęp botów AI do strony sprawdza też nasz bezpłatny <Link href={HREF_N1} style={s.podkreslenie}>generator llms.txt</Link>.</>}
                   </li>
-                  <li>Mierz zmiany regularnie. W <Link href="/pozycjonowanie-w-ai" style={s.podkreslenie}>pozycjonowaniu w AI</Link> sprawdzamy 30 pytań w ChatGPT, Perplexity, Gemini i Google co miesiąc w raporcie; pomiar co tydzień w <Link href="/panel-klienta" style={s.podkreslenie}>panelu klienta</Link> to dopłata 490 zł netto miesięcznie do SEO Standard (w cenie SEO Premium).</li>
+                  <li>Mierz zmiany regularnie. W <Link href="/pozycjonowanie-w-ai" style={s.podkreslenie}>pozycjonowaniu w AI</Link> sprawdzamy 30 pytań w ChatGPT, Perplexity, Gemini i Google co tydzień, a wyniki widzisz w <Link href="/panel-klienta" style={s.podkreslenie}>panelu klienta</Link>. Pomiar jest w cenie SEO Premium, a do SEO Standard to dopłata 490 zł netto miesięcznie.</li>
                 </>
               )}
             </ul>

@@ -803,7 +803,7 @@ export function PorownywarkaCwvClient() {
                 <p className="narz-mikro">
                   {en
                     ? 'Based on the Google & Deloitte study ("Milliseconds Make Millions"), where every 0.1 s of mobile speed improvement lifted conversions by 8.4% in retail and 10.1% in services. Move the sliders above to adjust to your business.'
-                    : 'Model oparty na badaniu Google i Deloitte („Milliseconds Make Millions”), w którym przyspieszenie ładowania na telefonie o każde 0,1 s podnosiło konwersję o 8,4% w handlu i 10,1% w usługach. Przesuń suwaki wyżej, aby podstawić własne dane.'}
+                    : 'Model oparty na badaniu Google i Deloitte („Milliseconds Make Millions”), w którym przyspieszenie ładowania na telefonie o każde 0,1 s podnosiło konwersję o 8,4% w handlu i 10,1% w turystyce. Przesuń suwaki wyżej, aby podstawić własne dane.'}
                 </p>
               </div>
 

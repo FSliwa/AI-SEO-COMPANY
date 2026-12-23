@@ -243,7 +243,7 @@ export function LokalneNapStrona({ locale = 'pl' } = {}) {
                       ]}
                       rows={[
                         { id: 'trafnosc', filar: 'Trafność', blad: 'Zbyt ogólna kategoria główna i pusta zakładka Usługi', wdrozenie: 'Precyzyjna kategoria główna i poboczne spięte z podstronami usług na WWW' },
-                        { id: 'odleglosc', filar: 'Lokalizacja i NAP', blad: 'Inny numer telefonu w stopce, inny w JSON-LD i stary adres w katalogach', wdrozenie: 'Identyczny PostalAddress, telefon, NIP i GeoCoordinates w HTML, Schema i Mapach' },
+                        { id: 'odleglosc', filar: 'Odległość (plus porządek w NAP)', blad: 'Inny numer telefonu w stopce, inny w JSON-LD i stary adres w katalogach', wdrozenie: 'Poprawny adres i pinezka w Mapach; odległości od szukającego nie zmienisz. Identyczny PostalAddress, telefon i NIP w HTML, Schema i Mapach to porządek w danych' },
                         { id: 'rozpoznawalnosc', filar: 'Rozpoznawalność', blad: 'Jednorazowy zryw opinii sprzed roku i brak odpowiedzi właściciela', wdrozenie: 'Stały dopływ opinii przez kod QR po usłudze + merytoryczne odpowiedzi' },
                       ]}
                       przypis="Źródło: dokumentacja Pomocy Profilu Firmy w Google oraz Google Search Central (LocalBusiness)."
@@ -258,7 +258,7 @@ export function LokalneNapStrona({ locale = 'pl' } = {}) {
 
                   <Sekcja id="jak-skutecznie-zbierac-opinie-kodem-qr" tytul="Gdzie umieścić pobrany kod QR, żeby zbierał najwięcej opinii">
                     <ul style={s.lista}>
-                      <li><strong>Stojak na recepcji lub w gabinecie:</strong> Pobierz wektorowy plik <code>SVG</code> i wydrukuj go na tabliczce A6 w miejscu, w którym zadowolony klient kończy wizytę.</li>
+                      <li><strong>Stojak na recepcji lub w gabinecie:</strong> Pobierz wektorowy plik <code>SVG</code> i wydrukuj go na tabliczce A6 w miejscu, w którym klient kończy wizytę.</li>
                       <li><strong>Faktura PDF, protokół odbioru lub paczka:</strong> Wstaw plik <code>PNG 1024px</code> z krótką prośbą o ocenę na dole protokołu wykonania usługi lub karty podziękowania.</li>
                       <li><strong>Odwrotna strona wizytówki handlowca:</strong> Klient skanuje kod aparatem w 3 sekundy podczas uścisku dłoni. Zobacz też, jak łączymy Mapy z podstronami miejskimi w usłudze{' '}
                         <Link href="/seo-lokalne-warszawa" style={s.podkreslenie}>SEO lokalne</Link>{' '}

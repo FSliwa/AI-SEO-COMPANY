@@ -135,7 +135,7 @@ export default function KiSichtbarkeitAuditDe() {
               ))}
             </ul>
             <p lang="de" style={tekstStyl}>
-              Den technischen Zugang der 12 wichtigsten KI-Bots können Sie vorab jederzeit mit unserem kostenlosen{' '}
+              Den technischen Zugang der 15 wichtigsten KI-Bots können Sie vorab jederzeit mit unserem kostenlosen{' '}
               <Verweis schluessel="/narzedzia/tester-robotow-ai-robots-txt">KI-Crawler- und robots.txt-Prüfer</Verweis>{' '}
               sowie im <Verweis schluessel="/narzedzia/audyt-seo">kostenlosen SEO Audit</Verweis> testen.
             </p>

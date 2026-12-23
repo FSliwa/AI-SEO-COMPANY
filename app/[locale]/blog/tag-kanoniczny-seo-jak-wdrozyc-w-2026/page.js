@@ -179,7 +179,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li>Your platform generates dynamic URL parameters (e.g., price filtering, UTM tags).</li>
                 <li>The service is available simultaneously in www and non-www versions (combine this with a 301 redirect).</li>
                 <li>The CMS creates addresses with and without a trailing slash.</li>
-                <li>You distribute content (e.g., guest SEO copywriting) on external portals - you should implement cross-domain canonical.</li>
+                <li>The same content sits on two domains you own - a cross-domain canonical points Google to the main version. For content you distribute (e.g., guest SEO copywriting) on external portals, Google recommends that the partner blocks indexing of the copy instead.</li>
               </ul>
               
               <h3>Definitely avoid canonical when:</h3>
@@ -227,7 +227,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li><span style={{ fontWeight: 'bold' }}>HTTP Header</span> - also works for other file types (e.g., PDF documents, spreadsheets, or images) for which a standard HTML tag cannot be applied.</li>
                 <li><span style={{ fontWeight: 'bold' }}>sitemap.xml file</span> - all addresses submitted in the sitemap are treated by Google as canonical suggestions.</li>
                 <li><span style={{ fontWeight: 'bold' }}>SEO plugins in CMS systems</span> - most systems like WordPress automate the self-referencing canonical process for basic pages.</li>
-                <li><span style={{ fontWeight: 'bold' }}>Cross-domain canonical</span> - essential when syndicating articles on other, external domains.</li>
+                <li><span style={{ fontWeight: 'bold' }}>Cross-domain canonical</span> - useful when the same content sits on two of your own domains; for syndication on external portals Google recommends that the partner blocks indexing of the copy.</li>
               </ol>
 
               <h2 id="bledy">Most common mistakes that destroy SEO effects</h2>
@@ -329,7 +329,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li>Wpisz pełny, bezwzględny adres, a nie ścieżkę względną.</li>
                 <li>Sprawdź, czy adres kanoniczny zwraca kod 200 i nie ma dyrektywy noindex.</li>
                 <li>Zostaw jeden znacznik canonical na stronę. Gdy strona ma dwa różne, Google może zignorować oba.</li>
-                <li>Wzmocnij wskazówkę spójnymi sygnałami: ten sam adres w sitemapie, w linkach wewnętrznych i w znacznikach hreflang.</li>
+                <li>Wzmocnij wskazówkę spójnymi sygnałami: ten sam adres w sitemapie, w linkach wewnętrznych i w <Link href="/blog/seo-techniczne-dane-strukturalne-javascript-hreflang">znacznikach hreflang</Link>.</li>
               </ol>
               <p>Google traktuje <code>{'rel="canonical"'}</code> jako wskazówkę, a nie polecenie. W dokumentacji przekierowania i <code>{'rel="canonical"'}</code> są opisane jako silne sygnały, a obecność adresu w sitemapie jako słaby. Przy trwałej zmianie adresu wybieraj więc przekierowanie, a canonical zostaw dla wariantów, które muszą działać, na przykład adresów z parametrami UTM.</p>
 
@@ -341,7 +341,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li>Twoja platforma generuje dynamiczne parametry URL (np. filtrowanie po cenie, tagi UTM).</li>
                 <li>Serwis dostępny jest jednocześnie w wersji z www i bez www (dodatkowo połącz to z przekierowaniem 301).</li>
                 <li>System CMS tworzy adresy z ukośnikiem na końcu (trailing slash) i bez niego.</li>
-                <li>Dystrybuujesz treści (np. gościnny copywriting SEO) na portalach zewnętrznych - powinieneś wdrożyć cross-domain canonical.</li>
+                <li>Ta sama treść stoi na dwóch Twoich domenach - cross-domain canonical wskaże Google wersję główną. Gdy dystrybuujesz treści (np. gościnny copywriting SEO) na portalach zewnętrznych, Google zaleca inne rozwiązanie: partner blokuje indeksowanie kopii.</li>
               </ul>
 
               <h3>Zdecydowanie unikaj canonical, gdy:</h3>
@@ -390,7 +390,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li><span style={{ fontWeight: 'bold' }}>Nagłówek HTTP (HTTP Header)</span> - działa również dla innych typów plików (np. dokumentów PDF, arkuszy kalkulacyjnych czy obrazów), dla których nie można zastosować standardowego tagu w HTML.</li>
                 <li><span style={{ fontWeight: 'bold' }}>Plik sitemap.xml</span> - wszystkie zgłoszone adresy w mapie witryny są traktowane przez Google jako sugestie kanoniczne.</li>
                 <li><span style={{ fontWeight: 'bold' }}>Wtyczki SEO w systemach CMS</span> - większość systemów jak WordPress automatyzuje proces self-referencing canonical dla podstawowych stron.</li>
-                <li><span style={{ fontWeight: 'bold' }}>Cross-domain canonical</span> - niezbędny przy syndykacji artykułów na innych, zewnętrznych domenach.</li>
+                <li><span style={{ fontWeight: 'bold' }}>Cross-domain canonical</span> - przydatny, gdy ta sama treść stoi na dwóch Twoich domenach; przy syndykacji artykułów na zewnętrznych portalach Google zaleca, by partner zablokował indeksowanie kopii.</li>
               </ol>
 
               <h2 id="bledy">Najczęstsze błędy, które niszczą efekty SEO</h2>

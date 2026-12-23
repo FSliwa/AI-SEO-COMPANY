@@ -197,23 +197,23 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
       ];
 
   const zrodlaDe = [
-    { url: 'https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers?hl=de', nazwa: 'Google Search Central: Google-Crawler und Steuerung von Google-Extended', data: '2026-11-20' },
+    { url: 'https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=de', nazwa: 'Google Search Central: Google-Crawler und Steuerung von Google-Extended', data: '2026-11-20' },
     { url: 'https://developers.openai.com/api/docs/bots', nazwa: 'OpenAI Plattform: Dokumentation zu OAI-SearchBot, GPTBot und ChatGPT-User (Englisch)', data: '2026-11-20' },
-    { url: 'https://docs.perplexity.ai/guides/bots', nazwa: 'Perplexity Dokumentation: PerplexityBot in robots.txt (Englisch)', data: '2026-11-20' },
+    { url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', nazwa: 'Perplexity Dokumentation: PerplexityBot in robots.txt (Englisch)', data: '2026-11-20' },
     { url: 'https://web.dev/articles/vitals', nazwa: 'web.dev: Core Web Vitals Grenzwerte (LCP, INP, CLS im 75. Perzentil)', data: '2026-11-20' },
   ];
 
   const zrodla = en
     ? [
-        { tytul: 'Google Search Central: Robots.txt specification and Google Common Crawlers (Google-Extended)', url: 'https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers', dopisek: 'accessed 20 November 2026' },
+        { tytul: 'Google Search Central: Robots.txt specification and Google Common Crawlers (Google-Extended)', url: 'https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers', dopisek: 'accessed 20 November 2026' },
         { tytul: 'OpenAI Platform Documentation: Overview of OpenAI Crawlers (OAI-SearchBot, GPTBot, ChatGPT-User)', url: 'https://developers.openai.com/api/docs/bots', dopisek: 'accessed 20 November 2026' },
-        { tytul: 'Perplexity Documentation: Perplexity Crawlers (PerplexityBot)', url: 'https://docs.perplexity.ai/guides/bots', dopisek: 'accessed 20 November 2026' },
+        { tytul: 'Perplexity Documentation: Perplexity Crawlers (PerplexityBot)', url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', dopisek: 'accessed 20 November 2026' },
         { tytul: 'web.dev: Core Web Vitals thresholds (LCP, INP, CLS at the 75th percentile)', url: 'https://web.dev/articles/vitals', dopisek: 'accessed 20 November 2026' },
       ]
     : [
-        { tytul: 'Google Search Central: roboty Google i działanie znacznika Google-Extended', url: 'https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers', dopisek: 'dostęp 20.11.2026' },
+        { tytul: 'Google Search Central: roboty Google i działanie znacznika Google-Extended', url: 'https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers', dopisek: 'dostęp 20.11.2026' },
         { tytul: 'Dokumentacja OpenAI: boty indeksujące i treningowe (OAI-SearchBot, GPTBot, ChatGPT-User)', url: 'https://developers.openai.com/api/docs/bots', dopisek: 'dostęp 20.11.2026' },
-        { tytul: 'Dokumentacja Perplexity: działanie bota PerplexityBot w robots.txt', url: 'https://docs.perplexity.ai/guides/bots', dopisek: 'dostęp 20.11.2026' },
+        { tytul: 'Dokumentacja Perplexity: działanie bota PerplexityBot w robots.txt', url: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', dopisek: 'dostęp 20.11.2026' },
         { tytul: 'web.dev: progi Core Web Vitals (LCP, INP, CLS na 75. percentylu CrUX)', url: 'https://web.dev/articles/vitals', dopisek: 'dostęp 20.11.2026' },
       ];
 

@@ -44,8 +44,8 @@ const faqData = [
   {
     question: 'Kiedy zobaczę efekty pozycjonowania lokalnego w Warszawie?',
     questionEn: 'When will I see the effects of local SEO in Warsaw?',
-    answer: 'Zoptymalizowana wizytówka Google Profil Firmy może przynieść pierwsze zyski w postaci nowych telefonów i zapytań już w ciągu 2-4 tygodni. Celem dla uzgodnionych fraz lokalnych jest TOP 3 w 2-3 miesiące: postęp widzisz co tydzień w panelu klienta, a jeśli po 3 miesiącach cel nie jest osiągnięty, kolejny miesiąc pracujemy za 0 zł. W najbardziej konkurencyjnych dzielnicach Warszawy zbudowanie wiodącej pozycji może potrwać 3-6 miesięcy.',
-    answerEn: 'An optimized Google Business Profile can generate the first returns in the form of new calls and inquiries within 2-4 weeks. The goal for agreed local keywords is a TOP 3 within 2-3 months: you track progress weekly in the client portal, and if we miss it after 3 months, the next month is on us. In the most competitive Warsaw districts, building a leading position can take 3-6 months. More on timelines: <a href="/en/blog/how-long-does-seo-take">how long does SEO take</a>.'
+    answer: 'Zoptymalizowana wizytówka Google Profil Firmy może przynieść pierwsze telefony i zapytania szybciej niż strona, czasem po kilku tygodniach. Celem dla uzgodnionych fraz lokalnych jest TOP 3 w 2-3 miesiące: postęp widzisz co tydzień w panelu klienta, a jeśli po 3 miesiącach cel nie jest osiągnięty, kolejny miesiąc pracujemy za 0 zł. W najbardziej konkurencyjnych dzielnicach Warszawy zbudowanie wiodącej pozycji może potrwać 3-6 miesięcy.',
+    answerEn: 'An optimized Google Business Profile can bring the first new calls and inquiries sooner than the website, sometimes within a few weeks. The goal for agreed local keywords is a TOP 3 within 2-3 months: you track progress weekly in the client portal, and if we miss it after 3 months, the next month is on us. In the most competitive Warsaw districts, building a leading position can take 3-6 months. More on timelines: <a href="/en/blog/how-long-does-seo-take">how long does SEO take</a>.'
   },
   {
     question: 'Czy muszę posiadać fizyczne biuro w Warszawie?',
@@ -85,6 +85,14 @@ const faqData = [
     question: 'Czy SEO lokalne obejmuje prowadzenie wizytówki Google?',
     answer: 'Tak. Optymalizacja wizytówki Google jest w każdym naszym pakiecie SEO: uzupełniamy kategorie i usługi i pilnujemy, żeby nazwa, adres i telefon były takie same jak w katalogach. Posty co najmniej dwa razy w miesiącu i odpowiedzi na opinie w 48 godzin są w pakietach SEO Standard i Premium (porównanie w cenniku). Na stronie firmy dopisujemy treści z nazwami dzielnic, które wzmacniają widoczność w Mapach.'
       + (HREF_L1 ? ` Więcej o tej części pracy: <a href="${HREF_L1}" style="text-decoration:underline">pozycjonowanie wizytówki Google</a>.` : ''),
+  },
+  // 23.12.2026: „local seo agency” (US+GB ok. 5 000/mies.) było na /en/local-seo-warsaw tylko w treści.
+  {
+    tylkoEn: true,
+    question: 'Co robi agencja SEO lokalnego co miesiąc?',
+    questionEn: 'What does a local SEO agency do every month?',
+    answer: '',
+    answerEn: 'In our packages the monthly work covers your Google Business Profile (categories, services, at least two posts, replies to reviews within 48 hours), content and links for agreed local keywords, technical fixes on the website, and position checks on a map grid. You see the results every week in the client portal and get a report once a month. The exact scope depends on the package: SEO Standard covers up to 20 keywords, SEO Premium up to 50.'
   }
 ];
 
@@ -217,8 +225,8 @@ export default async function SeoLokalneWarszawaPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const lang = locale;
-  // FAQPage = pytania widoczne na stronie: PL 6, EN 3 (bez pytań tylkoPl).
-  const faqWidoczne = lang === 'pl' ? faqData : faqData.filter((f) => !f.tylkoPl);
+  // FAQPage = pytania widoczne na stronie: PL 6, EN 4 (bez pytań drugiego języka).
+  const faqWidoczne = faqData.filter((f) => (lang === 'pl' ? !f.tylkoEn : !f.tylkoPl));
   return (
     <>
       <ServiceSchema variant="seo-lokalne" />

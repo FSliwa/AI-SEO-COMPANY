@@ -47,7 +47,7 @@ const FAQ_DE = [
   {
     id: 'wie-funktioniert-indexnow-genau',
     question: 'Wie funktioniert IndexNow und nutzt auch Google dieses Protokoll?',
-    answer: 'IndexNow ist ein offenes Push-Protokoll von Microsoft Bing, Naver, Seznam und Yep. Statt auf den nächsten regulären Crawl zu warten, sendet Ihr Server nach einer Inhaltsänderung einen einzelnen HTTP-POST-Aufruf an api.indexnow.org. Google unterstützt IndexNow derzeit nicht und verlässt sich weiterhin auf XML-Sitemaps mit verlässlichem <code>&lt;lastmod&gt;</code>-Datum.',
+    answer: 'IndexNow ist ein offenes Push-Protokoll von Microsoft Bing, Yandex, Naver, Seznam und Yep. Statt auf den nächsten regulären Crawl zu warten, sendet Ihr Server nach einer Inhaltsänderung einen einzelnen HTTP-POST-Aufruf an api.indexnow.org. Google unterstützt IndexNow derzeit nicht und verlässt sich weiterhin auf XML-Sitemaps mit verlässlichem <code>&lt;lastmod&gt;</code>-Datum.',
   },
   {
     id: 'warum-identische-lastmod-daten-schaden',
@@ -158,7 +158,7 @@ export function IndexNowBingStronaDe() {
                     { key: 'nutzen', label: 'Technischer Nutzen' },
                   ]}
                   rows={[
-                    { id: 'indexnow', signal: 'IndexNow (POST API)', nutzer: 'Microsoft Bing, Copilot, Naver, Seznam, Yep', nutzen: 'Sofortige Push-Benachrichtigung wenige Sekunden nach Veröffentlichung' },
+                    { id: 'indexnow', signal: 'IndexNow (POST API)', nutzer: 'Microsoft Bing, Copilot, Yandex, Naver, Seznam, Yep', nutzen: 'Sofortige Push-Benachrichtigung wenige Sekunden nach Veröffentlichung' },
                     { id: 'sitemap', signal: 'sitemap.xml + <lastmod>', nutzer: 'Googlebot, Bingbot, PerplexityBot, OAI-SearchBot', nutzen: 'Vollständiges URL-Verzeichnis mit echten Änderungszeitpunkten' },
                     { id: 'llmstxt', signal: '/llms.txt (Markdown)', nutzer: 'KI-Agenten & Dokumentations-Assistenten', nutzen: 'Kuratierte Übersicht der wichtigsten Leistungs- und Hilfeseiten' },
                   ]}

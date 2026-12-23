@@ -49,7 +49,7 @@ agencja marketingowa warszawa,720,720,4.81,MEDIUM,agencja,komercyjna,usługa,/,i
 ai seo,720,720,11.71,MEDIUM,geo,komercyjna,usługa/hub,/pozycjonowanie-w-ai,istniejąca,"frazy.csv; fraza strony: /en/ai-search-optimization,/pozycjonowanie-w-ai",
 blog seo,720,720,1.35,MEDIUM,blogseo,informacyjna,poradnik,/blog,istniejąca,fraza strony: /blog,
 bluerank,720,720,3.02,LOW,_szum,,,,pominięta,frazy.csv,"marki, szum, poza ofertą"
-link building,720,720,5.09,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google; fraza strony: /blog/link-building-b2b-dla-marketerow-strategie-i-checklista,blog B2B istnieje: nie dublować
+link building,720,720,5.09,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google; fraza strony: /blog/link-building-b2b-dla-marketerow-strategie-i-checklista,blog B2B istnieje: nie dublować
 neuronwriter,720,720,0.26,MEDIUM,_szum,,,,pominięta,frazy.csv,"marki, szum, poza ofertą"
 pozycjonowanie lokalne,720,720,10.91,MEDIUM,lokalne,komercyjna,usługa lokalna,/seo-lokalne-warszawa,istniejąca,autosugestia Google; frazy.csv; strażnik fraz; fraza strony: /seo-lokalne-warszawa,bez klonów miast
 pozycjonowanie poznań,720,720,10.78,MEDIUM,_miasta,,,,pominięta,frazy.csv,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -180,7 +180,7 @@ audyt seo strony,140,140,8.81,MEDIUM,audyt,komercyjna,usługa/narzędzie,/audyt-
 dane strukturalne,140,140,0,LOW,szablon-dane,informacyjna,szablon,/narzedzia/dane-strukturalne-json-ld,istniejąca,autosugestia Google; frazy.csv; fraza strony: /narzedzia/dane-strukturalne-json-ld,blog dane-strukturalne-schema-org planowany: jeden URL na klaster
 ile kosztuje seo,140,140,8.67,MEDIUM,cennik,komercyjna,usługa/pytanie,/cennik-pozycjonowania,istniejąca,autosugestia Google; frazy.csv; fraza strony: /blog/ile-kosztuje-seo-w-polsce-cennik-i-pakiety-2026,kanibalizacja z blogiem ile-kosztuje-seo (zasada G1)
 konsultacje seo cennik,140,140,0,LOW,cennik,komercyjna,usługa/pytanie,/cennik-pozycjonowania,istniejąca,autosugestia Google,kanibalizacja z blogiem ile-kosztuje-seo (zasada G1)
-link building seo,140,140,2.3,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building seo,140,140,2.3,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
 linkowanie wewnętrzne,140,140,0,LOW,t-links,informacyjna,szablon,/narzedzia/linkowanie-wewnetrzne,istniejąca,autosugestia Google; fraza strony: /narzedzia/linkowanie-wewnetrzne,
 najlepsza agencja seo,140,140,25.44,HIGH,ranking,komercyjna,porównanie,/porownania/ranking-agencji-seo,nowa,autosugestia Google; frazy.csv,ryzyko: autopromocja; wymaga jawnej metodologii
 najlepsze agencje seo,140,140,25.44,HIGH,ranking,komercyjna,porównanie,/porownania/ranking-agencji-seo,nowa,frazy.csv,ryzyko: autopromocja; wymaga jawnej metodologii
@@ -238,7 +238,7 @@ delante opinie,110,110,0,LOW,_szum,,,,pominięta,frazy.csv,"marki, szum, poza of
 firma seo,110,110,16.23,LOW,agencja,komercyjna,usługa,/,istniejąca,frazy.csv; fraza strony: /,fraza chroniona strażnikiem
 jak dobrać słowa kluczowe,110,110,5.97,MEDIUM,t-keyword,informacyjna,szablon,/narzedzia/dobor-slow-kluczowych,istniejąca,fraza strony: /narzedzia/dobor-slow-kluczowych,
 konsultacje seo dla firm,110,110,0,LOW,cennik,komercyjna,usługa/pytanie,/cennik-pozycjonowania,istniejąca,autosugestia Google,kanibalizacja z blogiem ile-kosztuje-seo (zasada G1)
-link building co to,110,110,4.3,LOW,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building co to,110,110,4.3,LOW,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
 llm seo,110,110,5.83,LOW,chatgpt,komercyjna,usługa/hub,/pozycjonowanie-w-ai/chatgpt,istniejąca,frazy.csv,
 makieta strony internetowej,110,110,1.8,LOW,narzedzia,narzędzie,narzędzie,/narzedzia (hub) + 6 narzędzi,istniejąca,autosugestia Google; fraza strony: /narzedzia/makieta-redesignu,sprawdzanie pozycji = narzędzie zaplanowane (nie wdrożone)
 marketing restauracji,110,110,9.6,MEDIUM,marketing-off,informacyjna,poradnik,"/blog (istniejące: marketing restauracji, case study)",istniejąca,frazy.csv,poza rdzeniem usług
@@ -342,7 +342,7 @@ co to jest geoportal,70,70,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki,
 co to jest geowłóknina,70,70,0.58,HIGH,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 generator schema,70,70,1.1,LOW,wybor,mieszana,poradnik,/blog (istniejące) / /porownania/jak-wybrac-agencje-seo,istniejąca,frazy.csv,
 lead generation b2b,70,70,13.68,MEDIUM,marketing-off,informacyjna,poradnik,"/blog (istniejące: marketing restauracji, case study)",istniejąca,frazy.csv,poza rdzeniem usług
-link building marketplace,70,70,6.18,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building marketplace,70,70,6.18,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
 marketing przemysłowy,70,70,4.77,MEDIUM,marketing-off,informacyjna,poradnik,"/blog (istniejące: marketing restauracji, case study)",istniejąca,frazy.csv,poza rdzeniem usług
 migracja strony,70,70,0,LOW,t-migr,informacyjna,szablon,/narzedzia/checklista-migracji-strony,istniejąca,autosugestia Google; fraza strony: /narzedzia/checklista-migracji-strony,
 na czym polega pozycjonowanie,70,70,5.39,LOW,pozycjonowanie,komercyjna,usługa,/pozycjonowanie-stron-internetowych,istniejąca,frazy.csv,fraza chroniona strażnikiem
@@ -412,8 +412,8 @@ jak działa pozycjonowanie,50,50,0,LOW,pozycjonowanie,komercyjna,usługa,/pozycj
 jak wybrać agencję seo,50,50,0,LOW,wybor,mieszana,poradnik,/blog (istniejące) / /porownania/jak-wybrac-agencje-seo,istniejąca,autosugestia Google; frazy.csv; fraza strony: /porownania/jak-wybrac-agencje-seo,
 jak zrobić audyt seo,50,50,0.43,HIGH,audyt,komercyjna,usługa/narzędzie,/audyt-seo,istniejąca,frazy.csv; fraza strony: /blog/audyt-techniczny-seo,rozdzielić: usługa /audyt-seo vs narzędzie /narzedzia/audyt-seo
 konsultant seo warszawa,50,50,0,LOW,wybor,mieszana,poradnik,/blog (istniejące) / /porownania/jak-wybrac-agencje-seo,istniejąca,autosugestia Google,
-link building agency,50,50,0,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building services,50,50,0,HIGH,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building agency,50,50,0,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building services,50,50,0,HIGH,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
 llms txt generator,50,50,0.76,LOW,llms,nawigacyjna/narzędzie,narzędzie,/narzedzia/generator-llms-txt,istniejąca,frazy.csv; fraza strony: /narzedzia/generator-llms-txt,
 llms.txt generator,50,50,0.76,LOW,llms,nawigacyjna/narzędzie,narzędzie,/narzedzia/generator-llms-txt,istniejąca,autosugestia Google; fraza strony: /en/tools/llms-txt-generator,
 migracja strony internetowej,50,50,2.42,HIGH,t-migr,informacyjna,szablon,/narzedzia/checklista-migracji-strony,istniejąca,autosugestia Google,
@@ -635,13 +635,13 @@ ile kosztuje seo strony,10,10,0,HIGH,cennik,komercyjna,usługa/pytanie,/cennik-p
 jak sprawdzić autorytet domeny,10,10,0,LOW,narzedzia,narzędzie,narzędzie,/narzedzia (hub) + 6 narzędzi,istniejąca,autosugestia Google,sprawdzanie pozycji = narzędzie zaplanowane (nie wdrożone)
 kalkulator seo,10,10,0,HIGH,narzedzia,narzędzie,narzędzie,/narzedzia (hub) + 6 narzędzi,istniejąca,autosugestia Google; frazy.csv,sprawdzanie pozycji = narzędzie zaplanowane (nie wdrożone)
 kurs seo kraków,10,10,0,,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
-link building cena,10,10,2.37,HIGH,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building gadget to ae2,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building jobs,10,10,0.41,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building meaning,10,10,0,LOW,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building specialist,10,10,0,HIGH,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building tool semrush,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
-link building tools free,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building cena,10,10,2.37,HIGH,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building gadget to ae2,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building jobs,10,10,0.41,MEDIUM,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building meaning,10,10,0,LOW,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building specialist,10,10,0,HIGH,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building tool semrush,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
+link building tools free,10,10,0,,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,autosugestia Google,blog B2B istnieje: nie dublować
 linkowanie wewnętrzne co to,10,10,0,LOW,t-links,informacyjna,szablon,/narzedzia/linkowanie-wewnetrzne,istniejąca,autosugestia Google,
 llms txt and llms full txt,10,10,0,,llms,nawigacyjna/narzędzie,narzędzie,/narzedzia/generator-llms-txt,istniejąca,autosugestia Google,
 llms txt checker,10,10,0,,llms,nawigacyjna/narzędzie,narzędzie,/narzedzia/generator-llms-txt,istniejąca,autosugestia Google,
@@ -765,7 +765,7 @@ wizytówka google opinie,10,10,2.39,MEDIUM,wizytowka,mieszana,usługa/poradnik,/
 wordpress czy wix,10,10,0,MEDIUM,_inne,,,,pominięta,frazy.csv,nieprzypisane
 wypowiedzenie umowy pozycjonowania wzór,10,10,0,LOW,zmiana,komercyjna,poradnik,/zmiana-agencji-seo,istniejąca,frazy.csv,
 google tag manager ga4,10,10,0,LOW,_inne,,,,pominięta,fraza strony: /blog/konfiguracja-zdarzen-gtm-ga4-poradnik,nieprzypisane
-link building b2b,10,10,0,LOW,linkbuilding,mieszana,usługa/poradnik,/pozycjonowanie-w-ai-link-building,nowa,fraza strony: /blog/link-building-b2b-dla-marketerow-strategie-i-checklista,blog B2B istnieje: nie dublować
+link building b2b,10,10,0,LOW,linkbuilding,mieszana,usługa/poradnik,/link-building,nowa,fraza strony: /blog/link-building-b2b-dla-marketerow-strategie-i-checklista,blog B2B istnieje: nie dublować
 tag canonical,10,10,0,LOW,_inne,,,,pominięta,fraza strony: /blog/tag-kanoniczny-seo-jak-wdrozyc-w-2026,nieprzypisane
 wyniki seo,10,10,0,,_inne,,,,pominięta,fraza strony: /blog/wyniki-wdrozen-seo-2026,nieprzypisane
 wypowiedzenie umowy pozycjonowania,10,10,0,,zmiana,komercyjna,poradnik,/zmiana-agencji-seo,istniejąca,fraza strony: /zmiana-agencji-seo,

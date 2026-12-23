@@ -206,7 +206,7 @@ export function IndexNowBingStrona({ locale = 'pl' } = {}) {
                         { key: 'role', label: 'Primary Technical Role' },
                       ]}
                       rows={[
-                        { id: 'indexnow', protocol: 'IndexNow (POST API)', consumers: 'Microsoft Bing, Copilot, Naver, Seznam, Yep', role: 'Instant push alert within seconds of publishing or updating a URL' },
+                        { id: 'indexnow', protocol: 'IndexNow (POST API)', consumers: 'Microsoft Bing, Copilot, Yandex, Naver, Seznam, Yep', role: 'Instant push alert within seconds of publishing or updating a URL' },
                         { id: 'sitemap', protocol: 'sitemap.xml + <lastmod>', consumers: 'Googlebot, Bingbot, PerplexityBot, OAI-SearchBot', role: 'Complete canonical URL inventory with per-page modification dates' },
                         { id: 'llmstxt', protocol: '/llms.txt (Markdown)', consumers: 'LLM agents & AI documentation readers', role: 'Curated priority map of your most important commercial & help pages' },
                       ]}
@@ -245,7 +245,7 @@ export function IndexNowBingStrona({ locale = 'pl' } = {}) {
                         { key: 'zadanie', label: 'Główne zadanie w indeksacji' },
                       ]}
                       rows={[
-                        { id: 'indexnow', mechanizm: 'IndexNow (API POST)', odbiorcy: 'Microsoft Bing, Copilot, Naver, Seznam, Yep', zadanie: 'Natychmiastowy sygnał push w kilka sekund po publikacji lub edycji strony' },
+                        { id: 'indexnow', mechanizm: 'IndexNow (API POST)', odbiorcy: 'Microsoft Bing, Copilot, Yandex, Naver, Seznam, Yep', zadanie: 'Natychmiastowy sygnał push w kilka sekund po publikacji lub edycji strony' },
                         { id: 'sitemap', mechanizm: 'sitemap.xml + <lastmod>', odbiorcy: 'Googlebot, Bingbot, PerplexityBot, OAI-SearchBot', zadanie: 'Pełny spis kanonicznych adresów URL z prawdziwą datą ostatniej zmiany treści' },
                         { id: 'llmstxt', mechanizm: '/llms.txt (Markdown)', odbiorcy: 'Agenty AI oraz asystenci kodowania i wyszukiwania', zadanie: 'Wyselekcjonowany przewodnik po najważniejszych usługach, cenniku i dokumentacji' },
                       ]}

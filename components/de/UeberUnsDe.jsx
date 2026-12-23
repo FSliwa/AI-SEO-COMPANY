@@ -36,7 +36,7 @@ export default function UeberUnsDe() {
         <p lang="de" style={{ fontSize: '1.05rem', color: 'var(--w-tusz-2)', fontWeight: 500, margin: '0 0 1.25rem' }}>SEO-Spezialist, AI SEO COMPANY</p>
         <Absatz>Filip Śliwa ist SEO-Spezialist bei AI SEO COMPANY und Autor der Ratgeber auf unserem Blog (polnisch und englisch). Er arbeitet an technischem SEO, lokaler Sichtbarkeit und Analytik für B2B-Unternehmen: Audits, Indexierung, Core Web Vitals, Google Unternehmensprofil und die Einrichtung der Anfragemessung.</Absatz>
         <Absatz>Wir arbeiten ohne Vertriebsmitarbeiter: Auf Nachrichten antworten wir innerhalb von 24 Stunden an Werktagen, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut. Was wir getan haben, sehen Sie im Kundenportal: ein Arbeitsprotokoll mit Datum, verständliche Beschreibungen der Änderungen an der Website und die Liste der gewonnenen Links.</Absatz>
-        <Absatz>Jede Methode erproben wir zuerst auf ai-seo-company.pl: eine Seitenarchitektur nach Keyword-Gruppen, polnische und englische Version, verknüpft über hreflang, und strukturierte Daten. Ergebnisse zeigen wir als Daten, nicht als Behauptungen: Die Referenzen auf unserer Startseite enthalten Screenshots aus der Google Search Console mit dem Messzeitraum jedes Projekts. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.</Absatz>
+        <Absatz>Jede Methode erproben wir zuerst auf ai-seo-company.pl: eine Seitenarchitektur nach Keyword-Gruppen, polnische, englische und deutsche Version, verknüpft über hreflang, und strukturierte Daten. Ergebnisse zeigen wir als Daten, nicht als Behauptungen: Die Referenzen auf unserer Startseite enthalten Screenshots aus der Google Search Console mit dem Messzeitraum jedes Projekts. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.</Absatz>
         <Absatz style={{ marginBottom: 0 }}>
           Kontakt: <a href={`mailto:${KONTAKT.mail}`} style={{ textDecoration: 'underline' }}>{KONTAKT.mail}</a>, Telefon <a href={KONTAKT.telHref} style={{ textDecoration: 'underline' }} data-cta="de_ueber_uns_tel">{KONTAKT.tel}</a>
           {PROFILE_FIRMY.linkedinAutor ? <>{', '}<a href={PROFILE_FIRMY.linkedinAutor} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }} data-cta="de_ueber_uns_linkedin">LinkedIn</a></> : null}
@@ -62,7 +62,7 @@ export default function UeberUnsDe() {
             ['REGON', FIRMA.regon],
             ['Telefon', <a key="t" href={KONTAKT.telHref} style={{ textDecoration: 'underline' }}>{KONTAKT.tel}</a>],
             ['E-Mail', <a key="m" href={`mailto:${KONTAKT.mail}`} style={{ textDecoration: 'underline' }}>{KONTAKT.mail}</a>],
-            ['Erreichbarkeit', 'Montag bis Freitag, 9 bis 18 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an Werktagen, meist schneller'],
+            ['Erreichbarkeit', 'Montag bis Samstag, 7 bis 23 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an Werktagen, meist schneller'],
           ]}
         />
       </Abschnitt>

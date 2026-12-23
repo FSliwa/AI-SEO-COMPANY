@@ -52,7 +52,7 @@ export default function SeoAgenturWechselnDe() {
           <p lang="de" style={{ margin: 0 }}>{WECHSEL_KURZANTWORT}</p>
         </AnswerBox>
         <Absatz style={{ marginBottom: 0 }}>
-          AI SEO COMPANY begleitet B2B-Unternehmen aus Deutschland, Österreich und der Schweiz regelmäßig bei der geordneten Übernahme laufender SEO-Projekte. Direkt auf dieser Seite finden Sie den{' '}
+          AI SEO COMPANY übernimmt auf Anfrage laufende SEO-Projekte von B2B-Unternehmen aus Deutschland, Österreich und der Schweiz. Direkt auf dieser Seite finden Sie den{' '}
           <a href="#sechs-schritte" style={LINK}>6-Schritte-Ablaufplan</a>, die komplette{' '}
           <a href="#checkliste-32" style={LINK}>{CHECKLISTE_32_ANZAHL}-Punkte-Übergabeliste</a>{' '}
           {maWersjeDe('/narzedzia/umowa-na-pozycjonowanie') && (

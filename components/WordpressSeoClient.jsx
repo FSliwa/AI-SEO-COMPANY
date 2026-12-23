@@ -43,7 +43,7 @@ const FILARY_PL = [
   {
     nr: '01 / WYDAJNOŚĆ (LCP & INP)',
     tytul: 'Odchudzanie wtyczek i kreatorów (Elementor, Divi, WPBakery)',
-    opis: 'Przeciętna firmowa instalacja WordPressa ładuje na każdej podstronie style i skrypty z 20-35 wtyczek (suwaki, formularze, pop-upy, czaty), co blokuje główny wątek telefonu i wybija wskaźnik INP powyżej 200 ms. Usuwamy zbędne rozszerzenia, odpinamy nieużywane zasoby CSS/JS per szablon (wp_dequeue_script), wdrażamy lokalne fonty WebP/AVIF oraz spinamy serwerowy page cache z pamięcią obiektową Redis.',
+    opis: 'Przeciętna firmowa instalacja WordPressa ładuje na każdej podstronie style i skrypty z 20-35 wtyczek (suwaki, formularze, pop-upy, czaty), co blokuje główny wątek telefonu i wybija wskaźnik INP powyżej 200 ms. Usuwamy zbędne rozszerzenia, odpinamy nieużywane zasoby CSS/JS per szablon (wp_dequeue_script), wdrażamy lokalne fonty WOFF2 i obrazy WebP/AVIF oraz spinamy serwerowy page cache z pamięcią obiektową Redis.',
   },
   {
     nr: '02 / INDEKSACJA & CRAWL BUDGET',

@@ -89,7 +89,7 @@ export default async function IndeksPolecenAiPage({ params }) {
           silnik: 'Google AI Overviews (DataForSEO, Desktop)',
           proba: `${POMIAR_AIO.frazSprawdzonych} B2B-Branchenanfragen (${POMIAR_AIO.frazPorownanych} mit organischen Top 10 abgeglichen)`,
           wynik: `${POMIAR_AIO.wTop10} von ${POMIAR_AIO.cytowan} Zitaten (${POMIAR_AIO.procent} %) stammten aus den Top 10`,
-          wniosek: '72 % der zitierten URLs kamen von außerhalb der ersten Ergebnisseite - präzise Fachratgeber, Vergleichstabellen und YouTube (5 von 20 Anfragen) gewinnen Zitate selbst ab Platz 11 bis 50.',
+          wniosek: '72 % der zitierten URLs kamen von außerhalb der ersten Ergebnisseite - präzise Fachratgeber, Vergleichstabellen und YouTube (5 von 20 Anfragen) gewinnen Zitate auch außerhalb der Top 10.',
         },
         {
           id: 'chatgpt-local',
@@ -182,7 +182,7 @@ export default async function IndeksPolecenAiPage({ params }) {
     ? [
         {
           question: 'Warum gruppiert dieser Index Zitate nach Quellenkategorien statt konkurrierende Agenturen zu ranken?',
-          answer: 'Ein eigenhändig verfasstes Agentur-Ranking direkter Mitbewerber erzeugt einen offensichtlichen Interessenkonflikt und lauterkeitsrechtliche Risiken (Art. 16 u.z.n.k. / UWG). Die Auswertung nach Quellentypen (Top 10, außerhalb Top 10, Google Maps, B2B-Portale, Video) liefert B2B-Unternehmen belastbare Hebel für jede Branche.',
+          answer: 'Ein eigenhändig verfasstes Agentur-Ranking direkter Mitbewerber erzeugt einen offensichtlichen Interessenkonflikt und lauterkeitsrechtliche Risiken (Art. 16 des polnischen Gesetzes gegen unlauteren Wettbewerb; in Deutschland § 6 UWG). Die Auswertung nach Quellentypen (Top 10, außerhalb Top 10, Google Maps, B2B-Portale, Video) liefert B2B-Unternehmen belastbare Hebel für jede Branche.',
         },
         {
           question: 'Garantiert Platz 1 bei Google automatisch eine Empfehlung in AI Overviews oder ChatGPT?',
@@ -224,19 +224,19 @@ export default async function IndeksPolecenAiPage({ params }) {
         ];
 
   const zrodlaDe = [
-    { url: 'https://developers.google.com/search/docs/appearance/ai-features?hl=de', nazwa: 'Google Search Central: KI-Funktionen und Ihre Website (AI Overviews & AI Mode)', data: '2026-11-24' },
+    { url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=de', nazwa: 'Google Search Central: KI-Funktionen und Ihre Website (AI Overviews & AI Mode)', data: '2026-11-24' },
     { url: 'https://developers.openai.com/api/docs/bots', nazwa: 'OpenAI Plattform: Dokumentation der Crawler OAI-SearchBot und ChatGPT-User (Englisch)', data: '2026-11-24' },
     { url: 'https://dataforseo.com/apis/serp-api', nazwa: 'DataForSEO SERP API: Extraktion organischer Ergebnisse und AI-Overview-Quellen (Messung 04.11.2026)', data: '2026-11-24' },
   ];
 
   const zrodla = en
     ? [
-        { tytul: 'Google Search Central: AI features and your website (AI Overviews & AI Mode)', url: 'https://developers.google.com/search/docs/appearance/ai-features', dopisek: 'accessed 24 November 2026' },
+        { tytul: 'Google Search Central: AI features and your website (AI Overviews & AI Mode)', url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', dopisek: 'accessed 24 November 2026' },
         { tytul: 'OpenAI Platform: Overview of OpenAI Crawlers (OAI-SearchBot & ChatGPT-User)', url: 'https://developers.openai.com/api/docs/bots', dopisek: 'accessed 24 November 2026' },
         { tytul: 'DataForSEO SERP API: Google organic & AI Overview source extraction (Poland, desktop)', url: 'https://dataforseo.com/apis/serp-api', dopisek: 'measurement 4 November 2026' },
       ]
     : [
-        { tytul: 'Google Search Central: funkcje AI w wyszukiwarce a Twoja witryna (AI Overviews i AI Mode)', url: 'https://developers.google.com/search/docs/appearance/ai-features?hl=pl', dopisek: 'dostęp 24.11.2026' },
+        { tytul: 'Google Search Central: funkcje AI w wyszukiwarce a Twoja witryna (AI Overviews i AI Mode)', url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=pl', dopisek: 'dostęp 24.11.2026' },
         { tytul: 'Dokumentacja OpenAI: przegląd robotów indeksujących OAI-SearchBot i ChatGPT-User', url: 'https://developers.openai.com/api/docs/bots', dopisek: 'dostęp 24.11.2026' },
         { tytul: 'DataForSEO SERP API: pobranie wyników organicznych i kart źródeł AI Overviews (Polska, desktop)', url: 'https://dataforseo.com/apis/serp-api', dopisek: 'pomiar 04.11.2026' },
       ];

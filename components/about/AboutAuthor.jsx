@@ -89,7 +89,7 @@ export default function AboutAuthor() {
                   Pracujemy bez handlowców: na wiadomości odpowiadamy w ciągu 24 godzin w dni robocze, a odpisuje osoba, która robi SEO na Twojej stronie. To, co zrobiliśmy, widzisz w <Link href="/panel-klienta" style={link}>panelu klienta</Link>: dziennik prac z datami, opisy zmian na stronie i listę zdobytych linków.
                 </p>
                 <p style={akapit}>
-                  Każdą metodę najpierw sprawdzamy na ai-seo-company.pl: architekturę stron pod grupy fraz, wersję polską i angielską połączone tagami hreflang oraz dane strukturalne. Wyniki pokazujemy na danych, nie na deklaracjach. Zestawienie pięciu domen z 2026 roku, trzech klientów i dwóch naszych projektów, z kliknięciami i wyświetleniami z Google Search Console oraz oknem pomiaru przy każdej liczbie, znajdziesz we wpisie o <Link href="/blog/wyniki-wdrozen-seo-2026" style={link}>wynikach wdrożeń SEO w 2026 roku</Link>. Nie publikujemy danych sprzedażowych klientów, tylko widoczność, którą sprawdzisz sam.
+                  Każdą metodę najpierw sprawdzamy na ai-seo-company.pl: architekturę stron pod grupy fraz, wersję polską i angielską połączone tagami hreflang oraz dane strukturalne. Wyniki pokazujemy na danych, nie na deklaracjach. Zestawienie sześciu domen z 2026 roku, czterech klientów i dwóch naszych projektów, z kliknięciami i wyświetleniami z Google Search Console oraz oknem pomiaru przy każdej liczbie, znajdziesz we wpisie o <Link href="/blog/wyniki-wdrozen-seo-2026" style={link}>wynikach wdrożeń SEO w 2026 roku</Link>. Nie publikujemy danych sprzedażowych klientów, tylko widoczność, którą sprawdzisz sam.
                 </p>
               </>
             )}

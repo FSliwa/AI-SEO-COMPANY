@@ -13,7 +13,7 @@ export default function SeoFuerUnternehmenDe() {
         <Hero
           kicker="B2B SEO"
           h1={w.h1}
-          lead="B2B SEO bei AI SEO COMPANY: Wir sind eine SEO Agentur für Unternehmen, deren Kunden lange recherchieren, bevor sie sich melden. Technischer Audit, Inhalte und Links für B2B, Monatsvertrag ohne lange Bindung. Wir berichten Anfragen und Umsatzbezug, nicht nur Positionen."
+          lead="B2B SEO bei AI SEO COMPANY: Wir sind eine SEO Agentur für Unternehmen, deren Kunden lange recherchieren, bevor sie sich melden. Technischer Audit, Inhalte und Links für B2B, Monatsvertrag ohne lange Bindung. Wir berichten über Anfragen und Umsatzbezug, nicht nur Positionen."
           beweis="✓ Google Unternehmensprofil im Preis · ✓ Monatsbericht · ✓ Antwort in 24 Stunden an Werktagen"
           cta="Kostenloses Angebot anfordern"
         />

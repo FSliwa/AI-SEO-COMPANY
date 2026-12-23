@@ -1,5 +1,15 @@
+import { hreflangDe, metadataDe } from '@/lib/stronyDe';
+import WebdesignAgenturDe from '@/components/de/WebdesignAgenturDe';
+
+const SCIEZKA = '/projektowanie-stron-internetowych';
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
+  const deAlt = hreflangDe(SCIEZKA);
+  // Wersja niemiecka (23.12.2026): title i opis z rejestru lib/stronyDe.js
+  if (locale === 'de') {
+    return metadataDe(SCIEZKA, { languages: { pl: 'https://www.ai-seo-company.pl/projektowanie-stron-internetowych', en: 'https://www.ai-seo-company.pl/en/web-design' } });
+  }
   return {
   title: locale === 'en' ? 'Web Design Agency | Web Design and Development for B2B' : 'Projektowanie Stron Internetowych | Web Design dla Firm',
   description: locale === 'en' ? 'We create intuitive and visually stunning Headless websites based on Next.js. Laser-focused on maximizing ROI and UX.' : 'Projektowanie stron internetowych dla firm i tworzenie stron internetowych w Next.js (Headless): szybkie strony nastawione na konwersję i leady.',
@@ -8,7 +18,8 @@ export async function generateMetadata({ params }) {
     languages: {
       'pl': 'https://www.ai-seo-company.pl/projektowanie-stron-internetowych',
       'x-default': 'https://www.ai-seo-company.pl/projektowanie-stron-internetowych',
-      'en': 'https://www.ai-seo-company.pl/en/web-design'
+      'en': 'https://www.ai-seo-company.pl/en/web-design',
+      ...deAlt
     }
   },
 };
@@ -98,9 +109,9 @@ const webDesignPortfolioCases = [
     metric: '99.99%',
     metricLabel: 'Dostępność 24/7',
     metricLabelEn: 'Uptime 24/7',
-    metric2: 'Zero',
-    metric2Label: 'Awarii i wirusów',
-    metric2LabelEn: 'Crashes & Viruses'
+    metric2: '0',
+    metric2Label: 'Wtyczek do aktualizacji',
+    metric2LabelEn: 'Plugins to update'
   },
   {
     tag: 'DOSTĘPNOŚĆ',
@@ -115,6 +126,7 @@ const webDesignPortfolioCases = [
     metricLabel: 'Poziom AA (cel projektu)',
     metricLabelEn: 'Level AA (design target)',
     metric2: 'Audyt',
+    metric2En: 'Audit',
     metric2Label: 'Dostępności przed odbiorem',
     metric2LabelEn: 'Accessibility check before handover'
   },
@@ -182,9 +194,10 @@ const webDesignCarouselItems = [
   {
     number: '03 / BEZPIECZEŃSTWO',
     numberEn: '03 / SECURITY',
-    metric: '100%',
-    title: 'Brak Awarii',
-    titleEn: 'No Crashes',
+    metric: '0 wtyczek',
+    metricEn: '0 plugins',
+    title: 'Mniej Awarii',
+    titleEn: 'Fewer Crashes',
     description: 'Technologia bez wtyczek i bez publicznej bazy danych ogranicza ryzyko włamań znane z przestarzałych systemów szablonowych.',
     descriptionEn: 'Technology with no plugins and no public database reduces the risk of hacks known from outdated template systems.',
     width: 'min(80vw, 430px)',
@@ -203,7 +216,9 @@ const webDesignCarouselItems = [
   }
 ];
 
-export default function ProjektowanieStronPage() {
+export default async function ProjektowanieStronPage({ params }) {
+  const { locale } = await params;
+  if (locale === 'de') return <WebdesignAgenturDe />;
   return (
     <>
       <ServiceSchema variant="web-design" />

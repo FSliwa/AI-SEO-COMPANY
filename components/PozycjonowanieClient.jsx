@@ -25,7 +25,7 @@ const linkSekcji = { color: 'var(--color-cta)', textDecoration: 'underline' };
 
 export default function PozycjonowanieClient({ faqData, portfolioCases, carouselItems }) {
   const lang = useLocale();
-  // FAQPage = pytania widoczne na stronie: PL 8, EN 7 (bez pytań tylkoPl).
+  // FAQPage = pytania widoczne na stronie: PL 9, EN 8 (bez pytań tylkoPl).
   const faqWidoczne = lang === 'pl' ? faqData : faqData.filter((f) => !f.tylkoPl);
 
   return (

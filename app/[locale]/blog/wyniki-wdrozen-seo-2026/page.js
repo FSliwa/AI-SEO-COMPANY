@@ -52,12 +52,12 @@ export default async function ArtykulWynikiWdrozen({ params }) {
 
   const tocItems = [
     { id: 'metodologia', title: 'Metodologia: skąd pochodzą liczby i jak je czytać' },
-    { id: 'zbiorczo', title: 'Wyniki zbiorczo: pięć domen w jednej tabeli' },
+    { id: 'zbiorczo', title: 'Wyniki zbiorczo: sześć domen w jednej tabeli' },
     { id: 'staniax', title: 'Staniax: z zerowej widoczności do 152 kliknięć' },
     { id: 'madame-thai', title: 'Madame Thai: 187 kliknięć dla lokalnej restauracji' },
     { id: 'ase-bot', title: 'ASE-BOT: 7,71 tys. wyświetleń w konkurencyjnej niszy' },
     { id: 'tql', title: 'TQL: pierwsze pozycje w 18 dni od startu' },
-    { id: 'stefbud', title: 'STEF-BUD: 218 kliknięć i wysoka widoczność B2B' },
+    { id: 'stefbud', title: 'STEF-BUD: 219 kliknięć i wysoka widoczność B2B' },
     { id: 'ai-seo-company', title: 'Nasza własna domena: laboratorium metod' },
     { id: 'wnioski', title: 'Co z tych danych wynika dla Twojej strony' },
     { id: 'zrodla', title: 'Źródła' }
@@ -81,28 +81,28 @@ export default async function ArtykulWynikiWdrozen({ params }) {
             </span>
           </div>
           <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
-            Wyniki wdrożeń SEO w 2026: dane GSC z pięciu domen
+            Wyniki wdrożeń SEO w 2026: dane GSC z sześciu domen
           </h1>
           <Byline sciezka="/blog/wyniki-wdrozen-seo-2026" />
           <div style={{ borderBottom: '1px solid var(--w-linia)', marginBottom: '1.5rem' }}></div>
 
           <div className="article-content">
               <AnswerBox>
-                Zestawienie danych z Google Search Console z 2026 roku dla pięciu prowadzonych przez nas domen (Staniax, Madame Thai, STEF-BUD, TQL i własnych projektów) pokazuje realną krzywą wzrostu od zera: pierwsze wyświetlenia pojawiają się po kilkunastu dniach (TQL: 296 wyświetleń w 18 dni), a w 1-3 miesiące rosną do 152-219 kliknięć w B2B i usługach lokalnych.
+                Zestawienie danych z Google Search Console z 2026 roku dla sześciu prowadzonych przez nas domen (Staniax, Madame Thai, STEF-BUD, TQL i dwóch własnych projektów) pokazuje realną krzywą wzrostu od zera: pierwsze wyświetlenia pojawiają się po kilkunastu dniach (TQL: 296 wyświetleń w 18 dni), a w 1-3 miesiące rosną do 152-219 kliknięć w B2B i usługach lokalnych.
               </AnswerBox>
               <p className="lead">
-                Agencje chętnie mówią o wynikach, rzadziej je pokazują. Ten raport zbiera w jednym miejscu dane z Google Search Console dla pięciu domen, nad którymi pracowaliśmy w 2026 roku (trzy domeny klientów i dwa nasze własne projekty: ai-seo-company.pl i ase-bot.live) - z kliknięciami, wyświetleniami i pozycjami, z zaznaczonym oknem pomiaru i z kontekstem startowym każdej z nich. Wszystkie liczby pochodzą z paneli GSC, których zrzuty publikujemy w portfolio; każdą można porównać ze źródłem.
+                Agencje chętnie mówią o wynikach, rzadziej je pokazują. Ten raport zbiera w jednym miejscu dane z Google Search Console dla sześciu domen, nad którymi pracowaliśmy w 2026 roku (cztery domeny klientów i dwa nasze własne projekty: ai-seo-company.pl i ase-bot.live) - z kliknięciami, wyświetleniami i pozycjami, z zaznaczonym oknem pomiaru i z kontekstem startowym każdej z nich. Wszystkie liczby pochodzą z raportów Google Search Console, a okno pomiaru podajemy przy każdej z nich.
               </p>
 
               <h2 id="metodologia">Metodologia: skąd pochodzą liczby i jak je czytać</h2>
               <p>Zanim liczby: trzy zastrzeżenia, bez których każdy taki raport jest marketingiem, a nie danymi.</p>
               <ul>
                 <li><strong>Źródło.</strong> Wszystkie wartości pochodzą z raportu Skuteczność w Google Search Console - narzędziu pierwszej strony danych, nie z estymatorów zewnętrznych. Okno pomiaru podajemy przy każdej liczbie, bo „152 kliknięcia” znaczy co innego w miesiąc i co innego w kwartał.</li>
-                <li><strong>Punkt startowy.</strong> Cztery z pięciu domen zaczynały od zerowej lub śladowej widoczności organicznej - to typowe dla nowych stron i przebudów. Wzrost z zera jest szybszy procentowo i wolniejszy w liczbach bezwzględnych niż praca na domenie z historią; dlatego pokazujemy wartości bezwzględne, nie procenty.</li>
+                <li><strong>Punkt startowy.</strong> Większość z sześciu domen zaczynała od zerowej lub śladowej widoczności organicznej - to typowe dla nowych stron i przebudów. Wzrost z zera jest szybszy procentowo i wolniejszy w liczbach bezwzględnych niż praca na domenie z historią; dlatego pokazujemy wartości bezwzględne, nie procenty.</li>
                 <li><strong>Czego te dane nie mówią.</strong> Kliknięcia i wyświetlenia nie są przychodem. Nie publikujemy danych sprzedażowych klientów; raport pokazuje widoczność, którą da się zweryfikować, a nie obietnicę obrotu. Wyniki zależą od punktu startowego, konkurencyjności niszy i zakresu wdrożenia - żadna agencja nie może zagwarantować powtórzenia tych liczb.</li>
               </ul>
 
-              <h2 id="zbiorczo">Wyniki zbiorczo: pięć domen w jednej tabeli</h2>
+              <h2 id="zbiorczo">Wyniki zbiorczo: sześć domen w jednej tabeli</h2>
 
               <div className="table-container">
                 <table>
@@ -140,6 +140,12 @@ export default async function ArtykulWynikiWdrozen({ params }) {
                       <td>296 wyświetleń, 2 kliknięcia, pozycja średnia 34,6</td>
                     </tr>
                     <tr>
+                      <td>stefbud.com</td>
+                      <td>producent świetlików dachowych (B2B, budownictwo)</td>
+                      <td>75 dni (06.09-19.11.2026)</td>
+                      <td>219 kliknięć, 9,07 tys. wyświetleń</td>
+                    </tr>
+                    <tr>
                       <td>ai-seo-company.pl</td>
                       <td>agencja SEO (nasza własna domena)</td>
                       <td>ok. 4 tygodnie (26.07-21.08.2026)</td>
@@ -149,7 +155,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
                 </table>
               </div>
 
-              <p>Zrzuty paneli GSC, z których pochodzą te liczby, są opublikowane w sekcji realizacji na <Link href="/">stronie głównej</Link> - każdy wiersz tabeli ma tam swój obraz źródłowy.</p>
+              <p>Nowsze dane z Google Search Console dla domen klientów i ase-bot.live pokazujemy w sekcji realizacji na <Link href="/">stronie głównej</Link>. Okno pomiaru jest tam inne niż w tabeli, dlatego liczby się różnią.</p>
 
               <ArticleTOC items={tocItems} />
 
@@ -172,7 +178,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
 
               <h2 id="stefbud">STEF-BUD: 219 kliknięć i wysoka widoczność B2B</h2>
               <p>Punkt startowy: producent świetlików dachowych i pasm świetlnych (branża budowlana B2B). Nowa architektura informacji i techniczne wdrożenie SEO nakierowane na intencję inwestorów i generalnych wykonawców.</p>
-              <p>Wynik w GSC: <strong>219 kliknięć i 9,07 tys. wyświetleń w 75 dni (06.09-19.11.2026)</strong> z rosnącym udziałem zapytań o świetliki przemysłowe i pasma świetlne na dach. Konsekwentna optymalizacja parametrów technicznych i nasycenie frazami o wysokiej intencji transakcyjnej dały stabilny napływ zapytań ofertowych.</p>
+              <p>Wynik w GSC: <strong>219 kliknięć i 9,07 tys. wyświetleń w 75 dni (06.09-19.11.2026)</strong> z rosnącym udziałem zapytań o świetliki przemysłowe i pasma świetlne na dach. Konsekwentna optymalizacja parametrów technicznych i dopasowanie treści do zapytań o intencji zakupowej dały stabilny napływ zapytań ofertowych.</p>
 
               <h2 id="ai-seo-company">Nasza własna domena: laboratorium metod</h2>
               <p>Każdą metodę, którą stosujemy u klientów, najpierw testujemy na sobie - ai-seo-company.pl to młoda domena prowadzona dokładnie tym samym procesem: architektura pod klastry fraz, wielojęzyczność z hreflang (PL, EN i DE), dane strukturalne, kadencja publikacji.</p>

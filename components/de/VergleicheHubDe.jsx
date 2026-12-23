@@ -22,7 +22,7 @@ const KLUCZ = '/porownania';
 const ENTSCHEIDUNGEN_DE = {
   'seo-vs-geo': {
     frage: 'Reicht klassisches Google-SEO oder brauchen wir KI-Sichtbarkeit (GEO) in ChatGPT & AI Overviews?',
-    kurz: 'SEO sichert Klicks aus Google & Maps; GEO sorgt für Markennennungen in ChatGPT, Perplexity und AI Overviews (nur ~25 % Überschneidung mit Top 10).',
+    kurz: 'SEO sichert Klicks aus Google & Maps; GEO sorgt für Markennennungen in ChatGPT, Perplexity und AI Overviews (nur 28 % Überschneidung mit Top 10).',
   },
   'seo-czy-google-ads': {
     frage: 'Budget in SEO oder Google Ads (SEA) investieren - oder beides kombinieren?',

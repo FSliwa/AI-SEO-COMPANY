@@ -79,6 +79,16 @@ const faqData = [
     tylkoPl: true,
     question: 'Czy pozycjonowanie ma sens dla małej firmy?',
     answer: 'Tak, jeśli klienci szukają Twojej usługi w Google. Mała firma zwykle zaczyna od SEO lokalnego i wizytówki Google, bo to najszybsze źródło pierwszych zapytań. SEO dla małych firm prowadzimy w pakiecie Standard: do 20 fraz, 2 treści i 2 linki miesięcznie, od 1 900 zł netto, z umową miesięczną (<a href="/cennik-pozycjonowania" style="text-decoration:underline">cennik pozycjonowania</a>).',
+  },
+  // 23.12.2026: „pozycjonowanie stron warszawa” (720/mies.) było tylko w treści; linki do stron branżowych,
+  // których Google jeszcze nie pobrał (URL Inspection 23.12.2026: „URL is unknown to Google”).
+  {
+    id: 'pozycjonowanie-stron-warszawa-i-branze',
+    idEn: 'seo-services-by-industry',
+    question: 'Czy pozycjonowanie stron w Warszawie różni się od pracy dla firm z innych miast?',
+    questionEn: 'Which industries do you provide SEO services for?',
+    answer: 'Zakres jest ten sam, inne są frazy. Biuro mamy w Warszawie, a z firmami z całej Polski pracujemy zdalnie. Jeśli klienci szukają Cię w okolicy, zaczynamy od Map Google i <a href="/seo-lokalne-warszawa" style="text-decoration:underline">SEO lokalnego w Warszawie</a>. Jeśli sprzedajesz w całym kraju, zaczynamy od stron usług pod konkretną branżę. Osobno opisaliśmy <a href="/seo-dla-firm-budowlanych" style="text-decoration:underline">SEO dla firm budowlanych</a>, <a href="/seo-dla-firm-produkcyjnych-b2b" style="text-decoration:underline">firm produkcyjnych B2B</a>, <a href="/seo-dla-restauracji-i-gastronomii" style="text-decoration:underline">restauracji</a> oraz <a href="/seo-dla-firm-szkoleniowych-i-iso" style="text-decoration:underline">firm szkoleniowych i ISO</a>, każde z danymi z Google Search Console naszego klienta.',
+    answerEn: 'We work mainly with B2B and local service companies. Four industries have their own page with Google Search Console data from a client project: <a href="/en/seo-for-construction-companies" style="text-decoration:underline">construction companies</a>, <a href="/en/manufacturing-industrial-seo" style="text-decoration:underline">manufacturers</a>, <a href="/en/restaurant-hospitality-seo" style="text-decoration:underline">restaurants</a> and <a href="/en/seo-for-training-and-iso-companies" style="text-decoration:underline">training and ISO companies</a>. Our office is in Warsaw and we work remotely with clients elsewhere.'
   }
 ];
 
@@ -162,8 +172,8 @@ const portfolioCases = [
     decorative: true,
     metric: 'Linki',
     metricEn: 'Links',
-    metricLabel: 'Odnośniki redakcyjne, bez kupowania miejsc',
-    metricLabelEn: 'Editorial links, no paid placements',
+    metricLabel: 'Linki redakcyjne; płatne publikacje oznaczone rel="sponsored"',
+    metricLabelEn: 'Editorial links; any paid placement marked rel="sponsored"',
     metric2: 'Widoczność',
     metric2En: 'Visibility',
     metric2Label: 'Mierzona w Search Console',
@@ -190,8 +200,8 @@ const carouselItems = [
     metric: 'TOP 3',
     title: 'Kluczowe frazy branżowe',
     titleEn: 'Key Industry Phrases',
-    description: 'Wprowadzamy Twoje flagowe produkty i usługi na podium wyników organicznych wyszukiwarki Google - w 2-3 miesiące.',
-    descriptionEn: 'We bring your flagship products and services to the podium of organic Google search results - within 2-3 months.',
+    description: 'Uzgodnione frazy lokalne prowadzimy na podium wyników organicznych wyszukiwarki Google: cel to 2-3 miesiące.',
+    descriptionEn: 'We work to bring your agreed local keywords to the podium of organic Google search results: the goal is 2-3 months.',
     width: 'min(75vw, 370px)'
   },
   {

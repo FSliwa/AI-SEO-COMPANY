@@ -217,6 +217,14 @@ const faq = [
     questionEn: 'What is the difference between AEO and GEO?',
     answerEn: 'AEO (answer engine optimization) focuses on earning direct answers and featured snippets, while GEO (generative engine optimization) focuses on being named and cited inside AI-generated answers in ChatGPT, Gemini, Perplexity and Google AI Overviews. In practice both rely on crawlable HTML, direct answers, verifiable data and consistent external mentions.',
   },
+  // 23.12.2026: „ai seo agency” (ok. 2 080/mies. US+GB) i „ai seo services” były na EN tylko w treści.
+  {
+    tylkoEn: true,
+    question: 'Co robi agencja AI SEO?',
+    questionEn: 'What does an AI SEO agency do that a regular SEO agency does not?',
+    answer: '',
+    answerEn: 'It measures answers, not only rankings. Every week we ask ChatGPT, Perplexity, Gemini and Google the questions your customers ask, record which companies and sources the answers name, and then work on those sources: your service pages, Google Business Profile, directories and trade media. The technical base is the same as in SEO, because assistants with web search read pages that are indexed and easy to quote. Google says no special markup or llms.txt file is needed to appear in its AI features.'
+  }
 ];
 
 // 8 kart „Pytania o widoczność w AI, na które odpowiadamy” (brief A1 z korektami CB-01, CB-03,
