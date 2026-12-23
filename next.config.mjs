@@ -137,6 +137,8 @@ const nextConfig = {
       // osobna sekcje /szablony - jej adresy prowadza do huba i jego podstron.
       { source: '/szablony', destination: '/narzedzia#szablony', permanent: true },
       { source: '/szablony/:slug', destination: '/narzedzia/:slug', permanent: true },
+      // 23.12.2026: adres bez /de widoczny w raporcie 404 w Search Console (strona istnieje tylko po niemiecku).
+      { source: '/seo-agentur-polen', destination: '/de/seo-agentur-polen', permanent: true },
       // 22.11.2026: intuicyjne aliasy slugow narzedzi i szablonow (1 skok bezposrednio do celu, takze z /pl/).
       { source: '/narzedzia/sprawdz-autorytet-domeny', destination: '/narzedzia/autorytet-domeny', permanent: true },
       { source: '/pl/narzedzia/sprawdz-autorytet-domeny', destination: '/narzedzia/autorytet-domeny', permanent: true },

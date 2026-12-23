@@ -154,13 +154,13 @@ export default function SeoAgenturWechselnDe() {
               </Link>
             )}
             <a href="#kontakt" className="btn btn-primary" data-cta="de_wechsel_checkliste" data-plan="przeglad-agencji">
-              Kostenloser Check nach Ihrer bisherigen Agentur (30 Min.)
+              Kostenloser Check der Arbeit Ihrer bisherigen Agentur (30 Min.)
             </a>
           </div>
         </div>
       </Abschnitt>
 
-      <Abschnitt titel="Kostenloser Check nach Ihrer bisherigen Agentur (30 Min.)" id="kostenloser-check">
+      <Abschnitt titel="Kostenloser Check der Arbeit Ihrer bisherigen Agentur (30 Min.)" id="kostenloser-check">
         <Absatz>
           In 30 Minuten per Video-Call gehen wir gemeinsam mit Ihnen auf Ihren eigenen Konten durch die wichtigsten Übergabepunkte: Wer hält die primäre Inhaberschaft in Google Search Console, GA4, Tag Manager und Google Unternehmensprofil, welche Backlinks und Fachtexte bleiben dauerhaft bestehen und wie entwickeln sich Klicks und Positionen im 16-Monats-Verlauf? Sie erhalten direkt im Anschluss eine priorisierte Sicherungsliste vor Ihrer Kündigung - unverbindlich, ohne Verkaufsgespräch und ohne juristische Vertragsbewertung. Deckt der Kurz-Check tiefere technische Altlasten auf, startet ein vollständiges{' '}
           {maWersjeDe('/audyt-seo') ? <Link href="/audyt-seo" style={LINK}>SEO Audit</Link> : 'SEO Audit'}{' '}

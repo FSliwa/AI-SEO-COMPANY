@@ -50,12 +50,12 @@ const FAQ_PL = [
   {
     id: 'co-to-jest-cytowalnosc-geo',
     question: 'Czym różni się audyt cytowalności GEO od zwykłego sprawdzania słów kluczowych?',
-    answer: 'Klasyczne narzędzia on-page liczą powtórzenia frazy kluczowej w całym artykule. Tymczasem Google AI Overviews, ChatGPT Search i Perplexity działają w architekturze RAG (Retrieval-Augmented Generation): dzielą dokument po nagłówkach H2/H3 na osobne wycinki i wybierają do odpowiedzi ten blok, który w 40-75 słowach podaje konkretną definicję, liczby, cennik lub tabelę porównawczą.',
+    answer: 'Klasyczne narzędzia on-page liczą powtórzenia frazy kluczowej w całym artykule. Tymczasem Google AI Overviews, ChatGPT Search i Perplexity korzystają z RAG (Retrieval-Augmented Generation). Nasz audytor przyjmuje uproszczony model: dzieli dokument po nagłówkach H2/H3 i ocenia, czy blok zwięźle podaje konkretną definicję, liczby, cennik lub tabelę porównawczą. Google nie wymaga dzielenia treści na fragmenty ani określonej długości.',
   },
   {
     id: 'dlaczego-answer-first-40-75-slow',
-    question: 'Dlaczego pierwszy akapit pod nagłówkiem H2 powinien mieć od 40 do 75 słów?',
-    answer: 'Taki rozmiar mieści kompletną odpowiedź (co, ile kosztuje, od czego zależy, w jakim czasie) w jednym oknie ekstrakcji modelu i w klasycznym Featured Snippet Google. Gdy pod nagłówkiem H2 stoi 200-słowowy wstęp pełen przymiotników marketingowych, wektor podobieństwa semantycznego rozmywa się i silnik AI cytuje zwięźlejszą stronę konkurenta.',
+    question: 'Dlaczego audytor zaleca od 40 do 75 słów w pierwszym akapicie pod nagłówkiem H2?',
+    answer: 'To redakcyjna wskazówka naszego narzędzia, nie wymóg Google. Taki rozmiar mieści kompletną odpowiedź (co, ile kosztuje, od czego zależy, w jakim czasie). Gdy pod nagłówkiem H2 stoi 200-słowowy wstęp pełen przymiotników marketingowych, czytelnikowi i silnikowi AI trudniej znaleźć właściwą odpowiedź.',
   },
   {
     id: 'jak-zwiekszyc-gestosc-faktow',
@@ -78,12 +78,12 @@ const FAQ_EN = [
   {
     id: 'what-is-geo-citability-audit',
     question: 'How does a GEO citability audit differ from traditional keyword density tools?',
-    answer: 'Legacy SEO graders count how many times an exact keyword appears on a page. Generative engines like Google AI Overviews, ChatGPT Search and Perplexity use Retrieval-Augmented Generation (RAG): they split HTML by H2/H3 headings into discrete passages and cite whichever passage delivers a self-contained 40-75 word answer backed by numbers, units and structured tables.',
+    answer: 'Legacy SEO graders count how many times an exact keyword appears on a page. Generative engines like Google AI Overviews, ChatGPT Search and Perplexity use Retrieval-Augmented Generation (RAG). Our auditor applies a simplified model: it splits the page by H2/H3 headings and scores whether each passage gives a concise, self-contained answer backed by numbers, units and structured tables. Google does not require you to break content into fragments or to hit a set length.',
   },
   {
     id: 'why-40-75-word-answer-first',
-    question: 'Why should the opening paragraph below each H2 stay around 40-75 words?',
-    answer: 'A 40-75 word Answer-First paragraph states the direct conclusion (price range, timeline, threshold or rule) inside a single retrieval chunk without context dilution. Pages that bury facts beneath 250-word promotional introductions score lower on passage cosine similarity and lose citations to tighter competitor blocks.',
+    question: 'Why does the auditor suggest 40-75 words for the opening paragraph below each H2?',
+    answer: 'It is an editorial guideline of our tool, not a Google requirement. A 40-75 word Answer-First paragraph states the direct conclusion (price range, timeline, threshold or rule) without filler. When facts sit beneath a 250-word promotional introduction, readers and AI systems find the answer less easily.',
   },
   {
     id: 'what-does-fact-density-measure',

@@ -89,7 +89,7 @@ export default async function IndeksPolecenAiPage({ params }) {
           silnik: 'Google AI Overviews (DataForSEO, Desktop)',
           proba: `${POMIAR_AIO.frazSprawdzonych} B2B-Branchenanfragen (${POMIAR_AIO.frazPorownanych} mit organischen Top 10 abgeglichen)`,
           wynik: `${POMIAR_AIO.wTop10} von ${POMIAR_AIO.cytowan} Zitaten (${POMIAR_AIO.procent} %) stammten aus den Top 10`,
-          wniosek: '72 % der zitierten URLs kamen von außerhalb der ersten Ergebnisseite - präzise Fachratgeber, Vergleichstabellen und YouTube (5 von 20 Anfragen) gewinnen Zitate auch außerhalb der Top 10.',
+          wniosek: '72 % der Zitate kamen von außerhalb der ersten Ergebnisseite - präzise Fachratgeber, Vergleichstabellen und YouTube (5 von 20 Anfragen) gewinnen Zitate auch außerhalb der Top 10.',
         },
         {
           id: 'chatgpt-local',

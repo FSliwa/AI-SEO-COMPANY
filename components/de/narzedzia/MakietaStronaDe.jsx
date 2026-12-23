@@ -292,7 +292,7 @@ export default function MakietaStronaDe() {
         <ol style={s.lista}>
           <li><strong>Analyse Ihrer Startseite:</strong> Unser Server liest Titel, H1- und H2-Überschriften, Menülinks, Leistungstexte, Kontaktdaten sowie Hex-Farbwerte aus dem HTML und erstellt einen aktuellen Screenshot.</li>
           <li><strong>Strukturentwurf durch KI:</strong> Das Modell gliedert Ihre Inhalte in einen aufgeräumten Header, einen konversionsstarken Hero-Bereich sowie 4 bis 6 Folgesektionen mit Footer für Desktop und Smartphone.</li>
-          <li><strong>Direktvergleich im Browser:</strong> Sie vergleichen Alt und Neu nebeneinander und schalten bei Bedarf die komplette Seite samt 60-Tage-Teillink frei.</li>
+          <li><strong>Direktvergleich im Browser:</strong> Sie vergleichen Alt und Neu nebeneinander und schalten bei Bedarf die komplette Seite samt 60 Tage gültigem Link zum Teilen frei.</li>
         </ol>
         <p style={s.akapit}>
           Wenn Ihre aktuelle Website Inhalte erst per Client-JavaScript nachlädt, sieht der Generator weniger Ausgangstext. Ob das auf Ihre Domain zutrifft, zeigt Ihnen unser{' '}

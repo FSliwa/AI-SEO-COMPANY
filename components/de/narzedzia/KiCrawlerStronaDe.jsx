@@ -175,7 +175,7 @@ export function KiCrawlerStronaDe() {
                     { id: 'chatgpt-user', bot: 'ChatGPT-User', anbieter: 'OpenAI (Agent)', aufgabe: 'Ruft Seiten live ab, wenn Nutzer im Chat gezielt nach einer Adresse oder Leistung fragen', regel: 'Allow: /' },
                     { id: 'gptbot', bot: 'GPTBot', anbieter: 'OpenAI (Training)', aufgabe: 'Sammelt öffentliche Webtexte für das Training künftiger OpenAI-Modelle', regel: 'Optional Disallow: /' },
                     { id: 'claudebot', bot: 'ClaudeBot', anbieter: 'Anthropic (Training)', aufgabe: 'Sammelt Trainingsdaten für Anthropic-Sprachmodelle', regel: 'Optional Disallow: /' },
-                    { id: 'google-ext', bot: 'Google-Extended', anbieter: 'Google (Training)', aufgabe: 'Steuert Gemini-Training ohne Auswirkung auf klassische Google-Rankings', regel: 'Optional Disallow: /' },
+                    { id: 'google-ext', bot: 'Google-Extended', anbieter: 'Google (Training)', aufgabe: 'Steuert Gemini-Training und Grounding außerhalb der Suche (z. B. Gemini-App), ohne Auswirkung auf Google-Rankings', regel: 'Optional Disallow: /' },
                   ]}
                   przypis="Quellen: Offizielle Crawler-Dokumentationen von OpenAI, Perplexity, Anthropic und Google Search Central (Stand: November 2026)."
                 />

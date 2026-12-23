@@ -182,14 +182,14 @@ const CENNIK_EN = [
     id: 'wp-standard',
     opcja: 'SEO Standard (ongoing WordPress SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
-    umowa: 'Monthly rolling contract, cancel anytime',
+    umowa: 'Monthly rolling contract, 1-month notice',
     zakres: 'Technical WordPress fixes, up to 20 keywords, 2 content pieces & 2 links/mo, Google Business Profile, 24/7 client portal (optional weekly AI tracking: +€115/mo)',
   },
   {
     id: 'wp-premium',
     opcja: 'SEO Premium (WordPress scale + weekly GEO included)',
     kwota: `€${fmtEn(CENY.seoPremium.eur)} net / mo`,
-    umowa: 'Monthly rolling contract, cancel anytime',
+    umowa: 'Monthly rolling contract, 1-month notice',
     zakres: 'Full technical & mobile CRO optimization, up to 50 keywords, 4 content pieces & 4 links/mo, plus weekly 30-prompt tracking in ChatGPT, Gemini, Perplexity & AI Overviews',
   },
   {

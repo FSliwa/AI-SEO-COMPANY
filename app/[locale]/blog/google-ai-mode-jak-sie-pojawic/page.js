@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     pytanie: 'Czy mogę zablokować pokazywanie mojej strony w Google AI Mode?',
-    odpowiedz: 'Tak, tymi samymi mechanizmami co w zwykłych wynikach. Google wskazuje nosnippet, data-nosnippet, max-snippet i noindex. Pierwsze trzy ograniczają fragmenty, a noindex usuwa stronę z indeksu, więc traci też klasyczne wyniki. Blokada Google-Extended dotyczy treningu modeli Gemini, nie obecności w Google Search.',
+    odpowiedz: 'Tak. W ustawieniach usługi w Search Console wyłączysz witrynę z funkcji generatywnej AI w wyszukiwarce (AI Overviews i AI Mode); według Google nie jest to sygnał rankingowy dla pozostałych wyników. Działają też nosnippet, data-nosnippet, max-snippet i noindex: pierwsze trzy ograniczają fragmenty także w zwykłych wynikach, a noindex usuwa stronę z indeksu, więc traci też klasyczne wyniki. Blokada Google-Extended dotyczy treningu modeli Gemini i groundingu poza wyszukiwarką, nie obecności w Google Search.',
   },
   {
     pytanie: 'Jak szybko pojawię się w Google AI Mode po poprawkach na stronie?',

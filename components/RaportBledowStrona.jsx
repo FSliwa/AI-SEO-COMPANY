@@ -89,12 +89,50 @@ const REGULA_DE = {
   boty_ai_zablokowane: 'robots.txt blockiert KI-Suchcrawler',
   psi_slaba: 'Schwache mobile Leistung (PageSpeed unter 50)',
   zepsute_linki: 'Defekte interne Verlinkungen (404)',
+  // 23.12.2026: komplet etykiet dla reguł z panelu (dotąd reszta spadała na angielski tytulEn).
+  wolna_odpowiedz: 'Langsame Serverantwort (über 1 s bis zum ersten Byte, gemessen aus Frankfurt)',
+  opis_dlugi: 'Lange Meta-Description (über 160 Zeichen, praktische Sichtbarkeitsgrenze)',
+  brak_h1: 'Fehlende H1-Überschrift',
+  ciezki_html: 'Großes HTML-Dokument (über 500 KB)',
+  tytul_krotki: 'Zu kurzer Seitentitel (unter 20 Zeichen)',
+  brak_og: 'Keine Open-Graph-Tags',
+  noindex: 'Vom Index ausgeschlossene Seiten (noindex)',
+  mapa_bledne_adresy: 'Sitemap enthält URLs, die nicht indexiert werden sollen',
+  brak_mapy: 'Keine Sitemap (sitemap.xml)',
+  tytul_duplikat: 'Doppelte Seitentitel auf mehreren Unterseiten',
+  opis_duplikat: 'Doppelte Meta-Descriptions',
+  brak_hreflang_podstrony: 'Unterseiten ohne hreflang auf einer mehrsprachigen Website',
+  brak_hreflang: 'Sprachversionen ohne hreflang-Tags',
+  soft_404: 'Nicht vorhandene Adressen liefern eine Seite mit Code 200 (Soft 404)',
+  hreflang_bledy: 'Fehler in den hreflang-Tags',
+  wariant_hosta: 'Versionen mit und ohne www führen nicht zu einer einzigen Adresse',
+  bledny_json_ld: 'Fehlerhafte strukturierte Daten (JSON-LD)',
+  brak_lang: 'Fehlendes lang-Attribut im <html>-Tag',
+  tresc_tylko_js: 'Inhalt ohne JavaScript unsichtbar (unter 50 Wörter im HTML)',
+  kod_bledu: 'Unterseiten liefern einen Fehler (4xx/5xx)',
+  llms_bez_linkow: 'Datei llms.txt ohne Links zu Unterseiten',
+  obrazy_niezoptymalizowane: 'Bilder mit Optimierungsbedarf (über 150 KB Einsparung)',
+  brak_viewport: 'Seite nicht für Mobilgeräte angepasst (kein Meta-Viewport)',
+  brak_robots: 'Keine Datei robots.txt',
+  http_bez_przekierowania: 'Version http:// leitet nicht auf https:// weiter',
+  brak_tytulu: 'Fehlender Seitentitel (title)',
+  zepsute_linki_zewnetrzne: 'Defekte externe Links',
+  mieszana_tresc: 'Ressourcen über http:// auf einer https://-Seite geladen',
+  waga_strony: 'Schwere Startseite (über 3 MB)',
+  waga_strony_krytyczna: 'Sehr schwere Startseite (über 5 MB)',
+  cls: 'Layout springt oder reagiert langsam (CLS über 0,1 oder INP über 200 ms)',
+  brak_https: 'Website läuft nicht über HTTPS',
+  noindex_glowna: 'Startseite vom Index ausgeschlossen (noindex)',
+  robots_blokuje_wszystko: 'robots.txt sperrt Googlebot (oder alle Bots) auf der gesamten Website',
 };
 
 export default async function RaportBledowStrona({ locale = 'pl' }) {
   const en = locale === 'en';
   const de = locale === 'de';
   const d = await pobierzDane();
+  // Przecinek dziesiętny w PL i DE, kropka w EN; w DE spacja przed znakiem procentu.
+  const lb = (v) => (typeof v !== 'number' || en ? String(v ?? '-') : String(v).replace('.', ','));
+  const procent = (v) => (en ? `${v.toFixed(1)}%` : `${v.toFixed(1).replace('.', ',')}${de ? ' %' : '%'}`);
   const top15 = (d.reguly || []).slice(0, 15);
   const blokadaSzukania = (d.reguly || []).find((r) => r.id === 'boty_ai_zablokowane')?.odsetek ?? 0;
   const urlStrony = de
@@ -108,14 +146,14 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
     .filter(([, v]) => typeof v === 'number')
     .sort((a, b) => a[1] - b[1]);
   const najslabszyFilar = paryKat.length > 0
-    ? { klucz: paryKat[0][0], nazwa: de ? (etykietyKat[paryKat[0][0]] || paryKat[0][0]) : (etykietyKat[paryKat[0][0]] || paryKat[0][0]).toLowerCase(), wynik: paryKat[0][1] }
-    : { klucz: 'ai', nazwa: de ? 'KI-Tauglichkeit' : en ? 'ai readiness' : 'gotowość na ai', wynik: d.sredniaOcena ?? '-' };
+    ? { klucz: paryKat[0][0], nazwa: de ? (etykietyKat[paryKat[0][0]] || paryKat[0][0]) : (etykietyKat[paryKat[0][0]] || paryKat[0][0]).toLowerCase(), wynik: lb(paryKat[0][1]) }
+    : { klucz: 'ai', nazwa: de ? 'KI-Tauglichkeit' : en ? 'ai readiness' : 'gotowość na ai', wynik: lb(d.sredniaOcena) };
 
   const cytat = de
-    ? `Laut der Live-Studie von AI SEO COMPANY (${d.domen} eindeutige Domains im Prüfzeitraum ${d.odDnia} bis ${d.doDnia}) liegt der Median des technischen SEO-Werts bei ${d.medianaOceny}/100, und ${blokadaSzukania} % der Websites blockieren in der robots.txt mindestens einen KI-Suchcrawler. Quelle: ${urlStrony}`
+    ? `Laut der Live-Studie von AI SEO COMPANY (${d.domen} eindeutige Domains im Prüfzeitraum ${d.odDnia} bis ${d.doDnia}) liegt der Median des technischen SEO-Werts bei ${lb(d.medianaOceny)}/100, und ${lb(blokadaSzukania)} % der Websites blockieren in der robots.txt mindestens einen KI-Suchcrawler. Quelle: ${urlStrony}`
     : en
-      ? `According to the AI SEO COMPANY benchmark (${d.domen} unique domains audited between ${d.odDnia} and ${d.doDnia}), the median SEO score is ${d.medianaOceny}/100, and ${blokadaSzukania}% of websites block at least one AI search crawler in robots.txt. Source: ${urlStrony}`
-      : `Według zestawienia AI SEO COMPANY (${d.domen} unikalnych domen przebadanych w okresie ${d.odDnia} - ${d.doDnia}) mediana oceny SEO wynosi ${d.medianaOceny}/100, a ${blokadaSzukania}% witryn blokuje w robots.txt co najmniej jednego bota wyszukiwania AI. Źródło: ${urlStrony}`;
+      ? `According to the AI SEO COMPANY benchmark (${d.domen} unique domains audited between ${d.odDnia} and ${d.doDnia}), the median SEO score is ${lb(d.medianaOceny)}/100, and ${lb(blokadaSzukania)}% of websites block at least one AI search crawler in robots.txt. Source: ${urlStrony}`
+      : `Według zestawienia AI SEO COMPANY (${d.domen} unikalnych domen przebadanych w okresie ${d.odDnia} - ${d.doDnia}) mediana oceny SEO wynosi ${lb(d.medianaOceny)}/100, a ${lb(blokadaSzukania)}% witryn blokuje w robots.txt co najmniej jednego bota wyszukiwania AI. Źródło: ${urlStrony}`;
 
   const datasetJsonLd = {
     '@context': 'https://schema.org',
@@ -147,7 +185,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
         },
         {
           question: 'Warum trennen Sie KI-Suchbots strikt von KI-Trainingsbots?',
-          answer: 'Eine Sperre von OAI-SearchBot, PerplexityBot oder Claude-SearchBot in der robots.txt schließt eine Website direkt von aktuellen KI-Antworten und Quellenlinks aus. Das Blockieren von GPTBot, ClaudeBot oder Google-Extended widerspricht hingegen nur dem Modelltraining und senkt weder unseren SEO-Score noch Google-Rankings.',
+          answer: 'Eine Sperre von OAI-SearchBot, PerplexityBot oder Claude-SearchBot in der robots.txt schließt eine Website direkt von aktuellen KI-Antworten und Quellenlinks aus. Das Blockieren von GPTBot oder ClaudeBot widerspricht nur dem Modelltraining, Google-Extended betrifft zusätzlich das Grounding außerhalb der Suche (etwa in der Gemini-App). Keine dieser Sperren senkt unseren SEO-Score oder Ihre Google-Rankings.',
         },
         {
           question: 'Ist die Stichprobe repräsentativ für sämtliche registrierten Domains im Web?',
@@ -166,7 +204,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
         },
         {
           question: 'Why do you separate AI search bots from AI training bots?',
-          answer: 'Blocking OAI-SearchBot, PerplexityBot or Claude-SearchBot prevents a website from being cited in live AI search answers. Blocking GPTBot, ClaudeBot or Google-Extended only opts out of model training and does not lower our SEO score or affect Google Search rankings.',
+          answer: 'Blocking OAI-SearchBot, PerplexityBot or Claude-SearchBot prevents a website from being cited in live AI search answers. Blocking GPTBot or ClaudeBot only opts out of model training, while Google-Extended also covers grounding outside Search (for example in the Gemini app). None of these blocks lowers our SEO score or affects Google Search rankings.',
         },
         {
           question: 'Is this sample representative of the entire internet?',
@@ -184,7 +222,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
         },
         {
           question: 'Dlaczego oddzielacie boty wyszukiwania AI od botów treningowych?',
-          answer: 'Zablokowanie OAI-SearchBot, PerplexityBot lub Claude-SearchBot w robots.txt wyklucza witrynę z bieżących odpowiedzi i cytowań w wyszukiwarkach AI. Zablokowanie GPTBot, ClaudeBot czy Google-Extended oznacza wyłącznie sprzeciw wobec treningu modeli i nie obniża oceny w naszym audycie ani pozycji w Google Search.',
+          answer: 'Zablokowanie OAI-SearchBot, PerplexityBot lub Claude-SearchBot w robots.txt wyklucza witrynę z bieżących odpowiedzi i cytowań w wyszukiwarkach AI. Zablokowanie GPTBot lub ClaudeBot to sprzeciw wobec treningu modeli, a Google-Extended obejmuje też grounding poza wyszukiwarką (np. w aplikacji Gemini). Żadna z tych blokad nie obniża oceny w naszym audycie ani pozycji w Google Search.',
         },
         {
           question: 'Czy próba odzwierciedla wszystkie strony w polskim internecie?',
@@ -266,19 +304,19 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
           <AnswerBox {...(de ? { etykieta: 'Kurzantwort' } : en ? { etykieta: 'Short answer' } : {})}>
             <p className={styles.tresc} style={{ margin: 0 }}>
               {de
-                ? `Über ${d.domen} im Jahr 2026 geprüfte Websites hinweg liegt der Median des SEO-Gesamtwerts bei ${d.medianaOceny}/100 (Mittelwert ${d.sredniaOcena}/100), der schwächste Teilbereich ist ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), und ${blokadaSzukania} % der Domains blockieren in ihrer robots.txt mindestens einen KI-Suchcrawler (OAI-SearchBot, PerplexityBot oder Claude-SearchBot).`
+                ? `Über ${d.domen} im Jahr 2026 geprüfte Websites hinweg liegt der Median des SEO-Gesamtwerts bei ${lb(d.medianaOceny)}/100 (Mittelwert ${lb(d.sredniaOcena)}/100), der schwächste Teilbereich ist ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), und ${lb(blokadaSzukania)} % der Domains blockieren in ihrer robots.txt mindestens einen KI-Suchcrawler (OAI-SearchBot, PerplexityBot oder Claude-SearchBot).`
                 : en
-                  ? `Across ${d.domen} unique websites audited in 2026, the median overall SEO score is ${d.medianaOceny}/100 (mean ${d.sredniaOcena}/100), the weakest pillar is ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), and ${blokadaSzukania}% of sites block at least one AI search crawler (OAI-SearchBot, PerplexityBot or Claude-SearchBot) in robots.txt.`
-                  : `W próbie ${d.domen} unikalnych witryn przebadanych w 2026 roku mediana ogólnej oceny SEO wynosi ${d.medianaOceny}/100 (średnia ${d.sredniaOcena}/100), najsłabszym filarem jest ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), a ${blokadaSzukania}% stron blokuje w pliku robots.txt co najmniej jednego bota wyszukiwania AI (OAI-SearchBot, PerplexityBot lub Claude-SearchBot).`}
+                  ? `Across ${d.domen} unique websites audited in 2026, the median overall SEO score is ${lb(d.medianaOceny)}/100 (mean ${lb(d.sredniaOcena)}/100), the weakest pillar is ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), and ${lb(blokadaSzukania)}% of sites block at least one AI search crawler (OAI-SearchBot, PerplexityBot or Claude-SearchBot) in robots.txt.`
+                  : `W próbie ${d.domen} unikalnych witryn przebadanych w 2026 roku mediana ogólnej oceny SEO wynosi ${lb(d.medianaOceny)}/100 (średnia ${lb(d.sredniaOcena)}/100), najsłabszym filarem jest ${najslabszyFilar.nazwa} (${najslabszyFilar.wynik}/100), a ${lb(blokadaSzukania)}% stron blokuje w pliku robots.txt co najmniej jednego bota wyszukiwania AI (OAI-SearchBot, PerplexityBot lub Claude-SearchBot).`}
             </p>
           </AnswerBox>
 
           <div className="w-szklo-otoczenie" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 145px), 1fr))', gap: '0.85rem', marginTop: '1.5rem' }}>
             {[
               { k: de ? 'Geprüfte Domains (N)' : en ? 'Unique domains (N)' : 'Unikalne domeny (N)', v: String(d.domen) },
-              { k: de ? 'Median SEO-Wert' : en ? 'Median SEO score' : 'Mediana oceny SEO', v: `${d.medianaOceny}/100` },
-              { k: de ? 'Ø KI-Tauglichkeit' : en ? 'Avg. AI readiness' : 'Śr. gotowość na AI', v: `${d.kategorieSrednie.ai ?? '-'}/100` },
-              { k: de ? 'KI-Suche gesperrt' : en ? 'Sites blocking AI search' : 'Blokada wyszukiwania AI', v: `${blokadaSzukania}%` },
+              { k: de ? 'Median SEO-Wert' : en ? 'Median SEO score' : 'Mediana oceny SEO', v: `${lb(d.medianaOceny)}/100` },
+              { k: de ? 'Ø KI-Tauglichkeit' : en ? 'Avg. AI readiness' : 'Śr. gotowość na AI', v: `${lb(d.kategorieSrednie.ai)}/100` },
+              { k: de ? 'KI-Suche gesperrt' : en ? 'Sites blocking AI search' : 'Blokada wyszukiwania AI', v: procent(blokadaSzukania) },
             ].map((x) => (
               <div key={x.k} className="w-tafla-szklo" style={{ borderRadius: '16px', padding: '1rem 1.15rem' }}>
                 <div style={{ fontSize: '0.8rem', color: 'var(--w-tusz-2)', marginBottom: '0.25rem' }}>{x.k}</div>
@@ -320,7 +358,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                 id: r.id,
                 regula: de ? (REGULA_DE[r.id] || r.tytulEn) : en ? r.tytulEn : r.tytulPl,
                 kat: etykietyKat[r.kategoria] || r.kategoria,
-                odsetek: `${r.odsetek.toFixed(1)}% (${r.domenZProblemem}/${d.domen})`,
+                odsetek: `${procent(r.odsetek)} (${r.domenZProblemem}/${d.domen})`,
               }))}
               przypis={de ? 'Die vollständige Verteilung aller 49 Regeln ist oben als CSV-Download verfügbar.' : en ? 'Full 49-rule distribution available in the CSV export above.' : 'Pełny rozkład wszystkich 49 reguł znajdziesz w pliku CSV do pobrania wyżej.'}
             />
@@ -351,7 +389,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                 rola: b.rola === 'szukanie'
                   ? (de ? 'KI-Suche & Live-Zitate (relevant für GEO)' : en ? 'AI search & citations (penalised if blocked)' : 'Wyszukiwanie i cytowania AI (istotny dla GEO)')
                   : (de ? 'Modelltraining / Nutzerabruf (informativ)' : en ? 'Model training / user fetch (informational)' : 'Trening modelu / pobranie użytkownika (informacyjnie)'),
-                blok: `${b.odsetekZablokowanych.toFixed(1)}% (${b.zablokowanoDomen}/${b.sprawdzonoDomen})`,
+                blok: `${procent(b.odsetekZablokowanych)} (${b.zablokowanoDomen}/${b.sprawdzonoDomen})`,
               }))}
             />
           </div>

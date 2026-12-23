@@ -325,6 +325,7 @@ export default async function RootLayout({ children, params }) {
             var __aiscInternal = false;
             try { __aiscInternal = localStorage.getItem('aisc_internal') === '1'; } catch (e) {}
             window.__aiscInternal = __aiscInternal;
+            if (window.__aiscPageType) gtag('set', { page_type: window.__aiscPageType });
             if (window.__aiscTracking) {
               var __gaCfg = __aiscInternal ? { traffic_type: 'internal' } : {};
               var __adsCfg = { allow_enhanced_conversions: true };

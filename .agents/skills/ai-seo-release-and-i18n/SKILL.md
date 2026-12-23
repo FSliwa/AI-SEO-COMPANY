@@ -23,6 +23,10 @@ Before presenting **any** conclusion from code, CSS cascade diagnosis, routing b
 - **Mistake learned 2**: Rendering `<time dateTime={p.updated}>` derived from `lib/lastmod.json` on hub cards WITHOUT `data-lastmod="pomin"` causes `wydanie.mjs`'s second-pass fixed-point check to fail (`zmienil sie odcisk po aktualizacji lastmod`).
 - **Rule**: Any `<time>` on a hub/index page displaying another page's `lastmod` MUST include `data-lastmod="pomin"`.
 
+- **Author articles land in the repo root (rule from 2026-12-23)**: Kacper uploads articles through GitHub as `page.js`, `blogPosts.js` and `*.patch` in the repository ROOT. A commit like that publishes nothing: the URL returns 404 (two articles stayed offline from 23.11 and 16.12). After every such commit move the files into `app/[locale]/blog/<slug>/page.js` and `lib/blogPosts.js`, move images to `public/images`, set the real publication date, add internal links, then check the live URL with `curl -I` for HTTP 200.
+- **Sitemap `Success` is not indexing**: measure indexing with the URL Inspection API for every sitemap URL. On 2026-12-23 all 10 sitemaps were `Success`, yet 35 of 288 URLs were outside the index.
+- **DE study labels**: every rule id returned by the panel endpoint `statystyki-audytow` needs a German label in `REGULA_DE` (`components/RaportBledowStrona.jsx`); a missing id falls back to English on `/de/seo-fehler-studie`.
+
 ## 3. PL / EN / DE 3-Registry Synchronization
 - Adding a new multi-language page requires synchronized entries in:
   1. `lib/publikacja.js` (`PUBLIKACJA[sciezkaPl]`, `tytul <= 60` chars, `opis <= 155` chars, `segment`),

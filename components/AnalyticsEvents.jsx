@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
+import { track, pageType, PRESELECT_PLAN_EVENT } from '@/lib/track';
 
 // Zdarzenia GA4, których nie da się zebrać pomiarem rozszerzonym: wszystkie CTA
 // prowadzą kotwicą do tej samej sekcji kontaktowej (bez page_view), a linki
@@ -33,6 +33,10 @@ function locationOf(el) {
   return 'unknown';
 }
 
+// 23.12.2026: typ strony dla pierwszego page_view. Moduł wykonuje się przed efektami next/script, więc
+// layout zdąży go odczytać i ustawić przez gtag('set') przed gtag('config').
+if (typeof window !== 'undefined') window.__aiscPageType = pageType(window.location.pathname);
+
 export default function AnalyticsEvents() {
   const pathname = usePathname();
 
@@ -48,6 +52,8 @@ export default function AnalyticsEvents() {
     }
     if (poprzedniaSciezka.current === pathname) return undefined;
     poprzedniaSciezka.current = pathname;
+    // Zdarzenia automatyczne GA4 (scroll, click, form_start) też dostają typ bieżącej strony.
+    window.gtag?.('set', { page_type: pageType(window.location.pathname) });
     const t = setTimeout(() => {
       track('page_view', {
         page_location: `${window.location.origin}${window.location.pathname}`,

@@ -22,6 +22,8 @@ Before reporting **any** code conclusion, schema/entity issue, analytics diagnos
   - Registered KRS seat: `SIEDZIBA` (`ul. Grzybowska 12/14 lok. B-3, 00-132 Warszawa`, KRS `0001239983`, NIP `5253090237`, REGON `544761611`).
   - Website URL in all directories & GitHub repos: strictly `https://www.ai-seo-company.pl/` (never `http://` or non-`www` to avoid redirect hops).
 
+- **npm name `llms-txt-check` is taken** (since 2026-08-09, maintainer `portdeveloper`). Never tell users to run `npx llms-txt-check`: it runs a third-party package. Check `https://registry.npmjs.org/<name>` before planning a publication; `ai-seo-llms-txt-check` was free on 2026-12-23.
+
 ## 2. Exact 9 Segment Sitemaps & 1-Click Zero-Terminal Submission (`panel.ai-seo-company.pl`)
 - Root index: `https://www.ai-seo-company.pl/sitemap.xml`
 - 9 segment sitemaps:

@@ -42,12 +42,12 @@ const FAQ_DE = [
   {
     id: 'was-misst-geo-zitierbarkeit',
     question: 'Worin unterscheidet sich der GEO-Zitierbarkeits-Check von klassischen SEO-Textanalysen?',
-    answer: 'Klassische On-Page-Tools zählen Keyword-Wiederholungen im Gesamttext. KI-Antwortsysteme wie Google AI Overviews, ChatGPT Search und Perplexity arbeiten dagegen mit Retrieval-Augmented Generation (RAG): Sie schneiden eine Seite entlang der H2- und H3-Überschriften in einzelne Blöcke und zitieren bevorzugt den Abschnitt, der in 40 bis 75 Wörtern eine präzise Antwort mit Zahlen, Einheiten oder einer Tabelle liefert.',
+    answer: 'Klassische On-Page-Tools zählen Keyword-Wiederholungen im Gesamttext. KI-Antwortsysteme wie Google AI Overviews, ChatGPT Search und Perplexity arbeiten dagegen mit Retrieval-Augmented Generation (RAG). Unser Check nutzt dafür ein vereinfachtes Modell: Er teilt die Seite entlang der H2- und H3-Überschriften in Blöcke und bewertet, ob ein Abschnitt kompakt eine präzise Antwort mit Zahlen, Einheiten oder einer Tabelle liefert. Google verlangt weder eine Aufteilung in Fragmente noch eine bestimmte Länge.',
   },
   {
     id: 'warum-40-bis-75-woerter-answer-first',
-    question: 'Warum sollte der erste Absatz unter einer H2 genau 40 bis 75 Wörter umfassen?',
-    answer: 'Ein eigenständiger Absatz dieser Länge beantwortet Preisrahmen, Dauer und Voraussetzungen ohne Füllsätze innerhalb eines einzigen Abruffensters. Beginnt ein Abschnitt mit 200 Wörtern Image-Text, verwässert der semantische Vektor und Sprachmodelle weichen auf prägnantere Wettbewerberseiten aus.',
+    question: 'Warum empfiehlt der Check 40 bis 75 Wörter für den ersten Absatz unter einer H2?',
+    answer: 'Das ist ein redaktioneller Richtwert unseres Tools, keine Google-Vorgabe. Ein eigenständiger Absatz dieser Länge beantwortet Preisrahmen, Dauer und Voraussetzungen ohne Füllsätze. Beginnt ein Abschnitt dagegen mit 200 Wörtern Image-Text, finden Leser und KI-Systeme die eigentliche Antwort schwerer.',
   },
   {
     id: 'was-bedeutet-faktendichte',

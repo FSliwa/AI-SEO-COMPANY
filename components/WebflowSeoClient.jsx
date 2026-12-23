@@ -139,14 +139,14 @@ const CENNIK_PL = [
     id: 'wf-standard',
     opcja: 'Pakiet SEO Standard (stałe pozycjonowanie Webflow)',
     kwota: `od ${fmtPl(CENY.seoStandard.pln)} zł netto / mies.`,
-    warunki: 'Umowa miesięczna, rezygnacja w dowolnym miesiącu',
+    warunki: 'Umowa miesięczna, wypowiedzenie 1 mies.',
     zakres: 'Optymalizacja techniczna w Webflow, do 20 fraz, 2 rozbudowane treści i 2 linki/mies., wizytówka Google, panel 24/7 (pomiar AI opcjonalnie +490 zł/mies.)',
   },
   {
     id: 'wf-premium',
     opcja: 'Pakiet SEO Premium (Webflow + cotygodniowe GEO w cenie)',
     kwota: `${fmtPl(CENY.seoPremium.pln)} zł netto / mies.`,
-    warunki: 'Umowa miesięczna, rezygnacja w dowolnym miesiącu',
+    warunki: 'Umowa miesięczna, wypowiedzenie 1 mies.',
     zakres: 'Rozbudowa stron usługowych i porównawczych w Webflow, CRO mobilne, do 50 fraz, 4 treści i 4 linki/mies. oraz pomiar 30 pytań co tydzień w 4 silnikach AI',
   },
   {
@@ -170,14 +170,14 @@ const CENNIK_EN = [
     id: 'wf-standard',
     opcja: 'SEO Standard (ongoing Webflow SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
-    warunki: 'Monthly rolling contract, cancel anytime',
+    warunki: 'Monthly rolling contract, 1-month notice',
     zakres: 'Direct Webflow implementation, up to 20 keywords, 2 content assets & 2 links/mo, Google Business Profile, 24/7 portal (optional AI tracking: +€115/mo)',
   },
   {
     id: 'wf-premium',
     opcja: 'SEO Premium (Webflow growth + weekly GEO included)',
     kwota: `€${fmtEn(CENY.seoPremium.eur)} net / mo`,
-    warunki: 'Monthly rolling contract, cancel anytime',
+    warunki: 'Monthly rolling contract, 1-month notice',
     zakres: 'New Webflow service & comparison pages, mobile CRO, up to 50 keywords, 4 content assets & 4 links/mo, plus weekly 30-prompt AI visibility tracking',
   },
   {
