@@ -5,6 +5,7 @@ import { czyOpublikowana, opublikowaneSciezki, wpisPublikacji } from '@/lib/publ
 import { STRONY_EN } from '@/lib/stronyEn';
 import { TYLKO_EN, opublikowanaTylkoEn } from '@/lib/stronyTylkoEn';
 import { DE_AKTYWNE } from '@/lib/stronyDe';
+import { BLEDY_SEO } from '@/lib/bledySeo';
 import { BIURO, SIEDZIBA, REJESTR, MAPA_GOOGLE_URL, PROFILE_FIRMY, adresLinia } from '@/lib/firma';
 
 // /llms.txt generowany z danych serwisu (T0.5, PLAN-v2 7; AV-05, AV-15 z korektą, AV-19, SA-12,
@@ -67,6 +68,8 @@ function trescLlms() {
   // Pozostałe nowe strony spoza powyższych prefiksów (np. /raporty-ai po zbudowaniu).
   const inne = nowePodPrefiksem('', wypisane);
 
+  const bledy = ['## Błędy SEO: jak je naprawić', '', ...BLEDY_SEO.map((b) => `- [${b.title}](${url(`/bledy-seo/${b.slug}`)}): ${b.description}`)].join('\n');
+
   const sekcje = [
     `# AI SEO COMPANY
 
@@ -111,7 +114,7 @@ function trescLlms() {
       `- [Pozycjonowanie w AI](${url('/pozycjonowanie-w-ai')}) · [AI search optimization (EN)](${url('/en/ai-search-optimization')}): audyt widoczności w AI 990 zł netto (zaliczany na pierwszy miesiąc abonamentu); GEO w SEO Premium, do SEO Standard dopłata 490 zł netto miesięcznie; wyniki co tydzień w panelu klienta.`,
       ...geo,
       // 11.11.2026: nowa wersja sprawdzarki (5 silników AI, limit 2 firmy, wersja EN).
-      `- [Sprawdzarka widoczności w AI](${url('/sprawdz-widocznosc-w-ai')}) · [AI visibility checker (EN)](${url('/en/ai-visibility-check')}): bezpłatne narzędzie. Zadaje trzy pytania klientów z danej branży i miasta ChatGPT, Gemini, Perplexity, Claude i przeglądowi AI w Google i pokazuje, czy wymieniają firmę, kogo polecają zamiast niej i jakie źródła cytują. Limit 2 firmy na adres IP na dobę.`,
+      `- [Sprawdzarka widoczności w AI](${url('/sprawdz-widocznosc-w-ai')}): bezpłatne narzędzie. Zadaje trzy pytania klientów z danej branży i miasta ChatGPT, Gemini, Perplexity, Claude i przeglądowi AI w Google i pokazuje, czy wymieniają firmę, kogo polecają zamiast niej i jakie źródła cytują. Limit 2 firmy na adres IP na dobę.`,
     ].join('\n'),
 
     porownania.length ? ['## Porównania', '', ...porownania].join('\n') : null,
@@ -138,6 +141,9 @@ function trescLlms() {
     ].join('\n'),
 
     narzedzia.length ? ['## Narzędzia i szablony', '', ...narzedzia].join('\n') : null,
+
+    // 24.12.2026: strony pojedynczych błędów są poza lib/publikacja.js (lib/bledySeo).
+    bledy,
 
     // 11.11.2026: wersje angielskie nowych stron (lib/stronyEn.js), tylko opublikowane (jak sitemapa).
     (() => {

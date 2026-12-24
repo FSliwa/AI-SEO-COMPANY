@@ -1,4 +1,4 @@
-# llms-txt-check
+# ai-seo-llms-txt-check
 
 Zero-dependency Node.js (`>= 18`) CLI to validate `/llms.txt`, `/llms-full.txt`, LLM token budgets (`~chars/4`), and AI search crawler access in `/robots.txt` (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `Google-Extended`).
 
@@ -8,18 +8,13 @@ Built and maintained by **[AI SEO COMPANY](https://www.ai-seo-company.pl/)**. Ne
 
 ## Quick Start
 
-Run directly with `npx` (no installation required):
+Run it straight from this repository (Node.js 18 or newer, no installation):
 
 ```bash
-npx llms-txt-check https://www.ai-seo-company.pl
+npx github:FSliwa/ai-crawler-robots-txt-presets https://www.ai-seo-company.pl
 ```
 
-Or install globally / as a dev dependency in CI:
-
-```bash
-npm install --save-dev llms-txt-check
-npx llms-txt-check https://www.ai-seo-company.pl --strict
-```
+> **Do not run `npx llms-txt-check`.** The npm package with that name belongs to another author and is not this tool. Earlier versions of this README used that command by mistake.
 
 ---
 
@@ -58,31 +53,9 @@ npx llms-txt-check https://www.ai-seo-company.pl --strict
 
 ---
 
-## GitHub Actions CI/CD Example
+## GitHub Action
 
-Add `.github/workflows/llms-txt.yml` to verify your production `/llms.txt` and `/robots.txt` after every deployment:
-
-```yaml
-name: Verify llms.txt & AI Crawlers
-
-on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '0 7 * * 1'
-
-jobs:
-  check-llms-txt:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Validate /llms.txt and /robots.txt
-        run: npx llms-txt-check@latest https://www.ai-seo-company.pl --strict
-```
+Use the action from the root of this repository. See the [main README](../../README.md#github-action).
 
 ---
 

@@ -76,6 +76,9 @@ export const routing = defineRouting({
     ...Object.fromEntries(Object.entries(STRONY_EN).map(([pl, { en }]) => [pl, { pl, en }])),
     // 18.11.2026: strony tylko EN (lib/stronyTylkoEn.js): klucz jak strona z wersją EN, ale adres PL = 404 (trasa [slug] nie generuje locale pl).
     ...Object.fromEntries(Object.entries(TYLKO_EN).map(([klucz, { en }]) => [klucz, { pl: klucz, en }])),
+    // 24.12.2026: strony tylko PL (string = ten sam slug, a strona woła notFound() dla EN, więc /en/... = 404).
+    '/pozycjonowanie-stron-w-niemczech': '/pozycjonowanie-stron-w-niemczech',
+    '/bledy-seo/[slug]': '/bledy-seo/[slug]',
     '/porownania/[slug]': { pl: '/porownania/[slug]', en: '/comparisons/[slug]' },
     '/pozycjonowanie-w-ai/[slug]': { pl: '/pozycjonowanie-w-ai/[slug]', en: '/ai-search-optimization/[slug]' },
     '/narzedzia/[slug]': { pl: '/narzedzia/[slug]', en: '/tools/[slug]' },

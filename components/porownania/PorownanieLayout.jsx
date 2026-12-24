@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -8,6 +9,7 @@ import CompareTable from '@/components/CompareTable';
 import ChecklistForm from '@/components/ChecklistForm';
 import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
+import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
 import ComparisonSchema from '@/components/porownania/ComparisonSchema';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
@@ -37,14 +39,27 @@ function Tabela({ tabela, porownanie: p }) {
   return <CompareTable id={tabela.id} caption={tabela.caption} columns={tabela.columns} rows={tabela.rows} przypis={tabela.przypis} minWidth={tabela.minWidth} />;
 }
 
-function Sekcja({ sekcja: s, porownanie: p }) {
+// obraz { src, w, h, alt, podpis } i seria { klucz, nazwa } (24.12.2026): zrzut ekranu i wykres tygodni z GSC.
+function Obraz({ obraz: o }) {
+  if (!o) return null;
+  return (
+    <figure style={{ margin: '1.25rem 0 0' }}>
+      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 900px) 92vw, 780px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)' }} />
+      {o.podpis && <figcaption className={styles.uwaga}>{o.podpis}</figcaption>}
+    </figure>
+  );
+}
+
+export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl' }) {
   const naglowekId = `${s.id}-naglowek`;
   return (
     <div id={s.id} className={styles.karta} role="region" aria-labelledby={naglowekId}>
       <h2 id={naglowekId} className={styles.h2}>{s.h2}</h2>
       <Html html={s.html} />
+      {s.seria && <div style={{ marginTop: '1.25rem' }}><SeriaTygodniowaGsc seria={s.seria.dane} en={locale === 'en'} klientNazwa={s.seria.nazwa} /></div>}
       <Tabela tabela={s.tabela} porownanie={p} />
       <Html html={s.htmlPo} />
+      <Obraz obraz={s.obraz} />
       {s.uwaga && <p className={styles.uwaga}>{s.uwaga}</p>}
       {s.checklista && (
         <div style={{ borderTop: '1px solid var(--w-linia)', marginTop: '1.5rem', paddingTop: '1.5rem', display: 'grid', gap: '1rem' }}>
@@ -67,7 +82,7 @@ function Sekcja({ sekcja: s, porownanie: p }) {
 export function BlokCta({ cta, dataCta, locale = 'pl' }) {
   const KONTAKT = hash('kontakt', locale);
   return (
-    <div className="container" style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.5rem 3rem' }}>
+    <div className="container" style={{ maxWidth: '860px', margin: '0 auto', padding: '2rem 1.5rem 3rem' }}>
       <div className={styles.karta} style={{ display: 'grid', gap: '1rem', justifyItems: 'center', textAlign: 'center' }}>
         <a
           href={KONTAKT}

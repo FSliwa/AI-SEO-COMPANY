@@ -65,7 +65,23 @@ const ZRODLA_PL = [
   {
     url: 'https://support.google.com/business/answer/2911778?hl=pl',
     nazwa: 'Pomoc Profilu Firmy w Google: Dodawanie i zgłaszanie praw do Profilu Firmy',
-    data: '2026-11-18',
+    data: '2026-12-24',
+  },
+  // 24.12.2026 (rozszerzenia airSlate): instrukcja krok po kroku: weryfikacja, edycja, usuwanie.
+  {
+    url: 'https://support.google.com/business/answer/7107242?hl=pl',
+    nazwa: 'Pomoc Profilu Firmy w Google: Zweryfikuj swoją firmę w Google',
+    data: '2026-12-24',
+  },
+  {
+    url: 'https://support.google.com/business/answer/3039617?hl=pl',
+    nazwa: 'Pomoc Profilu Firmy w Google: Edytowanie profilu firmy',
+    data: '2026-12-24',
+  },
+  {
+    url: 'https://support.google.com/business/answer/4669092?hl=pl',
+    nazwa: 'Pomoc Profilu Firmy w Google: Usuwanie profilu firmy z konta Google',
+    data: '2026-12-24',
   },
 ];
 
@@ -171,6 +187,7 @@ const KROKI_EN = [
 const sekcja = { padding: 'clamp(2.5rem, 6vw, 4rem) 0 0' };
 const kontener = { maxWidth: '850px', margin: '0 auto' };
 const h2Styl = { fontSize: 'clamp(1.65rem, 3.4vw, 2.25rem)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.035em', color: 'var(--w-tusz)', margin: '0 0 1.25rem', scrollMarginTop: '110px' };
+const mocny = { fontWeight: 700, color: 'var(--color-text-dark)' };
 const h3Styl = { fontSize: 'clamp(1.2rem, 2.4vw, 1.4rem)', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2rem 0 0.75rem' };
 const akapit = { fontSize: '1.08rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
 const lista = { ...akapit, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' };
@@ -282,9 +299,38 @@ export default function WizytowkaClient({ faqData }) {
           <div className="container" style={kontener}>
             <h2 id="jak-zalozyc-wizytowke-google" style={h2Styl}>Jak założyć wizytówkę Google</h2>
             <p style={akapit}>
-              Założenie Profilu Firmy w Google (dawniej Google Moja Firma) jest bezpłatne. Zgodnie z instrukcją{' '}
-              <a href={ZRODLA[4].url} rel="noopener" style={link}>Dodawanie i zgłaszanie praw do Profilu Firmy</a> przechodzisz cztery kroki: zaloguj się kontem Google firmy, wejdź na <code>business.google.com/add</code> (lub przejmij istniejący wpis pod tym adresem zamiast tworzyć duplikat), wybierz kategorię główną oraz wpisz nazwę, adres, telefon i godziny identyczne jak na stronie www, a na końcu zweryfikuj własność metodą wskazaną przez Google. Profil pojawia się w wyszukiwarce i Mapach dopiero po weryfikacji, od której zaczyna się właściwe pozycjonowanie. Punkt po punkcie przeprowadzi Cię też darmowa{' '}
+              Założenie Profilu Firmy w Google (dawniej Google Moja Firma) jest bezpłatne. Na podstawie instrukcji Google{' '}
+              <a href={ZRODLA[4].url} rel="noopener" style={link}>Dodawanie i zgłaszanie praw do Profilu Firmy</a> i{' '}
+              <a href={ZRODLA[5].url} rel="noopener" style={link}>Zweryfikuj swoją firmę w Google</a> rozpisaliśmy to na pięć kroków:
+            </p>
+            <ol style={{ ...lista, gap: '0.9rem' }}>
+              <li><span style={mocny}>Sprawdź, czy wpis już istnieje.</span> Wyszukaj w Mapach Google nazwę firmy i miejscowość. Jeśli profil jest i nikt go nie zweryfikował, wybierz „Zgłoś prawo do tej firmy” zamiast tworzyć duplikat.</li>
+              <li><span style={mocny}>Dodaj firmę.</span> Zaloguj się kontem Google firmy, wejdź na <code>business.google.com/add</code> i kliknij „Dodaj swoją firmę do Google”.</li>
+              <li><span style={mocny}>Wpisz dane.</span> Wybierz kategorię główną oraz podaj nazwę, adres, telefon i godziny identyczne jak na stronie www. Jeśli nie przyjmujesz klientów pod adresem firmy, ukryj adres i ustaw obszar działania.</li>
+              <li><span style={mocny}>Przejdź weryfikację.</span> Metodę wybiera Google: telefon lub SMS, e-mail, nagranie albo rozmowa wideo, czasem pocztówka. Kod z pocztówki zwykle dociera w ciągu 14 dni i wygasa po 30 dniach. Do czasu wpisania kodu nie zmieniaj nazwy, adresu ani kategorii, bo kod przestanie działać.</li>
+              <li><span style={mocny}>Poczekaj na decyzję.</span> Sprawdzanie może potrwać do 5 dni roboczych, a w rzadkich przypadkach dłużej.</li>
+            </ol>
+            <p style={akapit}>
+              Nowo dodany profil klienci zobaczą w wyszukiwarce i Mapach po weryfikacji. Od niej zaczyna się właściwe pozycjonowanie. Punkt po punkcie przeprowadzi Cię też darmowa{' '}
               <Link href="/narzedzia/checklista-wizytowki-google" style={link}>checklista wizytówki Google (PDF)</Link>.
+            </p>
+
+            <h3 id="jak-edytowac-wizytowke-google" style={h3Styl}>Jak edytować wizytówkę Google</h3>
+            <p style={akapit}>
+              Zaloguj się na konto Google połączone z profilem i wyszukaj swoją firmę w Google. Kliknij „Edytuj profil”, wprowadź zmiany i wybierz „Zapisz”. W aplikacji Mapy Google zacznij od przycisku „Firma” w prawym dolnym rogu. Google sprawdza zmiany przed publikacją, a po zmianie nazwy lub przeniesieniu firmy pod nowy adres wymaga ponownej weryfikacji (<a href={ZRODLA[6].url} rel="noopener" style={link}>Edytowanie profilu firmy</a>).
+            </p>
+
+            <h3 id="jak-usunac-wizytowke-google" style={h3Styl}>Jak usunąć wizytówkę Google</h3>
+            <p style={akapit}>
+              Otwórz profil, wybierz „Więcej”, potem „Ustawienia profilu firmy” i „Usuń profil firmy”. Może to zrobić tylko główny właściciel. Zanim klikniesz, pamiętaj o trzech rzeczach:
+            </p>
+            <ul style={lista}>
+              <li>Usunięcie jest nieodwracalne: Twoje wpisy, zdjęcia i odpowiedzi na opinie znikną na stałe.</li>
+              <li>Opinie klientów zostają, a firma może się nadal wyświetlać w wyszukiwarce i Mapach.</li>
+              <li>Jeśli firma zakończyła działalność, zaznacz „Oznacz firmę jako zamkniętą na stałe”. Jeśli tylko zmieniasz osobę prowadzącą profil, przenieś własność zamiast go usuwać.</li>
+            </ul>
+            <p style={akapit}>
+              Kroki i skutki opisuje strona Google <a href={ZRODLA[7].url} rel="noopener" style={link}>Usuwanie profilu firmy z konta Google</a> (odczyt 24.12.2026).
             </p>
           </div>
         </section>

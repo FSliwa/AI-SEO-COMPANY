@@ -96,7 +96,7 @@ seo company in usa,1900,210,2110,23.46,LOW,agency,komercyjna,usługa,/en + /en/s
 seo company us,1900,210,2110,23.46,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
 ai seo agency,1600,480,2080,44.43,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 seo services company,1600,480,2080,52.75,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
-ai seo tools,1900,170,2070,41.49,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
+ai seo tools,1900,170,2070,41.49,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/comparisons/ai-seo-tools,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 seo agency in new york,1900,140,2040,16.98,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agency new york,1900,140,2040,16.98,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agency nyc,1900,140,2040,16.98,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -142,14 +142,14 @@ web design company wordpress,1000,320,1320,38.61,LOW,webdesign,komercyjna,usług
 how to improve search engine optimization,1000,260,1260,11.18,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
 technical seo audit,1000,260,1260,24.36,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google; fraza strony: /en/blog/technical-seo-audit-checklist,
 ai visibility,1000,210,1210,42.92,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-check,istniejąca,autosugestia Google; fraza strony: /sprawdz-widocznosc-w-ai,
-b2b seo agency,880,320,1200,104.85,LOW,saas,komercyjna,usługa/poradnik,/en/blog/seo-for-saas-startups-playbook,istniejąca,autosugestia Google,
+b2b seo agency,880,320,1200,104.85,LOW,saas,komercyjna,usługa/poradnik,/en/b2b-seo-agency,istniejąca,autosugestia Google,
 how to get google reviews,880,320,1200,30.08,MEDIUM,_inne,,,,pominięta,fraza strony: /en/blog/how-to-get-google-reviews,nieprzypisane
 seo agency manchester,170,1000,1170,12.95,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-best ai seo tools,1000,90,1090,38.81,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
+best ai seo tools,1000,90,1090,38.81,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/comparisons/ai-seo-tools,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 seo agency birmingham,210,880,1090,20.53,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 what is schema markup,880,210,1090,15.18,LOW,t-schema,informacyjna,szablon,/en/tools/schema-markup-examples,istniejąca,autosugestia Google,
 web design company new york,1000,70,1070,22.2,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-ai visibility tools,880,170,1050,72.19,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-check,istniejąca,autosugestia Google,
+ai visibility tools,880,170,1050,72.19,LOW,aivis,komercyjna,narzędzie,/en/comparisons/ai-seo-tools,istniejąca,autosugestia Google,
 competitor analysis example,720,320,1040,8.09,LOW,t-competitor,informacyjna,szablon,/en/tools/competitor-analysis-template,istniejąca,autosugestia Google,
 domain authority checker free,720,320,1040,7.62,LOW,da,narzędzie,narzędzie,/en/tools/domain-authority-checker,istniejąca,autosugestia Google,SERP: Moz/Ahrefs/Semrush
 geo agency,720,320,1040,53.78,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
@@ -171,7 +171,7 @@ seo services in new york,880,50,930,17.02,LOW,_miasta,,,,pominięta,autosugestia
 seo services uk,210,720,930,22.82,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
 brand storytelling,720,210,930,4.56,LOW,_inne,,,,pominięta,fraza strony: /en/blog/brand-storytelling-patterns,nieprzypisane
 seo company dallas,880,30,910,101.57,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-generative engine optimization tools,880,20,900,83.82,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
+generative engine optimization tools,880,20,900,83.82,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/comparisons/ai-seo-tools,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 ai seo optimization,720,170,890,52.98,MEDIUM,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 content calendar template for social media,720,170,890,13.37,HIGH,t-calendar,informacyjna,szablon,/en/tools/content-calendar-template,istniejąca,autosugestia Google,
 seo services best,720,170,890,73.11,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
@@ -308,8 +308,8 @@ seo services denver,390,10,400,4.87,LOW,_miasta,,,,pominięta,autosugestia Googl
 web design agency chicago,390,10,400,15.2,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 web design company vancouver,390,10,400,10.19,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 web design firm vancouver,390,10,400,10.19,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-ai visibility tracker,320,70,390,39.28,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-check,istniejąca,autosugestia Google; fraza strony: /en/ai-visibility-check,
-ai visibility tracking,320,70,390,39.28,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-check,istniejąca,autosugestia Google,
+ai visibility tracker,320,70,390,39.28,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-tracking,istniejąca,autosugestia Google; fraza strony: /en/ai-visibility-check,
+ai visibility tracking,320,70,390,39.28,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-tracking,istniejąca,autosugestia Google,
 content calendar template excel,320,70,390,15.25,HIGH,t-calendar,informacyjna,szablon,/en/tools/content-calendar-template,istniejąca,autosugestia Google,
 seo analysis tools free,320,70,390,11.07,LOW,audit-free,narzędzie,narzędzie,/en/tools/free-seo-audit,istniejąca,autosugestia Google,"SERP: Semrush, Ahrefs, Ubersuggest"
 seo company lebanon,390,0,390,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
@@ -330,7 +330,7 @@ txt file example,320,40,360,0,LOW,_szum,,,,pominięta,autosugestia Google,"marki
 what is link building,260,90,350,0.49,LOW,linkbuilding,komercyjna,usługa,/en/link-building-services,nowa,autosugestia Google,
 ai visibility platforms,320,20,340,54.78,LOW,aivis2,komercyjna,usługa/narzędzie,/en/ai-search-optimization/ai-visibility-audit,istniejąca,autosugestia Google,
 seo agency melbourne,320,20,340,0,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
-seo audit example,320,20,340,24.7,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
+seo audit example,320,20,340,24.7,LOW,audit,komercyjna,usługa/poradnik,/en/tools/seo-audit-example,istniejąca,autosugestia Google,
 ai visibility tracking tools,320,10,330,52.93,LOW,aivis,komercyjna,narzędzie,/en/ai-visibility-check,istniejąca,autosugestia Google,
 geo group near me,320,10,330,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 google business profile optimization service,320,10,330,18.56,LOW,local,komercyjna,usługa/poradnik,/en/local-seo-warsaw,istniejąca,autosugestia Google,US/GB: lokalność nie pasuje do Warszawy; poradnik zamiast usługi
@@ -407,12 +407,12 @@ seo services meaning,210,50,260,12.04,LOW,agency,komercyjna,usługa,/en + /en/se
 website migration seo checklist,210,50,260,6.56,LOW,t-seochecklist,informacyjna,szablon,/en/tools/seo-checklist,istniejąca,autosugestia Google,
 what is keyword research,210,50,260,92.74,LOW,whatis,informacyjna,poradnik,/en/blog,istniejąca,autosugestia Google,
 local seo marketing,210,40,250,0,LOW,local,komercyjna,usługa/poradnik,/en/local-seo-warsaw,istniejąca,autosugestia Google,US/GB: lokalność nie pasuje do Warszawy; poradnik zamiast usługi
-poland seo,110,140,250,39.28,LOW,agency-poland,komercyjna,usługa,/en (sekcja o Polsce) + /en/local-seo-warsaw,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
-polish seo,110,140,250,39.28,LOW,agency-poland,komercyjna,usługa,/en (sekcja o Polsce) + /en/local-seo-warsaw,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
+poland seo,110,140,250,39.28,LOW,agency-poland,komercyjna,usługa,/en/seo-agency-poland,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
+polish seo,110,140,250,39.28,LOW,agency-poland,komercyjna,usługa,/en/seo-agency-poland,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
 seo agency bath,40,210,250,20.13,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
 seo audit report format,210,40,250,5.67,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
-seo audit report sample,210,40,250,5.67,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
-seo audit report template,210,40,250,5.67,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
+seo audit report sample,210,40,250,5.67,LOW,audit,komercyjna,usługa/poradnik,/en/tools/seo-audit-example,istniejąca,autosugestia Google,
+seo audit report template,210,40,250,5.67,LOW,audit,komercyjna,usługa/poradnik,/en/tools/seo-audit-example,istniejąca,autosugestia Google,
 seo quotes,210,40,250,164.54,LOW,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 seo report tool free,210,40,250,0,LOW,t-report,informacyjna,szablon,/en/tools/seo-report-template,istniejąca,autosugestia Google,
 seo roi calculator,210,40,250,8.18,LOW,roi,narzędzie,narzędzie,/en/tools/seo-loss-calculator,istniejąca,autosugestia Google,
@@ -521,7 +521,7 @@ seo agency exeter,30,140,170,0,LOW,agency,komercyjna,usługa,/en + /en/seo-servi
 seo agency glasgow,30,140,170,8.52,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo audit format,140,30,170,6.08,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
 seo audit london,30,140,170,32.73,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
-seo audit template,140,30,170,6.08,LOW,audit,komercyjna,usługa/poradnik,/en/seo-audit,istniejąca,autosugestia Google,
+seo audit template,140,30,170,6.08,LOW,audit,komercyjna,usługa/poradnik,/en/tools/seo-audit-example,istniejąca,autosugestia Google,
 website proposal template,140,30,170,7.66,MEDIUM,_szum,,,,pominięta,autosugestia Google,"marki, szum, poza ofertą"
 marketing attribution tools,140,30,170,664.31,LOW,_inne,,,,pominięta,fraza strony: /en/blog/best-marketing-attribution-tools-for-2026,nieprzypisane
 how long does seo take to show results,140,20,160,24.68,LOW,howlong,informacyjna,poradnik,/en/blog/how-long-does-seo-take,nowa,autosugestia Google,
@@ -719,7 +719,7 @@ ai seo content writer,70,10,80,10.85,LOW,geo,komercyjna/informacyjna,usługa/hub
 ai seo marketing,70,10,80,70.05,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 ai seo tools free,70,10,80,24.82,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 ai seo tracker,70,10,80,49.74,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
-ai visibility monitoring,70,10,80,55.53,LOW,aivis2,komercyjna,usługa/narzędzie,/en/ai-search-optimization/ai-visibility-audit,istniejąca,autosugestia Google,
+ai visibility monitoring,70,10,80,55.53,LOW,aivis2,komercyjna,usługa/narzędzie,/en/ai-visibility-tracking,istniejąca,autosugestia Google,
 b2b link building,70,10,80,0,LOW,linkbuilding,komercyjna,usługa,/en/link-building-services,nowa,fraza strony: /en/blog/b2b-link-building-strategies-checklist,
 best ai seo tools for small businesses,70,10,80,34.3,LOW,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
 chatgpt seo optimization,70,10,80,61.16,MEDIUM,geo,komercyjna/informacyjna,usługa/hub,/en/ai-search-optimization,istniejąca,autosugestia Google,wolumeny rosną; konkurencja: Semrush/Ahrefs/Backlinko
@@ -739,7 +739,7 @@ local seo company new york,70,10,80,10.16,LOW,_miasta,,,,pominięta,autosugestia
 local seo partners,70,10,80,0,LOW,local,komercyjna,usługa/poradnik,/en/local-seo-warsaw,istniejąca,autosugestia Google,US/GB: lokalność nie pasuje do Warszawy; poradnik zamiast usługi
 local seo uk,40,40,80,7.68,LOW,local,komercyjna,usługa/poradnik,/en/local-seo-warsaw,istniejąca,autosugestia Google,US/GB: lokalność nie pasuje do Warszawy; poradnik zamiast usługi
 seo agency ontario,70,10,80,0,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
-seo agency poland,30,50,80,0,LOW,agency-poland,komercyjna,usługa,/en (sekcja o Polsce) + /en/local-seo-warsaw,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
+seo agency poland,30,50,80,0,LOW,agency-poland,komercyjna,usługa,/en/seo-agency-poland,istniejąca,autosugestia Google,"bardzo niski wolumen, ale trafna intencja"
 seo agency richmond,70,10,80,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
 seo agency silverline studio,30,50,80,0,LOW,agency,komercyjna,usługa,/en + /en/seo-services,istniejąca,autosugestia Google,"głowa rynku: US/GB, CPC 40-60 USD, agencje z DR 60+; nie do wygrania przez agencję z Warszawy"
 seo agency texas,70,10,80,0,LOW,_miasta,,,,pominięta,autosugestia Google,strony miejskie = doorway bez lokalnych danych (playbook 7.2)
@@ -2246,3 +2246,26 @@ seo loss calculator,brak danych,brak danych,brak danych,,,,,,/en/tools/seo-loss-
 website redesign mockup,brak danych,brak danych,brak danych,,,,,,/en/tools/website-redesign-mockup,istniejąca (fraza strony bez danych o popycie),fraza strony: /en/tools/website-redesign-mockup,Keyword Planner nie zwrócił wolumenu (<10/mies. lub fraza poza bazą)
 seo copywriting services,brak danych,brak danych,brak danych,,,copywriting,komercyjna,usługa,/en/seo-copywriting,nowa,autosugestia Google 18.11.2026 (zapytania usługowe; fraza seo copywriting daje kursy i oferty pracy),Keyword Planner nie zwrócił danych
 seo agency vs freelancer,brak danych,brak danych,brak danych,,,seo-vs,informacyjna,porównanie,/en/comparisons/seo-agency-vs-freelancer,nowa,autosugestia Google 18.11.2026,wolumen n/d
+ai search monitoring,140,10,150,80.41,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/ai-visibility-tracking,istniejąca,DataForSEO 24.12.2026,
+llm visibility,320,70,390,15.2,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/ai-visibility-tracking,istniejąca,DataForSEO 24.12.2026,
+best ai visibility tools,720,40,760,51.64,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/ai-seo-tools,istniejąca,DataForSEO 24.12.2026,
+geo tools,1000,110,1110,20.75,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/ai-seo-tools,istniejąca,DataForSEO 24.12.2026,
+llm tracking tools,70,10,80,151.06,MEDIUM,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/ai-seo-tools,istniejąca,DataForSEO 24.12.2026,
+b2b seo services,320,140,460,81.66,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/b2b-seo-agency,istniejąca,DataForSEO 24.12.2026,
+b2b seo company,320,90,410,70.89,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/b2b-seo-agency,istniejąca,DataForSEO 24.12.2026,
+b2b seo,260,70,330,70.85,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/b2b-seo-agency,istniejąca,DataForSEO 24.12.2026,
+seo in poland,90,140,230,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/seo-agency-poland,istniejąca,DataForSEO 24.12.2026,
+polish seo agency,20,40,60,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/seo-agency-poland,istniejąca,DataForSEO 24.12.2026,
+screaming frog vs sitebulb,20,10,30,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/screaming-frog-vs-sitebulb,istniejąca,DataForSEO 24.12.2026,
+sitebulb vs screaming frog,30,10,40,4.33,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/screaming-frog-vs-sitebulb,istniejąca,DataForSEO 24.12.2026,
+screaming frog alternative,110,70,180,12.91,MEDIUM,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/screaming-frog-vs-sitebulb,istniejąca,DataForSEO 24.12.2026,
+screaming frog alternatives,110,70,180,12.91,MEDIUM,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/screaming-frog-vs-sitebulb,istniejąca,DataForSEO 24.12.2026,
+sitebulb alternative,10,10,20,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/screaming-frog-vs-sitebulb,istniejąca,DataForSEO 24.12.2026,
+surfer seo vs neuronwriter,10,10,20,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/surfer-seo-vs-neuronwriter,istniejąca,DataForSEO 24.12.2026,
+neuronwriter vs surfer seo,10,10,20,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/surfer-seo-vs-neuronwriter,istniejąca,DataForSEO 24.12.2026,
+neuronwriter alternative,10,10,20,0,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/surfer-seo-vs-neuronwriter,istniejąca,DataForSEO 24.12.2026,
+se ranking vs semrush,140,30,170,9.71,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/se-ranking-vs-semrush,istniejąca,DataForSEO 24.12.2026,
+semrush vs se ranking,70,10,80,12.64,MEDIUM,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/se-ranking-vs-semrush,istniejąca,DataForSEO 24.12.2026,
+semrush alternative,880,320,1200,29.19,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/se-ranking-vs-semrush,istniejąca,DataForSEO 24.12.2026,
+semrush alternatives,880,320,1200,29.19,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/comparisons/se-ranking-vs-semrush,istniejąca,DataForSEO 24.12.2026,
+website audit template,110,30,140,12.82,LOW,airslate-2026-12,komercyjna,usługa/porównanie,/en/tools/seo-audit-example,istniejąca,DataForSEO 24.12.2026,

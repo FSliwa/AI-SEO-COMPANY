@@ -236,6 +236,11 @@ export default function Footer() {
                 {hrefWebflow && <li><Link href={hrefWebflow}>{tr(lang, 'Pozycjonowanie Webflow', 'Webflow SEO')}</Link></li>}
                 {hrefMazowsze && <li><Link href={hrefMazowsze}>{tr(lang, 'Pozycjonowanie Mazowsze', 'Local SEO Mazovia')}</Link></li>}
                 <li><Link href="/pozycjonowanie-w-ai">{tr(lang, 'Pozycjonowanie w AI', 'AI Search Optimization')}</Link></li>
+                {/* 24.12.2026: strony jednojęzyczne (lib/plOnly.js, lib/stronyTylkoEn.js). */}
+                {lang === 'pl' && <li><Link href="/pozycjonowanie-stron-w-niemczech">Pozycjonowanie w Niemczech</Link></li>}
+                {lang === 'en' && <li><NextLink href="/en/ai-visibility-tracking">AI Visibility Tracking</NextLink></li>}
+                {lang === 'en' && <li><NextLink href="/en/b2b-seo-agency">B2B SEO Agency</NextLink></li>}
+                {lang === 'en' && <li><NextLink href="/en/seo-agency-poland">SEO Agency in Poland</NextLink></li>}
               </ul>
             </div>
             <div className="footer-col">

@@ -328,6 +328,15 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
               <p style={s.akapit}>
                 Next to the file check, the tool tests robots.txt for {GENERATOR.botowAi} AI bots and Bingbot ({BOTY_NAZWY}) and requests the home page with each bot&apos;s User-Agent (all except Google-Extended, which has no User-Agent of its own and gets only the robots.txt test). It does not judge the wording of your summary or notes.
               </p>
+
+              <h3 id="llms-txt-github-action" style={s.h3}>Automatic check in GitHub Actions</h3>
+              <p style={s.akapit}>
+                If your site is built from a GitHub repository, you can run a similar check on a schedule. Our open-source <a href="https://github.com/FSliwa/ai-crawler-robots-txt-presets#github-action" rel="noopener" style={s.podkreslenie}>GitHub Action</a> validates llms.txt and warns when robots.txt blocks OAI-SearchBot, PerplexityBot or Claude-SearchBot. It reads robots.txt rules only, so use the form above to test firewall blocks. Add this step to a workflow:
+              </p>
+              <pre style={{ ...s.karta, ...s.kod, padding: '1.25rem', margin: '0 0 0.5rem', overflowX: 'auto', color: 'var(--w-tusz)' }}>{`- uses: FSliwa/ai-crawler-robots-txt-presets@v1
+  with:
+    url: https://www.example.com
+    strict: 'true'`}</pre>
               <p style={s.akapit}>
                 One honest caveat: the file is not a ranking factor. As explained in the <a href="#czy-llms-txt-pomaga" style={s.podkreslenie}>section on Google and ChatGPT</a> below, Ahrefs found no statement from OpenAI, Anthropic or Google that their crawlers read it, and Google&apos;s John Mueller said the file was not created with search in mind.
               </p>
@@ -412,6 +421,14 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
               <p style={s.akapit}>
                 Rozdzielaj boty treningowe od wyszukiwarkowych. Możesz zablokować <code>GPTBot</code> albo <code>ClaudeBot</code>, jeśli nie chcesz udostępniać treści do trenowania modeli, ale zablokowanie <code>OAI-SearchBot</code> w <code>robots.txt</code> wyklucza stronę z wyników wyszukiwania w ChatGPT (a blokada <code>PerplexityBot</code> z odpowiedzi Perplexity), nawet gdy wgrasz poprawny plik <code>/llms.txt</code>.
               </p>
+              <h3 id="llms-txt-github-action" style={s.h3}>Automatyczna kontrola w GitHub Actions</h3>
+              <p style={s.akapit}>
+                Jeśli Twoja strona powstaje z repozytorium na GitHubie, podobną kontrolę uruchomisz według harmonogramu. Nasza otwarta <a href="https://github.com/FSliwa/ai-crawler-robots-txt-presets#github-action" rel="noopener" style={s.podkreslenie}>akcja GitHub</a> sprawdza llms.txt i ostrzega, gdy robots.txt blokuje OAI-SearchBot, PerplexityBot albo Claude-SearchBot. Czyta tylko reguły robots.txt, więc blokady zapory sprawdzaj w formularzu u góry. Dodaj ten krok do workflow:
+              </p>
+              <pre style={{ ...s.karta, ...s.kod, padding: '1.25rem', margin: '0 0 0.5rem', overflowX: 'auto', color: 'var(--w-tusz)' }}>{`- uses: FSliwa/ai-crawler-robots-txt-presets@v1
+  with:
+    url: https://www.example.com
+    strict: 'true'`}</pre>
             </Sekcja>
           )}
 

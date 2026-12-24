@@ -13,6 +13,7 @@
 // pomiar: prace-2026-11-12/domkniecie/audyt/RAPORT.md), historia domeny przy wyniku i comiesięczny audyt e-mailem
 // (osobna zgoda po odblokowaniu). FAQ 9: nowe pytanie o zmianę oceny i comiesięczny audyt.
 
+import NextLink from 'next/link';
 import { Link } from '@/i18n/routing';
 import CompareTable from '@/components/CompareTable';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
@@ -128,7 +129,7 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
       </Sekcja>
 
       <Sekcja id="co-sprawdza-audyt" tytul={`Co sprawdza darmowy audyt SEO: ${AUDYT.regul} reguł w ${AUDYT.kategorii} kategoriach`}>
-        <p style={s.akapit}>Każda reguła ma próg zapisany w kodzie, np. tytuł dłuższy niż 60 znaków, odpowiedź serwera wolniejsza niż 1,5 sekundy albo strona główna cięższa niż 3 MB. Przy każdym problemie dostajesz opis skutku, instrukcję naprawy i adresy podstron, których dotyczy.</p>
+        <p style={s.akapit}>Każda reguła ma próg zapisany w kodzie, np. tytuł dłuższy niż 60 znaków, odpowiedź serwera wolniejsza niż 0,5 sekundy albo strona główna cięższa niż 3 MB. Przy każdym problemie dostajesz opis skutku, instrukcję naprawy i adresy podstron, których dotyczy. Najczęstsze błędy opisujemy też osobno, m.in. <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'meta-title-i-naglowek-h1' } }} style={s.podkreslenie}>meta title i nagłówek H1</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'noindex' } }} style={s.podkreslenie}>noindex</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'przekierowanie-301' } }} style={s.podkreslenie}>przekierowanie 301</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'tekst-alternatywny-alt' } }} style={s.podkreslenie}>tekst alternatywny obrazów</Link> i <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'ttfb-wolna-odpowiedz-serwera' } }} style={s.podkreslenie}>wolną odpowiedź serwera (TTFB)</Link>.</p>
         <h3 style={s.h3}>Technika ({regul(R.techniczne)}, {W.techniczne}% oceny)</h3>
         <p style={s.akapit}>HTTPS i przekierowania, wersje z www i bez, błędy 4xx i 5xx, łańcuchy przekierowań, adresy kanoniczne, noindex (także na stronie głównej i w całych sekcjach, np. w wersji /en/), atrybut lang, meta viewport, zasoby ładowane przez http:// na stronie https://, zepsute linki wewnętrzne i niedziałające linki zewnętrzne (kod 404 albo 410), soft 404 (czy nieistniejący adres zwraca kod 404), hreflang na stronie głównej i podstronach przy kilku wersjach językowych (z linkami zwrotnymi), robots.txt, mapa strony i adresy w mapie, które nie powinny tam być (z noindex, przekierowaniem, błędem albo adresem kanonicznym wskazującym inną stronę).</p>
         <h3 style={s.h3}>Treść ({regul(R.tresc)}, {W.tresc}% oceny)</h3>
@@ -336,7 +337,7 @@ function AudytSeoEn() {
       </Sekcja>
 
       <Sekcja id="what-the-audit-checks" tytul={`What the free SEO audit checks: ${AUDYT.regul} rules in ${AUDYT.kategorii} categories`}>
-        <p style={s.akapit}>Every rule has a threshold set in the code, e.g. a title longer than 60 characters, a server response slower than 1.5 seconds or a home page heavier than 3 MB. For each issue you get a description of its effect, fix instructions and the URLs of the pages it affects.</p>
+        <p style={s.akapit}>Every rule has a threshold set in the code, e.g. a title longer than 60 characters, a server response slower than 0.5 seconds or a home page heavier than 3 MB. For each issue you get a description of its effect, fix instructions and the URLs of the pages it affects. For sites with more than {AUDYT.stron} pages, use a desktop crawler: see <NextLink href="/en/comparisons/screaming-frog-vs-sitebulb" style={s.podkreslenie}>Screaming Frog vs Sitebulb</NextLink>.</p>
         <h3 style={s.h3}>Technical ({rules(R.techniczne)}, {W.techniczne}% of the score)</h3>
         <p style={s.akapit}>HTTPS and redirects, www and non-www versions, 4xx and 5xx errors, redirect chains, canonical URLs, noindex (including on the home page and across whole sections, e.g. a /en/ version), the lang attribute, the meta viewport tag, resources loaded over http:// on an https:// page, broken internal links and dead external links (404 or 410), soft 404 (whether a non-existent address returns 404), hreflang on the home page and on subpages of multilingual sites (including return links), robots.txt, the sitemap and URLs in the sitemap that should not be there (with noindex, a redirect, an error or a canonical pointing to another page).</p>
         <h3 style={s.h3}>Content ({rules(R.tresc)}, {W.tresc}% of the score)</h3>

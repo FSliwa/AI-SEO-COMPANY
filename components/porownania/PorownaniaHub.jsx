@@ -7,6 +7,7 @@ import CompareTable from '@/components/CompareTable';
 import { BlokCta } from '@/components/porownania/PorownanieLayout';
 import { Link } from '@/i18n/routing';
 import { slugiOpublikowane } from '@/lib/publikacja';
+import { slugiTylkoEn } from '@/lib/stronyTylkoEn';
 import { CHECKLIST_COUNT } from '@/lib/agencySwitch';
 import { hrefWJezyku } from '@/lib/linkiEn';
 import { hubDla, porownaniaDla, akapitMetodyHubaDla, dataEn } from '@/lib/porownania.en';
@@ -30,7 +31,8 @@ function dataSlownie(iso) {
 }
 
 export function opublikowanePorownania(locale = 'pl') {
-  const slugi = new Set(slugiOpublikowane('/porownania/'));
+  // EN: także porównania bez wersji PL (lib/stronyTylkoEn.js).
+  const slugi = new Set([...slugiOpublikowane('/porownania/'), ...(locale === 'en' ? slugiTylkoEn('/porownania/') : [])]);
   return porownaniaDla(locale).filter((p) => slugi.has(p.slug));
 }
 
@@ -113,7 +115,7 @@ const GRUPY_SKROTOW = [
     klucz: 'metryki',
     pl: 'Narzędzia, metryki i pliki AI',
     en: 'Tools, metrics & AI files',
-    slugi: ['ahrefs-vs-semrush-narzedzia-seo', 'sistrix-vs-ahrefs-vs-seobility', 'senuto-vs-semstorm-vs-ahrefs', 'ahrefs-dr-vs-moz-da-vs-common-crawl', 'llms-txt-vs-robots-txt-vs-sitemap-xml'],
+    slugi: ['ai-seo-tools', 'se-ranking-vs-semrush', 'screaming-frog-vs-sitebulb', 'surfer-seo-vs-neuronwriter', 'ahrefs-vs-semrush-narzedzia-seo', 'sistrix-vs-ahrefs-vs-seobility', 'senuto-vs-semstorm-vs-ahrefs', 'ahrefs-dr-vs-moz-da-vs-common-crawl', 'llms-txt-vs-robots-txt-vs-sitemap-xml'],
   },
 ];
 

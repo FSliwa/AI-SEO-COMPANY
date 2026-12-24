@@ -11,6 +11,7 @@ import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
 import RaportBledowAkcje from '@/components/RaportBledowAkcje';
 import { Link } from '@/i18n/routing';
+import { BLEDY_SEO } from '@/lib/bledySeo';
 import { PANEL_API } from '@/lib/narzedziaApi';
 import styles from '@/components/porownania/porownania.module.css';
 
@@ -90,7 +91,7 @@ const REGULA_DE = {
   psi_slaba: 'Schwache mobile Leistung (PageSpeed unter 50)',
   zepsute_linki: 'Defekte interne Verlinkungen (404)',
   // 23.12.2026: komplet etykiet dla reguł z panelu (dotąd reszta spadała na angielski tytulEn).
-  wolna_odpowiedz: 'Langsame Serverantwort (über 1 s bis zum ersten Byte, gemessen aus Frankfurt)',
+  wolna_odpowiedz: 'Langsame Serverantwort (über 0,5 s bis zum ersten Byte, gemessen aus Frankfurt)',
   opis_dlugi: 'Lange Meta-Description (über 160 Zeichen, praktische Sichtbarkeitsgrenze)',
   brak_h1: 'Fehlende H1-Überschrift',
   ciezki_html: 'Großes HTML-Dokument (über 500 KB)',
@@ -125,6 +126,11 @@ const REGULA_DE = {
   noindex_glowna: 'Startseite vom Index ausgeschlossen (noindex)',
   robots_blokuje_wszystko: 'robots.txt sperrt Googlebot (oder alle Bots) auf der gesamten Website',
 };
+
+// Panel podaje przy tej regule „ponad 1 s”, ale liczy ją od 0,5 s (audyty od 19.11.2026; wcześniej 1,5 s).
+// Do poprawy w panelu (lib/narzedzia/audyt.ts); do tego czasu poprawny próg pokazujemy tutaj.
+const REGULA_PL_POPRAWKI = { wolna_odpowiedz: 'Serwer odpowiada wolniej niż zalecane (ponad 0,5 s do pierwszego bajtu, pomiar z Frankfurtu)' };
+const REGULA_EN_POPRAWKI = { wolna_odpowiedz: 'Server responds slower than recommended (over 0.5 s to the first byte, measured from Frankfurt)' };
 
 export default async function RaportBledowStrona({ locale = 'pl' }) {
   const en = locale === 'en';
@@ -356,12 +362,23 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
               ]}
               rows={top15.map((r) => ({
                 id: r.id,
-                regula: de ? (REGULA_DE[r.id] || r.tytulEn) : en ? r.tytulEn : r.tytulPl,
+                regula: de ? (REGULA_DE[r.id] || r.tytulEn) : en ? (REGULA_EN_POPRAWKI[r.id] || r.tytulEn) : (REGULA_PL_POPRAWKI[r.id] || r.tytulPl),
                 kat: etykietyKat[r.kategoria] || r.kategoria,
                 odsetek: `${procent(r.odsetek)} (${r.domenZProblemem}/${d.domen})`,
               }))}
               przypis={de ? 'Die vollständige Verteilung aller 49 Regeln ist oben als CSV-Download verfügbar.' : en ? 'Full 49-rule distribution available in the CSV export above.' : 'Pełny rozkład wszystkich 49 reguł znajdziesz w pliku CSV do pobrania wyżej.'}
             />
+            {!en && !de && (
+              <>
+                <h3 id="jak-naprawic-bledy" className={styles.h3}>Jak naprawić te błędy: 10 instrukcji</h3>
+                <p className={styles.tresc}>Każda instrukcja podaje odsetek domen z naszej próby, stanowisko Google i kroki dla WordPressa oraz własnego kodu.</p>
+                <ul className={styles.tresc} style={{ paddingLeft: '1.25rem', display: 'grid', gap: '0.45rem' }}>
+                  {BLEDY_SEO.map((b) => (
+                    <li key={b.slug}><Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: b.slug } }} style={{ textDecoration: 'underline' }}>{b.okruszek}</Link></li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           <div id="boty-ai" className={styles.karta}>

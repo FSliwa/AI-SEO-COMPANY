@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * llms-txt-check v1.0.0
+ * ai-seo-llms-txt-check v1.1.0
  * Zero-dependency CLI validator for /llms.txt, /llms-full.txt, LLM token budgets,
  * and AI crawler directives in /robots.txt.
  *
@@ -10,8 +10,8 @@
  * License: MIT
  */
 
-const VERSION = '1.0.0';
-const USER_AGENT = `llms-txt-check/${VERSION} (+https://www.ai-seo-company.pl/en/tools/llms-txt-generator)`;
+const VERSION = '1.1.0';
+const USER_AGENT = `ai-seo-llms-txt-check/${VERSION} (+https://www.ai-seo-company.pl/en/tools/llms-txt-generator)`;
 const DEFAULT_TIMEOUT_MS = 12000;
 const TOKEN_WARN_LIMIT = 25000;
 
@@ -71,11 +71,11 @@ function createPalette(enabled) {
 }
 
 function printHelp() {
-  console.log(`llms-txt-check v${VERSION}
+  console.log(`ai-seo-llms-txt-check v${VERSION}
 Validate /llms.txt, /llms-full.txt, token budgets, and AI bot rules in /robots.txt.
 
 Usage:
-  npx llms-txt-check <domain-or-url> [options]
+  npx github:FSliwa/ai-crawler-robots-txt-presets <domain-or-url> [options]
 
 Options:
   --json           Output machine-readable JSON report
@@ -86,9 +86,9 @@ Options:
   -h, --help       Show this help message
 
 Examples:
-  npx llms-txt-check https://www.ai-seo-company.pl
-  npx llms-txt-check ai-seo-company.pl --json
-  npx llms-txt-check https://www.ai-seo-company.pl --strict
+  npx github:FSliwa/ai-crawler-robots-txt-presets https://www.ai-seo-company.pl
+  npx github:FSliwa/ai-crawler-robots-txt-presets ai-seo-company.pl --json
+  npx github:FSliwa/ai-crawler-robots-txt-presets https://www.ai-seo-company.pl --strict
 
 Interactive generator & audit tools:
   https://www.ai-seo-company.pl/en/tools/llms-txt-generator`);
@@ -468,7 +468,7 @@ function buildAssessment(origin, llmsRes, llmsFullRes, robotsRes) {
   });
 
   return {
-    tool: 'llms-txt-check',
+    tool: 'ai-seo-llms-txt-check',
     version: VERSION,
     checkedAt: new Date().toISOString(),
     origin,
@@ -509,7 +509,7 @@ function printHumanReport(report, c) {
   };
 
   console.log('');
-  console.log(`${c.bold('llms-txt-check')} ${c.dim(`v${report.version}`)} - ${c.cyan(report.origin)}`);
+  console.log(`${c.bold('ai-seo-llms-txt-check')} ${c.dim(`v${report.version}`)} - ${c.cyan(report.origin)}`);
   console.log(c.dim('-'.repeat(68)));
 
   for (const chk of report.checks) {

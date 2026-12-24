@@ -12,11 +12,13 @@ import AnswerBox from '@/components/AnswerBox';
 import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import NextLink from 'next/link';
 import { Link } from '../i18n/routing';
 import { hash, sectionId } from '@/lib/anchors';
 import { hrefJesliOpublikowana, SPRAWDZARKA_DZIALA } from '@/lib/publikacja';
 import { PANEL_DEMO_URL, panelDemoUrl } from '@/lib/panel';
 import { BIURO, adresLinia } from '@/lib/firma';
+import { GODZINY_TEKST } from '@/lib/godziny';
 
 // Oferta GEO dla małych firm (zadanie 2.2 planu przewagi, decyzja D6: audyt 990 zł zaliczany
 // na abonament, monitoring w Premium, dopłata 490 zł do Standard). Wolumeny fraz (DataForSEO,
@@ -448,6 +450,17 @@ function SekcjePl() {
         <p style={tekstStyl}>Google w <a href={ZRODLO.googleGuide} rel="noopener" style={linkStyl}>poradniku o generatywnych funkcjach AI w Wyszukiwarce</a> (odczyt 18.11.2026) traktuje optymalizację pod AI jako część SEO, więc fundamentem zostaje strona, którą roboty czytają i która odpowiada wprost na pytania klientów.</p>
       </SekcjaTekstowa>
 
+      {/* 24.12.2026 (rozszerzenia airSlate): „agencja AI SEO Warszawa” jako sekcja, bez osobnej strony miasta. */}
+      <SekcjaTekstowa id="agencja-ai-seo-warszawa" title="Agencja AI SEO w Warszawie: jak pracujemy">
+        <p style={tekstStyl}>AI SEO COMPANY to agencja AI SEO z biurem w Warszawie ({adresLinia(BIURO, 'pl')}). Z firmami spoza Warszawy pracujemy zdalnie, w tych samych cenach.</p>
+        <ul style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' }}>
+          <li>Godziny kontaktu: {GODZINY_TEKST.pl}. Na zapytania odpowiadamy w 24 h w dni robocze.</li>
+          <li>Pytania do pomiaru dobieramy do Twojego rynku. Dla firmy lokalnej dodajemy pytania z nazwą miasta, na przykład „jaką firmę polecasz w Warszawie”.</li>
+          <li>Przy usługach lokalnych łączymy pracę nad odpowiedziami AI z wizytówką i mapami. Zakres opisuje strona <Link href="/seo-lokalne-warszawa" style={linkStyl}>SEO lokalne w Warszawie</Link>.</li>
+          <li>Wyniki widzisz co tydzień w <Link href="/panel-klienta" style={linkStyl}>panelu klienta</Link>, z pełną treścią odpowiedzi.</li>
+        </ul>
+      </SekcjaTekstowa>
+
       {/* MSA-05; dowody z naszej domeny: PLAN-v2 3.2 i AV-14 (botcheck 4.11 20:26 i 5.11 01:16). */}
       <SekcjaTekstowa title="Co wdrażamy technicznie">
         <ul style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' }}>
@@ -584,6 +597,8 @@ export default function GeoPageClient() {
             <Reveal style={{ textAlign: 'center', marginTop: '1rem' }}>
               <p style={przypisStyl}>Pricing updated November 2026. All amounts net of VAT.</p>
               {HREF.a6 && <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><Link href={HREF.a6} style={linkStyl}>Compare AI search optimization (GEO) pricing models →</Link></p>}
+              <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><NextLink href="/en/ai-visibility-tracking" style={linkStyl}>AI visibility tracking: weekly measurement →</NextLink></p>
+              <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><NextLink href="/en/comparisons/ai-seo-tools" style={linkStyl}>AI SEO tools compared: prices, prompts and engines →</NextLink></p>
             </Reveal>
           )}
           <Reveal style={{ textAlign: 'center', marginTop: '2rem' }}>

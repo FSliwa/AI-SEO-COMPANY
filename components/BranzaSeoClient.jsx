@@ -13,6 +13,8 @@ import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
 import { Reveal } from '@/components/ScrollReveal';
+import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
+import NextLink from 'next/link';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
@@ -25,111 +27,6 @@ const h3Styl = { fontSize: 'clamp(1.18rem, 2.2vw, 1.38rem)', fontWeight: 600, li
 const akapit = { fontSize: '1.06rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
 const linkStyl = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
 const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)', minWidth: 0, maxWidth: '100%' };
-
-function krotkiZakresDat(odIso, doIso, en) {
-  const [, m1, d1] = odIso.split('-');
-  const [, m2, d2] = doIso.split('-');
-  return en ? `${m1}/${d1}-${m2}/${d2}` : `${d1}.${m1}-${d2}.${m2}`;
-}
-
-function SeriaTygodniowaGsc({ seria, en, klientNazwa }) {
-  const maxKlik = Math.max(...seria.map((p) => p[2]), 1);
-  const fmt = (n) => (en ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
-
-  return (
-    <div
-      role="region"
-      aria-label={en ? `Weekly Google Search Console series for ${klientNazwa}` : `Tygodniowa seria Google Search Console dla ${klientNazwa}`}
-      tabIndex={0}
-      style={{
-        overflowX: 'auto',
-        WebkitOverflowScrolling: 'touch',
-        maxWidth: '100%',
-        margin: '0 0 1.5rem',
-        padding: '1.1rem 1rem',
-        borderRadius: '16px',
-        background: 'var(--w-papier-2)',
-        border: '1px solid var(--w-linia)',
-      }}
-    >
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${seria.length}, minmax(56px, 1fr))`,
-          gap: '0.5rem',
-          alignItems: 'end',
-          minWidth: `${seria.length * 60}px`,
-        }}
-      >
-        {seria.map(([od, doDaty, klik, wysw], idx) => {
-          const wysSlupka = Math.max(Math.round((klik / maxKlik) * 92), klik > 0 ? 10 : 4);
-          const ostatni = idx === seria.length - 1;
-          return (
-            <div key={od} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.3rem' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--w-mono)',
-                  fontSize: '0.76rem',
-                  fontWeight: 500,
-                  color: ostatni ? 'var(--w-pomarancz-tekst)' : 'var(--w-tusz)',
-                  fontVariantNumeric: 'tabular-nums',
-                }}
-              >
-                {klik}
-              </span>
-              <div style={{ height: '96px', width: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-                <div
-                  aria-hidden="true"
-                  style={{
-                    width: '100%',
-                    maxWidth: '30px',
-                    height: `${wysSlupka}px`,
-                    borderRadius: '6px 6px 3px 3px',
-                    background: ostatni ? 'var(--w-pomarancz)' : 'rgba(29, 29, 31, 0.22)',
-                  }}
-                />
-              </div>
-              <span
-                style={{
-                  fontFamily: 'var(--w-mono)',
-                  fontSize: '0.68rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.2,
-                }}
-              >
-                {en ? `W${idx + 1}` : `T${idx + 1}`}
-              </span>
-              <span
-                style={{
-                  fontSize: '0.66rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.15,
-                  whiteSpace: 'nowrap',
-                }}
-                title={`${od} - ${doDaty}: ${fmt(wysw)} ${en ? 'impressions' : 'wyświetleń'}`}
-              >
-                {krotkiZakresDat(od, doDaty, en)}
-              </span>
-              <span
-                style={{
-                  fontSize: '0.65rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.15,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {fmt(wysw)} {en ? 'impr.' : 'wyśw.'}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 export default function BranzaSeoClient({ kluczBranzy }) {
   const lang = useLocale();
@@ -368,12 +265,14 @@ export default function BranzaSeoClient({ kluczBranzy }) {
                     Compare all package deliverables side-by-side on our{' '}
                     {hrefCennik ? <Link href="/cennik-pozycjonowania" style={linkStyl}>SEO pricing page</Link> : 'SEO pricing page'}
                     {hrefKalkulator && <>, or estimate your monthly payback timeline in our <Link href="/narzedzia/kalkulator-strat-seo" style={linkStyl}>SEO ROI &amp; loss calculator</Link></>}.
+                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> For other B2B industries, see our <NextLink href="/en/b2b-seo-agency" style={linkStyl}>B2B SEO agency</NextLink> page.</>}
                   </>
                 ) : (
                   <>
                     Pełne porównanie pakietów sprawdzisz na stronie{' '}
                     {hrefCennik ? <Link href="/cennik-pozycjonowania" style={linkStyl}>cennik pozycjonowania</Link> : 'cennik pozycjonowania'}
                     {hrefKalkulator && <>, a orientacyjny miesiąc zwrotu z inwestycji wyliczysz w <Link href="/narzedzia/kalkulator-strat-seo" style={linkStyl}>kalkulatorze strat i zwrotu z SEO</Link></>}.
+                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> Eksportujesz? Zobacz <Link href="/pozycjonowanie-stron-w-niemczech" style={linkStyl}>pozycjonowanie stron w Niemczech</Link>.</>}
                   </>
                 )}
               </p>
