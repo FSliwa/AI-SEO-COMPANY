@@ -26,6 +26,8 @@ import { dataTresci, pierwszaPublikacja } from '@/lib/lastmod';
 import { BASE, ENDPOINT_SZABLONOW, RODZIC_OKRUSZKOW } from '@/lib/narzedzia';
 import { ZrodlaDe, dataDlugaDe } from './UkladDe';
 import SzablonFormularzDe from './SzablonFormularzDe';
+import PobierzFormaty from '@/components/narzedzia/PobierzFormaty';
+import { formatySzablonu } from '@/lib/plikiFormaty';
 
 function Html({ html }) {
   if (!html) return null;
@@ -161,6 +163,7 @@ export default function SzablonStronaDe({ dane }) {
                 przedmiot={d.formularz.przedmiot}
                 cta={`szablon_${dane.plik}_submit`}
               />
+              <PobierzFormaty dane={formatySzablonu(dane.plik, 'de')} cta={`szablon_${dane.plik}`} />
             </div>
           </div>
 

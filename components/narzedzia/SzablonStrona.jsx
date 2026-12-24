@@ -28,6 +28,8 @@ import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
 import WebAppSchema from '@/components/WebAppSchema';
 import SzHero from './SzHero';
+import PobierzFormaty from './PobierzFormaty';
+import { formatySzablonu } from '@/lib/plikiFormaty';
 import SzNawigacja from './SzNawigacja';
 import SzablonInterakcje from './SzablonInterakcje';
 import ContentPlanGeneratorClient from './ContentPlanGeneratorClient';
@@ -175,6 +177,7 @@ export default function SzablonStrona({ dane, locale = 'pl' }) {
                 przedmiot={d.formularz.przedmiot}
                 cta={`szablon_${dane.plik}_submit`}
               />
+              <PobierzFormaty dane={formatySzablonu(dane.plik, en ? 'en' : 'pl')} cta={`szablon_${dane.plik}`} />
             </div>
           </div>
 

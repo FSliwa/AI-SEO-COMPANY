@@ -20,6 +20,8 @@ import AppleFaq from '@/components/service/AppleFaq';
 import SzNawigacja from './SzNawigacja';
 import './szablony.css';
 import './audytPrzyklad.css';
+import PobierzFormaty from './PobierzFormaty';
+import { formatySzablonu } from '@/lib/plikiFormaty';
 import { Link } from '@/i18n/routing';
 import { RODZIC_OKRUSZKOW } from '@/lib/narzedzia';
 import { AUDYT, cena } from '@/lib/narzedziaLiczby';
@@ -36,6 +38,7 @@ const SPIS = [
   { id: 'issues', label: 'The three issues and how to fix them' },
   { id: 'rules', label: 'Rules passed and failed' },
   { id: 'format', label: 'SEO audit format' },
+  { id: 'template', label: 'Report template (Excel, Word, PDF)' },
   { id: 'reading', label: 'How to read a report' },
   { id: 'limits', label: 'Limits of an automated audit' },
 ];
@@ -226,6 +229,13 @@ export default function AudytPrzykladStrona() {
               rows={FORMAT.map((f) => ({ sekcja: f.sekcja, zawiera: f.zawiera, tutaj: f.tutaj }))}
               minWidth={720}
             />
+          </Sekcja>
+
+          <Sekcja id="template" h2="SEO audit report template: Excel, Word and PDF">
+            <p className="sz-akapit">
+              Use the same structure for your own site or a client. The template has a summary, a checklist with 49 checks, a fix plan with priority scores and a section for what the audit did not cover.
+            </p>
+            <PobierzFormaty dane={formatySzablonu('raport-z-audytu', 'en')} cta="audyt_przyklad_szablon" />
           </Sekcja>
 
           <Sekcja id="reading" h2="How to read a report like this">

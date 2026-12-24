@@ -37,6 +37,8 @@ import ArticleSchema from '@/components/ArticleSchema';
 import AppleFaq from '@/components/service/AppleFaq';
 import Zrodla from '@/components/Zrodla';
 import SzHero from './SzHero';
+import PobierzFormaty from './PobierzFormaty';
+import { formatySzablonu } from '@/lib/plikiFormaty';
 import SzNawigacja from './SzNawigacja';
 import './szablony.css';
 import { Link } from '@/i18n/routing';
@@ -350,6 +352,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
               przedmiot="wzór raportu SEO"
               cta="wzor_raportu_submit"
             />
+            <PobierzFormaty dane={formatySzablonu('raport-seo', 'pl')} cta="wzor_raportu" />
             </div>
           </section>
 
@@ -409,7 +412,7 @@ const FLAGI_EN = [
 const FAQ_WORD_EXCEL_EN = {
   id: 'word-excel-google-sheets',
   question: 'Can I use this template in Word, Excel or Google Sheets?',
-  answer: 'The download is a ready PDF rather than a native Word or spreadsheet file. Because the template has five compact sections and a short metrics table, you can copy or recreate its layout in Word, Excel or Google Sheets in a few minutes.',
+  answer: 'Yes. Next to the PDF you can download an Excel file and a Word file, no email address needed. The Excel version calculates year-over-year change and opens in Google Sheets. The Word version opens in Google Docs.',
 };
 
 function faqRaportuEnPelne() {
@@ -661,6 +664,7 @@ function RaportEn() {
               przedmiot="an SEO report template"
               cta="wzor_raportu_submit"
             />
+            <PobierzFormaty dane={formatySzablonu('raport-seo', 'en')} cta="wzor_raportu" />
             </div>
           </section>
 

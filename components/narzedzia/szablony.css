@@ -287,3 +287,13 @@ ol.sz-lista > li::marker, .szablon-tresc ol > li::marker { color: var(--w-tusz-2
 @media (min-width: 900px) and (max-width: 1099px) {
   .sz-pobierz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 }
+
+/* 24.12.2026: bezpośrednie pobranie w Excelu, Wordzie i PDF (PobierzFormaty). */
+.sz-formaty { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--w-linia); }
+.sz-formaty__tytul { margin: 0 0 0.6rem; font-weight: 600; color: var(--w-tusz); }
+.sz-formaty__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.sz-formaty .sz-formaty__lista a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 48px; padding: 0.6rem 0.9rem; border: 1px solid var(--w-linia); border-radius: 12px; background: var(--w-papier); color: var(--w-tusz); font-weight: 600; font-size: 0.95rem; line-height: 1.35; text-decoration: none; }
+.sz-formaty .sz-formaty__lista a, .sz-formaty .sz-formaty__lista a span { text-decoration: none; border-bottom-color: var(--w-linia); }
+.sz-formaty .sz-formaty__lista a:hover { border-color: var(--w-pomarancz); }
+.sz-formaty__typ { flex: none; font-family: var(--w-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--w-pomarancz-tekst); }
+.sz-formaty__opis { margin: 0.75rem 0 0; font-size: 0.9rem; line-height: 1.55; color: var(--w-tusz-2); }
