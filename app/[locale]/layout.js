@@ -112,16 +112,16 @@ export async function generateMetadata({ params }) {
       type: 'website',
       images: [
         {
-          url: 'https://www.ai-seo-company.pl/og-image.jpg',
-          width: 1024,
-          height: 1024,
+          url: 'https://www.ai-seo-company.pl/ai-seo-company-logotyp-v2.png',
+          width: 2000,
+          height: 2000,
           alt: isDe ? 'AI SEO COMPANY | SEO Agentur Warschau' : isEn ? 'AI SEO COMPANY | SEO Agency Warsaw' : 'AI SEO COMPANY | Agencja SEO Warszawa',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      images: ['https://www.ai-seo-company.pl/og-image.jpg'],
+      images: ['https://www.ai-seo-company.pl/ai-seo-company-logotyp-v2.png'],
     },
     // 14.10.2026: bez tej reguly Google moze pokazac podglad obrazu tylko
     // w rozmiarze domyslnym; 'large' to samo zezwolenie na duzy podglad,
