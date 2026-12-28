@@ -20,14 +20,38 @@
 import { hreflangDe, maWersjeDe } from './stronyDe';
 
 export const blogPosts = [
-  // 16.12.2026: Aktualizacje algorytmu Google - wpływ na SEO i co robić po spadku (tylko PL, dokument AISEO_Aktualizacje_algorytmu_Google_1).
+  // 28.12.2026: Google Search Console - co to jest? Przewodnik po raportach (tylko PL, dokument AISEO_Google_Search_Console_przewodnik).
+  // readMinPl z tekstu artykułu (~200 słów/min). Obraz karty: niebieskie fale światła (canonical-tag-seo-cover.png,
+  // wcześniej nieużywany) jako WebP pod opisową nazwą. bezGlownej: true jak przy B1 i F9, żeby karta
+  // „Agencja SEO czy Google Ads?” została w trójce na stronie głównej (strażnik fraz).
+  {
+    date: '2026-12-28',
+    displayDatePl: '28 Grudnia 2026',
+    displayDateEn: 'December 28, 2026',
+    tagPl: 'Techniczne SEO',
+    tagEn: 'Technical SEO',
+    titlePl: 'Google Search Console: co to jest? Przewodnik po raportach',
+    titleEn: '',
+    descPl: 'Google Search Console - co to jest i jak czytać raporty? Przewodnik: weryfikacja, tagowanie, indeksowanie, dane AI i Data Studio (dawniej Looker Studio).',
+    descEn: '',
+    slug: '/blog/google-search-console-co-to-przewodnik-raporty',
+    related: ['/blog/technical-seo-audit-checklist', '/blog/konfiguracja-zdarzen-gtm-ga4-poradnik', '/blog/core-web-vitals-a-pozycje-google', '/blog/jak-zoptymalizowac-strone-pod-google-ai-overviews', '/blog/content-gap-analysis'],
+    cta: 'audyt',
+    readMinPl: 20,
+    image: '/images/niebieskie-fale-swiatla.webp',
+    heroImage: '/images/niebieskie-fale-swiatla.webp',
+    bezGlownej: true,
+    enOnly: false,
+    plOnly: true
+  },
+  // 23.12.2026 (tekst z 16.12.2026): Aktualizacje algorytmu Google - wpływ na SEO i co robić po spadku (tylko PL, dokument AISEO_Aktualizacje_algorytmu_Google_1).
   // readMinPl z tekstu artykułu (~200 słów/min). Obraz karty: ciemny piasek z falami (Unsplash 1533134486753,
   // wcześniej nieużywany) jako WebP pod opisową nazwą. bezGlownej: true jak przy B1 i F9, żeby karta
   // „Agencja SEO czy Google Ads?” została w trójce na stronie głównej (strażnik fraz).
   {
-    date: '2026-12-16',
-    displayDatePl: '16 Grudnia 2026',
-    displayDateEn: 'December 16, 2026',
+    date: '2026-12-23',
+    displayDatePl: '23 Grudnia 2026',
+    displayDateEn: 'December 23, 2026',
     tagPl: 'Strategia SEO',
     tagEn: 'SEO Strategy',
     titlePl: 'Aktualizacje algorytmu Google: co robić po spadku w SEO',
@@ -40,6 +64,30 @@ export const blogPosts = [
     readMinPl: 21,
     image: '/images/fale-ciemnego-piasku.webp',
     heroImage: '/images/fale-ciemnego-piasku.webp',
+    bezGlownej: true,
+    enOnly: false,
+    plOnly: true
+  },
+  // 23.12.2026 (tekst z 23.11.2026): SEO techniczne - dane strukturalne, JavaScript, hreflang i migracje (tylko PL, dokument AISEO_SEO_techniczne_1).
+  // readMinPl z tekstu artykułu (~200 słów/min). Obraz karty: ciemna szklana fasada (Unsplash 1526289034009,
+  // wcześniej nieużywany) jako WebP pod opisową nazwą. bezGlownej: true jak przy B1 i F9, żeby karta
+  // „Agencja SEO czy Google Ads?” została w trójce na stronie głównej (strażnik fraz).
+  {
+    date: '2026-12-23',
+    displayDatePl: '23 Grudnia 2026',
+    displayDateEn: 'December 23, 2026',
+    tagPl: 'Techniczne SEO',
+    tagEn: 'Technical SEO',
+    titlePl: 'SEO techniczne: dane strukturalne, JavaScript i hreflang',
+    titleEn: '',
+    descPl: 'SEO techniczne w praktyce: dane strukturalne Schema.org, renderowanie JavaScript, hreflang i plan migracji strony bez utraty ruchu z Google.',
+    descEn: '',
+    slug: '/blog/seo-techniczne-dane-strukturalne-javascript-hreflang',
+    related: ['/blog/technical-seo-audit-checklist', '/blog/tag-kanoniczny-seo-jak-wdrozyc-w-2026', '/blog/core-web-vitals-a-pozycje-google'],
+    cta: 'audyt',
+    readMinPl: 20,
+    image: '/images/ciemna-szklana-fasada-budynku.webp',
+    heroImage: '/images/ciemna-szklana-fasada-budynku.webp',
     bezGlownej: true,
     enOnly: false,
     plOnly: true
@@ -86,7 +134,7 @@ export const blogPosts = [
     descPl: 'Jak dodać stronę do Bing Webmaster Tools, wdrożyć IndexNow i sprawdzić indeksację w Bing. Co o roli Binga w ChatGPT piszą Microsoft i OpenAI.',
     descEn: '',
     slug: '/blog/bing-webmaster-tools-indexnow-chatgpt',
-    related: ['/blog/google-ai-mode-jak-sie-pojawic', '/blog/technical-seo-audit-checklist', '/blog/jak-zoptymalizowac-strone-pod-google-ai-overviews'],
+    related: ['/blog/google-ai-mode-jak-sie-pojawic', '/blog/google-search-console-co-to-przewodnik-raporty', '/blog/technical-seo-audit-checklist', '/blog/jak-zoptymalizowac-strone-pod-google-ai-overviews'],
     cta: 'ai',
     readMinPl: 8,
     image: '/images/abstract-molten-copper-fluid.webp',
@@ -303,7 +351,7 @@ export const blogPosts = [
     descPl: 'Jak przeprowadzić analizę luk contentowych kończącą się backlogiem z priorytetami: wybór konkurentów, siedem typów luk, scoring i kwartalne powtórki.',
     descEn: 'Run a content gap analysis that ends in a prioritized roadmap: competitor selection, seven gap types, scoring by impact and effort, and quarterly re-runs.',
     slug: '/blog/content-gap-analysis',
-    related: ['/blog/analiza-konkurencji-seo-przewodnik', '/blog/aktualizacje-algorytmu-google-seo', '/blog/brand-storytelling-patterns', '/blog/link-building-b2b-dla-marketerow-strategie-i-checklista'],
+    related: ['/blog/analiza-konkurencji-seo-przewodnik', '/blog/brand-storytelling-patterns', '/blog/link-building-b2b-dla-marketerow-strategie-i-checklista'],
     cta: 'audyt',
     readMinPl: 14, readMinEn: 29,
     image: '/images/abstract-emerald-liquid-marble.webp',
@@ -411,7 +459,7 @@ export const blogPosts = [
     descPl: 'Jak skonfigurować zdarzenia GA4 w Google Tag Manager i oznaczyć lead jako zdarzenie kluczowe. Przykład z naszego wdrożenia z 4.11.2026.',
     descEn: 'How to configure events in Google Tag Manager for GA4? A complete guide on dataLayer, triggers, and testing.',
     slug: '/blog/konfiguracja-zdarzen-gtm-ga4-poradnik',
-    related: ['/blog/audyt-ux-strony', '/blog/vwo-vs-optimizely-porownanie', '/blog/rodo-na-stronie-internetowej'],
+    related: ['/blog/audyt-ux-strony', '/blog/google-search-console-co-to-przewodnik-raporty', '/blog/vwo-vs-optimizely-porownanie', '/blog/rodo-na-stronie-internetowej'],
     cta: 'analityka',
     readMinPl: 10,
     image: '/images/photo-abstract-linear-black-backgroundabstract-dark-wave-background-ai-generated_1145931-43905.avif',
