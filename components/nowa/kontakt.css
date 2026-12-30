@@ -1,0 +1,127 @@
+/* Kontakt: pomarańczowe pole, czarny telefon i biały arkusz. Przedrostek nk-. */
+@layer sekcje {
+  .nk { --blad: #B3261E; padding-block: clamp(64px, 7vw, 112px) clamp(40px, 4vw, 56px); }
+  .nk-uklad { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "glowa" "arkusz" "lista" "ekran" "dane"; row-gap: 40px; }
+  .nk .nk-glowa { grid-area: glowa; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 0; }
+  .nk .nk-glowa .tytul-h { max-width: none; font-size: clamp(2.5rem, 7.1vw, 7rem); line-height: 1; letter-spacing: -0.05em; }
+  .nk-wiersz { display: block; }
+  .nk-glowa .wstep { max-width: 46ch; }
+  .nk-razem { white-space: nowrap; }
+
+  /* ---------- Arkusz formularza ---------- */
+  .nk-arkusz { --drugi: var(--szary); --kreska: var(--linia); grid-area: arkusz; position: relative; display: flex; flex-direction: column; padding: clamp(32px, 4vw, 56px) clamp(22px, 4vw, 56px); border-radius: 36px; background: var(--bialy); }
+  .nk-formularz { display: flex; flex: 1; flex-direction: column; }
+  .nk-obietnica { display: flex; gap: 12px; margin-bottom: 36px; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .nk-obietnica::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: 0.34em; border-radius: 50%; background: var(--pomarancz); }
+  .nk-komunikaty { scroll-margin-top: 110px; }
+  .nk-pola:not([hidden]) { display: flex; flex: 1; flex-direction: column; gap: 28px; }
+
+  .nk-pole { display: flex; flex-direction: column; }
+  .nk-pole:has(textarea) { flex: 1; }
+  .nk-etykieta { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--szary); }
+  .nk-opcja { font-weight: 500; }
+  .nk .nk-wpis {
+    display: block; width: 100%; min-height: 54px; padding: 8px 0 10px; border: 0; border-bottom: 2px solid var(--czarny); border-radius: 0; background-color: transparent;
+    font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.015em; text-overflow: ellipsis; outline: 2px solid transparent; outline-offset: 6px;
+    transition: border-color var(--szybko), box-shadow var(--szybko);
+  }
+  .nk textarea.nk-wpis { flex: 1; min-height: 112px; resize: vertical; }
+  .nk .nk-wpis::placeholder { color: #767676; }
+  .nk .nk-wpis:focus { border-bottom-color: var(--pomarancz); box-shadow: 0 2px 0 var(--pomarancz); }
+  .nk .nk-wpis[aria-invalid="true"] { border-bottom-color: var(--blad); box-shadow: 0 2px 0 var(--blad); }
+  .nk .nk-wybor { appearance: none; padding-right: 36px; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 4px center / 20px; }
+  .nk-blad { margin-top: 10px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--blad); }
+
+  .nk-wiecej summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .nk-plus { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk); }
+  .nk-plus svg { width: 18px; height: 18px; }
+  .nk-wiecej[open] .nk-plus { rotate: 45deg; }
+  .nk-wiecej-pola { display: grid; gap: 24px; padding-top: 20px; }
+  .nk-pulapka { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .nk-rodo { font-size: 0.875rem; line-height: 1.6; color: var(--szary); }
+  .nk-rodo a { font-weight: 600; color: var(--czarny); text-decoration: underline; text-underline-offset: 3px; }
+  .nk .nk-wyslij { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 100%; min-height: 76px; padding-left: 32px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); }
+  .nk-wyslij .kolo { width: 60px; height: 60px; }
+  .nk-wyslij .kolo svg { width: 24px; height: 24px; }
+  .nk-wyslij:disabled { opacity: 0.7; cursor: not-allowed; }
+  .nk-potem { margin-top: -12px; font-size: 0.875rem; line-height: 1.5; color: var(--szary); text-align: center; }
+
+  .nk-awaria { margin-bottom: 28px; padding: 18px 22px; border: 2px solid var(--blad); border-radius: 18px; font-weight: 700; line-height: 1.45; color: var(--blad); }
+  .nk-sukces { display: grid; justify-items: start; align-content: center; gap: 32px; min-height: clamp(340px, 46svh, 480px); outline: 2px solid transparent; }
+  .nk-sukces-znak { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--pomarancz); color: var(--czarny); }
+  .nk-sukces-znak svg { width: 46px; height: 46px; stroke-width: 3; }
+  .nk-sukces p { max-width: 20ch; font-size: var(--t-h3); font-weight: 700; line-height: 1.18; letter-spacing: -0.04em; }
+  .nk-jeszcze { justify-self: start; }
+
+  /* ---------- Lista ---------- */
+  .nk-lista { grid-area: lista; }
+  .nk-lista-tytul { margin-bottom: 16px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+  .nk-lista li { padding-block: 14px; border-top: 1px solid var(--kreska); line-height: 1.45; }
+
+  /* ---------- Telefon: ekran połączenia leży na polu ---------- */
+  .nk-ekran { grid-area: ekran; position: relative; display: flex; flex-direction: column; align-items: center; justify-self: center; width: 100%; max-width: 420px; min-height: 564px; padding: 18px 24px 32px; border-radius: 44px; background: var(--czarny); color: var(--bialy); text-align: center; }
+  .nk-wyspa { width: 108px; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+  .nk-portret { width: 212px; height: 212px; margin-top: 32px; overflow: hidden; border-radius: 50%; background: var(--pomarancz); }
+  .nk-portret img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 100%; scale: 1.08; }
+  .nk-osoba { margin-top: 22px; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary-jasny); }
+  .nk-numer { margin-top: 2px; font-size: clamp(2.625rem, 12vw, 3.375rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.055em; white-space: nowrap; }
+  .nk-numer--dlugi { font-size: clamp(1.875rem, 8.6vw, 2.5rem); line-height: 1.5; }
+  .nk .nk-dzwon { display: grid; justify-items: center; gap: 14px; margin-top: auto; padding-top: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; outline: 2px solid transparent; }
+  .nk-dzwon::after { content: ''; position: absolute; inset: 0; border-radius: 44px; }
+  .nk .nk-dzwon:focus-visible::after { outline: 3px solid var(--bialy); outline-offset: -10px; }
+  .nk-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 92px; height: 92px; transition: scale var(--szybko) var(--luk); }
+  .nk-dzwon .kolo svg { width: 38px; height: 38px; }
+  .nk-dzwon:active .kolo { scale: 0.95; }
+  @media (hover: hover) and (pointer: fine) { .nk-dzwon:hover .kolo { scale: 1.07; } }
+
+  /* ---------- Dane firmy: jeden rząd na dole pola ---------- */
+  .nk-dane { grid-area: dane; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px 32px; padding-top: 28px; border-top: 2px solid var(--czarny); line-height: 1.45; }
+  .nk-dane dt { margin-bottom: 4px; font-size: 0.875rem; font-weight: 700; }
+  .nk-dane a { display: inline-block; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+  /* Telefon: ciaśniej. Sekcja ma być na tyle niska, żeby 25% mieściło się na ekranie 375 × 667 (zdarzenie view_contact_section). */
+  @media (max-width: 699.98px) {
+    .nk { padding-block: 48px 24px; }
+    .nk-uklad { row-gap: 28px; }
+    .nk .nk-glowa { gap: 12px; }
+    .nk-arkusz { margin-inline: -6px; padding: 28px 20px; border-radius: 32px; }
+    .nk-obietnica { margin-bottom: 22px; font-size: 1rem; }
+    .nk-pola:not([hidden]) { gap: 20px; }
+    .nk textarea.nk-wpis { min-height: 88px; }
+    .nk .nk-wpis { font-size: 1.125rem; }
+    .nk-rodo { line-height: 1.5; }
+    .nk .nk-wyslij { gap: 10px; min-height: 68px; padding-left: 22px; font-size: 1rem; letter-spacing: -0.03em; }
+    .nk-wyslij .kolo { width: 52px; height: 52px; }
+    .nk-potem { margin-top: -8px; }
+    .nk-lista li { padding-block: 10px; }
+    .nk-ekran { min-height: 0; padding: 14px 20px 24px; border-radius: 40px; }
+    .nk-wyspa { width: 92px; height: 24px; }
+    .nk-portret { width: 140px; height: 140px; margin-top: 18px; }
+    .nk-osoba { margin-top: 14px; }
+    .nk .nk-dzwon { gap: 10px; padding-top: 18px; }
+    .nk-dzwon::after { border-radius: 40px; }
+    .nk-dzwon .kolo { width: 76px; height: 76px; }
+    .nk-dzwon .kolo svg { width: 32px; height: 32px; }
+    .nk-dane { gap: 14px; padding-top: 20px; font-size: 0.9375rem; }
+    .nk-dane dt { margin-bottom: 0; }
+    .nk-dane a { margin-block: -12px; padding-block: 12px; }
+  }
+  @media (min-width: 700px) and (max-width: 1099.98px) {
+    .nk-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); grid-template-areas: "glowa glowa" "arkusz arkusz" "lista ekran" "dane dane"; column-gap: 40px; }
+    .nk-lista { align-self: center; }
+  }
+  @media (min-width: 1100px) {
+    /* Po lewej lista i telefon (420 px), po prawej arkusz: równe górą i dołem. */
+    .nk-uklad { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "glowa glowa" "lista arkusz" "ekran arkusz" "dane dane"; column-gap: clamp(48px, 7vw, 112px); }
+    .nk .nk-glowa { margin-bottom: 24px; }
+    .nk-ekran { align-self: end; max-width: none; }
+    .nk-arkusz:has(.nk-sukces) { align-self: start; }
+    .nk-dane { grid-template-columns: repeat(5, auto); justify-content: space-between; margin-top: 24px; }
+    .nk-dane dd { max-width: 24ch; }
+  }
+  @media (forced-colors: active) {
+    .nk .nk-wpis:focus { outline: 2px solid CanvasText; }
+    .nk-ekran { border: 2px solid CanvasText; }
+  }
+}

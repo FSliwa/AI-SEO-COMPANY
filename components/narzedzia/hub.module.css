@@ -127,17 +127,17 @@
   .wiersz .nazwa { font-size: clamp(1.5rem, 2.3vw, 2.25rem); }
   .wiersz .opis { grid-column: 2; grid-row: 1; }
   .wiersz .opis p { margin: 0; }
-  .wiersz .kadr { grid-column: 3; grid-row: 1; position: relative; z-index: 0; align-self: center; height: 160px; }
-  .wiersz .kadr img { width: 256px; height: 160px; border-radius: 16px; clip-path: inset(36px 0 round 16px); transform-origin: right center; }
+  .wiersz .kadr { grid-column: 3; grid-row: 1; position: relative; z-index: 0; align-self: center; width: 256px; height: 160px; padding: 14px 14px 0; border-radius: 20px; overflow: hidden; background: #FBE6DD; }
+  .wiersz .kadr img { width: 228px; height: 146px; border-radius: 10px 10px 0 0; object-position: 50% 0; transform-origin: 50% 100%; }
   .wiersz .strzalka { display: grid; grid-column: 4; grid-row: 1; }
 }
 @media (min-width: 1000px) and (hover: hover) {
   .wiersz:hover { z-index: 3; }
-  .wiersz:hover .kadr img, .wiersz:focus-within .kadr img { clip-path: inset(0 round 16px); scale: 1.15; box-shadow: var(--w-cien-okno); }
+  .wiersz:hover .kadr img, .wiersz:focus-within .kadr img { scale: 1.08; }
   .wiersz:hover .strzalka { background: var(--w-pomarancz); rotate: -45deg; }
 }
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .wiersz .kadr img { transition: clip-path 460ms var(--r-ease), scale 460ms var(--r-ease); }
+  .wiersz .kadr img { transition: scale 460ms var(--r-ease); }
   .wiersz .strzalka { transition: rotate var(--r-d-std) var(--r-ease), background-color var(--r-d-std) ease; }
 }
 @media (prefers-reduced-motion: no-preference) {

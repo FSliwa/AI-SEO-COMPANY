@@ -1,0 +1,57 @@
+/* Pytania: brzoskwiniowe pole, otwarte pytanie to biały przedmiot, który wypełnia wiersz. Przedrostek py-. */
+@layer sekcje {
+  .py { --w: 16px; padding-block: var(--rytm); }
+  .py-uklad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .py-bok { container-type: inline-size; }
+  /* cqi: długie słowo („pozycjonowanie”) zawsze mieści się w lewej kolumnie. */
+  .py-tytul { max-width: 18ch; font-size: min(var(--t-h2), 10.2cqi); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
+  .py-kontakt { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 20px; color: var(--szary); }
+  .py-kontakt .odnosnik { color: var(--czarny); }
+
+  /* Tekst wierszy równa do kolumny, biała karta wystaje o --w na boki. */
+  .py-lista { margin-inline: calc(-1 * var(--w)); }
+  .py-p { position: relative; border-radius: var(--promien); transition: background-color var(--norma) var(--luk); }
+  .py-p::before { content: ''; position: absolute; inset: 0 var(--w) auto; height: 2px; background: var(--kreska); }
+  .py-p[open] { background: var(--bialy); }
+  .py-p[open]::before, .py-p[open] + .py-p::before { background: transparent; }
+  .py-p summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; padding: 20px var(--w); border-radius: var(--promien); }
+  .py-p summary:focus-visible { outline-offset: -3px; border-radius: var(--promien); }
+  .py-pytanie { font-size: var(--t-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.028em; text-wrap: balance; }
+  .py-kolo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk), background-color var(--szybko), color var(--szybko); }
+  .py-kolo svg { width: 20px; height: 20px; }
+  .py-p[open] .py-kolo { rotate: 45deg; }
+  .py-odp { padding: 0 var(--w) 24px; }
+  .py-odp p { max-width: 62ch; line-height: 1.65; }
+  .py-odp p + p { margin-top: 0.8em; }
+  @media (hover: hover) and (pointer: fine) {
+    .py-p:not([open]):hover { background: rgba(255, 255, 255, 0.55); }
+    .py-p:not([open]):hover::before, .py-p:not([open]):hover + .py-p::before { background: transparent; }
+    .py-p summary:hover .py-kolo { background: var(--pomarancz); color: var(--czarny); }
+  }
+
+  .py-dol { margin-top: 32px; }
+  .py-dalej { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .py-dalej span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--kreska); transition: text-decoration-color var(--szybko); }
+  .py-dalej svg { flex: none; width: 22px; height: 22px; transition: translate var(--norma) var(--luk); }
+  @media (hover: hover) and (pointer: fine) {
+    .py-dalej:hover span { text-decoration-color: currentColor; }
+    .py-dalej:hover svg { translate: 6px 0; }
+  }
+
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .py-lista { interpolate-size: allow-keywords; }
+      .py-p::details-content { block-size: 0; overflow: clip; transition: block-size var(--norma) var(--luk), content-visibility var(--norma) allow-discrete; }
+      .py-p[open]::details-content { block-size: auto; }
+    }
+  }
+
+  @media (min-width: 760px) { .py { --w: 32px; } .py-p summary { gap: 32px; } .py-p summary { padding-block: 24px; } .py-kolo { width: 48px; height: 48px; } }
+  @media (min-width: 1000px) {
+    .py-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(48px, 7vw, 112px); }
+    .py-bok { height: 100%; }
+    .py-tytul { max-width: 14ch; }
+    .py-przyklejone { position: sticky; top: calc(var(--naglowek) + 32px); }
+  }
+  @media (forced-colors: active) { .py-p[open] { outline: 2px solid CanvasText; outline-offset: -2px; } }
+}

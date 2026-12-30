@@ -1,0 +1,144 @@
+/* Nowa strona AI SEO COMPANY (30.12.2026). Zasady: DESIGN-NOWA.md.
+   Jeden arkusz podstawowy + po jednym małym arkuszu na sekcję (components/nowa/*.css, warstwa „sekcje”). Bez !important. */
+@layer reset, podstawa, czesci, sekcje;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { min-height: 100svh; }
+  img, svg, video { display: block; max-width: 100%; }
+  img { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { font: inherit; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; overflow-wrap: break-word; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  table { border-collapse: collapse; }
+}
+
+@layer podstawa {
+  :root {
+    /* Kolory: cztery pola i trzy szarości. Nic więcej. */
+    --czarny: #111111;
+    --pomarancz: #E1532C;
+    --brzoskwinia: #FBE6DD;
+    --bialy: #FFFFFF;
+    --szary: #5B5B5B;          /* drugi ton na jasnym */
+    --szary-jasny: #CAC6C3;    /* drugi ton na czarnym */
+    --linia: #E2E2E2;
+
+    /* Pismo: Montserrat, dwie grubości (500 i 700). */
+    --t-przypis: 0.875rem;
+    --t-tekst: 1.0625rem;
+    --t-wstep: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+    --t-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    --t-h3: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+    --t-h2: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
+    --t-h1: clamp(2.375rem, 1.35rem + 4.1vw, 5rem);
+    --t-liczba: clamp(4.5rem, 2rem + 11vw, 12.5rem);
+
+    /* Odstępy */
+    --margines: clamp(20px, 5vw, 80px);
+    --szer: 1440px;
+    --rytm: clamp(80px, 10vw, 152px);
+    --naglowek: 76px;
+
+    /* Ruch: jedna krzywa, trzy czasy */
+    --luk: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --szybko: 160ms;
+    --norma: 280ms;
+    --dlugo: 700ms;
+
+    --promien: 28px;
+  }
+  @media (max-width: 767.98px) { :root { --naglowek: 64px; } }
+  @media (max-width: 599.98px) { :root { --rytm: 60px; --t-tekst: 1rem; --t-wstep: 1.0625rem; } }
+
+  body {
+    font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+    font-size: var(--t-tekst);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--czarny);
+    background: var(--bialy);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  b, strong { font-weight: 700; }
+  ::selection { background: var(--pomarancz); color: var(--czarny); }
+  :focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 3px; border-radius: 6px; }
+  .pole-pomarancz :focus-visible, .pole-pomarancz:focus-visible { outline-color: var(--czarny); }
+}
+
+@layer czesci {
+  /* ---------- Siatka ---------- */
+  .szer { width: 100%; max-width: calc(var(--szer) + 2 * var(--margines)); margin-inline: auto; padding-inline: var(--margines); }
+  .sekcja { padding-block: var(--rytm); }
+  .ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- Pola: płaskie, na całą szerokość, bez zaokrągleń i cieni ---------- */
+  .pole-czarne { --drugi: var(--szary-jasny); --kreska: rgba(255, 255, 255, 0.24); background: var(--czarny); color: var(--bialy); }
+  .pole-pomarancz { --drugi: var(--czarny); --kreska: rgba(17, 17, 17, 0.32); background: var(--pomarancz); color: var(--czarny); }
+  .pole-brzoskwinia { --drugi: var(--szary); --kreska: rgba(17, 17, 17, 0.2); background: var(--brzoskwinia); color: var(--czarny); }
+  .pole-biale { --drugi: var(--szary); --kreska: var(--linia); background: var(--bialy); color: var(--czarny); }
+
+  /* ---------- Nagłówek sekcji: dwa tony, jak na banerze ---------- */
+  .tytul { display: grid; gap: clamp(8px, 1vw, 14px); }
+  .tytul .tytul-h { max-width: 19ch; }
+  .tytul h2, .tytul .tytul-h { font-size: var(--t-h2); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
+  .tytul-nad { font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.625rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: var(--drugi); }
+  .naglowek-sekcji { display: grid; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: clamp(40px, 5vw, 80px); }
+  @media (min-width: 1000px) { .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; } }
+  .wstep { max-width: 56ch; font-size: var(--t-wstep); line-height: 1.55; color: var(--drugi); }
+  .przypis { font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
+
+  /* ---------- Biały pasek od lewej krawędzi ekranu ---------- */
+  .pasek {
+    width: fit-content; max-width: calc(100% + var(--do-krawedzi) - 0px);
+    margin-left: calc(-1 * var(--do-krawedzi)); padding: 0.62em 1.35em 0.62em var(--do-krawedzi);
+    border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny);
+    font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em;
+  }
+  .szer, .do-krawedzi { --do-krawedzi: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+
+  /* ---------- Przyciski: pigułka z okrągłym przyciskiem słuchawki, jak karta połączenia ---------- */
+  .guzik {
+    --tlo: var(--czarny); --napis: var(--bialy); --kolo: var(--pomarancz); --ikona: var(--bialy);
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; padding: 8px 8px 8px 28px;
+    border-radius: 999px; background: var(--tlo); color: var(--napis);
+    font-size: 1.125rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-align: left;
+    transition: scale var(--szybko) var(--luk);
+  }
+  .guzik--jasny { --tlo: var(--bialy); --napis: var(--czarny); }
+  .pole-pomarancz .guzik:not(.guzik--jasny) { --kolo: var(--bialy); --ikona: var(--czarny); }
+  .guzik--prosty { padding-inline: 28px; justify-content: center; }
+  .guzik:active { scale: 0.97; }
+  .kolo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--kolo); color: var(--ikona); }
+  .kolo svg { width: 46%; height: 46%; }
+  .odnosnik { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--kreska); transition: text-decoration-color var(--szybko); }
+  .tekst-z-linkami a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .odnosnik:hover { text-decoration-color: currentColor; }
+    .guzik:hover .kolo svg { animation: dzwoni 620ms var(--luk); }
+  }
+
+  /* ---------- Karta połączenia (przedmiot: zaokrąglona, leży na polu) ---------- */
+  .polaczenie { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); width: fit-content; padding: clamp(16px, 1.5vw, 24px) clamp(18px, 1.7vw, 28px) clamp(16px, 1.5vw, 24px) clamp(22px, 2.2vw, 36px); border-radius: clamp(24px, 2.4vw, 36px); background: var(--bialy); color: var(--czarny); }
+  .polaczenie-maly { display: block; font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.1875rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary); }
+  .polaczenie-duzy { display: block; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
+  .polaczenie .kolo { --kolo: var(--pomarancz); --ikona: var(--bialy); width: clamp(52px, 4.4vw, 68px); height: clamp(52px, 4.4vw, 68px); }
+
+  .kropka { width: 18px; height: 18px; border: 4px solid var(--bialy); border-radius: 50%; background: var(--czarny); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dzwoni .kolo svg { animation: dzwoni 900ms var(--luk) 3; }
+    .dzwoni .kolo { animation: puls 900ms var(--luk) 3; }
+  }
+  @keyframes dzwoni { 0%, 100% { rotate: 0deg; } 15% { rotate: -16deg; } 32% { rotate: 14deg; } 50% { rotate: -11deg; } 68% { rotate: 8deg; } 84% { rotate: -4deg; } }
+  @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(225, 83, 44, 0.5); } 100% { box-shadow: 0 0 0 22px rgba(225, 83, 44, 0); } }
+}

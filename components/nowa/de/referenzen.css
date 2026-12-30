@@ -1,0 +1,44 @@
+@layer sekcje {
+  .d-re-glowa { padding-block: var(--rytm) clamp(8px, 2vw, 32px); }
+  .d-re-glowa .naglowek-sekcji { margin-bottom: clamp(24px, 3vw, 48px); }
+  .d-re-kafle { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .d-re-kafel { --lewa: var(--margines); --prawa: var(--margines); --amp: 150px; display: flex; flex-direction: column; min-width: 0; }
+  .d-re-kafel--0 { --gora: var(--czarny); --dol: var(--pomarancz); --na-gorze: var(--bialy); --na-dole: var(--czarny); --cichy: var(--szary-jasny); }
+  .d-re-kafel--1 { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
+  .d-re-kafel--2 { --gora: var(--pomarancz); --dol: var(--czarny); --na-gorze: var(--czarny); --na-dole: var(--bialy); --cichy: var(--czarny); }
+  .d-re-kafel--3 { --gora: var(--bialy); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
+
+  .d-re-gora { padding-top: clamp(40px, 4vw, 64px); background: var(--gora); color: var(--na-gorze); }
+  .d-re-art { padding-inline: var(--lewa) var(--prawa); font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--cichy); }
+  .d-re-liczba { margin-top: 12px; padding-inline: var(--lewa) var(--prawa); font-size: clamp(6.5rem, 2.5rem + 8.6vw, 11.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .d-re-liczba small { font-size: 0.3em; letter-spacing: -0.04em; }
+
+  /* Fala: płasko od lewej, potem tygodnie klienta, na szczycie koło z logo. */
+  .d-re-fala { --x0: 34%; --xk: calc(100% - var(--prawa) - 44px); position: relative; height: var(--amp); margin-top: 8px; }
+  .d-re-fala::before { content: ''; position: absolute; left: 0; bottom: 0; width: calc(var(--x0) + 1px); height: 1px; background: var(--dol); }
+  .d-re-fala svg { position: absolute; left: var(--x0); bottom: 0; width: calc(var(--xk) - var(--x0)); height: 100%; overflow: visible; transform-origin: bottom; }
+  .d-re-fala path { fill: var(--dol); }
+  .d-re-szczyt { position: absolute; left: calc(var(--xk) - 1px); right: 0; top: 0; bottom: -1px; background: var(--dol); transform-origin: bottom; }
+  .d-re-start { position: absolute; left: calc(var(--x0) - 9px); bottom: -9px; }
+  .d-re-logo { position: absolute; z-index: 1; left: var(--xk); top: 0; translate: -50% -50%; display: grid; place-items: center; width: clamp(88px, 8vw, 116px); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--bialy); background: var(--bialy); overflow: hidden; }
+  .d-re-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .d-re-logo--napis img { width: 84%; height: auto; border-radius: 0; object-fit: contain; }
+
+  .d-re-dol { flex: 1; padding: 28px var(--prawa) clamp(40px, 4vw, 60px) var(--lewa); background: var(--dol); color: var(--na-dole); --do-krawedzi: var(--lewa); }
+  .d-re-tekst { max-width: 44ch; margin-top: 20px; font-size: var(--t-h4); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
+  .d-re-zrodlo { margin-top: 14px; font-size: var(--t-przypis); line-height: 1.5; }
+
+  @media (min-width: 900px) {
+    .d-re-kafle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .d-re-kafel { --amp: 180px; --lewa: clamp(32px, 4vw, 64px); --prawa: clamp(32px, 4vw, 64px); }
+    .d-re-kafel:nth-child(odd) { --lewa: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+    .d-re-kafel:nth-child(even) { --prawa: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .d-re-fala svg, .d-re-szczyt { animation: d-re-rosnie linear both; animation-timeline: --d-re; animation-range: entry 0% cover 45%; }
+      .d-re-fala { view-timeline: --d-re block; }
+    }
+  }
+  @keyframes d-re-rosnie { from { transform: scaleY(0.3); } }
+}

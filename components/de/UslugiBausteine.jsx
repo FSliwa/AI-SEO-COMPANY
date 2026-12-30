@@ -8,7 +8,8 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
 import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
-import ZakresPakietu from '@/components/ZakresPakietu';
+import Cennik from '@/components/nowa/Cennik';
+import Strefa from '@/components/nowa/Strefa';
 import Zwijka from '@/components/Zwijka';
 import TloGory from '@/components/TloGory';
 import Wiersze from '@/components/Wiersze';
@@ -18,7 +19,7 @@ import OknoBudowa from '@/components/OknoBudowa';
 import Figura from '@/components/Figura';
 import './UslugiBausteine.css';
 import { Link } from '@/i18n/routing';
-import { PAKETE, PREIS_HINWEIS, KONTAKT } from '@/lib/de/uslugiGemeinsam';
+import { KONTAKT } from '@/lib/de/uslugiGemeinsam';
 import { REFERENZEN } from '@/lib/de/referenzen';
 import { faqFuerAppleFaq } from '@/lib/de/uslugiGemeinsam';
 import ReferenzenLiveDe from './ReferenzenLiveDe';
@@ -78,7 +79,7 @@ export function Hero({ kicker, h1, lead, cta = 'Angebot anfragen', telefon = tru
   const beweise = typeof beweis === 'string' && beweis.includes(' · ') ? beweis.split(' · ').filter(Boolean) : null;
   return (
     <section className={`subpage-hero hero-lewy sekcja-po-okruszkach${bok ? '' : ' tlo-gory-hero'}`} data-petla={bok ? undefined : ''} data-wskaznik="" style={{ position: 'relative' }}>
-      {!bok && <TloGory />}
+      {!bok && <TloGory lang="de" />}
       <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         <Reveal className="hero-2kol hero-uklad">
           {kicker && (
@@ -301,51 +302,8 @@ function KartenRaster({ titel, untertitel, einleitung, items, breite = 1240, spa
 }
 
 /** Drei Paketkarten im bestehenden Preislayout (Klassen .pricing-*). */
-export function Preise({ titel = 'Transparente Pakete ohne versteckte Kosten', untertitel = 'Wählen Sie einen flexiblen Monatsvertrag oder das Booster Pack mit neuer Website im Paket.', ueberschrift = 'h2', id = 'preise' }) {
-  const H = ueberschrift;
-  return (
-    <section className="pricing" id={id} data-petla="" style={{ scrollMarginTop: '110px' }}>
-      <div className="container">
-        <Reveal className="section-header">
-          <div className="section-tag">Preise</div>
-          <H lang="de">{titel}</H>
-          <p lang="de">{untertitel}</p>
-          <div className="pricing-w-cenie">
-            ✓ Google Unternehmensprofil und lokales SEO in jedem Paket enthalten
-          </div>
-        </Reveal>
-        <Reveal className="pricing-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' }}>
-          {PAKETE.map((p) => (
-            <div key={p.schluessel} className={`pricing-card${p.hervorgehoben ? ' featured' : ''}${p.beliebt ? ' pricing-card--popular' : ''}`}>
-              {p.plakette && <span className={p.hervorgehoben ? 'pricing-featured-badge' : 'pricing-popular-badge'}>{p.plakette}</span>}
-              <div className="pricing-header">
-                <div className="pricing-kategoria pricing-kicker" aria-hidden="true">
-                  <span className="pricing-kicker-glowny">Paket</span>
-                  <span className="pricing-kicker-ukosnik">/</span>
-                  <span className="pricing-kicker-cel">{p.kategorie}</span>
-                </div>
-                <h3 lang="de">{p.name}</h3>
-                <p className="pricing-desc" lang="de">{p.text}</p>
-                <div className="pricing-price pricing-price-box">
-                  <div className="price-label" style={p.hervorgehoben ? { color: 'var(--w-pomarancz-tekst)' } : undefined}>{p.kopfzeile || 'Monatsabo'}</div>
-                  <div className="price-amount">{p.vorab && <span className="price-from">{p.vorab}</span>}{p.preis} <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 'normal' }}>{p.zeitraum}</span></div>
-                </div>
-              </div>
-              {/* Telefon: der volle Umfang ist eingeklappt, deshalb stehen zwei Unterschiede über der Schaltfläche (app/r7-gora.css). */}
-              <ul className="pricing-roznice" data-lastmod="pomin">
-                {(p.hervorgehoben ? ['pedzel', 'tech'] : ['warstwy', 'ai']).map((ikone) => <li key={ikone}>{p.punkte.find(([x]) => x === ikone)[1]}</li>)}
-              </ul>
-              <a href="#kontakt" className={`btn ${p.hervorgehoben ? 'btn-primary btn-glow' : p.beliebt ? 'btn-dark-fill' : 'btn-secondary'}`} data-cta="de_pricing" data-plan={p.schluessel}>{p.cta} <span className="sr-only"> {p.name}</span></a>
-              <ZakresPakietu lang="de">
-                {p.punkte.map(([ikone, t]) => <li key={t} data-ikona={ikone}>{t}</li>)}
-              </ZakresPakietu>
-            </div>
-          ))}
-        </Reveal>
-        <Reveal className="pricing-note">{PREIS_HINWEIS} Flexible Monatsverträge ohne lange Bindung (Ausnahme: Booster Pack, mindestens 3 Monate).</Reveal>
-      </div>
-    </section>
-  );
+export function Preise() {
+  return <Strefa><Cennik lang="de" naPodstronie /></Strefa>;
 }
 
 /** Tabelle mit Beschriftung; zeilen = Arrays von Zellen (Text oder JSX). */

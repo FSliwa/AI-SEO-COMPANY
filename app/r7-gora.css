@@ -2,112 +2,32 @@
    Arkusz ładuje się po app/glowna.css, ale PRZED arkuszami komponentów (Hero.css, HeroKlienci.css), dlatego
    każda reguła ma przedrostek .glowna i wyższą specyficzność niż reguła, którą zastępuje. */
 
-/* ==========================================================================
-   HERO: lewa kolumna
-   ========================================================================== */
-.glowna .hn-eyebrow { margin-bottom: 24px; text-wrap: balance; }
-.glowna .hn-lead { margin-top: 16px; font-size: var(--w-lead); }
-.glowna .hn-akcje { margin-top: 32px; }
-
-/* Przyciski jak w nagłówku i w reszcie strony (.w-przycisk): pełny promień, 52 px, tekst 16 px. */
-.glowna .hn-btn { min-height: 52px; padding: 12px 24px; border: 1px solid transparent; border-radius: 999px; font-size: 1rem; }
-/* Drugi przycisk ma własną krawędź: na mgle beżowe tło bez obrysu nie czytało się jako przycisk. */
-.glowna .hn-btn--s { border-color: #CAC6C3; background: #FFFFFF; }
-.glowna .hn-btn--s:hover { border-color: #111111; background: #111111; color: #FFFFFF; }
-
 /* Telefon od 360 px: dwa przyciski w jednym rzędzie, żeby wyniki klientów zaczynały się na pierwszym ekranie. */
-@media (max-width: 520px) {
-  .glowna .hn-akcje { gap: 8px; margin-top: 24px; }
-  .glowna .hn-akcje .hn-btn { padding-inline: 12px; }
-}
-
-/* Mikrotekst pod przyciskami: font treści zamiast rozstrzelonego mono, czarny (szary ginął na rysunku gór). */
-.glowna .hn-mikro { align-items: flex-start; margin-top: 16px; font-family: inherit; font-size: 0.875rem !important; line-height: 1.4; letter-spacing: 0 !important; color: #111111; text-wrap: balance; }
-.glowna .hn-mikro::before { margin-top: 6px; }
-
-/* Link do demo: pole dotyku 44 px (było 35 px). */
-.glowna .hn-demo { display: inline-block; margin-top: 4px; padding: 10px 0; font-size: 1rem; line-height: 24px; }
 
 /* Najmniejsze telefony (320 x 568): główny przycisk mieści się na pierwszym ekranie, opis schodzi pod przyciski.
    Kolejność w HTML bez zmian. */
-@media (max-width: 359.98px) {
-  .glowna .hn-kol { display: flex; flex-direction: column; align-items: flex-start; }
-  .glowna .hn-eyebrow { margin-bottom: 16px; }
-  .glowna .hn-akcje { order: 1; align-self: stretch; margin-top: 20px; }
-  .glowna .hn-mikro { order: 1; font-size: 0.8125rem !important; }
-  .glowna .hn-lead { order: 2; margin-top: 24px; }
-  .glowna .hn-demo { order: 3; font-size: 1rem; }
-}
 
 /* ==========================================================================
    HERO: karty narzędzi i panelu
    ========================================================================== */
-/* Jasne karty są pełne: półprzezroczyste gubiły górną krawędź na bieli i szarzały nad górami. */
-.glowna .hn-karta:not(.hn-karta--panel),
-.glowna .hn-plakietka-plywajaca {
-  border: 1px solid #E2E2E2;
-  background: #FFFFFF;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: var(--w-cien-okno);
-}
-.glowna .hn-karta:not(.hn-karta--panel)::before,
-.glowna .hn-plakietka-plywajaca::before { content: none; }
-.glowna .hn-karta { border-radius: 20px; }
-.glowna a.hn-karta:not(.hn-karta--panel):hover { border-color: #E1532C; box-shadow: var(--w-cien-okno); }
 
 /* Plakietka stoi na górnym prawym rogu ciemnej karty: niżej zasłaniała podpis i wykres makiety panelu. */
-@media (min-width: 720px) {
-  .glowna .hn-plakietka-plywajaca { top: -16px; right: 0; bottom: auto; }
-}
 /* Wąska scena (980-1159 px): tytuł karty narzędzi mieści się w jednym wierszu. */
-@media (min-width: 980px) and (max-width: 1159.98px) {
-  .glowna .hn-karta--eko .hn-karta-tytul { font-size: 0.875rem; }
-}
 
 /* Tablet (720-979 px): tekst od lewej krawędzi, tej samej co kafle i sekcje niżej (wcześniej wyśrodkowany,
    a wszystkie następne nagłówki stały od lewej). Margines jak w .container: 20 px do 768 px, potem 24 px. */
-@media (max-width: 979.98px) {
-  .glowna .hn-wnetrze { padding-inline: 24px; }
-}
-@media (max-width: 768px) {
-  .glowna .hn-wnetrze { padding-inline: 20px; }
-}
-@media (min-width: 720px) and (max-width: 979.98px) {
-  .glowna .hn-kol { margin-inline: 0; text-align: left; }
-  .glowna .hn-eyebrow, .glowna .hn-lead { margin-inline: 0; }
-  .glowna .hn-akcje, .glowna .hn-mikro { justify-content: flex-start; }
-  .glowna .hn-scena { padding-inline: 0; }
-}
 
 /* ==========================================================================
    KAFLE WYNIKÓW I PIGUŁKI POD NIMI
    ========================================================================== */
 /* Tablet (600-899 px), dwa kafle w rzędzie: proporcje jak na komputerze. Układ telefonu dawał tu kafle 358 x 320 px
    i liczby większe od H1. */
-@media (min-width: 600px) {
-  .glowna .kafel-wyniku { border-radius: 20px; }
-}
 /* Okres na kaflu nie schodzi poniżej 13 px (przy czterech wąskich kaflach miał 12 px). */
-.glowna .kafel-wyniku-okres { font-size: max(13px, 4.4cqw); }
 @media (min-width: 600px) and (max-width: 899.98px) {
   .glowna .kafle-wynikow { gap: var(--g-przerwa); }
-  .glowna .kafel-wyniku { aspect-ratio: 300 / 214; }
-  .glowna .kafel-wyniku-tlo { bottom: -5cqw; }
-  .glowna .kafel-wyniku-logo { bottom: calc((146 - 42) / 300 * 100cqw - 5cqw); }
-  .glowna .kafel-wyniku-nazwa { top: 5.6cqw; }
-  .glowna .kafel-wyniku-liczba { top: 11.4cqw; font-size: 21cqw; }
-  .glowna .kafel-wyniku-opis { top: 33cqw; }
-  .glowna .kafel-wyniku-okres { bottom: 4.6cqw; left: 6.4cqw; }
 }
 
 /* Pigułki: tekst 16 px; cena łamie się między członami zamiast wychodzić poza ramkę (320 px). */
-.glowna .gory-klienci > div:last-child > a { min-height: 48px; max-width: 100%; font-size: 1rem; line-height: 1.3; }
-.glowna .gory-klienci > div:last-child > a.cena-pasek { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
-@media (max-width: 359.98px) {
-  .glowna .gory-klienci > div:last-child > a { padding: 8px 16px; border-radius: 24px; font-size: 0.875rem; }
-  .glowna .cena-pasek strong { font-size: 1rem; }
-}
 
 /* ==========================================================================
    PASMO GÓR: odstępy między kaflami, usługami i „Dlaczego my”
@@ -123,30 +43,8 @@
   --r7-wu-gora: calc(var(--r7-styk) * 0.68);
 }
 
-/* PL #uslugi, EN #services, DE #uslugi: te same odstępy. */
-.glowna .gory-oferta > .gory-klienci + :is(#uslugi, #services) { padding-block: var(--r7-styk) var(--r7-uslugi-dol) !important; }
-
 /* Od 980 px kafle i pigułki stoją na czystym jasnym pasie; chmury i grzbiet zaczynają się 32 px pod pigułkami.
    Wcześniej pigułki leżały na poszarpanej krawędzi chmur. Grafika zjeżdża o --r7-przes, pas mgły ją przykrywa. */
-@media (min-width: 980px) {
-  .glowna .gory-oferta {
-    --r7-kafel: calc((min(var(--container-width), 100vw) - 48px - 3 * var(--g-przerwa)) / 4 * 214 / 300);
-    /* 24 px nad kaflami + kafel + 22 px + pigułka 48 px + 32 px czystego tła */
-    --r7-pas: calc(126px + var(--r7-kafel));
-    --r7-przes: max(0px, var(--r7-pas) - 15vw);
-    --r7-mgla: clamp(140px, 18vw, 270px);
-    background-position: center var(--r7-przes);
-  }
-  .glowna .gory-oferta::before {
-    height: calc(var(--r7-przes) + var(--r7-mgla));
-    background: linear-gradient(180deg, rgb(253, 243, 238) 0, rgb(253, 243, 238) var(--r7-przes), rgba(253, 243, 238, 0.94) calc(var(--r7-przes) + var(--r7-mgla) * 0.26), rgba(253, 243, 238, 0.46) calc(var(--r7-przes) + var(--r7-mgla) * 0.66), rgba(253, 243, 238, 0) 100%);
-  }
-  .glowna .gory-oferta > :is(.styk-mgla, .chmury-dryf) { top: var(--r7-przes) !important; }
-  /* Cień pod nagłówkiem usług: etykieta i H2 stały na jasnoszarej mgle zboczy (słaby kontrast przy 1024 i 1920 px). */
-  .glowna .gory-oferta > .gory-klienci + :is(#uslugi, #services) {
-    background: linear-gradient(180deg, rgba(17, 17, 17, 0) calc(var(--r7-styk) * 0.4), rgba(17, 17, 17, 0.6) calc(var(--r7-styk) * 0.92), rgba(17, 17, 17, 0.6) calc(var(--r7-styk) + 260px), rgba(17, 17, 17, 0) calc(var(--r7-styk) + 520px)) !important;
-  }
-}
 
 /* „Dlaczego my”: krótsze przejście z czerni, grafika podciągnięta tak, żeby etykieta stała na jasnym tle. */
 .glowna #why-us.why-us { padding-top: var(--r7-wu-gora) !important; background-position: center calc(-1 * max(9vw, 24vw - var(--r7-wu-gora))) !important; }
@@ -158,57 +56,12 @@
 /* Wprowadzenie od lewej krawędzi: stara reguła centrowała je marginesami auto (wcięcie 122 px na tablecie). */
 .glowna .services .section-header.section-header > p { margin-left: 0 !important; margin-right: 0 !important; }
 
-/* Opis i lista w karcie mają ten sam rozmiar 16 px (było 15,5 px i 17 px). */
-.glowna .services .service-card.service-card > p { font-size: 1rem !important; line-height: 1.55; }
-.glowna .services .service-card .service-features li { font-size: 1rem !important; line-height: 1.4; }
-.glowna .oferta-filar p { font-size: 1rem; }
-
-/* Odstęp kart taki sam jak kafli wyników nad nimi: kolumny stoją w jednej linii. Karty bez obrysu
-   (stare reguły dokładały kartom w drugim rzędzie górną linię). */
-.glowna .services .services-grid.services-grid { gap: var(--g-przerwa) !important; }
-.glowna .services .services-grid.services-grid > .service-card.service-card { border: 0 !important; }
-
 /* Od 680 px wnętrza kart trzymają wspólne linie: ikona, tytuł, opis i lista stoją w tych samych wierszach. */
-@media (min-width: 680px) {
-  .glowna .services .services-grid.services-grid { grid-auto-rows: auto; row-gap: 0 !important; }
-  .glowna .services .services-grid.services-grid > .service-card.service-card { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid !important; grid-row: span 4 !important; row-gap: 0; justify-items: stretch !important; min-height: 0; }
-  .glowna .services .service-card.service-card .service-icon { margin: 0 0 16px !important; }
-  /* Tytuł od lewej i od góry wiersza (w EN stara reguła align-self: end przyklejała trzeci tytuł do prawej). */
-  .glowna .services .services-grid.services-grid > .service-card.service-card h3 { align-self: start; justify-self: stretch; margin: 0 0 8px !important; text-align: left; }
-  .glowna .services .service-card.service-card > p { align-self: start; }
-  .glowna .services .service-card .service-features { align-self: start; margin: 0 !important; padding: 24px 0 0 !important; }
-  .glowna .services .service-card .service-geo-footer { align-self: end; margin: 0; padding-top: 24px; }
-}
 /* Dwie kolumny (także EN, które do 900 px miało jedną): drugi rząd kart odsunięty o ten sam odstęp;
    trzy karty (EN): ostatnia na całą szerokość. */
-@media (min-width: 680px) and (max-width: 1119.98px) {
-  .glowna .services .services-grid.services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .glowna .services .services-grid.services-grid > .service-card.service-card:nth-child(n + 3) { margin-top: var(--g-przerwa); }
-  /* Trzecia karta EN na całą szerokość: opis po lewej, lista po prawej, w linii z kartą nad nią. */
-  .glowna .services .services-grid.services-grid:not(:has(.service-card--geo)) > .service-card.service-card:nth-child(3) { grid-column: 1 / -1; grid-row: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto !important; column-gap: calc(var(--g-przerwa) + 2 * clamp(20px, 2vw, 28px)); }
-  .glowna .services .services-grid.services-grid:not(:has(.service-card--geo)) > .service-card.service-card:nth-child(3) > :is(.service-icon, h3, p) { grid-column: 1; }
-  .glowna .services .services-grid.services-grid:not(:has(.service-card--geo)) > .service-card.service-card:nth-child(3) > .service-features { grid-column: 2; grid-row: 1 / span 3; align-self: end; padding-top: 0 !important; }
-}
 
 /* Filary na tablecie (760-899 px): nazwa po lewej, opis po prawej; wcześniej linia następnego filaru
    przylegała do ostatniego wiersza poprzedniego. */
-@media (min-width: 760px) and (max-width: 899.98px) {
-  .glowna .oferta-filar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; align-items: baseline; padding-bottom: 24px; }
-  .glowna .oferta-filar:last-child { padding-bottom: 0; }
-  .glowna .oferta-filar .zw-tresc { padding-top: 20px; }
-}
-.glowna .oferta-filar-nr { flex: none; white-space: nowrap; }
-
-/* ==========================================================================
-   DLACZEGO MY
-   ========================================================================== */
-.glowna .wu-karta > p { font-size: 1rem; }
-/* Podpis przy liczbie schodzi pod nią, gdy się nie mieści; zakres dat nie łamie się w środku. */
-.glowna .wu-liczba { flex-wrap: wrap; }
-
-/* Jedna etykieta w nagłówku karty: „01 / PANEL KLIENTA”. */
-.glowna .wu-gora { justify-content: flex-start; gap: 0; }
-.glowna .wu-tag::before { content: '/'; margin-inline: 0.6em; }
 
 /* Telefon: H2 ma 12 słów i przy 32 px zajmował 8 wierszy na 320 px. Rozmiar dalej idzie z --w-h2, tu z niższą wartością. */
 @media (max-width: 479.98px) {
@@ -219,46 +72,15 @@
 /* Telefon, karty przesuwane palcem: strzałki i licznik pod kartami (zasięg kciuka), stan końca na strzałkach.
    Karty równej wysokości ze stopką przy dole, jak na komputerze. Szerszy kafel skraca najdłuższy opis,
    więc w krótkich kartach zostaje mniej wolnego miejsca. */
-@media (max-width: 679.98px) {
-  .glowna .wu-strzalki { align-items: center; justify-content: flex-end; gap: 12px; margin: 16px 0 0; }
-  .glowna .wu-strzalki button[aria-disabled='true'] { opacity: 0.35; }
-  .glowna .wu-licznik { margin: 0 auto 0 0; font-size: 0.8125rem; color: var(--w-tusz-2); }
-  .glowna .wu-licznik b { font-weight: 500; color: #111111; }
-  .glowna .wu-siatka { grid-auto-columns: min(86%, 340px); }
-}
 
 /* 680-1099 px: piąta karta na całą szerokość ma liczbę i tytuł po lewej, a opis po prawej (było puste prawe pół karty). */
-@media (min-width: 680px) and (max-width: 1099.98px) {
-  .glowna .wu-karta--5.wu-karta--5 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 32px; align-content: start; }
-  .glowna .wu-karta--5 > :is(.wu-gora, .wu-mikro) { grid-column: 1 / -1; }
-  .glowna .wu-karta--5 > :is(.wu-liczba, h3) { grid-column: 1; }
-  .glowna .wu-karta--5 > p:not(.wu-liczba):not(.wu-mikro) { grid-column: 2; grid-row: 2 / span 2; margin-top: 24px; }
-}
-
-/* Wąska scena hero: domena i data w jednym wierszu. */
-.glowna .hn-karta-domena { white-space: nowrap; letter-spacing: 0.02em; }
 
 /* ==========================================================================
    RUNDA 8: cennik na telefonie, przełącznik panelu, cyfry w cenach i danych
    ========================================================================== */
-.pricing .pricing-roznice { display: none; }
-@media (max-width: 767.98px) {
-  .pricing .pricing-roznice { display: grid; gap: 4px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.45; color: #111111; }
-  .pricing .pricing-roznice li { position: relative; padding-left: 16px; }
-  .pricing .pricing-roznice li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: #E1532C; }
-}
 
 /* Widoki okna leżą w jednej komórce siatki (app/r7-srodek.css), więc przenikają się; przejście można przerwać. */
-@media (prefers-reduced-motion: no-preference) {
-  .glowna .panel-showcase .pk-okno > .pk-widok { transition: opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), visibility 0s; }
-  .glowna .panel-showcase .pk-okno > .pk-widok[hidden] { opacity: 0; transform: translateY(8px); transition: opacity var(--r-d-wyj) var(--r-ease-in), transform var(--r-d-wyj) var(--r-ease-in), visibility 0s linear var(--r-d-wyj); }
-}
 
-.pricing :is(.price-amount, .pricing-features, .pricing-roznice),
-.panel-showcase :is(.panel-lg-cialo, .pk-okno-plakietka),
-.realizacje :is(.realizacje-os-y, .realizacje-os-x, .realizacje-dymek, .realizacje-metryka dd, .realizacje-zrodlo),
-.contact :is(.contact-tel-numer, .company-details, .form-select),
-.footer a[href^='tel:'],
-.entry-offer {
+.footer a[href^='tel:'], .entry-offer {
   font-variant-numeric: tabular-nums;
 }

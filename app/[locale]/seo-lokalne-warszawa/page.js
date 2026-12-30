@@ -110,7 +110,7 @@ const portfolioCases = [
     titleEn: 'Business Profile Optimization',
     description: 'Konfigurujemy Twoją wizytówkę Google od A do Z. Wdrażamy odpowiednie słowa kluczowe, precyzyjne kategorie i system postów, który przyciąga uwagę klientów',
     descriptionEn: 'We configure your Google Business Profile from A to Z: the right keywords, precise categories and a posting system that reaches customers browsing Maps in Warsaw.',
-    image: '/images/pozycjonowanie-lokalne-warszawa.jpg',
+    figura: 'mapa',
     imgAlt: 'Pozycjonowanie lokalne',
     imgAltEn: 'Local SEO',
     imgTitle: 'Pozycjonowanie lokalne',
@@ -134,7 +134,7 @@ const portfolioCases = [
     titleEn: 'Building Local Authority',
     description: 'Rejestrujemy firmę w katalogach branżowych i lokalnych, które mają ruch w Twojej branży (np. Panorama Firm, Pkt.pl). Pilnujemy, żeby nazwa, adres i telefon były wszędzie identyczne, bo spójne dane ułatwiają klientom znalezienie firmy.',
     descriptionEn: 'We register your business in industry and local directories that get traffic in your industry (e.g. Panorama Firm, Pkt.pl). We keep the name, address and phone number identical everywhere, because consistent data makes the business easier for customers to find.',
-    image: '/images/unsplash-1526289034009-0240ddb68ce3.jpg', // fasada budynku; poprzednie zdjęcie w pionowym kadrze było pustą ścianą
+    figura: 'linki',
     decorative: true,
     imgAltEn: 'Local authority and NAP consistency',
     imgTitleEn: 'Building local authority',
@@ -155,7 +155,7 @@ const portfolioCases = [
     titleEn: 'Review Collection Strategy',
     description: 'Wdrażamy proces prośby o opinię po każdej usłudze, do każdego klienta, z bezpośrednim linkiem i odpowiedzią na każdą recenzję, zgodnie z zasadami Google (bez selekcji klientów i bez zachęt). Opinie to ważny sygnał',
     descriptionEn: 'We set up a process that asks every customer for a review after each job, with a direct link and a reply to every review, in line with Google policy (no customer filtering, no incentives). In local search, reviews are an important signal.',
-    image: '/images/unsplash-1522202176988-66273c2fd55f.jpg',
+    figura: 'rozmowa',
     decorative: true,
     imgAltEn: 'Review collection strategy',
     imgTitleEn: 'Review collection strategy',
@@ -243,7 +243,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
         
         {/* Hero Banner */}
         <section className="subpage-hero tlo-gory-hero" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>
-          <TloGory />
+          <TloGory lang={locale} />
           <div className="container">
             <Reveal>
               <div className="section-tag">

@@ -1,0 +1,58 @@
+@layer sekcje {
+  .kw { background: var(--bialy); }
+  .kw-pola { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+  /* Jeden kafel: górne pole (--gora) i dolne (--dol), a krzywa przenosi dolny kolor w górę aż do logo. */
+  .kw-pole {
+    --baza: 116px; --amp: 100px; --x0: 9%; --xk: calc(100% - var(--lewa) - var(--logo) / 2); --logo: 72px;
+    --lewa: var(--margines); --do-krawedzi: var(--lewa);
+    position: relative; overflow: clip; min-width: 0; height: 388px; background: var(--gora); color: var(--napis);
+    view-timeline: --kw block;
+  }
+  .kw-pole--madamethai { --gora: var(--czarny); --dol: var(--pomarancz); --napis: var(--bialy); --drugi: var(--szary-jasny); }
+  .kw-pole--stefbud { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --napis: var(--czarny); --drugi: var(--szary); }
+  .kw-pole--tql { --gora: var(--pomarancz); --dol: var(--czarny); --napis: var(--czarny); --drugi: var(--czarny); }
+  .kw-pole--staniax { --gora: var(--bialy); --dol: var(--pomarancz); --napis: var(--czarny); --drugi: var(--szary); }
+
+  .kw-napis { position: relative; z-index: 2; padding: 32px var(--lewa) 0; container-type: inline-size; }
+  .kw-klient { font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.025em; color: var(--drugi); }
+  .kw-liczba { display: flex; align-items: center; gap: 0.14em; margin-top: 8px; font-size: min(5.25rem, 23cqi); font-weight: 700; line-height: 0.95; letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kw-liczba svg { width: 0.5em; height: 0.5em; stroke-width: 3.2; }
+
+  .kw-dol, .kw-szczyt { position: absolute; bottom: 0; background: var(--dol); }
+  .kw-dol { left: 0; right: 0; height: var(--baza); }
+  .kw-szczyt { left: calc(var(--xk) - 2px); right: 0; height: calc(var(--baza) + var(--amp)); }
+  .kw-wykres { position: absolute; left: var(--x0); width: calc(var(--xk) - var(--x0)); bottom: calc(var(--baza) - 1px); height: calc(var(--amp) + 1px); }
+  .kw-wykres svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+  .kw-wykres path { fill: var(--dol); }
+  .kw-wykres .kropka { position: absolute; left: -9px; bottom: -8px; }
+  .kw-logo { position: absolute; z-index: 2; left: var(--xk); bottom: calc(var(--baza) + var(--amp)); width: var(--logo); height: var(--logo); border: 3px solid var(--bialy); border-radius: 50%; background: var(--bialy); translate: -50% 50%; }
+  .kw-pole--staniax .kw-logo { border-color: var(--czarny); background: var(--czarny); }
+  .kw-logo img { width: 100%; height: 100%; border-radius: 50%; }
+  .kw-pasek { position: absolute; z-index: 1; left: 0; bottom: 36px; margin-left: 0; padding-left: var(--lewa); font-size: 1rem; white-space: nowrap; }
+  .kw-zrodlo { padding-block: 16px; }
+
+  @media (min-width: 640px) {
+    .kw-pola { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kw-pole { --lewa: 28px; --baza: 124px; --amp: 136px; --logo: 80px; height: 440px; }
+  }
+  @media (min-width: 1240px) {
+    .kw-pola { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kw-pole { --lewa: clamp(20px, 2.2vw, 36px); --logo: clamp(64px, 5.6vw, 84px); --amp: 168px; --baza: 132px; height: clamp(490px, 34vw, 530px); }
+    .kw-pole:first-child { --lewa: clamp(24px, 2.6vw, 44px); }
+    .kw-pasek { bottom: 44px; font-size: clamp(0.875rem, 0.2rem + 0.85vw, 1rem); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .kw-wykres svg { animation: kw-krzywa linear both; }
+      .kw-szczyt { animation: kw-szczyt linear both; }
+      .kw-logo { animation: kw-logo linear both; }
+      .kw-wykres svg, .kw-szczyt, .kw-logo { animation-timeline: --kw; animation-range: entry 25% cover 45%; }
+    }
+  }
+  /* Trzy klatki idą razem: szczyt i logo trzymają się końca krzywej. */
+  @keyframes kw-krzywa { from { transform: scaleY(0.12); } }
+  @keyframes kw-szczyt { from { clip-path: inset(calc(var(--amp) * 0.88) 0 0); } to { clip-path: inset(0); } }
+  @keyframes kw-logo { from { transform: translateY(calc(var(--amp) * 0.88)); } }
+}

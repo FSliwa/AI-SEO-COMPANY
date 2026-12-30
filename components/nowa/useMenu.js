@@ -1,0 +1,167 @@
+'use client';
+
+// Logika menu przeniesiona z components/Header.jsx (bez wyglądu): te same grupy, linki, warunki
+// publikacji i wersji językowych. Wygląd robi Naglowek.jsx.
+import { useParams } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { tr } from '@/lib/shellDe';
+import { maWersjeDe, hrefDe, STRONY_DE } from '@/lib/stronyDe';
+import { usePathname, useRouter, getPathname } from '@/i18n/routing';
+import { track } from '@/lib/track';
+import { blogPosts, isPostAvailableIn } from '@/lib/blogPosts';
+import { hash, homeHash, przewinDoSekcji, przejdzDoSekcji, bezFormularza } from '@/lib/anchors';
+import { tylkoPl, celPrzelacznikaEn } from '@/lib/plOnly';
+import { tylkoEn, zamiennikPl } from '@/lib/stronyTylkoEn';
+import { hrefJesliOpublikowana, wpisPublikacji } from '@/lib/publikacja';
+import { panelDemoUrl, panelLoginUrl } from '@/lib/panel';
+
+export const TELEFON = '+48518815055';
+export const MAIL = 'kontakt@ai-seo-company.pl';
+
+export default function useMenu() {
+  const lang = useLocale();
+  const t = useTranslations('nav');
+  const pathname = usePathname();
+  const router = useRouter();
+  const params = useParams();
+  // usePathname z next-intl zwraca na trasach dynamicznych SZABLON klucza ('/porownania/[slug]');
+  // sciezka = szablon z wstawionymi parametrami (bez tego Link rzuca błąd, a EN_ZAMIENNIK nie trafia).
+  const sciezka = pathname && pathname.includes('[')
+    ? pathname.replace(/\[(?:\.\.\.)?([^\]]+)\]/g, (_, klucz) => {
+      const v = params?.[klucz];
+      return Array.isArray(v) ? v.join('/') : String(v ?? '');
+    })
+    : pathname;
+
+  // Przełącznik języka to link <a> (crawler widzi z każdej strony PL jej wersję EN). Cel nigdy nie kończy się 404:
+  // artykuł bez tłumaczenia -> blog, strona tylko-PL -> odpowiednik EN, strona tylko-DE -> strona główna.
+  const celPrzelacznika = (loc) => {
+    if (loc === lang) return sciezka;
+    if (lang === 'de' && (STRONY_DE[sciezka]?.tylkoDe || sciezka === '/de-platzhalter' || sciezka === '/de-404')) return '/';
+    const post = blogPosts.find((p) => p.slug === sciezka);
+    if (post) return isPostAvailableIn(post, loc) ? sciezka : '/blog';
+    if (loc === 'pl' && tylkoEn(sciezka)) return zamiennikPl(sciezka);
+    if (loc === 'en') {
+      if (tylkoPl(sciezka)) return celPrzelacznikaEn(sciezka);
+      if (sciezka.startsWith('/blog/') && wpisPublikacji(sciezka)) return '/blog';
+    }
+    return sciezka;
+  };
+  // Gotowy adres przez getPathname i zwykły next/link: Link next-intl z propem locale dokleja '/pl' (308).
+  const hrefJezyka = (loc) => getPathname({ href: celPrzelacznika(loc), locale: loc });
+  const onLangClick = (nowy) => {
+    if (lang === nowy) return;
+    // Sesja z USA przełączająca /en na polski to sygnał złego targetowania reklam.
+    track('language_switch', { from: lang, to: nowy, page_path: sciezka });
+  };
+  const jezyki = [['pl', 'Polski'], ['en', 'English'], ...(maWersjeDe(sciezka) ? [['de', 'Deutsch']] : [])]
+    .map(([kod, nazwa]) => ({ kod, nazwa, href: hrefJezyka(kod), aktywny: lang === kod }));
+
+  // Pozycja menu tylko wtedy, gdy strona istnieje w tym języku i jest opublikowana (inaczej null).
+  const naDe = (href) => lang !== 'de' || maWersjeDe(href);
+  const hrefMenu = (href) => (lang === 'de' ? (maWersjeDe(href) ? href : null) : ((lang === 'pl' || !tylkoPl(href)) ? hrefJesliOpublikowana(href) : null));
+  const hrefSprawdzarki = hrefMenu('/sprawdz-widocznosc-w-ai');
+  const hrefWizytowki = hrefMenu('/pozycjonowanie-wizytowki-google');
+  const hrefCopywritingu = hrefMenu('/copywriting-seo');
+  const hrefLinkBuildingu = hrefMenu('/link-building');
+  const hrefNarzedzi = hrefMenu('/narzedzia');
+  const hrefDarmowegoAudytu = hrefMenu('/narzedzia/audyt-seo');
+  const hrefPorownan = hrefMenu('/porownania');
+  const hrefZmianyAgencji = hrefMenu('/zmiana-agencji-seo');
+
+  const pl = lang === 'pl';
+  const de = lang === 'de';
+  // Etykieta w trzech językach (DE ma własne słowa).
+  const x = (p, e, d) => (de ? d : pl ? p : e);
+  // next-intl Link nie zna adresów DE nowych pozycji: pozycje z polem `adres` idą zwykłym NextLink.
+  const wDe = (klucz, tekst) => ({ href: klucz, adres: hrefDe(klucz), tekst });
+  const grupyMenu = [
+    { id: 'start', etykieta: x('Zacznij tutaj', 'Start here', 'Hier starten'), linki: [
+      { id: 'uslugi', href: homeHash('uslugi', lang), tekst: t('services') },
+      { id: 'cennik', href: '/cennik-pozycjonowania', tekst: t('pricing') },
+      { id: 'wyniki', href: '/#why-us', tekst: t('results') },
+      { id: 'przyklady', href: '/#portfolio', tekst: t('process') },
+    ] },
+    { id: 'uslugi', etykieta: x('Usługi', 'Services', 'Leistungen'), linki: [
+      { id: 'pozycjonowanie', href: '/pozycjonowanie-stron-internetowych', tekst: tr(lang, 'Pozycjonowanie', 'SEO Services') },
+      // Lokalne SEO zaraz po Pozycjonowaniu: kontrola fraz liczy „pozycjonowanie lokalne” na styku pozycji.
+      { id: 'lokalne', href: naDe('/seo-lokalne-warszawa') ? '/seo-lokalne-warszawa' : null, tekst: tr(lang, 'Lokalne SEO', 'Local SEO') },
+      { id: 'audyt', href: '/audyt-seo', tekst: tr(lang, 'Audyt SEO', 'SEO Audit') },
+      { id: 'wizytowka', href: hrefWizytowki, tekst: tr(lang, 'Pozycjonowanie wizytówki Google', 'Google Business Profile') },
+      { id: 'copywriting', href: hrefCopywritingu, tekst: tr(lang, 'Copywriting SEO', 'SEO Copywriting') },
+      { id: 'linkbuilding', href: hrefLinkBuildingu, tekst: tr(lang, 'Link building', 'Link Building') },
+      { id: 'strony', href: naDe('/projektowanie-stron-internetowych') ? '/projektowanie-stron-internetowych' : null, tekst: tr(lang, 'Tworzenie Stron', 'Web Design') },
+      ...(de && maWersjeDe('/seo-agentur-polen') ? [{ id: 'polen', ...wDe('/seo-agentur-polen', 'SEO Agentur Polen') }] : []),
+    ] },
+    { id: 'ai', etykieta: x('Widoczność w AI', 'AI visibility', 'KI-Sichtbarkeit'), linki: [
+      { id: 'ai-poz', href: '/pozycjonowanie-w-ai', tekst: tr(lang, 'Pozycjonowanie w AI', 'AI Search') },
+      { id: 'sprawdzarka', href: hrefSprawdzarki, tekst: tr(lang, 'Sprawdź widoczność w AI', 'AI Visibility Check') },
+      ...(de && maWersjeDe('/porownania/seo-vs-geo') ? [{ id: 'seo-geo', ...wDe('/porownania/seo-vs-geo', 'SEO vs GEO') }] : []),
+    ] },
+    { id: 'narzedzia', etykieta: x('Narzędzia i szablony', 'Tools and templates', 'Tools und Vorlagen'), linki: de ? [
+      { id: 'de-hub', ...wDe('/narzedzia', 'Kostenlose Tools') },
+      { id: 'de-audyt', ...wDe('/narzedzia/audyt-seo', 'Kostenloser SEO Audit') },
+      { id: 'de-rechner', ...wDe('/narzedzia/kalkulator-strat-seo', 'SEO-Verlustrechner') },
+      { id: 'de-cwv', ...wDe('/narzedzia/test-core-web-vitals-porownanie', 'Core Web Vitals Vergleich') },
+      { id: 'de-crawler', ...wDe('/narzedzia/tester-robotow-ai-robots-txt', 'KI-Crawler & robots.txt Test') },
+      { id: 'de-llms', ...wDe('/narzedzia/generator-llms-txt', 'llms.txt Generator') },
+      { id: 'de-da', ...wDe('/narzedzia/autorytet-domeny', 'Domain Authority Checker') },
+      { id: 'de-plan', ...wDe('/narzedzia/content-plan', 'Redaktionsplan Vorlage') },
+      { id: 'de-check', ...wDe('/narzedzia/checklista-seo', 'SEO Checkliste') },
+    ].filter((l) => l.adres) : [
+      { id: 'narzedzia', href: hrefNarzedzi, tekst: pl ? 'Narzędzia' : 'Free Tools' },
+      { id: 'darmowy-audyt', href: hrefDarmowegoAudytu, tekst: pl ? 'Darmowy audyt SEO online' : 'Free SEO audit tool' },
+      { id: 'szablony', href: hrefNarzedzi, hash: 'szablony', tekst: pl ? 'Szablony' : 'Templates' },
+    ] },
+    { id: 'wiedza', etykieta: x('Wiedza', 'Knowledge', 'Wissen'), linki: [
+      { id: 'blog', href: naDe('/blog') ? '/blog' : null, tekst: t('blog') },
+      { id: 'porownania', href: hrefPorownan, tekst: tr(lang, 'Porównania', 'Comparisons') },
+      { id: 'zmiana', href: hrefZmianyAgencji, tekst: tr(lang, 'Zmiana agencji SEO', 'Switching SEO agencies') },
+    ] },
+    { id: 'firma', etykieta: x('Firma i klient', 'Company and clients', 'Unternehmen'), linki: [
+      { id: 'onas', href: '/o-nas', tekst: tr(lang, 'O Nas', 'About Us') },
+      { id: 'panel', href: naDe('/panel-klienta') ? '/panel-klienta' : null, tekst: tr(lang, 'Panel klienta', 'Client Portal') },
+    ] },
+  ].map((g) => ({ ...g, linki: g.linki.filter((l) => l.href) })).filter((g) => g.linki.length > 0);
+
+  // Nawigacja na komputerze: te same grupy; narzędzia rozszerzone o najczęściej używane.
+  const grupa = (...ids) => ids.map((id) => grupyMenu.find((g) => g.id === id)).filter(Boolean);
+  const narzedziaNaw = de ? grupa('narzedzia') : grupa('narzedzia').map((g) => ({ ...g, linki: [
+    ...g.linki.filter((l) => l.id !== 'darmowy-audyt'),
+    { id: 'nw-ai', href: hrefSprawdzarki || hrefMenu('/pozycjonowanie-w-ai'), tekst: x('Widoczność w AI', 'AI visibility check') },
+    { id: 'nw-straty', href: hrefMenu('/narzedzia/kalkulator-strat-seo'), tekst: x('Kalkulator strat SEO', 'SEO loss calculator') },
+    { id: 'nw-autorytet', href: hrefMenu('/narzedzia/autorytet-domeny'), tekst: x('Autorytet domeny', 'Domain authority') },
+    { id: 'nw-llms', href: hrefMenu('/narzedzia/generator-llms-txt'), tekst: x('Generator llms.txt', 'llms.txt generator') },
+    { id: 'nw-makieta', href: hrefMenu('/narzedzia/makieta-redesignu'), tekst: x('Makieta nowej strony', 'Homepage mockup') },
+    { id: 'nw-roboty', href: hrefMenu('/narzedzia/tester-robotow-ai-robots-txt'), tekst: x('Tester robotów AI', 'AI crawler tester') },
+    { id: 'nw-cwv', href: hrefMenu('/narzedzia/test-core-web-vitals-porownanie'), tekst: x('Porównanie Core Web Vitals', 'Core Web Vitals comparison') },
+  ].filter((l) => l.href) }));
+  const pozycjeNaw = [
+    { id: 'n-uslugi', tekst: x('Usługi', 'Services', 'Leistungen'), linki: grupa('uslugi', 'ai'), wyroznik: { href: '/audyt-seo', tekst: tr(lang, 'Audyt SEO', 'SEO Audit') } },
+    { id: 'n-narzedzia', tekst: x('Narzędzia', 'Tools', 'Tools'), linki: narzedziaNaw, wyroznik: { ...(de ? wDe('/narzedzia/audyt-seo') : { href: hrefDarmowegoAudytu || '/audyt-seo' }), tekst: x('Darmowy audyt SEO', 'Free SEO audit', 'Kostenloser SEO Audit') } },
+    { id: 'n-wyniki', tekst: x('Wyniki', 'Results', 'Ergebnisse'), href: '/#portfolio' },
+    { id: 'n-cennik', tekst: x('Cennik', 'Pricing', 'Preise'), href: '/cennik-pozycjonowania' },
+    { id: 'n-wiedza', tekst: x('Firma', 'Company', 'Unternehmen'), linki: grupa('firma', 'wiedza'), wyroznik: pl
+      ? { href: '/blog/wyniki-wdrozen-seo-2026', tekst: 'Wyniki 5\u00a0domen ·\u00a0dane GSC' }
+      : { zewn: panelDemoUrl(lang), tekst: x('Demo panelu klienta', 'Client portal demo', 'Live-Demo'), cta: 'nav_panel_demo' } },
+  ];
+
+  // Strona bez kotwicy, na której jesteśmy: aria-current="page" i otwarta grupa w menu telefonu.
+  const jestAktualna = (href) => Boolean(href) && !href.includes('#') && href === sciezka;
+  const grupaAktualna = grupyMenu.find((g) => g.linki.some((l) => jestAktualna(l.href)))?.id;
+
+  // „Wyceń projekt”: kotwica na tej stronie, a na stronach bez formularza adres formularza na stronie głównej.
+  const kontakt = {
+    href: bezFormularza(sciezka, lang) ? (lang === 'de' ? '/de#kontakt' : lang === 'pl' ? '/#kontakt' : '/en#contact') : hash('kontakt', lang),
+    onClick: (e) => przejdzDoSekcji(e, 'kontakt', lang, router),
+  };
+  // Link next-intl do /#kontakt: gdy formularz jest na tej stronie, przewija do niego.
+  const goToContact = (e) => { if (przewinDoSekcji('kontakt', lang)) e.preventDefault(); };
+
+  return {
+    lang, pl, x, t, sciezka, grupyMenu, pozycjeNaw, jezyki, onLangClick, jestAktualna, grupaAktualna, kontakt, goToContact,
+    logowanie: panelLoginUrl(lang),
+    demo: panelDemoUrl(lang),
+    tekstCta: t('cta').replace(/\s*→$/, ''),
+  };
+}

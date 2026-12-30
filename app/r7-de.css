@@ -26,43 +26,10 @@
 .glowna #arbeitsweise .section-header > h2 { max-width: 16ch !important; }
 .glowna #portfolio.w-szklo-otoczenie .section-header > h2 { max-width: 15ch !important; }
 
-/* ---------- Sekcje tekstu z linią (#arbeitsweise, #vorgehen) ---------- */
-.glowna .de-pasmo { padding-block: var(--g-odstep) !important; background: #FFFFFF; color: #111111; }
-.glowna .de-pasmo--ton { background: #FDF3EE; }
-
 /* Pięć zasad pracy: numer mono, zdanie 16 px, linia u góry. Do 999 px wiersze (linia na całą szerokość, tekst do 68 znaków),
    od 1000 px siatka 3 + 2 na tych samych osiach co karty „Warum wir”, od 1200 px jeden rząd pięciu kolumn. */
-.glowna .de-punkte { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; counter-reset: de-punkt; }
-.glowna .de-punkte > li { position: relative; counter-increment: de-punkt; max-width: none; margin: 0; padding: 16px max(0px, 100% - 48px - 68ch) 16px 48px; border-top: 1px solid #E2E2E2; font-size: 1rem; line-height: 1.6; color: #111111; overflow-wrap: break-word; }
-.glowna .de-punkte > li:last-child { border-bottom: 1px solid #E2E2E2; }
-.glowna .de-punkte > li::before { content: counter(de-punkt, decimal-leading-zero); position: absolute; top: 16px; left: 0; font-size: 0.8125rem; line-height: 1.6rem; color: #B63A18; }
-@media (min-width: 1000px) {
-  .glowna .de-punkte { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 24px; }
-  .glowna .de-punkte > li { grid-column: span 2; padding: 16px 0 0; }
-  .glowna .de-punkte > li:nth-child(n + 4) { grid-column: span 3; padding-right: max(0px, 100% - 68ch); }
-  .glowna .de-punkte > li:last-child { border-bottom: 0; }
-  .glowna .de-punkte > li::before { position: static; display: block; margin-bottom: 12px; line-height: 1.2; }
-}
-@media (min-width: 1200px) {
-  .glowna .de-punkte { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .glowna .de-punkte > li, .glowna .de-punkte > li:nth-child(n + 4) { grid-column: auto; padding-right: 0; }
-}
 
 /* Cztery kroki na osi: telefon ma linię z lewej, od 700 px linia biegnie górą przez wszystkie kolumny. */
-.glowna .de-schritte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0; padding: 0 0 0 20px; border-left: 1px solid rgba(17, 17, 17, 0.16); list-style: none; }
-.glowna .de-schritt { position: relative; margin: 0; }
-.glowna .de-schritt::before { content: ''; position: absolute; top: 5px; left: -24px; width: 7px; height: 7px; border-radius: 2px; background: #E1532C; }
-.glowna .de-schritt-nr { display: block; font-size: 0.8125rem; line-height: 1.3; color: #B63A18; }
-.glowna .de-schritt h3 { margin: 8px 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: #111111; hyphens: manual; overflow-wrap: break-word; }
-.glowna .de-schritt p { max-width: 46ch; margin: 0; font-size: 1rem; line-height: 1.6; color: #111111; }
-@media (min-width: 700px) {
-  .glowna .de-schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; padding: 0; border-left: 0; }
-  .glowna .de-schritt { padding: 24px 24px 0 0; border-top: 1px solid rgba(17, 17, 17, 0.16); }
-  .glowna .de-schritt::before { top: -4px; left: 0; }
-}
-@media (min-width: 1100px) {
-  .glowna .de-schritte { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-}
 
 /* ---------- Leistungen (#uslugi): karty jak w PL, link jako pole 48 px, wstęp pod siatką ---------- */
 .glowna #uslugi .de-karten-grid { gap: var(--g-przerwa) !important; }

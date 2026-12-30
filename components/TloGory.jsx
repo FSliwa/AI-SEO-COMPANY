@@ -1,46 +1,27 @@
 import './TloGory.css';
+import { OD_ZERA } from '@/lib/nowa/odZera';
+import { probkuj, sciezka } from './nowa/krzywa';
+import Ikona from './nowa/Ikony';
 
-/**
- * Tlo hero podstron uslugowych (12.11.2026): gory i chmury z hero strony glownej
- * (ta sama grafika hero-tlo-v2.webp i te same chmury chmury.webp), ale tylko w dolnej
- * czesci sekcji - gorna zostaje jasna, wiec tekst ma pelny kontrast. Warstwa
- * dekoracyjna: aria-hidden, za trescia (z-index 0, tresc dostaje z-index 2 w
- * TloGory.css), pozycjonowana absolutnie, wiec nie przesuwa ukladu (brak CLS).
- * Grafiki to tlo CSS, nie <img priority>: bez preloadu.
- *
- * Uzycie: <section className="subpage-hero tlo-gory-hero"> <TloGory /> ... </section>
- */
-export default function TloGory() {
+// Tło hero podstron usługowych (30.12.2026, wcześniej góry i antena): pomarańczowe pole, którego brzeg to prawdziwa krzywa
+// kliknięć klienta z Google od pierwszego dnia danych, i karta połączenia z baneru. Dekoracja: aria-hidden, za treścią.
+const PODPIS = { pl: ['połączenie przychodzące', 'Nowy klient'], en: ['incoming call', 'New client'], de: ['eingehender Anruf', 'Neuer Kunde'] };
+
+export default function TloGory({ klient = 'staniax', lang = 'pl' }) {
+  const k = OD_ZERA.find((x) => x.id === klient) ?? OD_ZERA[0];
+  const ostatnia = k.suma28[k.suma28.length - 1];
+  const [maly, duzy] = PODPIS[lang] ?? PODPIS.pl;
   return (
-    <div className="tlo-gory" aria-hidden="true">
-      <div className="tlo-gory-obraz" />
-      {/* Antena satelitarna (czasza) na podstawie stacji z hero-tlo-v2.webp. Pudelko
-          sceny ma proporcje grafiki tla (1600x1194) i ta sama skale co tlo "cover", wiec
-          czasza jest przyklejona do podstawy przy kazdej szerokosci. Pozycje w %. */}
-      <div className="tlo-gory-scena">
-        <picture>
-          <source media="(max-width: 767.98px)" type="image/avif" srcSet="/images/li/tel/satelita-czasza.avif" />
-          <source type="image/avif" srcSet="/images/li/satelita-czasza.avif" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-          className="tlo-gory-czasza"
-          src="/images/li/satelita-czasza.webp?v=4x"
-          alt=""
-          width="707"
-          height="587"
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-          />
-        </picture>
-      </div>
-      <div className="tlo-gory-mgla">
-        <div className="tlo-gory-chmury">
-          <span />
-          <span />
-        </div>
-      </div>
-      <div className="tlo-gory-szew" />
+    <div className="tlo-krzywa strefa-nowa" aria-hidden="true">
+      <i className="tk-podstawa" />
+      <i className="tk-szczyt" />
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false"><path d={sciezka(probkuj(k.suma28).map((v) => v / ostatnia))} /></svg>
+      <span className="kropka tk-start" />
+      <span className="kropka tk-koniec" />
+      <p className="polaczenie tk-karta dzwoni">
+        <span><span className="polaczenie-maly">{maly}</span><span className="polaczenie-duzy">{duzy}</span></span>
+        <span className="kolo"><Ikona nazwa="sluchawka" /></span>
+      </p>
     </div>
   );
 }

@@ -1,0 +1,72 @@
+/* Baner zgody, pływający przycisk zgody i popup newslettera w nowym układzie. Komponenty bez zmian.
+   Ten arkusz celowo nie ma @layer: CookiesBanner.css i style popupu też go nie mają, więc wygrywamy
+   mocniejszym selektorem (body …), bez !important. Style wpisane w komponent zmieniamy przez zmienne,
+   których w nowym układzie brakuje, albo przez właściwości, których w nim nie ma. */
+
+/* ---------- Pasek zgody: biały przedmiot 28 px ---------- */
+body .cookie-banner {
+  right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px;
+  max-width: 1040px; margin-inline: auto; padding: 14px 14px 14px 28px;
+  border: 2px solid #111111; border-radius: 28px;
+  background: #FFFFFF; color: #111111; -webkit-backdrop-filter: none; backdrop-filter: none;
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+  transition: opacity 180ms;
+}
+body .cookie-banner[data-znika] { opacity: 0; }
+body .cookie-banner .cookie-banner__wnetrze { max-width: none; }
+body .cookie-banner .cookie-banner__tekst { color: #111111; font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+body .cookie-banner .cookie-banner__link { position: relative; padding-block: 12px; color: #111111; font-weight: 700; text-underline-offset: 4px; }
+body .cookie-banner .cookie-banner__przyciski { gap: 8px; }
+/* Zgoda i odrzucenie: ta sama klasa, ten sam rozmiar, kolor i waga. */
+body .cookie-banner .cookie-banner__btn { min-height: 48px; padding: 8px 22px; border: 2px solid #111111; background: #111111; color: #FFFFFF; font-size: 0.875rem; font-weight: 700; letter-spacing: -0.01em; transition: background-color 160ms; }
+body .cookie-banner .cookie-banner__btn:hover { background: #E1532C; border-color: #E1532C; color: #111111; }
+body .cookie-banner :focus-visible { outline: 3px solid #E1532C; outline-offset: 2px; }
+/* Zapas pod stopką daje stopka.css (czarne), nie body (byłby biały pas). */
+body.has-cookie-banner { padding-bottom: 0; }
+@media (max-width: 600.98px) {
+  body .cookie-banner { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 8px; padding: 14px 12px 12px; }
+  body .cookie-banner .cookie-banner__tekst { padding-inline: 6px; font-size: 0.8125rem; }
+  body .cookie-banner .cookie-banner__btn { padding-inline: 8px; white-space: normal; }
+}
+
+/* ---------- Okno ustawień (style w komponencie czytają te zmienne) ---------- */
+body .zgoda-tlo, body .cookie-manage-trigger {
+  --w-tusz: #111111; --color-text-main: #333333; --color-primary: #111111;
+  --w-pomarancz-tekst: #111111; --font-geist: var(--font-montserrat);
+  --w-cien-karta: none; --w-cien-okno: none;
+}
+body .zgoda-panel { clip-path: inset(0 round 28px); }
+body .zgoda-panel h3 { letter-spacing: -0.035em; }
+body .zgoda-panel div:last-child > button { min-height: 52px; text-align: center; clip-path: inset(0 round 999px); }
+body .zgoda-panel input[type="checkbox"] { flex: none; }
+body .zgoda-panel div:last-child > button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; }
+
+/* ---------- Pływający przycisk zgody: biały, z czarną obwódką (styl wpisany w komponent przykrywa ::before) ---------- */
+body .cookie-manage-trigger { -webkit-text-fill-color: #111111; }
+body .cookie-manage-trigger::before { content: ""; position: absolute; inset: -1px; z-index: -1; border: 2px solid #111111; border-radius: 999px; background: #FFFFFF; }
+body .cookie-manage-trigger svg { stroke: #111111; }
+body .cookie-manage-trigger:focus-visible { outline: 3px solid #E1532C; outline-offset: 3px; }
+/* Telefon, tablet i widoczna stopka: przycisk zasłaniałby treść; ustawienia są w stopce. */
+@media (max-width: 1179.98px) { body .cookie-manage-trigger { visibility: hidden; } }
+body.stopka-w-oknie .cookie-manage-trigger { visibility: hidden; }
+
+/* ---------- Popup newslettera (components/NewsletterPopup.jsx) ---------- */
+body .nlp-okno::backdrop { background: rgba(17, 17, 17, 0.72); }
+body .nlp-karta, body .nlp-pasek { border-radius: 28px; background: #FFFFFF; box-shadow: none; color: #111111; }
+body .nlp-karta { padding: 32px 28px 28px; }
+body .nlp-arkusz .nlp-karta { border-radius: 28px 28px 0 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); }
+body .nlp-pasek { border: 2px solid #111111; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)) 20px; }
+body .nlp-karta .nlp-kicker, body .nlp-pasek .nlp-kicker { margin-bottom: 4px; color: #5B5B5B; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+body .nlp-karta .nlp-tytul { margin-bottom: 12px; font-size: 1.625rem; line-height: 1.12; letter-spacing: -0.04em; }
+body .nlp-pasek .nlp-tytul { margin-bottom: 10px; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.03em; }
+body .nlp-karta .nlp-zamknij, body .nlp-pasek .nlp-zamknij { top: 10px; right: 10px; background: #FBE6DD; color: #111111; }
+body .nlp-karta .nlp-zamknij:focus-visible, body .nlp-pasek .nlp-zamknij:focus-visible { outline: 3px solid #E1532C; }
+body .nlp-karta .nlp-etykieta { font-weight: 700; }
+body .nlp-karta .nlp-pole { min-height: 54px; padding-inline: 22px; border: 2px solid #111111; border-radius: 999px; }
+body .nlp-karta .nlp-zgoda { color: #333333; font-size: 0.8125rem; }
+body .nlp-karta .nlp-zgoda input { width: 22px; height: 22px; accent-color: #111111; }
+body .nlp-karta .nlp-obietnica { font-size: 0.875rem; font-weight: 700; }
+/* Przyciski popupu mają klasy starego układu (btn btn-primary), których tu nie ma. */
+body .nlp-karta .nlp-wyslij, body .nlp-pasek .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 10px 24px; border: 0; border-radius: 999px; background: #111111; color: #FFFFFF; font-weight: 700; letter-spacing: -0.02em; text-align: center; cursor: pointer; }
+body .nlp-pasek .btn { min-height: 48px; }
+body .nlp-karta .nlp-wyslij:disabled { opacity: 0.6; }

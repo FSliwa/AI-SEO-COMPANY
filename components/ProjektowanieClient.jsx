@@ -27,7 +27,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
       
       {/* Hero Banner - Apple Style */}
       <section className="subpage-hero tlo-gory-hero" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>
-        <TloGory />
+        <TloGory lang={lang} />
         <div className="container">
           <Reveal>
             <div className="section-tag">

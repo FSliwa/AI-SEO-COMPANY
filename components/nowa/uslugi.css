@@ -1,0 +1,176 @@
+@layer sekcje {
+  .nu-wstep { padding-block: var(--rytm) clamp(56px, 7vw, 104px); }
+  .nu-wstep .naglowek-sekcji { margin-bottom: 0; }
+  @media (min-width: 1000px) {
+    .nu-wstep .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .nu-wstep .tytul .tytul-h { max-width: 24ch; }
+    .nu-wstep .wstep { margin-left: 53%; }
+  }
+
+  /* ---------- Pola usług ---------- */
+  .nu-stos { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+  .nu-pole { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
+  .nu-tekst { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(48px, 9vw, 88px) var(--margines) 40px; }
+  .nu-tekst h3 { max-width: 14ch; font-size: var(--t-h2); font-weight: 700; line-height: 1.02; letter-spacing: -0.05em; }
+  .nu-nw { white-space: nowrap; }
+  .nu-opis { max-width: 46ch; margin-top: 24px; font-size: var(--t-wstep); line-height: 1.5; color: var(--drugi); }
+  .nu-punkty { width: 100%; max-width: 520px; margin-top: 32px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+  .nu-punkty li { padding-block: 14px; border-top: 1.5px solid var(--kreska); }
+  .nu-link { display: inline-block; margin-top: 32px; padding-block: 10px; font-size: 1.0625rem; line-height: 1.5; }
+  .nu-koniec { white-space: nowrap; }
+  .nu-link svg { display: inline; width: 20px; height: 20px; margin-left: 10px; vertical-align: -4px; transition: translate var(--norma) var(--luk); }
+
+  .nu-rys { position: relative; min-width: 0; }
+  .nu-kreska { display: block; flex: none; width: var(--w, 100%); height: 10px; border-radius: 999px; background: var(--szary-jasny); }
+  .nu-logo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pomarancz); color: var(--bialy); }
+  .nu-logo svg { width: 46%; height: 46%; }
+
+  /* a) wyniki wyszukiwania */
+  .nu-wyniki { --wys: 76px; --odstep: 12px; --krok: calc(var(--wys) + var(--odstep)); height: calc(var(--wys) * 5.6 + var(--odstep) * 4 + 80px); margin-left: var(--margines); overflow: clip; }
+  .nu-szukaj { display: flex; align-items: center; gap: 16px; height: 60px; margin: 0 var(--margines) 24px 0; padding-inline: 24px; border-radius: 999px; background: var(--bialy); color: var(--czarny); }
+  .nu-szukaj svg { width: 24px; height: 24px; }
+  .nu-szukaj .nu-kreska { width: 42%; background: var(--czarny); }
+  .nu-szukaj i { width: 3px; height: 26px; margin-left: -10px; background: var(--pomarancz); }
+  .nu-lista { display: grid; gap: var(--odstep); }
+  .nu-wynik { display: flex; align-items: center; gap: 18px; height: var(--wys); margin-left: 28px; padding-inline: 20px; border-radius: 24px 0 0 24px; background: var(--bialy); }
+  .nu-my { position: relative; z-index: 1; margin-left: 0; padding-left: 26px; background: var(--czarny); }
+  .nu-my .nu-kreska { background: var(--bialy); }
+  .nu-kulka { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--brzoskwinia); }
+  .nu-linie { display: grid; gap: 12px; flex: 1; min-width: 0; }
+  .nu-linie .nu-kreska:first-child { height: 12px; }
+
+  /* b) pytanie i odpowiedź */
+  .nu-rozmowa { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+  .nu-pytanie { align-self: flex-end; display: grid; gap: 16px; width: 72%; padding: 30px 32px; border-radius: 36px 0 8px 36px; background: var(--pomarancz); }
+  .nu-pytanie .nu-kreska { height: 14px; background: var(--czarny); }
+  .nu-odpowiedz { display: grid; align-content: start; gap: 22px; flex: 1; width: calc(100% - 2 * var(--margines)); margin-left: var(--margines); padding: 36px clamp(24px, 3vw, 44px) 40px; border-radius: 36px 36px 0 0; background: var(--bialy); }
+  .nu-odpowiedz .nu-kreska { height: 14px; }
+  .nu-zdanie { display: flex; align-items: center; gap: 14px; }
+  .nu-zdanie > .nu-kreska { flex: 1; min-width: 0; }
+  .nu-firma { display: flex; align-items: center; gap: 14px; flex: none; width: 66%; margin-block: -6px; padding: 8px 24px 8px 8px; border-radius: 999px; background: var(--pomarancz); }
+  .nu-firma .nu-logo { background: var(--czarny); }
+  .nu-firma > .nu-kreska { flex: 1; background: var(--czarny); }
+
+  /* c) okno i telefon */
+  .nu-strony { height: clamp(440px, 120vw, 620px); overflow: clip; }
+  .nu-okno { position: absolute; top: 0; right: 0; width: 86%; overflow: clip; border-radius: 28px 0 0 28px; background: var(--bialy); }
+  .nu-okno--drugie { top: auto; bottom: 0; width: 74%; height: 42%; border-radius: 28px 0 0 0; background: var(--czarny); color: var(--bialy); }
+  .nu-okno--drugie .nu-belka { justify-content: flex-end; }
+  .nu-okno--drugie .nu-belka span { background: var(--bialy); }
+  .nu-belka { display: flex; align-items: center; gap: 8px; height: 60px; padding-inline: 22px; color: var(--szary); font-size: 0.875rem; }
+  .nu-belka i { width: 12px; height: 12px; border-radius: 50%; background: var(--szary-jasny); }
+  .nu-belka span { margin-left: 14px; padding: 4px 20px; border-radius: 999px; background: var(--brzoskwinia); color: var(--czarny); }
+  .nu-okno img { width: 100%; }
+  .nu-telefon { position: absolute; z-index: 1; left: var(--margines); bottom: -28px; width: min(50%, 290px); aspect-ratio: 9 / 18; overflow: clip; border: 10px solid var(--czarny); border-radius: 48px; background: var(--czarny); }
+  .nu-telefon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .nu-wyspa { position: absolute; top: 10px; left: 50%; width: 34%; height: 24px; translate: -50% 0; border-radius: 999px; background: var(--czarny); }
+  /* Na czarnym polu (EN) przedmioty nie mogą zlewać się z tłem. */
+  .pole-czarne .nu-telefon { border-color: var(--pomarancz); background: var(--pomarancz); }
+  .pole-czarne .nu-okno--drugie { background: var(--brzoskwinia); color: var(--czarny); }
+
+  /* d) znak i próbki */
+  .nu-marka { overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(32px, 6vw, 56px); min-height: 0; padding-top: 24px; }
+  .nu-znak { display: block; align-self: center; width: min(78%, 620px); height: auto; aspect-ratio: 968 / 935; overflow: visible; }
+  .nu-siatka { fill: none; stroke: rgba(17, 17, 17, 0.22); stroke-width: 1.2px; }
+  .nu-siatka * { vector-effect: non-scaling-stroke; }
+  .nu-probki { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: clamp(72px, 13svh, 128px); margin-left: var(--margines); overflow: clip; border-radius: 28px 0 0 0; }
+  .nu-probki span:nth-child(1) { background: var(--czarny); }
+  .nu-probki span:nth-child(2) { background: var(--pomarancz); }
+  .nu-probki span:nth-child(3) { background: var(--brzoskwinia); }
+  .nu-probki span:nth-child(4) { background: var(--bialy); }
+  .pole-brzoskwinia .nu-probki span:nth-child(3),
+  .pole-biale .nu-probki span:nth-child(4) { box-shadow: inset 0 0 0 1.5px var(--szary-jasny); }
+
+  /* ---------- Filary ---------- */
+  .nu-filary { padding-block: clamp(56px, 8vw, 120px); }
+  .nu-filar { display: grid; gap: 16px clamp(32px, 5vw, 80px); padding-block: clamp(32px, 4vw, 56px); border-top: 1.5px solid var(--kreska); }
+  .nu-filar:last-child { border-bottom: 1.5px solid var(--kreska); }
+  .nu-nazwa { font-size: var(--t-h2); font-weight: 700; line-height: 1.02; letter-spacing: -0.05em; }
+  .nu-filar-tekst { max-width: 58ch; color: var(--drugi); }
+  .nu-filar-tekst span { color: var(--czarny); }
+  .nu-haslo { margin-bottom: 12px; font-size: var(--t-h4); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; color: var(--czarny); }
+
+  @media (max-width: 599.98px) {
+    .nu-tekst { padding-block: 52px 28px; }
+    .nu-opis { margin-top: 16px; }
+    .nu-punkty { margin-top: 20px; }
+    .nu-punkty li { padding-block: 10px; }
+    .nu-link { margin-top: 20px; }
+    .nu-wyniki { --wys: 60px; }
+    .nu-strony { height: 400px; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nu-link:hover svg { translate: 6px 0; }
+  }
+
+  @media (min-width: 768px) {
+    .nu-filar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  }
+
+  /* Od 1000 px: tekst po lewej, przedmiot po prawej, dociągnięty do krawędzi. */
+  @media (min-width: 1000px) {
+    .nu-pole { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); min-height: max(600px, calc(100svh - var(--naglowek))); }
+    .nu-tekst { justify-content: center; padding: clamp(32px, 6svh, 80px) clamp(24px, 4vw, 64px) clamp(32px, 6svh, 80px) var(--zew); }
+    .nu-tekst h3 { font-size: min(var(--t-h2), 7.6svh); }
+    .nu-opis { margin-top: min(24px, 2.6svh); font-size: clamp(1.0625rem, 2.1svh, var(--t-wstep)); }
+    .nu-punkty { margin-top: min(32px, 3.6svh); font-size: clamp(1rem, 2svh, 1.1875rem); }
+    .nu-punkty li { padding-block: min(14px, 1.6svh); }
+    .nu-rys { margin-left: 0; }
+    .nu-wyniki { --wys: clamp(64px, 11svh, 96px); --odstep: 14px; align-self: end; height: calc(var(--wys) * 5.5 + var(--odstep) * 5 + 76px); }
+    .nu-szukaj { margin-right: var(--zew); }
+    .nu-rozmowa { align-self: stretch; padding-top: clamp(40px, 10svh, 120px); }
+    .nu-pytanie { width: 68%; }
+    .nu-odpowiedz { width: auto; margin: 0 var(--zew) 0 0; }
+    .nu-strony { height: auto; align-self: stretch; }
+    .nu-okno { top: clamp(40px, 9svh, 104px); width: 88%; }
+    .nu-okno--drugie { top: auto; height: 40%; }
+    .nu-telefon { left: 0; bottom: -40px; width: auto; height: min(74%, 620px); }
+    .nu-marka { align-self: stretch; }
+    .nu-znak { width: auto; height: min(56svh, 560px); }
+    .nu-probki { margin-left: 0; }
+  }
+
+  /* Stos: pola przyklejają się pod nagłówkiem i przykrywają jak karty. Niższe okna mają zwykły układ. */
+  @media (min-width: 1000px) and (min-height: 700px) {
+    .nu-pole { position: sticky; top: var(--naglowek); }
+    /* Fokus z klawiatury wyciąga przykryte pole na wierzch. */
+    .nu-pole:has(:focus-visible) { z-index: 2; }
+  }
+
+  /* ---------- Ruch od przewijania. Bez wsparcia wszystko stoi w stanie końcowym. ---------- */
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .nu-wyniki { view-timeline: --nu-wyniki block; }
+      .nu-rozmowa { view-timeline: --nu-rozmowa block; }
+      /* Czas „auto” osobno: skrót „animation” daje 0 s i animacja na osi przewijania kończy się od razu. */
+      .nu-wynik, .nu-pytanie, .nu-firma, .nu-firma > .nu-logo { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; }
+      .nu-wynik { animation-timeline: --nu-wyniki; animation-range: entry 45% cover 52%; }
+      .nu-my { animation-name: nu-wspina; }
+      .nu-w1 { animation-name: nu-ustepuje-4; }
+      .nu-w2 { animation-name: nu-ustepuje-3; }
+      .nu-w3 { animation-name: nu-ustepuje-2; }
+      .nu-w4 { animation-name: nu-ustepuje-1; }
+      .nu-pytanie { animation-name: nu-od-prawej; animation-timing-function: var(--luk); animation-timeline: --nu-rozmowa; animation-range: entry 10% entry 80%; }
+      .nu-firma { animation-name: nu-zapala; animation-timeline: --nu-rozmowa; animation-range: entry 80% cover 52%; }
+      .nu-firma > .nu-logo { animation-name: nu-pojawia; animation-timeline: --nu-rozmowa; animation-range: entry 80% cover 52%; }
+
+      /* W stosie postęp liczy się od całego stosu: przyklejone pole nie ma własnej osi. */
+      @media (min-width: 1000px) and (min-height: 700px) {
+        .nu-stos { view-timeline: --nu-stos block; timeline-scope: --nu-stos; }
+        .nu-wynik { animation-timeline: --nu-stos; animation-range: entry 55% entry 98%; }
+        /* Drugie pole: od przyklejenia pierwszego do własnego przyklejenia. */
+        .nu-pytanie { animation-timeline: --nu-stos; animation-range: contain 8% contain 24%; }
+        .nu-firma, .nu-firma > .nu-logo { animation-timeline: --nu-stos; animation-range: contain 22% contain 34%; }
+      }
+    }
+  }
+  /* Kolejne miejsca: nasz pasek idzie z piątego na pierwsze, a każdy mijany schodzi o jedno niżej. */
+  @keyframes nu-wspina { from { translate: 0 calc(4 * var(--krok)); } to { translate: 0 0; } }
+  @keyframes nu-ustepuje-1 { 0% { translate: 0 calc(-1 * var(--krok)); } 25%, 100% { translate: 0 0; } }
+  @keyframes nu-ustepuje-2 { 0%, 25% { translate: 0 calc(-1 * var(--krok)); } 50%, 100% { translate: 0 0; } }
+  @keyframes nu-ustepuje-3 { 0%, 50% { translate: 0 calc(-1 * var(--krok)); } 75%, 100% { translate: 0 0; } }
+  @keyframes nu-ustepuje-4 { 0%, 75% { translate: 0 calc(-1 * var(--krok)); } 100% { translate: 0 0; } }
+  @keyframes nu-od-prawej { from { translate: 100% 0; } }
+  @keyframes nu-zapala { from { background-color: var(--brzoskwinia); scale: 0.92; } }
+  @keyframes nu-pojawia { from { scale: 0; } }
+}

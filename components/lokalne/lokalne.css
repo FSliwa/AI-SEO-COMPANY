@@ -9,7 +9,7 @@ section.lb-sek--pomarancz { background: #E1532C; color: #111111; }
 section.lb-sek--bialy + section.lb-sek--bialy { padding-top: 0 !important; }
 
 .lb-sek :is(h2, h3).lb-sek-h, .lb-sek h2, .lb-sek h3 { color: inherit; hyphens: manual; overflow-wrap: break-word; }
-main .lb-sek .lb-glowa h2, main .lb-sek .lb-bok-glowa h2 { margin: 0 !important; font-size: var(--w-h2) !important; line-height: 1.08 !important; font-weight: 500 !important; letter-spacing: -0.04em !important; text-align: left; }
+main .lb-sek .lb-glowa h2, main .lb-sek .lb-bok-glowa h2 { margin: 0 !important; font-size: var(--w-h2) !important; line-height: 1.06 !important; font-weight: 700 !important; letter-spacing: -0.045em !important; text-align: left; }
 .lb-sek .section-tag { margin: 0 0 16px !important; }
 .lb-glowa { display: grid; gap: 24px; margin: 0 0 clamp(32px, 4vw, 56px); }
 .lb-glowa-tekst { font-size: 1.125rem; line-height: 1.6; }

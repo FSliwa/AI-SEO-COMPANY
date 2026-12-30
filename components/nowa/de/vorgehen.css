@@ -1,0 +1,39 @@
+@layer sekcje {
+  .d-vo { --brzeg: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+  .d-vo-glowa { padding-top: var(--rytm); }
+  .d-vo .naglowek-sekcji { margin-bottom: clamp(16px, 2vw, 32px); }
+  .d-vo-pas { position: relative; background: var(--pomarancz); color: var(--czarny); margin-top: 24px; padding-block: 40px clamp(48px, 6vw, 88px); }
+  .d-vo-fala { display: none; }
+  .d-vo-kroki { display: grid; padding-inline: var(--margines); }
+  .d-vo-kroki li { position: relative; padding: 0 0 40px 44px; }
+  /* Telefon: kropki na jednej pionowej linii. */
+  .d-vo-kroki li::before { content: ''; position: absolute; left: 11px; top: 26px; bottom: -2px; width: 4px; background: var(--czarny); }
+  .d-vo-kroki li:last-child { padding-bottom: 0; }
+  .d-vo-kroki li:last-child::before { display: none; }
+  .d-vo-kropka { position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-width: 6px; }
+  .d-vo-kiedy { font-size: var(--t-przypis); font-weight: 600; }
+  .d-vo h3 { margin-top: 4px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; hyphens: auto; overflow-wrap: break-word; }
+  .d-vo-tekst { max-width: 40ch; margin-top: 12px; line-height: 1.55; }
+  .d-vo-dol { margin-top: 48px; }
+
+  @media (min-width: 900px) {
+    .d-vo-pas { --amp: clamp(240px, 22vw, 340px); margin-top: 16px; padding-top: 0; background: linear-gradient(transparent var(--amp), var(--pomarancz) 0); }
+    .d-vo-fala { display: block; position: absolute; inset: 0 0 auto; height: calc(var(--amp) + 1px); }
+    .d-vo-fala svg { position: absolute; left: var(--brzeg); bottom: 0; width: calc(100% - 2 * var(--brzeg)); height: var(--amp); overflow: visible; }
+    .d-vo-fala path { fill: var(--pomarancz); }
+    .d-vo-lewo, .d-vo-prawo { position: absolute; bottom: 0; width: calc(var(--brzeg) + 1px); background: var(--pomarancz); }
+    .d-vo-lewo { left: 0; height: calc(var(--amp) * var(--od)); }
+    .d-vo-prawo { right: 0; height: calc(var(--amp) * var(--do)); }
+    .d-vo-kroki { position: relative; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: start; padding-inline: var(--brzeg); }
+    .d-vo-kroki li { padding: calc(var(--amp) * (1 - var(--v)) + 34px) 28px 0 0; }
+    .d-vo-kroki li::before { display: none; }
+    .d-vo-kropka { left: -13px; top: calc(var(--amp) * (1 - var(--v)) - 13px); }
+    .d-vo h3 { font-size: clamp(1.25rem, 0.6rem + 1.2vw, 1.75rem); }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .d-vo-kropka { animation: d-vo-kropka linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    }
+  }
+  @keyframes d-vo-kropka { from { scale: 0.3; } }
+}

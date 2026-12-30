@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { useLocale } from 'next-intl';
+import Figura from '../Figura';
 import Proces from '../service/Proces';
 import './om.css';
 
@@ -11,21 +11,21 @@ const methodologyStages = [
     metric: 'Architektura & design', metricEn: 'Architecture & design',
     metricSubtitle: 'Projektowanie UX/UI i solidny fundament techniczny.',
     metricSubtitleEn: 'UX/UI design and solid technical foundation.',
-    image: '/images/unsplash-1561070791-2526d30994b5.jpg',
+    figura: 'okno',
   },
   {
     krok: 'KROK', krokEn: 'STEP',
     metric: 'Zaawansowane SEO', metricEn: 'Advanced SEO',
     metricSubtitle: 'Budowanie struktury treści, techniczne SEO i organiczny wzrost.',
     metricSubtitleEn: 'Content structure building, technical SEO and organic growth.',
-    image: '/images/unsplash-1460925895917-afdab827c52f.jpg',
+    figura: 'klaster',
   },
   {
     krok: 'KROK', krokEn: 'STEP',
     metric: 'Skalowanie sprzedaży', metricEn: 'Scaling sales',
     metricSubtitle: 'Konwersja ruchu organicznego na realnych, płacących klientów.',
     metricSubtitleEn: 'Converting organic traffic into real, paying customers.',
-    image: '/images/unsplash-1552581234-26160f608093.jpg',
+    figura: 'zapytania',
   },
 ];
 
@@ -49,7 +49,7 @@ export default function AboutMethodology() {
             tresc: (
               <>
                 <p>{pl ? s.metricSubtitle : s.metricSubtitleEn}</p>
-                <div className="om-kadr"><Image src={s.image} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" /></div>
+                <Figura nazwa={s.figura} motyw="noc" className="om-figura" />
               </>
             ),
           }))}

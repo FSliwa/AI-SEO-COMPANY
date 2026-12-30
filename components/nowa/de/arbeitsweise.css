@@ -1,0 +1,19 @@
+@layer sekcje {
+  .d-ar-uklad { display: grid; gap: 48px; }
+  .d-ar .naglowek-sekcji { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+  .d-ar-nw { white-space: nowrap; }
+  .d-ar-lista { display: grid; gap: clamp(40px, 5vw, 72px); }
+  .d-ar-lista li { position: relative; padding-top: 30px; font-size: clamp(1.3125rem, 1rem + 1.2vw, 2rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.03em; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+  .d-ar-lista li::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: var(--czarny); transform-origin: left; }
+
+  @media (min-width: 1000px) {
+    .d-ar-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(48px, 7vw, 120px); }
+    .d-ar-przyklejone { position: sticky; top: calc(var(--naglowek) + 48px); }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .d-ar-lista li::before { animation: d-ar-linia linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    }
+  }
+  @keyframes d-ar-linia { from { transform: scaleX(0.12); } }
+}

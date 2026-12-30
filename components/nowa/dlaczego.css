@@ -1,0 +1,84 @@
+@layer sekcje {
+  .dm-wstep { padding-top: var(--rytm); }
+  .dm .tytul .tytul-h { max-width: 22ch; }
+  @media (min-width: 1000px) { .dm .dm-wstep .naglowek-sekcji { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); margin-bottom: 0; } }
+  .dm-podtytul { margin-bottom: 16px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; color: var(--czarny); }
+  .dm-razem { white-space: nowrap; }
+
+  .dm-siatka { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 112px); min-height: 74vh; }
+  .dm-madamethai .dm-siatka, .dm-staniax .dm-siatka { min-height: max(88vh, 720px); }
+  .dm-strefa { flex: 1; }
+  .dm-lewa { display: flex; flex-direction: column; container-type: inline-size; min-width: 0; }
+  .dm-przyklej { position: sticky; top: var(--naglowek); padding-block: clamp(48px, 5vw, 80px) 24px; }
+  .dm-prawa { align-self: start; padding-block: clamp(56px, 6vw, 96px); }
+
+  .dm-liczba { font-size: min(var(--t-liczba), 31cqi); font-weight: 700; line-height: 0.92; letter-spacing: -0.065em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dm-przed { font-size: 0.45em; letter-spacing: -0.05em; }
+  .dm-predkosc .dm-liczba { font-size: min(var(--t-liczba), 26cqi); }
+  .dm-podpis { margin-top: 16px; font-size: var(--t-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.035em; }
+  .dm-podpis > span { display: block; }
+  .dm-podpis > span + span { font-weight: 500; }
+
+  .dm-tag { margin-bottom: 14px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--drugi); }
+  .dm-prawa h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.042em; }
+  .dm-opis { max-width: 54ch; margin-top: 20px; }
+  .dm-mikro { margin-top: 32px; max-width: 30rem; }
+  .dm-mikro li { padding-block: 12px; border-top: 2px solid var(--kreska); font-weight: 700; letter-spacing: -0.015em; }
+
+  /* Przedmioty */
+  .dm-figura { margin-top: clamp(32px, 3.5vw, 52px); overflow: visible; }
+  .dm-godziny { width: 100%; max-width: 620px; fill: var(--pomarancz); }
+  .dm-godziny .dm-teraz { fill: var(--czarny); }
+  .dm-kalendarz { width: min(100%, 260px); }
+  .dm-stoper { width: min(100%, 220px); }
+  .dm-wskazowka { transform-origin: 130px 160px; }
+
+  /* Pole krzywej: od lewej krawędzi ekranu do końca kolumny, dół styka się z następnym polem. */
+  .dm-pole { position: relative; margin-top: auto; margin-left: calc(-1 * var(--do-krawedzi)); color: var(--bialy); }
+  .dm-rysunek { position: relative; height: clamp(200px, 30vh, 300px); }
+  .dm-rysunek svg { width: 100%; height: 100%; overflow: clip; fill: var(--czarny); }
+  .dm-rysunek .kropka { position: absolute; right: -13px; bottom: calc(var(--yk) * 100% - 13px); width: 26px; height: 26px; border-width: 6px; }
+  .dm-pole figcaption { position: absolute; left: var(--do-krawedzi); bottom: 16px; font-size: var(--t-przypis); font-weight: 600; }
+  /* Podpis stoi na bryle krzywej; pas u dołu daje mu tło także wtedy, gdy krzywa dopiero rośnie. */
+  .dm-madamethai .dm-rysunek { background: linear-gradient(var(--czarny), var(--czarny)) 0 100% / 100% 48px no-repeat; }
+  .dm-staniax .dm-pole { color: var(--czarny); }
+  .dm-staniax .dm-rysunek svg { fill: var(--pomarancz); }
+
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .dm-rozdzial { view-timeline-name: --rozdzial; }
+      /* Pole rośnie, gdy samo wchodzi w okno; przedmioty według swojego rozdziału (są przyklejone). */
+      .dm-pole { view-timeline-name: --pole; }
+      .dm-rysunek svg { transform-origin: 50% 100%; animation: dm-rosnie linear both; animation-timeline: --pole; animation-range: entry 10% cover 40%; }
+      .dm-rysunek .kropka { animation: dm-kropka linear both; animation-timeline: --pole; animation-range: entry 10% cover 40%; }
+      .dm-godziny { animation: dm-odslon linear both; animation-timeline: --rozdzial; animation-range: cover 22% cover 42%; }
+      .dm-dzien { animation: dm-zapal linear both; animation-timeline: --rozdzial; animation-range: cover calc(22% + var(--n) * 1%) cover calc(27% + var(--n) * 1%); }
+      .dm-wskazowka { animation: dm-obrot linear both; animation-timeline: --rozdzial; animation-range: cover 24% cover 44%; }
+    }
+  }
+  @keyframes dm-rosnie { from { transform: scaleY(0.12); } }
+  @keyframes dm-kropka { from { translate: 0 calc(var(--yk) * clamp(200px, 30vh, 300px) * 0.88); } }
+  @keyframes dm-odslon { from { clip-path: inset(0 55% 0 0); } to { clip-path: inset(0); } }
+  @keyframes dm-zapal { from { opacity: 0; } }
+  @keyframes dm-obrot { from { rotate: -90deg; } }
+
+  @media (max-width: 899.98px) {
+    .dm-siatka, .dm-madamethai .dm-siatka, .dm-staniax .dm-siatka { display: flex; flex-direction: column; min-height: 0; padding-top: 48px; container-type: inline-size; }
+    .dm-lewa, .dm-strefa, .dm-przyklej { display: contents; }
+    .dm-liczba { order: 1; font-size: min(28cqi, 9rem); }
+    .dm-predkosc .dm-liczba { font-size: min(26cqi, 9rem); }
+    .dm-podpis { order: 2; }
+    .dm-figura { order: 3; align-self: flex-start; margin-top: 24px; }
+    .dm-godziny { align-self: stretch; height: auto; }
+    .dm-kalendarz { width: min(78%, 300px); }
+    .dm-stoper { width: 180px; }
+    .dm-prawa { order: 4; align-self: stretch; padding-block: 28px 40px; }
+    .dm-opis { margin-top: 14px; }
+    .dm-mikro { margin-top: 20px; }
+    .dm-mikro li { padding-block: 9px; }
+    .dm-pole { order: 5; margin-inline: calc(-1 * var(--margines)); margin-top: -8px; padding-right: 56px; }
+    .dm-rysunek { height: 190px; }
+    .dm-pole figcaption { left: var(--margines); }
+    @keyframes dm-kropka { from { translate: 0 calc(var(--yk) * 167px); } }
+  }
+}

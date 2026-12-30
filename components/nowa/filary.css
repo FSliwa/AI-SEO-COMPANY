@@ -1,0 +1,52 @@
+@layer sekcje {
+  .uf { padding-top: var(--rytm); }
+  .uf-gora { display: grid; gap: 20px; }
+  .uf-gora .naglowek-sekcji { margin-bottom: 0; }
+  .uf-gora .wstep { max-width: 40ch; }
+  .uf-razem { white-space: nowrap; }
+
+  /* Telefon: pasy od lewej krawędzi, 70-100% szerokości. */
+  .uf-slupki { display: grid; margin-top: 48px; }
+  .uf-slupek { width: calc(70% + var(--nr) * 10%); min-width: 0; padding: 32px 20px 36px var(--margines); container-type: inline-size; }
+  .uf-nazwa { font-size: min(3.5rem, 17cqi); font-weight: 700; line-height: 0.98; letter-spacing: -0.06em; }
+  .uf-etykieta { margin-top: 8px; font-weight: 600; color: var(--drugi); }
+  .uf-spod { margin-top: 28px; }
+  .uf-slupek h3 { font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; overflow-wrap: break-word; }
+  .uf-opis { max-width: 48ch; margin-top: 10px; font-size: 1rem; line-height: 1.55; color: var(--drugi); }
+
+  @media (min-width: 640px) and (max-width: 999.98px) {
+    .uf-slupek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: start; padding-block: 40px; padding-right: 32px; }
+    .uf-spod { margin-top: 0; }
+    .uf-nazwa { font-size: min(3.5rem, 7cqi); }
+  }
+
+  /* Komputer: słupki wykresu. Nagłówek stoi w wolnym miejscu nad dwoma niższymi. */
+  @media (min-width: 1000px) {
+    .uf-gora { position: relative; z-index: 1; }
+    .uf-gora .tytul .tytul-h, .uf-gora .wstep { max-width: min(19ch, calc(50vw - var(--do-krawedzi))); }
+    .uf-gora .wstep { max-width: min(36ch, calc(50vw - var(--do-krawedzi) - 24px)); }
+    .uf-slupki { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: -130px; }
+    .uf-slupek { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; width: auto; min-height: calc(420px + var(--nr) * 90px); padding: 32px clamp(18px, 2vw, 32px) 40px; }
+    .uf-slupek:first-child { padding-left: clamp(24px, var(--margines), 80px); }
+    .uf-spod { margin-top: 0; }
+    .uf-nazwa { font-size: min(3.5rem, 3.4vw); }
+    .uf-opis { font-size: var(--t-tekst); }
+  }
+
+  /* Wyrastanie: słupek wysuwa się zza linii bazowej, więc tekst się nie rozciąga, nie jest ucinany od góry
+     i zawsze leży na swoim kolorze. Na telefonie pas wysuwa się w prawo (odsłanianie). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .uf-slupek { animation: uf-pas linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    }
+  }
+  @keyframes uf-pas { from { clip-path: inset(0 30% 0 0); } to { clip-path: inset(0); } }
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      /* Jedna oś dla wszystkich czterech (lista), żeby rosły po kolei, a nie zależnie od własnej wysokości. */
+      .uf-slupki { overflow: clip; view-timeline: --uf block; }
+      .uf-slupek { animation-name: uf-slupek; animation-timeline: --uf; animation-range: entry calc(var(--nr) * 8%) entry calc(52% + var(--nr) * 8%); }
+    }
+  }
+  @keyframes uf-slupek { from { translate: 0 55%; } }
+}

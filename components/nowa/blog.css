@@ -1,0 +1,42 @@
+@layer sekcje {
+  .nb-gora { padding-top: var(--rytm); }
+  .nb-gora .wstep { display: grid; justify-items: start; gap: 16px; }
+  .nb-tematy { display: flex; flex-wrap: wrap; gap: 0 28px; color: var(--czarny); }
+
+  .nb-wiersz { position: relative; border-top: 1.5px solid var(--kreska); transition: background-color var(--szybko), color var(--szybko), border-color var(--szybko); }
+  .nb-wiersz:last-child { border-bottom: 1.5px solid var(--kreska); }
+  .nb-uklad { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'data data' 'tresc tresc' 'czas strzalka'; gap: 16px; align-items: center; padding-block: 32px; }
+  .nb-data { grid-area: data; display: flex; align-items: baseline; gap: 12px; }
+  .nb-dzien { font-size: clamp(4rem, 2rem + 5.6vw, 7rem); font-weight: 700; line-height: 0.82; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
+  .nb-miesiac { font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+  .nb-tresc { grid-area: tresc; min-width: 0; }
+  .nb-tresc h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
+  .nb-tresc p { max-width: 64ch; margin-top: 14px; color: var(--drugi); }
+  .nb-czas { grid-area: czas; display: grid; font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
+  .nb-czas span:last-child { font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.02em; color: var(--na-wierszu, var(--czarny)); }
+  .nb-strzalka { grid-area: strzalka; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: background-color var(--szybko), color var(--szybko), translate var(--norma) var(--luk); }
+  .nb-strzalka svg { width: 46%; height: 46%; }
+
+  /* Cały wiersz jest celem: link z tytułu rozciąga się na wiersz. */
+  .nb-link::after { content: ''; position: absolute; inset: 0; }
+  .nb-link:focus-visible { outline: none; }
+  .nb-wiersz:has(.nb-link:focus-visible) { --drugi: var(--szary-jasny); --kreska: var(--czarny); --na-wierszu: var(--bialy); background: var(--czarny); color: var(--bialy); outline: 3px solid var(--pomarancz); outline-offset: -8px; }
+  .nb-wiersz:has(.nb-link:focus-visible) .nb-strzalka { background: var(--pomarancz); color: var(--czarny); }
+
+  .nb-dol { padding-block: clamp(32px, 4vw, 56px) var(--rytm); }
+  .nb-wszystkie { font-size: var(--t-h4); }
+
+  @media (min-width: 900px) {
+    .nb-uklad { grid-template-columns: clamp(150px, 14vw, 220px) minmax(0, 1fr) 12.5rem auto; grid-template-areas: 'data tresc czas strzalka'; column-gap: clamp(24px, 3.6vw, 64px); padding-block: clamp(40px, 4vw, 56px); }
+    .nb-data { display: grid; justify-items: start; align-self: start; gap: 14px; }
+    .nb-tresc { align-self: start; }
+    .nb-strzalka { width: 68px; height: 68px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .nb-strzalka { transition-property: background-color, color; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nb-wiersz:hover { --drugi: var(--szary-jasny); --na-wierszu: var(--bialy); border-color: var(--czarny); background: var(--czarny); color: var(--bialy); }
+    .nb-wiersz:hover .nb-strzalka { translate: 6px 0; background: var(--pomarancz); color: var(--czarny); }
+  }
+}

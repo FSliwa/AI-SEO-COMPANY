@@ -5,51 +5,18 @@
    ========================================================================== */
 
 /* Nagłówek w tym samym wzorze co sąsiednie sekcje: ✳ etykieta → 16 px → H2 → 16 px → wprowadzenie. */
-.glowna .portfolio-head .portfolio-eyebrow { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 16px !important; }
-.glowna .portfolio-eyebrow .asterisk { color: var(--w-pomarancz); font-family: var(--font-geist), sans-serif; font-size: 1rem; }
 .glowna .portfolio .portfolio-title { margin: 0 !important; }
-.glowna .portfolio .portfolio-lede { max-width: 54ch; margin: 16px 0 0 !important; font-size: var(--w-lead) !important; line-height: 1.6; }
-.glowna .portfolio .portfolio-lede + .portfolio-lede { margin-top: 12px !important; font-size: 1rem !important; }
-.glowna .portfolio .portfolio-more { margin-top: 16px; }
-.glowna .portfolio .portfolio-head { margin-bottom: 0; }
 
 /* Pas z górami: stała skala grafiki zakotwiczona u dołu. Przy `cover` wąski, wysoki pas pokazywał całą grafikę
    razem z jej czarną górą, stąd szara smuga na telefonie i tablecie. Teraz widać tylko jasną mgłę i grzbiety. */
 .glowna .realizacje-pas::before { background-size: max(100%, 2000px) auto; background-position: center bottom; }
-.glowna .realizacje-pas .realizacje-etykieta { margin: 0 0 16px !important; }
 .glowna .realizacje-pas .realizacje { margin-top: 0; }
 /* Najdłuższy podpis zakładki („PRODUKCJA / STRONA WWW I SEO”) wystawał 12 px poza pigułkę. */
-.glowna .realizacje-zakladka-tag { letter-spacing: 0.06em; }
-
-@media (max-width: 900px) {
-  /* Rząd zakładek: przyciąganie liczy się od marginesu strony, więc pierwsza zakładka nie ucieka pod krawędź. */
-  .realizacje-os { scroll-padding-inline: var(--container-padding, 20px); }
-  .glowna .realizacje-zakladka { min-height: 56px; border: 1px solid #E2E2E2; background: #FFFFFF; box-shadow: none; }
-  .glowna .realizacje-zakladka[aria-selected='true'] { border-color: #E1532C; background: #FFFFFF; box-shadow: none; }
-  .glowna .realizacje-zakladka:not([aria-selected='true']) .realizacje-zakladka-nazwa { color: #111111; }
-}
-@media (min-width: 769px) and (max-width: 900px) {
-  .realizacje-os { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
-}
 
 /* Metryki karty: przy bardzo wąskim ekranie jedna pod drugą, bez dzielenia wyrazów. */
-.glowna .realizacje-metryka dt { max-width: 24ch; hyphens: manual; }
-@media (max-width: 399.98px) {
-  .glowna .realizacje-metryki { grid-template-columns: minmax(0, 1fr); }
-  .glowna .realizacje-metryka { padding-inline: 0; }
-  .glowna .realizacje-metryka + .realizacje-metryka { border-left: 0; border-top: 1px solid var(--r-linia); }
-  .glowna .realizacje-metryka dt { max-width: none; }
-}
 
 /* Belka okna na kafelkach ściany: domena i status zawsze całe. Okres (albo typ projektu) i ukośnik pokazują się
    dopiero wtedy, gdy kafel ma na nie miejsce, więc nic się nie ucina i nie zostaje samotny ukośnik. */
-.glowna .portfolio-mosaic-tile { container-type: inline-size; }
-.glowna .portfolio-okno-nagl { letter-spacing: 0.01em; }
-.glowna :is(.portfolio-okno-uk, .portfolio-okno-okres) { display: none !important; }
-@container (min-width: 358px) {
-  .glowna :is(.portfolio-okno-uk, .portfolio-okno-okres) { display: inline !important; }
-  .glowna .portfolio-okno-domena { flex: none; overflow: visible; }
-}
 
 /* ==========================================================================
    2. WYNIKI (components/Results.jsx, components/TarczaDiagnostyki.jsx)
@@ -58,233 +25,40 @@
 /* Styk ze ścianą zrzutów: około 200 px na komputerze i 128 px na telefonie (było 240-300 px samej grafiki).
    Grafika nie jest już przycinana od góry: nad szczytami zostaje biel, więc zrzuty nie stykają się z górami.
    Podnóże gór gaśnie w czerń tuż nad kartą, żeby karta stała na jednolitym tle. */
-.glowna .results.results--kopula { --kop-gora: 104px; padding-top: var(--kop-gora) !important; }
-@media (min-width: 640px) { .glowna .results.results--kopula { --kop-gora: clamp(128px, 14vw, 208px); } }
-.glowna .results-noc-kopula {
-  --kop-szer: max(100vw, 900px);
-  --kop-dy: clamp(8px, 1.2vw, 20px);
-  background-image:
-    linear-gradient(180deg, rgba(17, 17, 17, 0) calc(var(--kop-gora) * 0.45), #111111 calc(var(--kop-gora) * 0.97)),
-    url('/images/li/gory-noc.webp?v=4x'),
-    linear-gradient(180deg, #FFFFFF 0, #FFFFFF calc(var(--kop-szer) * 0.12 + var(--kop-dy)), #111111 calc(var(--kop-szer) * 0.12 + var(--kop-dy)), #111111 100%);
-  background-image:
-    linear-gradient(180deg, rgba(17, 17, 17, 0) calc(var(--kop-gora) * 0.45), #111111 calc(var(--kop-gora) * 0.97)),
-    image-set(url('/images/li/gory-noc-v2.avif?v=4x') type('image/avif'), url('/images/li/gory-noc.webp?v=4x') type('image/webp')),
-    linear-gradient(180deg, #FFFFFF 0, #FFFFFF calc(var(--kop-szer) * 0.12 + var(--kop-dy)), #111111 calc(var(--kop-szer) * 0.12 + var(--kop-dy)), #111111 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, var(--kop-szer) auto, 100% 100%;
-  background-position: center, center var(--kop-dy), center;
-}
-@media (max-width: 899.98px) {
-  /* Na wąskim ekranie kadr przesunięty na główny szczyt. */
-  .glowna .results-noc-kopula { background-position: center, 30% var(--kop-dy), center; }
-}
-
-/* Karta audytu: nagłówek → 16 px → wprowadzenie w rozmiarze --w-lead, jak w pozostałych sekcjach. */
-.glowna .results-text h2 { margin: 0 0 16px !important; }
-.glowna .results-text p { margin: 0; font-size: var(--w-lead) !important; line-height: 1.6; }
 
 /* Karta audytu na tej samej lewej krawędzi co reszta strony (kontener sekcji wymuszał 24 px także na telefonie). */
 @media (max-width: 768px) { .glowna .results > .container { padding-inline: 20px !important; } }
 
 /* Diagnostyka: nagłówek jak w pozostałych sekcjach (do lewej, rozmiar poniżej H2), opis w rozmiarze wprowadzenia. */
-.glowna .results-analityka-nagl { max-width: none; margin: 0; padding: 0; text-align: left; }
-.glowna .results-analityka-h3 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem) !important; line-height: 1.06 !important; letter-spacing: -0.04em !important; text-align: left !important; }
-.glowna .results-analityka-opis { max-width: 46ch !important; margin: 16px 0 0 !important; font-size: var(--w-lead); line-height: 1.6; }
-.glowna .results-scena-globu { margin-top: var(--g-pod-glowa) !important; }
-.glowna .results-filar-opis { font-size: 1rem; line-height: 1.5; }
-
-@media (max-width: 1099.98px) {
-  /* Jedna lewa krawędź: 20 px na telefonie, 24 px na tablecie; bez wewnętrznych wcięć nagłówka i kolumn. */
-  .glowna .results-analityka { width: calc(100% - 40px); padding-top: clamp(16px, 2.5vw, 24px); }
-  .glowna .results-filary { padding-inline: 0; }
-}
-@media (min-width: 769px) and (max-width: 1099.98px) { .glowna .results-analityka { width: calc(100% - 48px); } }
-@media (min-width: 640px) and (max-width: 1099.98px) {
-  /* Tablet: tarcza w skali tekstu, nie na całą szerokość okna. */
-  .glowna .tarcza--duzy { max-width: 720px; margin-inline: auto; }
-}
 
 /* Od 1100 px: nagłówek na całą szerokość (tytuł po lewej, opis po prawej), niżej cztery warstwy i tarcza.
    Legenda zaczyna się na linii pierwszego rzędu warstw, więc prawa kolumna nie ma pustego pola nad tarczą. */
-@media (min-width: 1100px) {
-  .glowna .results-analityka { row-gap: 0; }
-  .glowna .results-analityka-nagl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; margin: 0 0 var(--g-pod-glowa); }
-  .glowna .results-analityka-opis { margin: 0 0 6px !important; }
-  .glowna .results-filary { grid-column: 1; grid-row: 2; align-self: start; margin: 0 0 clamp(48px, 5vw, 72px); }
-  .glowna .tarcza-figura { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: space-between; }
-  .glowna .tarcza-legenda { max-width: none; margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid rgba(17, 17, 17, 0.3); font-size: 1rem; line-height: 1.5; text-align: left; text-wrap: pretty; }
-}
 
 /* ==========================================================================
    3. CENNIK (components/Pricing.jsx, components/ZakresPakietu.jsx, DE: Preise w components/de/UslugiBausteine.jsx)
    Reguły bez .glowna: ten sam komponent stoi na podstronach i w wersji niemieckiej.
    ========================================================================== */
-
-/* Wszystko pod przyciskiem (ramka o stronie WWW, zakres, pasek parametrów) stoi w jednym bloku. */
-.pricing .pricing-reszta { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
-.pricing .pricing-reszta > .pricing-www-callout { margin: 0 0 20px; padding: 14px 16px; border-radius: 16px; }
-.pricing .pricing-www-tytul { align-items: flex-start; font-size: 0.875rem; letter-spacing: 0; }
-.pricing .pricing-www-kropka { margin-top: 0.42em; }
-.pricing .pricing-www-tagi { gap: 6px; }
-.pricing .pricing-www-tagi span { padding: 4px 8px; border-radius: 8px; font-size: 0.8125rem; }
-/* Pasek parametrów w każdej karcie w dwóch wierszach, więc jego górna linia wypada na tej samej wysokości. */
-.pricing .pricing-mikro-pasek { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 0; padding-top: 16px; }
-
-/* Plakietki obu wyróżnionych kart w tej samej skali (plakietka Booster miała 11 px). */
-.pricing .pricing-grid .pricing-card.featured > .pricing-featured-badge { padding: 0.3rem 0.85rem !important; font-size: 0.8125rem !important; }
-.pricing .pricing-grid .pricing-card > .pricing-popular-badge { padding: 0.3rem 0.85rem; }
-
-/* Tekst kart od 16 px. */
-.pricing .pricing-card .pricing-desc { margin-bottom: 16px !important; font-size: 1rem !important; line-height: 1.5; }
-.pricing .pricing-card .pricing-features li { font-size: 1rem; line-height: 1.45; }
-
-/* Ramka ceny: etykieta u góry, kwota u dołu; okres stoi na linii bazowej kwoty (było wcięcie 3 px w drugim wierszu). */
-.pricing .pricing-header .pricing-price-box { justify-content: space-between; gap: 8px; margin-bottom: 0; padding: 16px 18px; }
-.pricing .pricing-price-box .price-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.pricing .pricing-price-box .price-amount > .price-from { margin-right: 2px; }
-.pricing .pricing-price-box .price-amount > span:last-child { display: inline; margin: 0 !important; }
 /* W wąskich kartach (3 kolumny do 1280 px, telefony poniżej 390 px) okres stoi pod kwotą we wszystkich kartach naraz;
    na telefonie i tablecie zostaje w linii ceny. */
-@media (max-width: 389.98px), (min-width: 1024px) and (max-width: 1279.98px) { .pricing .pricing-price-box .price-amount > span:last-child { flex-basis: 100%; } }
-.pricing .pricing-card > .btn { margin-top: 16px !important; }
-@media (min-width: 768px) { .pricing .pricing-card > .btn { margin-bottom: 24px !important; } }
 
 /* Komputer: nagłówek, opis, ramka ceny, przycisk i zakres leżą na wspólnych liniach we wszystkich trzech kartach. */
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 1024px) {
-    .pricing .pricing-grid .pricing-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; }
-    .pricing .pricing-card > .pricing-header { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
-    .pricing .pricing-card .pricing-desc { min-height: 0 !important; }
-    .pricing .pricing-card > :is(.pricing-reszta, .pricing-features) { align-self: stretch; }
-  }
-}
-@media (min-width: 1024px) and (max-width: 1199.98px) {
-  /* Wąskie karty: kategoria i przeznaczenie pakietu w dwóch wierszach, bez samotnego ukośnika; plakietka w obrębie karty. */
-  .pricing .pricing-kicker-ukosnik { display: none; }
-  .pricing .pricing-kicker-cel { flex-basis: 100%; }
-  .pricing .pricing-grid .pricing-card > :is(.pricing-popular-badge, .pricing-featured-badge) { left: 16px !important; padding-inline: 10px !important; letter-spacing: 0 !important; }
-  .pricing .pricing-card { padding-inline: 24px !important; }
-}
 
 /* Telefon i tablet: karty na całą szerokość kolumny strony (było 560 px na środku przy nagłówku od lewej). */
-@media (max-width: 1023.98px) {
-  .pricing .pricing-grid { grid-template-columns: minmax(0, 1fr) !important; max-width: none; }
-  .pricing :is(.pricing-note, .pricing-panel-links) { max-width: none; }
-}
-@media (min-width: 680px) and (max-width: 1023.98px) {
-  /* Tablet: opis pakietu po lewej, cena po prawej, zakres w dwóch kolumnach. */
-  .pricing .pricing-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(288px, 0.8fr); column-gap: 32px; align-items: start; }
-  .pricing .pricing-header > * { grid-column: 1; }
-  .pricing .pricing-header > .pricing-price-box { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; }
-  .pricing .pricing-card .pricing-desc { margin-bottom: 0 !important; }
-  .pricing .pricing-card .pricing-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px !important; align-content: start; }
-  .pricing .pricing-mikro-pasek { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 6px 24px; }
-}
-@media (max-width: 767.98px) {
-  .pricing .pricing-reszta > .pricing-www-callout { margin: 8px 0 4px; }
-  .pricing .pricing-note { padding: 20px; text-align: left; text-wrap: pretty; }
-  .pricing .pricing-panel-links { align-items: flex-start; text-align: left; }
-}
-@media (max-width: 374.98px) {
-  /* Najwęższe telefony: plakietka mieści się w karcie, kategoria pakietu bez samotnego ukośnika. */
-  .pricing .pricing-grid .pricing-card > :is(.pricing-popular-badge, .pricing-featured-badge) { left: 10px !important; max-width: calc(100% - 20px); padding-inline: 8px !important; overflow: hidden; letter-spacing: -0.02em !important; text-overflow: ellipsis; }
-  .pricing .pricing-kicker-ukosnik { display: none; }
-  .pricing .pricing-kicker-cel { flex-basis: 100%; }
-}
 
 /* ==========================================================================
    4. PANEL KLIENTA (components/PanelShowcase.jsx)
    ========================================================================== */
 
-/* H2 w tej samej skali co sąsiednie rozdziały (było 37/43/48 px przy 42/50/56 px obok). */
-.glowna .panel-showcase .pk-tekst > h2 { max-width: 20ch !important; font-size: var(--w-h2) !important; line-height: 1.05 !important; }
-.glowna .panel-showcase .pk-tekst > p:not(.pk-zaufanie) { font-size: var(--w-lead) !important; }
-.glowna .pk-akcje { margin-top: 24px; }
-
 /* Trzy widoki leżą w jednej komórce: okno ma wysokość najwyższego z nich, nie skacze przy przełączaniu
    i nie zostaje w nim pusty pas na dole. Ukryte widoki są niewidoczne także dla czytników. */
-.glowna .pk-okno { display: grid; align-items: start; }
-.glowna .pk-okno > .pk-widok { grid-area: 1 / 1; min-width: 0; }
-.glowna .pk-okno > .pk-widok[hidden] { display: block; visibility: hidden; }
-.glowna .pk-okno-tresc { min-height: 0; }
-.glowna .pk-okno-podtytul { text-wrap: balance; }
-.glowna .pk-okno-tresc .panel-lg-cel { font-size: 0.8125rem !important; }
-.glowna .pk-okno-tresc :is(.panel-lg-subkarta-wartosc, .panel-lg-wiersz-tytul) { font-size: 1rem !important; }
-.glowna .pk-okno-tresc :is(.panel-lg-subkarta-opis, .panel-lg-wiersz-opis, .panel-lg-akceptacja-btn) { font-size: 0.875rem !important; }
-
-@media (min-width: 1000px) {
-  /* Dwa przyciski w jednym wierszu; w wąskiej kolumnie jeden pod drugim na pełną szerokość. */
-  .glowna .pk-akcje .w-przycisk { padding-inline: 20px; }
-}
-@media (min-width: 1000px) and (max-width: 1239.98px) {
-  /* Węższy komputer: równe kolumny, żeby większy H2 mieścił się w czterech wierszach. */
-  .glowna .pk-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
-  .glowna .pk-akcje .w-przycisk { flex: 1 1 100%; }
-}
-
-@media (max-width: 759.98px) {
-  /* Nagłówek okna: tytuł obok ikony, plakietka pod tytułem (było trzy piętra). */
-  .glowna .pk-okno-nagl { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: center; }
-  .glowna .pk-okno-plakietka { grid-column: 2; justify-self: start; padding: 4px 10px; }
-  /* Liczba, cel i wykres jeden pod drugim: linia wykresu nie wchodzi na tekst. */
-  .glowna .pk-okno-tresc .panel-lg-metryka-gora { flex-direction: column; align-items: stretch; gap: 12px; }
-  .glowna .pk-okno-tresc .panel-lg-cel { white-space: normal; }
-  .glowna .pk-okno-tresc .panel-lg-wykres { flex: none; width: 100%; max-width: none; }
-  .glowna .pk-okno-tresc :is(.panel-lg-metryka-karta, .panel-lg-subkarta, .panel-lg-wiersz, .panel-lg-akceptacja) { padding: 16px; }
-}
-@media (max-width: 479.98px) {
-  .glowna .pk-okno-tresc .panel-lg-submetryki { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-}
 
 /* ==========================================================================
    5. DARMOWE NARZĘDZIA (components/DarmoweNarzedzia.jsx)
    ========================================================================== */
-
-/* Duże karty: tekst i podgląd zaczynają się na tym samym wewnętrznym marginesie karty
-   (blok tekstu był wyśrodkowany i miał przypadkową szerokość). */
-.glowna .dn-wiersz.dn-wiersz { align-items: stretch; }
-.glowna .dn-wiersz .dn-lewa { width: 100%; }
-.glowna .dn-wiersz .dn-mozliwosci { max-width: none; }
-.glowna .dn-wiersz .dn-zaufanie { max-width: none !important; }
 /* Podgląd wyniku zawsze przy dolnej krawędzi karty i na tyle wysoki, żeby było widać wynik, nie sam pasek okna. */
-.glowna .dn-prawa { margin-top: auto; padding-top: 24px; }
-.glowna .dn-scena { height: clamp(260px, 21vw, 300px); }
-@media (min-width: 600px) and (max-width: 899.98px) { .glowna .dn-scena { height: clamp(276px, 46vw, 360px); } }
-
-/* Przyciski narzędzi jak w cenniku i panelu: pełny promień, 52 px wysokości. */
-.glowna .dn-sekcja .dn-btn { min-height: 52px; padding: 12px 24px; border-radius: 999px; font-size: 1rem; }
-.glowna .dn-karta .dn-akcje { align-self: stretch; align-items: stretch; gap: 4px; }
 /* Małe karty: przycisk na szerokość karty; najdłuższe etykiety (DE: „Kostenloses Mockup starten”) mogą się zawinąć. */
-.glowna .dn-karta .dn-btn { width: 100%; padding-inline: 16px; white-space: normal; text-align: center; }
-@media (min-width: 1180px) and (max-width: 1399.98px) { .glowna .dn-karta .dn-btn { gap: 6px; padding-inline: 12px; font-size: 1rem; } }
 /* Drugi link: bez wcięcia względem przycisku, z widocznym podkreśleniem także na czarnych i pomarańczowych kartach. */
-.glowna .dn-sekcja .dn-link-cichy { padding-inline: 0; text-decoration-color: rgba(17, 17, 17, 0.45); }
-.glowna .dn-karta .dn-link-cichy { align-self: flex-start; }
-.glowna .dn-siatka .dn-karta:is(:nth-child(1), :nth-child(4)) .dn-link-cichy { text-decoration-color: rgba(255, 255, 255, 0.6); }
-.glowna .dn-siatka .dn-karta:nth-child(3) .dn-link-cichy { text-decoration-color: rgba(17, 17, 17, 0.6); }
-
-@media (max-width: 599.98px), (min-width: 900px) and (max-width: 1199.98px) {
-  /* Wąska karta: nazwa narzędzia i kategoria w dwóch wierszach, bez ukośnika na końcu pierwszego. */
-  .glowna .dn-wiersz .dn-kicker { flex-direction: column; gap: 4px; margin-bottom: 12px; }
-  .glowna .dn-wiersz .dn-kicker-ukosnik { display: none; }
-}
-@media (max-width: 599.98px) {
-  .glowna .dn-karta .dn-akcje { flex-direction: column; align-items: stretch; gap: 4px; }
-  /* Telefon 320 px: długa etykieta przycisku zawija się w przycisku zamiast wystawać poza kartę. */
-  .glowna .dn-wiersz .dn-btn { min-width: 0; padding-inline: 16px; white-space: normal; text-align: center; }
-}
-@media (min-width: 1180px) {
-  /* Cztery małe karty: kategoria zajmuje zawsze dwa wiersze, więc nagłówki kart zaczynają się na jednej linii. */
-  .glowna .dn-karta .dn-kicker-kat { min-height: 3.3em; min-height: 2lh; }
-}
 
 /* Margines boczny narzędzi jak w sąsiednich sekcjach (było 24 px przy 20 px obok). */
-@media (max-width: 768.98px) { .glowna .dn-kontener { padding-inline: 20px; } }
 
 /* Małe karty narzędzi od 600 px: ikona, nazwa, zdanie, przyciski i dopisek leżą na wspólnych liniach w całym rzędzie. */
-@media (min-width: 600px) {
-  .glowna .dn-siatka > .dn-karta.dn-karta { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-  .glowna .dn-siatka > .dn-karta > .dn-karta-tresc { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-items: start; }
-  .glowna .dn-siatka .dn-akcje.dn-akcje { margin-top: 0; }
-}

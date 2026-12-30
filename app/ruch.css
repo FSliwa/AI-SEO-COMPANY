@@ -36,7 +36,7 @@
    style={{ '--i': n }} (stagger 50 ms, maks. 6 kroków). */
 @media (prefers-reduced-motion: no-preference) {
   .r-stan { animation: r-stan var(--r-d-wej) var(--r-ease) both; animation-delay: calc(min(var(--i, 0), 5) * var(--r-stagger)); }
-  .r-stan--blad, .r-stan--ok { animation: r-stan-blad var(--r-d-std) var(--r-ease) both; }
+  .r-stan--ok { animation: r-stan-blad var(--r-d-std) var(--r-ease) both; }
 }
 
 /* ---------- 5. .r-zwin: rozwijanie/zwijanie bloku bez skoku (grid-template-rows) ----------

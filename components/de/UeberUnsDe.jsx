@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Seite, Hero, Abschnitt, Absatz, Tabelle } from './UslugiBausteine';
 import PortretPole from '@/components/about/PortretPole';
+import Figura from '@/components/Figura';
 import Zasady from '@/components/about/Zasady';
 import ZespolFilary from '@/components/about/ZespolFilary';
 import Proces from '@/components/service/Proces';
@@ -11,7 +12,7 @@ import { wpisDe, maWersjeDe } from '@/lib/stronyDe';
 import { Link } from '@/i18n/routing';
 import { PROFILE_FIRMY } from '@/lib/firma';
 
-const BILDER = ['/images/unsplash-1561070791-2526d30994b5.jpg', '/images/unsplash-1460925895917-afdab827c52f.jpg', '/images/unsplash-1552581234-26160f608093.jpg'];
+const FIGUREN = ['okno', 'klaster', 'zapytania'];
 const AUTOR_ID = 'https://www.ai-seo-company.pl/o-nas#filip-sliwa';
 
 export default function UeberUnsDe() {
@@ -62,7 +63,7 @@ export default function UeberUnsDe() {
             tresc: (
               <>
                 <p>{m.text}</p>
-                <div className="om-kadr"><Image src={BILDER[i]} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" /></div>
+                <Figura nazwa={FIGUREN[i]} motyw="noc" className="om-figura" />
               </>
             ),
           }))} />
@@ -103,7 +104,7 @@ export default function UeberUnsDe() {
         </div>
       </section>
 
-      <section className="om-sekcja om-pomarancz">
+      <section className="om-sekcja om-wartosci-pole">
         <div className="om-szer" lang="de">
           <div className="section-header om-glowa">
             <div className="section-tag">Werte</div>

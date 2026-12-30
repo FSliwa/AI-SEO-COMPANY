@@ -282,12 +282,6 @@ button, input, select, textarea {
   border-bottom: 1px solid var(--color-border);
 }
 
-.nav-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
@@ -299,61 +293,6 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-.header-award-badges {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.badge-pill {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--color-border);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-}
-
-/* Language Switcher Button (PL | EN) */
-.lang-switcher {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  background: rgba(255, 255, 255, 0.9);
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
-}
-
-/* The PL/EN buttons rendered at 15x16 and 17x16 CSS pixels – the smallest hit
-   targets on the site and the ones a thumb misses most often. WCAG 2.2 (2.5.8)
-   sets the floor at 24x24; Apple's guidance is 44x44. The type size is
-   unchanged: the box grows around the label, so the header reads identically. */
-.lang-btn {
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: color var(--r-d-std) var(--r-ease);
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lang-btn.active {
-  color: var(--color-text-dark);
-  /* Aktywny jezyk oznaczony nie tylko kolorem (WCAG 1.4.1, 05.10.2026). */
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
 }
 
 /* Header Hire Us Pill Button */
@@ -374,108 +313,7 @@ button, input, select, textarea {
   box-shadow: none;
 }
 
-/* Logowanie do panelu klienta (obok „Wyceń projekt”). Ta sama wysokość
-   i krój co przycisk wyceny, ale obrys: to droga dla obecnych klientów,
-   nie główne wezwanie do działania (17.10.2026). */
-.header-login-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  /* 1px mniej niż przycisk wyceny: obrys dokłada po 1px z każdej strony. */
-  padding: calc(0.7rem - 1px) 1.1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.header-login-btn svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.header-login-btn:hover {
-  color: var(--w-pomarancz-tekst, #B63A18) !important;
-  border-color: var(--color-cta) !important;
-}
-
-.header-login-btn:focus-visible {
-  outline: 2px solid var(--color-cta);
-  outline-offset: 3px;
-}
-
-/* KOTA Circular Menu Trigger */
-.kota-menu-trigger {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #111111;
-  color: #FFFFFF;
-  font-size: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
-  box-shadow: var(--w-cien-karta);
-  /* Nie kurczy sie w ciasnym naglowku: przy 810-834 px flex sciskal go
-     ponizej progu dotyku 44 px. */
-  flex-shrink: 0;
-}
-
-.kota-menu-trigger:hover {
-  transform: scale(1.08);
-  background: var(--color-cta);
-}
-
-/* KOTA Full-Screen Immersive Nav */
-.kota-fullscreen-menu {
-  position: fixed;
-  inset: 0;
-  background: #111111; /* Dark immersive background */
-  z-index: 2000;
-  display: flex;
-  flex-direction: column;
-  /* Start hidden at the trigger button location */
-  clip-path: circle(0px at var(--trigger-x, calc(100vw - 3rem)) var(--trigger-y, 3rem));
-  color: #FFFFFF;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.kota-fullscreen-menu.closing {
-}
-
-/* The close-button row spans the full menu width and sits above the link list,
-   so it swallowed clicks on the first link. Only the button itself is clickable. */
-.kota-fullscreen-menu .nav-container {
-  pointer-events: none;
-}
-
-.kota-fullscreen-menu .nav-container .kota-menu-trigger {
-  pointer-events: auto;
-}
-
 /* Giant Display Links */
-
-/* On ~360px handsets (Galaxy S21 FE and similar) the clamp floor pinned these
-   links at 2.5rem, which is wider than the viewport for the longest item
-   ("POZYCJONOWANIE", 14 characters) and pushed it onto a second line.
-   Below 430px the size scales with the viewport instead. */
-
-.kota-menu-trigger.close-variant {
-  background: #FFFFFF;
-  color: #111111;
-}
-
-.kota-menu-trigger.close-variant:hover {
-  background: var(--color-cta);
-  color: var(--w-na-pomaranczu, #111111);
-  transform: scale(1.08) rotate(90deg);
-}
 
 /* Hero Button Animations */
 .hero-btn-primary {
@@ -611,139 +449,10 @@ section, aside.pricing, aside.contact, aside.why-us {
   padding: 7rem 0;
 }
 
-.kota-pillars-row {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 3.5rem;
-  flex-wrap: wrap;
-}
-
-.kota-pillar-card {
-  flex: 1;
-  min-width: 260px;
-  background: #FFFFFF;
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 2rem;
-  border: 1px solid #E2E2E2;
-  transition: transform var(--r-d-std) var(--r-ease);
-}
-
-.kota-pillar-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
-.kota-pillar-num {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  margin-bottom: 1.5rem;
-}
-
-/* 5.11.2026 (PLAN-v2 6.24, SA-07): h3 dla kart wartości na /o-nas (AboutValues: H2 sekcji -> H3,
-   wcześniej h4 = przeskok). h4 zostaje dla Services.jsx. Te same wartości = wygląd bez zmian
-   (reset marginesów w * { margin: 0 }, font-family i text-wrap mają h3 i h4 wspólne). */
-.kota-pillar-card h3,
-.kota-pillar-card h4 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
-}
-
-.kota-pillar-card p {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.kota-divider-x {
-  font-size: 1.5rem;
-  color: var(--color-text-muted);
-  font-weight: 300;
-  flex: none;
-  align-self: center;
-}
-
 /* Ponizej 1024 px rzad filarow sie zawija; osobny ✕ (Services.jsx,
    AboutValues.jsx) zostawalby osierocony na koncu linii albo przy samej
    krawedzi ekranu (5,7 px przy 320). To ozdobnik - w ukladzie pionowym go nie
    ma (05.10.2026). */
-@media (max-width: 1023px) {
-  .kota-divider-x {
-    display: none;
-  }
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 2rem;
-}
-
-.service-card {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 2.75rem 2.25rem;
-  box-shadow: var(--shadow-md);
-  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-border-hover);
-}
-
-.service-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: rgba(225, 83, 44, 0.08);
-  color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.75rem;
-}
-
-.service-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--color-text-dark);
-}
-
-.service-card p {
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.service-features {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  border-top: 1px solid var(--color-border);
-  padding-top: 1.25rem;
-}
-
-.service-features li {
-  font-size: 0.875rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text-main);
-}
-
-.service-features li::before {
-  content: "✓";
-  color: var(--color-growth);
-  font-weight: bold;
-}
 
 /* --- 04. Portfolio (KOTA LIGHT THEME DECK) --- */
 
@@ -758,30 +467,6 @@ section, aside.pricing, aside.contact, aside.why-us {
 /* --- 05. Pricing --- */
 .pricing {
   padding: 7rem 0;
-}
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.pricing-card {
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 2.75rem 2.25rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-md);
-  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
-  position: relative;
-}
-
-.pricing-card.featured {
-  border: 2px solid var(--color-primary);
-  box-shadow: var(--shadow-lg);
 }
 
 .pricing-featured-badge {
@@ -799,82 +484,6 @@ section, aside.pricing, aside.contact, aside.why-us {
   white-space: nowrap;
   box-shadow: none;
   z-index: 2;
-}
-
-.pricing-header h3 {
-  font-size: 1.25rem;
-  color: var(--color-text-dark);
-  margin-bottom: 0.5rem;
-}
-
-.pricing-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  min-height: 4.8rem;
-  margin-bottom: 1.25rem;
-}
-
-.price-label {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.price-amount {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-}
-
-/* "od" / "from" przed kwota: mniejsze i lzejsze od liczby, siedzi na tej
-   samej linii bazowej. Inline-owy span dziedziczy zawijanie z .price-amount,
-   wiec na waskich kartach przedrostek lamie sie razem z kwota, a nie osobno. */
-.price-from {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  margin-right: 0.45rem;
-  letter-spacing: 0;
-  text-transform: lowercase;
-}
-
-.pricing-features {
-  list-style: none;
-  margin-bottom: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex-grow: 1;
-}
-
-.pricing-features li {
-  font-size: 0.875rem;
-  color: var(--color-text-main);
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-
-}
-
-.pricing-features li::before {
-  content: "✓";
-  color: var(--color-growth);
-  font-weight: bold;
-}
-
-.pricing-note {
-  margin-top: 3.5rem;
-  text-align: center;
-  background: #FFFFFF;
-  padding: 1.75rem;
-  border-radius: var(--radius-lg);
-  font-size: 1rem;
-  color: var(--color-text-main);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
 }
 
 /* --- 06. Why Us --- */
@@ -1065,34 +674,6 @@ section, aside.pricing, aside.contact, aside.why-us {
   padding-right: 32px;
 }
 
-.results-content > * {
-  pointer-events: auto;
-}
-
-/* 19.11.2026: mechanika tla ze scena 3D (.scene-backdrop, .results-scene) usunieta razem ze sceną Spline. */
-
-.results-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-/* The button sits under the copy now, so the right-hand inset that used to
-   hold it level with the old centred container is gone with it. */
-
-.results-text h2 {
-  color: #FFFFFF;
-  font-size: 2.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.results-text p {
-  color: var(--color-text-dim);
-  font-size: 1.125rem;
-  max-width: 600px;
-}
-
 /* --- 09. Testimonials --- */
 .testimonials {
   padding: 7rem 0;
@@ -1101,65 +682,6 @@ section, aside.pricing, aside.contact, aside.why-us {
 /* --- 10. Blog --- */
 .blog {
   padding: 7rem 0;
-}
-
-/* --- Blog: indeks redakcyjny -------------------------------------------
-   Zastapil pionowa os czasu. Powod w components/Blog.jsx: kregoslup
-   i naprzemienne strony kodowaly nastepstwo, a tresc to trzy najnowsze
-   wpisy, czyli lista rankingowa, nie opowiesc. Doszedl koszt: 1735 px
-   wysokosci na trzy zajawki przy oknie 1280x800.
-
-   Caly wiersz jest linkiem, wiec cel dotykowy ma wysokosc wiersza, a nie
-   przycisku. Akcent pomaranczowy wystepuje w sekcji DOKLADNIE raz: kreska
-   przy najnowszym wpisie. */
-.blog-index {
-  max-width: 940px;
-  margin: 0 auto;
-  border-top: 1px solid var(--color-border);
-}
-
-.blog-index-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1.5rem 2.5rem;
-  align-items: baseline;
-  padding: 1.75rem 0 1.75rem 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-  text-decoration: none;
-  color: inherit;
-  /* Kreska akcentu jest tu przezroczysta, zeby wiersze nie przeskakiwaly
-     w poziomie po wyroznieniu najnowszego. */
-  border-left: 2px solid transparent;
-  transition: border-color var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease);
-}
-
-.blog-index-row--latest {
-  border-left-color: var(--color-cta);
-}
-
-.blog-index-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.blog-index-title {
-  margin: 0;
-  font-family: var(--font-geist), system-ui, sans-serif;
-  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--color-text-dark);
-  transition: color var(--r-d-std) var(--r-ease);
-}
-
-/* Tytul jest teraz <h3>, a globalna regula h1-h6 narzuca Inter z !important.
-   Jedyny sposob, zeby zostal krojem z projektu indeksu, to !important o wyzszej
-   specyficznosci - wyglad wiersza ma byc dokladnie taki jak przed zmiana tagu. */
-.blog-index .blog-index-title {
-  font-family: var(--font-geist), system-ui, sans-serif !important;
 }
 
 /* Wezsze pole etykiety karuzeli "Dlaczego my" ponizej 360 px: slowo
@@ -1172,158 +694,15 @@ section, aside.pricing, aside.contact, aside.why-us {
   }
 }
 
-.blog-index-standfirst {
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--color-text-muted);
-  max-width: var(--w-miara, 54ch);
-}
-
-.blog-index-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-  white-space: nowrap;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-.blog-index-time {
-  font-weight: 600;
-  color: var(--color-text-dark);
-}
-
 /* Hover jest dodatkiem, nie jedyna sciezka: wiersz jest linkiem niezaleznie
    od wskaznika, a klawiatura ma wlasny widoczny stan nizej. */
-@media (hover: hover) {
-  .blog-index-row:hover {
-    background: rgba(0, 0, 0, 0.02);
-  }
-
-  .blog-index-row:hover .blog-index-title {
-    color: var(--w-pomarancz-tekst, #B63A18);
-  }
-}
-
-.blog-index-row:focus-visible {
-  outline: 2px solid var(--color-cta);
-  outline-offset: -2px;
-}
-
-.blog-index-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 3rem;
-}
 
 /* Telefon: metryki schodza pod tytul i ida w jednej linii, zamiast sciskac
    kolumne tytulu do polowy szerokosci. */
-@media (max-width: 767.98px) {
-  .blog-index-row {
-    /* minmax(0, 1fr), nie 1fr: przy powiekszonym tekscie (175-200% w
-       Samsung Internet / Firefox) niepodzielna metryka rozpychala kolumne
-       ponad ekran i tytul, zajawka i data byly ucinane. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    padding: 1.5rem 0 1.5rem 1rem;
-  }
-
-  .blog-index-meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.75rem;
-    white-space: normal;
-  }
-
-  /* Czas i data lamia sie miedzy soba, nie w srodku daty. */
-  .blog-index-time,
-  .blog-index-date {
-    white-space: nowrap;
-  }
-
-  .blog-index-standfirst {
-    font-size: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blog-index-row,
-  .blog-index-title {
-    transition: none;
-  }
-}
-
 
 /* --- 11. Contact Form --- */
 .contact {
   padding: 7rem 0;
-}
-
-.contact-box {
-  background: #FFFFFF;
-  border-radius: var(--radius-lg);
-  padding: 3.75rem;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--color-border);
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 3.5rem;
-}
-
-.contact-info h2 {
-  font-size: 2.25rem;
-  color: var(--color-text-dark);
-  margin-bottom: 1rem;
-}
-
-.contact-info p {
-  color: var(--color-text-muted);
-  margin-bottom: 2rem;
-}
-
-.company-details {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border-top: 1px solid var(--color-border);
-  padding-top: 2rem;
-}
-
-.company-details li {
-  font-size: 1rem;
-  color: var(--color-text-main);
-  display: flex;
-  gap: 0.75rem;
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--color-text-dark);
-}
-
-.form-input, .form-select, .form-textarea {
-  width: 100%;
-  padding: 0.95rem 1.15rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: #FAFAFA;
-  color: var(--color-text-dark);
-  transition: border-color var(--r-d-std) var(--r-ease);
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: var(--color-primary);
-  background: #FFFFFF;
 }
 
 /* --- KOTA Floating Project Pill CTA Button (Bottom Right) --- */
@@ -1390,47 +769,10 @@ body.has-cookie-banner .kota-floating-cta {
   padding: 4.5rem 0 2.5rem;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
-  gap: 3rem;
-  margin-bottom: 3.5rem;
-}
-
-.footer-col h4, .footer-col .footer-heading {
-  color: #FFFFFF;
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.footer-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.footer-links a {
-  font-size: 0.875rem;
-  transition: color var(--r-d-std) var(--r-ease);
-}
-
 /* Prog dotyku 44 px tylko tam, gdzie sie dotyka (05.10.2026): linki stopki
    maja 17 px wysokosci, telefon i e-mail w boksie kontaktu 25 px. Na ekranach
    dotykowych rosna do 44 px; przy myszy uklad zostaje bez zmian. */
 @media (pointer: coarse) {
-  .footer-links a,
-  .company-details a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  /* Powyzej 768 px wiersz kontaktu jest flexem w poziomie: przy linku 44 px
-     etykieta ("Telefon:") rozciagala sie i zostawala 9 px wyzej niz wartosc. */
-  .company-details li {
-    align-items: center;
-  }
 
   /* Spis tresci wpisu (przycisk 20 px, pozycje 33 px) i rozwijane bloki
      <details> (naglowek 30 px) - te same 44 px na ekranach dotykowych. */
@@ -1446,53 +788,9 @@ body.has-cookie-banner .kota-floating-cta {
   }
 }
 
-.footer-links a:hover {
-  color: #FFFFFF;
-}
-
-.footer-bottom {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.8125rem;
-}
-
 /* --- Modal Overlay --- */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 17, 17, 0.7);
-  backdrop-filter: blur(12px);
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-container {
-  background: #FFFFFF;
-  border-radius: var(--radius-lg);
-  max-width: 720px;
-  width: 90%;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 2.75rem;
-  position: relative;
-  box-shadow: var(--shadow-lg);
-}
-
-.modal-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--color-text-muted);
-}
 
 @media (max-width: 992px) {
-  .contact-box { grid-template-columns: minmax(0, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .process-diagram-wrapper { display: none; }
   .process-grid-fallback { display: grid; }
 }
@@ -1505,32 +803,11 @@ body.has-cookie-banner .kota-floating-cta {
   .header.scrolled {
     padding: 0.7rem 0 !important;
   }
-  .header-award-badges { display: none !important; }
   .header-hire-btn { display: none !important; } /* Hidden in header on mobile to prevent overcrowding */
   /* Na telefonie sama ikona w kole 44x44, jak przycisk menu obok. */
-  .header-login-btn {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .header-login-label { display: none; }
   .logo {
     font-size: 1.125rem !important;
   }
-  .lang-switcher {
-    padding: 0.3rem 0.6rem !important;
-    font-size: 0.8rem !important;
-  }
-  /* Prog dotykowy 44x44 (skill viewports / WCAG 2.5.5). Bylo 38x38: glowny
-     przycisk nawigacji na telefonie byl mniejszy niz na desktopie, czyli
-     dokladnie odwrotnie, niz powinien. Srednica rosnie o 6 px, ikona zostaje. */
-  .kota-menu-trigger {
-    width: 44px !important;
-    height: 44px !important;
-    font-size: 1.125rem !important;
-  }
-  .footer-grid { grid-template-columns: 1fr; }
 
   /* Global Section & Container Spacing Optimization (Apple Style) */
   .container {
@@ -1553,25 +830,6 @@ body.has-cookie-banner .kota-floating-cta {
   }
 
   /* Modal & Contact Form Mobile Responsiveness */
-  .contact-box {
-    padding: 1.75rem 1.25rem !important;
-    /* minmax(0, 1fr), nie 1fr: sama "1fr" nie schodzi ponizej min-content
-       tresci (291 px - pole wyboru pakietu), wiec przy ekranie 320 px
-       formularz wystawal 12 px i przycisk wysylki byl uciety. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .company-details li {
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-  .modal-container {
-    padding: 1.75rem 1.25rem;
-    width: 95%;
-    max-height: 88vh;
-  }
   .kota-floating-cta {
     bottom: 1.25rem;
     right: 1.25rem;
@@ -1580,100 +838,12 @@ body.has-cookie-banner .kota-floating-cta {
     min-height: 44px;
   }
 
-  /* Portfolio Mobile Card Adjustments */
-  .apple-card {
-    padding: 2.25rem 1.5rem !important;
-    min-height: 480px !important;
-    border-radius: 24px !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-  }
-  .apple-card > div {
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-  }
-  .portfolio-text-container {
-    margin-top: 0 !important;
-    padding-top: 0.5rem !important;
-    padding-bottom: 240px !important; /* Space for the bottom image */
-    justify-content: flex-start !important;
-    max-width: 100% !important;
-    flex: none !important;
-  }
-  .portfolio-image-container {
-    position: absolute !important;
-    bottom: -2.25rem !important; /* must match card padding-bottom to be flush */
-    top: auto !important;
-    right: auto !important;
-    left: 5% !important;
-    width: 90% !important;
-    height: 240px !important;
-    transform-origin: bottom center !important;
-    border-radius: 20px 20px 0 0 !important;
-    box-shadow: var(--w-cien-karta-hover) !important;
-    border: 1px solid rgba(255,255,255,0.18) !important;
-    border-bottom: none !important;
-    margin-top: 0 !important;
-  }
-  /* Fix logo position on mobile if absolutely positioned */
-  .portfolio-text-container > div:last-child {
-    position: relative !important;
-    bottom: auto !important;
-    margin-top: 1.5rem !important;
-  }
-
   /* Gwiazdka .asterisk na telefonie: dawniej ukrywana tu; teraz ma tę samą ikonę SVG co desktop (blok „Ikony SVG” na końcu pliku). */
-
-  /* Apple Testimonial Mobile Card Adjustments */
-  .apple-testimonial-card {
-    padding: 1.25rem !important;
-    border-radius: 22px !important;
-  }
-  .testimonial-avatar {
-    flex-shrink: 0 !important;
-  }
-}
-
-/* Hide scrollbar for components that use smooth horizontal scrolling */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 /* --- Minimalist Animations & Micro-Interactions (Apple & KOTA Grade) --- */
 
 /* 1. Hero Partner Logo Hover Glow */
-
-/* 2. WhyUs Card Hover Lift & Glass Sheen */
-.whyus-card-item {
-  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease) !important;
-}
-.whyus-card-item:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: var(--w-cien-karta-hover) !important;
-  border-color: rgba(182, 58, 24, 0.25) !important;
-}
-
-/* 3. Services Card & Icon Hover Animation */
-.service-card {
-  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease) !important;
-}
-.service-card:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: var(--w-cien-karta-hover) !important;
-  border-color: rgba(182, 58, 24, 0.3) !important;
-}
-.service-card:hover .service-icon {
-  transform: scale(1.08) rotate(4deg) !important;
-  background: var(--color-primary) !important;
-  color: #FFFFFF !important;
-}
-.service-icon {
-  transition: transform var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease) !important;
-}
 
 /* 4. Pricing Badge Shimmer Glow & Button Arrow Slide */
 @keyframes shimmerGlow {
@@ -1684,14 +854,6 @@ body.has-cookie-banner .kota-floating-cta {
   background: linear-gradient(90deg, #E1532C 0%, #E1532C 50%, #E1532C 100%) !important;
   background-size: 200% 100% !important;
   animation: shimmerGlow 4s infinite linear !important;
-}
-.pricing-card .btn {
-  margin-top: auto !important;
-  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease) !important;
-}
-.pricing-card .btn:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: none!important;
 }
 
 /* 5. Clean Floating CTA Button Style (No Glow) */
@@ -1704,9 +866,6 @@ body.has-cookie-banner .kota-floating-cta {
   transform: translateY(-2px) !important;
   box-shadow: var(--w-cien-karta-hover) !important;
 }
-
-
-
 
 /* Portfolio Mobile Aware Image */
 
@@ -1987,7 +1146,6 @@ body.has-cookie-banner .kota-floating-cta {
    block) needs a smaller size to still resolve to 4 lines and clear "które",
    whose own top edge starts at y 254.9. */
 
-
 /* ---------------------------------------------------------------------------
    PHONES ONLY – subpage hero heading
    Deliberately 600px, not the 768px block above: 768 is iPad portrait, and this
@@ -2088,7 +1246,6 @@ body.has-cookie-banner .kota-floating-cta {
    as soon as the window aspect changed. max() keeps the padding legal on tall,
    narrow desktop windows, where the word runs off both edges anyway. */
 
-
 /* 19.11.2026 (hero v8): reguly wysokosci i ukladu dawnego hero ze sceną 3D (--hero-h, --m-band-h, wysokosc liczona z liter SEO)
    usuniete; uklad hero jest w components/Hero.css. */
 
@@ -2122,15 +1279,11 @@ body.has-cookie-banner .kota-floating-cta {
    szersze od ekranu i litery są ucinane. Kompozycja pasmowa ma stałą
    wysokość pasma, więc działa przy każdych proporcjach. */
 
-
 /* The section's mobile rules (65vh, capped at 650px, overflow hidden) were tuned
    for the SVG hero, which scales down to fit. Text does not scale down, so the
    English variant needs the section to grow with its content instead – otherwise
    the CTAs and half the copy are clipped below the fold. Scoped to .hero--narz so
    the Polish hero keeps its existing behaviour exactly. */
-
-
-
 
 /* --- Portfolio: ściana realizacji (mozaika) ------------------------------
    Mechanika ghost.org, zmierzona na ich siatce: pięć stosów w gridzie,
@@ -2143,136 +1296,25 @@ body.has-cookie-banner .kota-floating-cta {
    płaska krata zamiast mozaiki. Stosy dla 2/3/4/5 kolumn sa w HTML z serwera,
    a widoczny wariant wybiera @media w Portfolio.jsx (STYL_PORTFOLIO, atrybut
    data-kolumny) - bez zmiany ukladu po hydracji (05.10.2026). */
-.portfolio-mosaic {
-  display: grid;
-  grid-template-columns: repeat(var(--mosaic-cols, 4), minmax(0, 1fr));
-  align-items: end;
-  gap: 16px;
-  padding-inline: 24px;
-  margin-bottom: 2.5rem;
-  /* Bez max-height: przy zrównoważonych stosach ściana i tak jest zwarta,
-     a przycinanie ucinało najwyższą kolumnę i robiło dziury zamiast mozaiki.
-     overflow zostaje na wypadek, gdyby stos wystawał po zaokrągleniach. */
-  overflow: hidden;
-}
-
-@media (max-width: 639px) {
-  .portfolio-mosaic { gap: 10px; padding-inline: 12px; }
-}
-
-.portfolio-mosaic-col {
-  display: grid;
-  gap: 16px;
-  align-content: end;
-}
 
 /* Po zrównoważeniu stosów (LPT) różnice wysokości spadają do kilku procent
    i górna krawędź robi się prawie płaska. Ghost ma 17% rozrzutu i to właśnie
    ono daje wrażenie mozaiki – u niego czyta się dobrze, bo tło jest ciemne.
    Na naszym jasnym tle przypadkowa dziura wygląda jak błąd, więc rozrzut
    jest teraz sterowany: drobne, celowe przesunięcia kolumn. */
-.portfolio-mosaic-col:nth-child(2) { padding-top: 34px; }
-.portfolio-mosaic-col:nth-child(3) { padding-top: 14px; }
-.portfolio-mosaic-col:nth-child(4) { padding-top: 44px; }
-.portfolio-mosaic-col:nth-child(5) { padding-top: 22px; }
-
-@media (max-width: 639px) {
-  .portfolio-mosaic-col:nth-child(n) { padding-top: 0; }
-  .portfolio-mosaic-col:nth-child(2) { padding-top: 18px; }
-}
-
-@media (max-width: 639px) {
-  .portfolio-mosaic-col { gap: 10px; }
-}
 
 /* Kafelek jest przyciskiem albo linkiem (case study / żywa strona), więc
    trzeba mu zdjąć całą domyślną skórę, zanim zacznie wyglądać jak obrazek. */
-/* Kafelek to sam obrazek – nic się po kliknięciu nie dzieje, więc nie ma
-   kursora-wskaźnika ani stanu hover. Ghost trzyma je płasko: radius 0,
-   żadnego cienia ani ramki. */
-.portfolio-mosaic-tile {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  position: relative;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.portfolio-mosaic-tile img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-
 
 /* Marka i metryka wjeżdżają dopiero pod kursorem – na spoczynku ściana ma być
    samymi ekranami, tak jak u Ghosta. To jedyny efekt hover, jaki zostaje:
    kafelek jest przyciskiem i musi się przyznać, że da się w niego kliknąć. */
 
-
-
-
-
-
-
-
-
-
 /* Pasek klientów pod ścianą: to tu mieszka tekst, który wcześniej niosły
    karty karuzeli – widoczny, nie schowany pod hover. */
 
-/* Loga są narysowane w ciemnym kolorze i ściana wróciła na jasne tło sekcji,
-   więc odwracanie ich (potrzebne przy ciemnym pasie) jest już zbędne. */
-
-.portfolio-client-cta {
-  /* Prog dotykowy 44 px - bylo 25 px (sam wiersz tekstu). */
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--w-pomarancz-tekst, #B63A18);
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.portfolio-client-cta:hover { text-decoration: underline; }
-
-/* --- Nagłówek sekcji w układzie Ghosta: do lewej, wąska kolumna --- */
-.portfolio-head {
-  max-width: 1560px;
-  margin: 0 auto 3.5rem;
-  padding-inline: 24px;
-  text-align: left;
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
-}
-
 /* Dwie kolumny dopiero od 1024px – u Ghosta tekst zajmuje ok. 40% szerokości,
    wizual resztę. Poniżej wizual schodzi pod tekst. */
-@media (min-width: 1024px) {
-  .portfolio-head {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 4rem;
-  }
-}
-
-.portfolio-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--w-pomarancz-tekst, #B63A18);
-  margin-bottom: 1.25rem;
-}
 
 .portfolio-title {
   color: #111111;
@@ -2284,56 +1326,13 @@ body.has-cookie-banner .kota-floating-cta {
   max-width: 16ch;
 }
 
-.portfolio-lede {
-  color: #6E6E73;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  margin: 0;
-  max-width: 46ch;
-}
-
 /* Link pod akapitem – odpowiednik „Explore Ghost themes →". */
-/* Kropki paginacji (WhyUs, O nas) maja 8 px wysokosci - zamierzony wyglad.
-   Pseudoelement powieksza SAM OBSZAR DOTYKU: w pionie do 44 px, w poziomie do
-   kropki + polowy przerwy z kazdej strony (kontener ma gap 16 px). Poprzednia
-   wersja dawala 44 px takze w poziomie przy rozstawie kropek 20 px - pola
-   sasiadow nachodzily o 24 px i dotkniecie kropki N wlaczalo slajd N+1
-   (przeglad 05.10.2026). Teraz pola sie stykaja, a nie nachodza. */
-.whyus-dot {
-  position: relative;
-}
-
-.whyus-dot::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: -8px;
-  right: -8px;
-  height: 44px;
-  transform: translateY(-50%);
-}
-
-.portfolio-more {
-  /* inline-flex + min-height zamiast inline-block: samo 1rem tekstu dawalo
-     26 px wysokosci celu, przy progu 44 px. Tekst nie zmienia pozycji. */
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 1.5rem;
-  color: var(--w-pomarancz-tekst, #B63A18);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.portfolio-more:hover { text-decoration: underline; }
 
 /* Kursywa na jednym słowie nagłówka (wzór Ghosta). */
 .portfolio-title em {
   font-style: italic;
   font-weight: 700;
 }
-
 
 /* --- Kursor jak w ilustracjach Ghosta: grot z icons8 (id jLkEh2zFhThT, czarna strzalka; licencja icons8 wymaga
    atrybucji - patrz CLAUDE.md) + raczka Gunmetal Black na linkach. Jeden kursor na calym serwisie (nadpisuje tez
@@ -2357,7 +1356,6 @@ textarea,
 [contenteditable='true'] {
   cursor: text !important;
 }
-
 
 /* --- Okruszki nawigacyjne: widoczny odpowiednik BreadcrumbList (wytyczne
    danych strukturalnych: markup = widoczna tresc). Naglowek serwisu jest
@@ -2384,7 +1382,6 @@ textarea,
 .breadcrumbs [aria-current] { color: #111111; }
 .breadcrumbs + main.subpage-main { margin-top: -76px; }
 
-
 /* --- Kursor adaptujacy sie do tla -------------------------------------
    Domyslnie ciemny grot (icons8) - serwis jest w wiekszosci jasny.
    Na sekcjach o ciemnym tle (hero ze scena 3D, stopka, ciemne bloki CTA)
@@ -2408,7 +1405,6 @@ footer a, footer a *, footer button, footer button *,
   cursor: -webkit-image-set(url('/cursors/pointer.png') 1x, url('/cursors/pointer@2x.png') 2x) 13 3, pointer !important;
   cursor: image-set(url('/cursors/pointer.png') 1x, url('/cursors/pointer@2x.png') 2x) 13 3, pointer !important;
 }
-
 
 /* Telefon: baner zgody na cookies jest przyklejony do dolu (position: fixed,
    z-index 100000) i na 412x823 zajmuje pas 674-811 px. Po dodaniu przyciskow
@@ -2458,7 +1454,6 @@ footer a, footer a *, footer button, footer button *,
   }
 }
 
-
 /* --- Etap 5 audytu (05.10.2026): fokus, kotwice, menu ------------------- */
 
 /* Brakujace keyframes: .kota-fullscreen-footer odwoluje sie do fadeInOverlay
@@ -2486,7 +1481,6 @@ footer a, footer a *, footer button, footer button *,
 .hero :focus-visible,
 body:has(.hero) .header:not(.scrolled) :focus-visible,
 .footer :focus-visible,
-.kota-fullscreen-menu :focus-visible,
 .cookie-banner :focus-visible,
 #wyniki :focus-visible,
 #results :focus-visible,
@@ -2507,11 +1501,6 @@ body:has(.hero) .header:not(.scrolled) :focus-visible,
    na dziecko - karta siatki 4945 px przy 5,62:1. */
 .blog-grid a:focus-visible { outline: none; }
 .blog-grid a:focus-visible > div { outline: 3px solid #E1532C; outline-offset: 2px; }
-
-/* Weryfikacja etapu 5, P2: pierwsze bledne pole formularza przy "ogranicz
-   ruch" ladowalo pod stalym naglowkiem (natychmiastowe przewijanie dosuwa
-   pole do gornej krawedzi). 140 px = naglowek 79/89 px + etykieta + zapas. */
-.form-input, .form-select, .form-textarea { scroll-margin-top: 140px; }
 
 /* Weryfikacja etapu 5, P2: przy otwartym menu na telefonie (375x667) przycisk
    "Zgoda" (fixed, z-index 9998) zaslanial numer telefonu w stopce menu -
@@ -2546,12 +1535,6 @@ aside[id][tabindex="-1"]:focus {
   outline: none;
 }
 
-.kota-floating-cta.is-nad-formularzem:not(:focus) {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
 /* ==== Naglowek na tabletach i telefonach poziomo (18.10.2026) ====
    Pomiar na 26 rozmiarach ekranu: miedzy 769 a ok. 1100 px naglowek mial uklad
    desktopowy (logo, dwie plakietki, PL/EN, "Zaloguj sie", "Wycen projekt", menu)
@@ -2559,24 +1542,8 @@ aside[id][tabindex="-1"]:focus {
    (iPad Air, iPad Pro 11) "Wycen projekt" rozpadal sie na "Wyc / en / proje / kt".
    Teraz tekst w pigulkach nigdy sie nie lamie, plakietki ustepuja miejsca do
    1199 px, a logowanie do 1023 px ma sama ikone 44x44, jak na telefonie. */
-.badge-pill,
-.header-hire-btn,
-.header-login-btn {
+.header-hire-btn {
   white-space: nowrap;
-}
-
-@media (max-width: 1199px) {
-  .header-award-badges { display: none !important; }
-}
-
-@media (max-width: 1023px) {
-  .header-login-btn {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .header-login-label { display: none; }
 }
 
 /* ==== Hero a naglowek na niskich ekranach desktopu (18.10.2026) ====
@@ -2588,17 +1555,6 @@ aside[id][tabindex="-1"]:focus {
    pigulka traci pionowy padding (przyciski nadal 44 px, pigulka 46 px jak
    "Wycen projekt"), a na ekranach do 1000 px wysokosci naglowek u gory strony
    ma mniejszy odstep od krawedzi. Pasek partnerow schodzi o 12 px. */
-.lang-switcher {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-@media (max-width: 768px) {
-  .lang-switcher {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-}
 
 @media (min-width: 901px) and (min-aspect-ratio: 1/1) and (max-height: 1000px) {
   .header:not(.scrolled) {
@@ -2619,56 +1575,6 @@ aside[id][tabindex="-1"]:focus {
   }
 }
 
-.footer-links .footer-link-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  color: inherit;
-  font: inherit;
-  font-size: 0.875rem;
-  text-align: left;
-  cursor: pointer;
-  transition: color var(--r-d-std) var(--r-ease);
-}
-
-.footer-links .footer-link-btn:hover {
-  color: #FFFFFF;
-}
-
-.footer-links .footer-link-btn:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-@media (pointer: coarse) {
-  .footer-links .footer-link-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
-/* Plakietka w naglowku jest linkiem (22.10.2026): mniejszy rozstaw liter
-   (dluzszy tekst niz dawne dwie plakietki), podkreslenie przy najechaniu,
-   widoczny fokus. */
-.badge-pill--link {
-  font-size: 0.75rem;
-  min-height: 0;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-}
-
-.badge-pill--link:hover {
-  text-decoration: underline;
-}
-
-.badge-pill--link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
 /* ==========================================================================
    Ikony SVG zamiast znaków emoji (12.11.2026)
    Znaki ✳ (U+2733) i ↗ (U+2197) mają wariant emoji: iOS i Android rysują je
@@ -2681,9 +1587,7 @@ aside[id][tabindex="-1"]:focus {
   --ico-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 17.5l11-11M8 6.5h9.5V16' stroke='%23000' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-.asterisk,
-.ico-ne,
-.pricing-kicker-gwiazdka {
+.asterisk {
   display: inline-block !important;
   flex: none;
   width: 1em;
@@ -2698,32 +1602,3 @@ aside[id][tabindex="-1"]:focus {
   -webkit-mask: var(--ico-ast) center / 100% 100% no-repeat;
   mask: var(--ico-ast) center / 100% 100% no-repeat;
 }
-
-/* Cennik: gwiazdka 0.82rem w kolorze pomarańczowym (wyglad.css). */
-.pricing-kicker-gwiazdka {
-  font-size: 0.8125rem;
-  color: var(--w-pomarancz);
-}
-
-.ico-ne {
-  width: 0.85em;
-  height: 0.85em;
-  margin-left: 0.2em;
-  -webkit-mask-image: var(--ico-ne);
-  mask-image: var(--ico-ne);
-}
-
-/* Punkty list „✳” w ofercie (wyglad.css dawał content: '✳'). */
-html body .gory-oferta .service-features li::before {
-  content: '' !important;
-  width: 1.1rem !important;
-  height: 1.1rem !important;
-  top: 0.42em !important;
-  background: currentColor !important;
-  -webkit-mask: var(--ico-ast) center / contain no-repeat;
-  mask: var(--ico-ast) center / contain no-repeat;
-  font-size: 0 !important;
-}
-
-/* Cel dotykowy min. 24 px dla linku „Ustawienia cookies” (WCAG 2.5.8). */
-.footer-link-btn { min-height: 24px; display: inline-flex; align-items: center; }

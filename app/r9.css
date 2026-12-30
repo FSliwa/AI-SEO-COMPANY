@@ -18,7 +18,7 @@
 :is(h1, h2, h3) { text-wrap: balance; }
 
 /* ---------- Etykieta nad nagłówkiem: zwykłe słowa, bez gwiazdki, wersalików i kroju technicznego ---------- */
-.section-tag.section-tag, .portfolio-eyebrow.portfolio-eyebrow { font-family: var(--w-sans) !important; font-size: 1rem !important; line-height: 1.4; font-weight: 500 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--w-tusz-2) !important; }
+.section-tag.section-tag { font-family: var(--w-sans) !important; font-size: 1rem !important; line-height: 1.4; font-weight: 500 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--w-tusz-2) !important; }
 .section-tag .asterisk.asterisk { display: none !important; }
 :is(.w-ciemne, .gory-oferta, .pricing, .services, .contact, .panel-showcase) .section-tag.section-tag { color: rgba(255, 255, 255, 0.74) !important; }
 
@@ -74,10 +74,6 @@
 main .hero-cta-row.hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px !important; }
 
 /* ---------- Hero usług: antena obraca się za myszą, góry i chmury idą lekko w przeciwną stronę ---------- */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tlo-gory-hero .tlo-gory-czasza { rotate: calc(var(--wx, 0) * 7deg + var(--wy, 0) * 3deg); }
-  .tlo-gory-hero .tlo-gory-mgla { translate: calc(var(--wx, 0) * 14px) 0; }
-}
 
 /* Pływający „Wyceń projekt” ma biały obrys, żeby nie zlewał się z pomarańczowymi sekcjami i kartami. */
 .kota-floating-cta { outline: 2px solid #FFFFFF; outline-offset: 0; }

@@ -1,0 +1,27 @@
+/* Powiązane: trzy wielkie odnośniki na całą szerokość. Przedrostek pw-. */
+@layer sekcje {
+  .pw { padding-block: var(--rytm); }
+  .pw-gora { margin-bottom: clamp(32px, 4vw, 56px); }
+  .pw-lista { border-bottom: 2px solid var(--czarny); }
+  .pw-lista li { border-top: 2px solid var(--czarny); }
+  .pw-link { position: relative; display: block; isolation: isolate; }
+  /* Pomarańczowe pole wysuwa się od lewej krawędzi, jak pasek z baneru. */
+  .pw-link::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--pomarancz); scale: 0 1; transform-origin: left; transition: scale var(--norma) var(--luk); }
+  .pw-link:focus-visible { outline-offset: -8px; border-radius: 16px; outline-color: var(--czarny); }
+  .pw-link:focus-visible::before, .pw-link:active::before { scale: 1 1; }
+  .pw-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nazwa kolo' 'opis kolo'; align-items: center; column-gap: clamp(20px, 4vw, 64px); row-gap: 10px; padding-block: clamp(28px, 3.4vw, 48px); }
+  .pw-nazwa { grid-area: nazwa; font-size: var(--t-h2); font-weight: 700; line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }
+  .pw-opis { grid-area: opis; max-width: 62ch; font-size: var(--t-wstep); line-height: 1.45; color: var(--szary); transition: color var(--norma) var(--luk); }
+  .pw-kolo { grid-area: kolo; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: translate var(--norma) var(--luk); }
+  .pw-kolo svg { width: 42%; height: 42%; }
+  .pw-link:focus-visible .pw-opis, .pw-link:active .pw-opis { color: var(--czarny); }
+  @media (hover: hover) and (pointer: fine) {
+    .pw-link:hover::before { scale: 1 1; }
+    .pw-link:hover .pw-opis { color: var(--czarny); }
+    .pw-link:hover .pw-kolo { translate: 14px 0; }
+    .pw-kolo { margin-right: 14px; }
+  }
+  @media (min-width: 760px) { .pw-kolo { width: 76px; height: 76px; } }
+  @media (prefers-reduced-motion: reduce) { .pw-link::before, .pw-kolo { transition: none; } }
+  @media (forced-colors: active) { .pw-link::before { display: none; } }
+}

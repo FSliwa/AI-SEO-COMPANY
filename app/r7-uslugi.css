@@ -5,7 +5,6 @@
    Klasy: .karuzela-strzalki (rząd), .karuzela-strzalka (przycisk), .karuzela-kropki, .karuzela-pauza.
    Selektor po aria-label obejmuje karuzelę ciemnych kart (SubpagePortfolio), która nie ma jeszcze klas.
    ========================================================================== */
-.karuzela-strzalki,
 main:not(.glowna) div:has(> button:is([aria-label="Poprzedni slajd"], [aria-label="Previous slide"])) {
   display: flex;
   align-items: center;
@@ -14,7 +13,6 @@ main:not(.glowna) div:has(> button:is([aria-label="Poprzedni slajd"], [aria-labe
   margin-bottom: 0 !important;
 }
 
-button.karuzela-strzalka.karuzela-strzalka.karuzela-strzalka,
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot) {
   display: inline-flex !important;
   align-items: center;
@@ -32,24 +30,20 @@ main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następ
   cursor: pointer;
   transition: border-color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease) !important;
 }
-button.karuzela-strzalka.karuzela-strzalka.karuzela-strzalka svg,
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot) svg {
   width: 16px;
   height: 16px;
   stroke: #111111;
 }
-button.karuzela-strzalka.karuzela-strzalka.karuzela-strzalka:disabled,
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot):disabled {
   opacity: 0.4 !important;
   cursor: default !important;
 }
-button.karuzela-strzalka.karuzela-strzalka.karuzela-strzalka:focus-visible,
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot):focus-visible {
   outline: 3px solid #B63A18;
   outline-offset: 2px;
 }
 @media (hover: hover) {
-  button.karuzela-strzalka.karuzela-strzalka.karuzela-strzalka:hover:not(:disabled),
   main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot):hover:not(:disabled) {
     border-color: #111111 !important;
     background: #FDF3EE !important;
@@ -57,53 +51,11 @@ main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następ
 }
 
 /* Kropki i pauza: brzoskwiniowe tło, bez obrysu. Aktywna kropka czarna, pozostałe szare. */
-.karuzela-sterowanie { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 24px; }
-.karuzela-kropki.karuzela-kropki {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 44px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #FDF3EE;
-}
-.karuzela-kropki .whyus-dot.whyus-dot.whyus-dot {
-  height: 8px;
-  padding: 0;
-  border: 0 !important;
-  background: #CAC6C3 !important;
-  cursor: pointer;
-  transition: background-color var(--r-d-std) var(--r-ease);
-}
-.karuzela-kropki .whyus-dot.whyus-dot.whyus-dot[aria-current="true"] { background: #111111 !important; }
-.karuzela-kropki .whyus-dot:focus-visible { outline: 3px solid #B63A18; outline-offset: 4px; }
-
-button.karuzela-pauza.karuzela-pauza.karuzela-pauza {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0 !important;
-  border-radius: 50%;
-  background: #FDF3EE !important;
-  color: #111111;
-  cursor: pointer;
-  transition: background-color var(--r-d-std) var(--r-ease);
-}
-button.karuzela-pauza.karuzela-pauza.karuzela-pauza:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; }
-@media (hover: hover) {
-  button.karuzela-pauza.karuzela-pauza.karuzela-pauza:hover { background: #FBE6DD !important; }
-}
 
 /* ==========================================================================
    2. Nagłówek rozdziału z karuzelą: etykieta, 16 px, H2, 16 px, wprowadzenie, --g-pod-glowa, karty.
    Strzałki stoją po prawej na wysokości wprowadzenia; na telefonie pod nagłówkiem, od lewej.
    ========================================================================== */
-.karuzela-glowa,
 main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container > .r-odsl > div:first-child {
   display: flex;
   flex-wrap: wrap;
@@ -131,73 +83,22 @@ main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container h2::afte
 
 /* Nagłówek rozdziału bez strzałek (metodologia) i w rzędzie ze strzałkami (zespół, karuzele usług). */
 .naglowek-rozdzialu { margin: 0 0 var(--g-pod-glowa); text-align: left; }
-.karuzela-glowa > .naglowek-rozdzialu,
-.karuzela-glowa > .section-header.section-header { margin-bottom: 0 !important; }
 .naglowek-rozdzialu > h2 { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 html[lang="de"] .naglowek-rozdzialu > h2 { overflow-wrap: break-word; }
-@media (max-width: 767.98px) {
-  .karuzela-glowa { gap: 24px !important; }
-}
 
 /* ==========================================================================
    3. /o-nas
    ========================================================================== */
-/* Hero: wprowadzenie w wadze tekstu, 17 px na telefonie (było 19 px półgrubym, 11 wierszy). */
-#about-mission .karuzela-glowa > .section-header > p {
-  max-width: 62ch !important;
-  font-size: clamp(1.125rem, 0.99rem + 0.3vw, 1.25rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.6 !important;
-}
-#about-mission .karuzela-glowa > .section-header > .section-tag { margin-bottom: 16px !important; }
-#about-mission .karuzela-glowa > .section-header > h1 { margin: 0 0 16px !important; }
-#about-mission .karuzela-glowa > .section-header > .hero-cta-row { margin-top: 24px !important; gap: 8px !important; }
-
-/* Karty etapów: etykieta, 16 px, tytuł, 12 px, opis. Opis jest osobnym akapitem (.met-opis). */
-#about-methodology-carousel .met-opis { max-width: 420px; }
 
 /* Karta autora: portret jako kwadratowy kafel u góry karty, zostaje na ekranie podczas czytania.
    Wcześniej zdjęcie było dosunięte do dołu kolumny wysokiej na 850 px i nad głową zostawało 300 px pomarańczu. */
-.autor-tekst > .section-tag { margin-bottom: 16px !important; }
-.autor-tekst > h2 { margin: 0 0 8px !important; text-wrap: balance; }
-@media (min-width: 900px) {
-  .autor-karta.autor-karta {
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    align-items: start;
-    gap: 0 clamp(32px, 4vw, 56px);
-    padding: 24px;
-    overflow: clip;
-    background: #FFFFFF;
-  }
-  .autor-karta .autor-portret.autor-portret {
-    position: sticky;
-    top: 112px;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: 50% 50%;
-    border-radius: 20px;
-  }
-  .autor-karta .autor-tekst { padding: 16px 24px 16px 0; }
-}
-@media (max-width: 899.98px) {
-  .autor-karta .autor-tekst { padding: 24px; }
-}
 /* Tablet: portret jako mały kafel obok tekstu (pełna szerokość dawała twarz na cały ekran). */
-@media (min-width: 640px) and (max-width: 899.98px) {
-  .autor-karta.autor-karta { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: start; gap: 0 24px; padding: 24px; overflow: clip; }
-  .autor-karta .autor-portret.autor-portret { position: sticky; top: 104px; width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 50%; border-radius: 16px; }
-  .autor-karta .autor-tekst { padding: 0; }
-}
 
 /* Karuzele: bez pustego pasa pod kartami (zostaje 8 px na obrys fokusu). Karty zespołu bez cienia, z obramowaniem. */
 #service-carousel-scroll,
 #about-mission-carousel,
 #about-methodology-carousel,
 #about-team-carousel { padding-bottom: 8px !important; }
-#about-team-carousel .apple-testimonial-card { box-shadow: none !important; border: 1px solid var(--w-linia) !important; border-radius: 24px !important; }
 
 /* ==========================================================================
    4. Hero podstron: jedna odległość od okruszków i dwie kolumny
@@ -216,31 +117,10 @@ html[lang="de"] .naglowek-rozdzialu > h2 { overflow-wrap: break-word; }
 .hero-2kol h1 > br + span { display: block; text-wrap: balance; }
 
 /* Ramka w prawej kolumnie (zmiana agencji): ten sam kształt co „Krótka odpowiedź”. */
-.hero-2kol .hero-ramka {
-  margin: 0 0 2rem;
-  padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem);
-  border: 0;
-  border-radius: 24px;
-  background: var(--w-papier-2);
-  text-align: left;
-}
-.hero-2kol .hero-ramka > p {
-  max-width: none !important;
-  margin: 0 !important;
-  color: var(--w-tusz) !important;
-  font-size: 1.125rem !important;
-  line-height: 1.6 !important;
-  text-wrap: pretty;
-}
-@media (min-width: 1100px) {
-  .hero-2kol .hero-ramka { margin: 0; padding: 28px 32px; }
-  .hero-2kol .hero-ramka > p { font-size: 1.25rem !important; line-height: 1.5 !important; }
-}
 @media (max-width: 600px) {
   /* Telefon: przyciski pod tytułem, potem tekst wprowadzenia i ramka. */
   .hero-2kol > .hero-cta-row { margin-bottom: 24px !important; }
   .hero-2kol > .hero-lead + .hero-lead { margin-top: 16px; }
-  .hero-2kol .hero-ramka { margin: 0; }
 }
 
 /* ==========================================================================
@@ -288,13 +168,6 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    6. /panel-klienta: zrzut w hero. Telefon: kadr z nagłówkiem wyniku (litery 20 px zamiast 3 px);
    od 640 px pełny ekran panelu.
    ========================================================================== */
-.panel-hero-zrzut { margin-top: var(--g-pod-glowa); }
-.panel-kadr.panel-kadr--hero { border: 1px solid var(--w-linia); border-radius: 16px; aspect-ratio: 1 / 1; }
-@media (min-width: 640px) {
-  .panel-kadr.panel-kadr--hero { aspect-ratio: auto; }
-  .panel-kadr.panel-kadr--hero::after { content: none; }
-  .panel-kadr.panel-kadr--hero img { width: 100% !important; margin: 0 !important; }
-}
 
 /* ==========================================================================
    7. /cennik-pozycjonowania: konfigurator pakietu na telefonie.
@@ -303,21 +176,6 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    ========================================================================== */
 .dobor-pasek { display: none; }
 @media (max-width: 759.98px) {
-  .dobor-siatka.dobor-siatka { grid-template-columns: minmax(0, 1fr) !important; }
-  .dobor-chipy.dobor-chipy { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 8px !important; }
-  .dobor-chip.dobor-chip {
-    display: flex !important;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    min-height: 48px !important;
-    padding: 10px 16px !important;
-    border-radius: 14px !important;
-    font-size: 1rem !important;
-    line-height: 1.3;
-    text-align: left;
-  }
-  .dobor-chip[aria-pressed="true"]::after { content: '✓'; flex: none; color: #B63A18; font-weight: 600; }
 
   /* position: fixed, nie sticky: body ma overflow-x: hidden, więc sticky nie przykleja się do okna. */
   .dobor-pasek {
@@ -381,7 +239,6 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    Odbiór końcowy (30.12.2026)
    ========================================================================== */
 /* Telefon: jedna karuzela, jedno sterowanie. Strzałki nad kartami wyglądały jak trzecia akcja pod przyciskami hero. */
-@media (max-width: 767.98px) { #about-mission .karuzela-glowa > .karuzela-strzalki { display: none; } }
 /* Obietnice pod wprowadzeniem: na komputerze w jednym wierszu z kropkami, na telefonie jedna pod drugą. */
 .hero-proof--lista.hero-proof--lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; white-space: pre-wrap; }
 @media (max-width: 767.98px) {
@@ -391,11 +248,6 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
 /* Długa etykieta głównego przycisku dzieli się równo, bez pojedynczego słowa w drugim wierszu. */
 .hero-cta-row > .hero-btn-primary { text-wrap: balance; text-align: center; }
 /* Karta autora ma szerokość pozostałych sekcji; od 1200 px akapity stoją w dwóch kolumnach. */
-@media (min-width: 1200px) {
-  .autor-karta .autor-tekst { columns: 2; column-gap: 40px; }
-  .autor-karta .autor-tekst > :is(.section-tag, h2, h2 + p) { column-span: all; }
-  .autor-karta .autor-tekst > p { break-inside: avoid; }
-}
 
 /* ==========================================================================
    8. Runda 8: jeden układ hero do lewej (usługi, strony lokalne, branżowe, AI i raporty).
@@ -463,14 +315,5 @@ main .section-header > .section-tag + h2 { margin-top: 0 !important; }
 .breadcrumbs + main.subpage-main > section#about-mission.why-us { padding-top: var(--u-pod-okruszkami) !important; }
 
 /* Siatka kart pytań: niepełny ostatni rząd dzieli całą szerokość, bez pustego pola. */
-@media (min-width: 1120px) {
-  .karty-pytan.karty-pytan { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
-  .karty-pytan > * { grid-column: span 2; }
-  .karty-pytan > :nth-child(3n + 1):nth-last-child(2), .karty-pytan > :nth-child(3n + 1):nth-last-child(2) ~ * { grid-column: span 3; }
-  .karty-pytan > :nth-child(3n + 1):last-child { grid-column: 1 / -1; }
-}
 
 /* Karta zamykająca z jednym przyciskiem (DESIGN.md): do lewej, jak reszta strony. */
-.cta-karta.cta-karta--przycisk { justify-items: start; text-align: left; }
-.cta-karta.cta-karta--przycisk > p { max-width: 40ch; margin: 0; font-size: var(--w-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--w-tusz); text-wrap: balance; }
-@media (max-width: 640px) { .cta-karta.cta-karta--przycisk { justify-items: stretch; } }

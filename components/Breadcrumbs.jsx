@@ -1,7 +1,8 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import { Link, getPathname } from '@/i18n/routing';
+import { getPathname } from '@/i18n/routing';
+import { Link } from '@/components/nowa/Lacze';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { maWersjeDe } from '@/lib/stronyDe';
 import { tr } from '@/lib/shellDe';

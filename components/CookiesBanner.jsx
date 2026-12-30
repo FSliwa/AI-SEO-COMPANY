@@ -342,7 +342,7 @@ export default function CookiesBanner() {
               <p className="cookie-banner__tekst">
                 {pasek.tekst}{' '}
                 <span className="cookie-banner__linki">
-                  <Link href="/cookies" className="cookie-banner__link">
+                  <Link prefetch={false} href="/cookies" className="cookie-banner__link">
                     {pasek.polityka}
                   </Link>
                   <span aria-hidden="true"> · </span>

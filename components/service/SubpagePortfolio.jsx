@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import './Scenariusze.css';
 
@@ -15,6 +14,7 @@ import './Scenariusze.css';
 // Recenzja 6.11.2026: ALT należy do wydania W7 (pomiar Keyword Checkera przed i po, PLAN-v2 7);
 // w wydaniu z BL6 (W1) musi być false. Przełączyć na true dopiero w wydaniu ALT.
 const ALT_DEKORACYJNE = false;
+const MOTYWY = ['brzoskwinia', 'noc', 'pomarancz'];
 const czyDekoracyjny = (c, lang) => ALT_DEKORACYJNE && Boolean(c.decorative) && lang === 'pl';
 
 // 30.12.2026 (runda 9): lista scenariuszy zamiast karuzeli czarnych kart z abstrakcyjnym tłem. Tytuły widać wszystkie
@@ -56,13 +56,17 @@ export default function SubpagePortfolio({ title = "Scenariusze modelu", subtitl
                           {c.metric2 && <div><dt>{w(c, 'metric2Label')}</dt><dd>{w(c, 'metric2')}</dd></div>}
                         </dl>
                       </div>
-                      <div className="scen-kadr">
-                        <Image
-                          src={w(c, 'image')}
+                      <div className={`scen-kadr scen-kadr--${MOTYWY[i % 3]}`}>
+                        {/* Rysunek z components/Figura.jsx zapisany do pliku (scripts/figury-svg.mjs), żeby alt został jak dotąd. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`/images/figury/${c.figura}-${MOTYWY[i % 3]}.svg`}
                           alt={czyDekoracyjny(c, lang) ? '' : (pl ? (c.imgAlt || c.title) : (c.imgAltEn || c.titleEn || c.imgAlt || c.title))}
                           title={czyDekoracyjny(c, lang) ? undefined : (pl ? (c.imgTitle || c.title) : (c.imgTitleEn || c.titleEn || c.imgTitle || c.title))}
-                          fill
-                          sizes="(max-width: 900px) 100vw, 520px"
+                          width="320"
+                          height="240"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                     </div>

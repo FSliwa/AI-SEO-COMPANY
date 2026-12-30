@@ -1,0 +1,53 @@
+@layer sekcje {
+  .pk { padding-block: var(--rytm); overflow: clip; }
+  .pk h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
+  .pk-opis { max-width: 42ch; margin-top: 14px; color: var(--drugi); }
+  .pk-opis a { color: var(--bialy); text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; }
+
+  /* Telefon i tablet: linia w dół z kropkami. */
+  .pk-scena { position: relative; view-timeline: --pk block; }
+  .pk-linia { position: absolute; top: 8px; bottom: 8px; left: calc(var(--margines) + 9px); width: 8px; border-radius: 999px; background: var(--pomarancz); }
+  .pk-odc { display: none; }
+  .pk-kroki { display: grid; gap: 48px; padding-inline: calc(var(--margines) + 48px) var(--margines); }
+  .pk-kroki li { position: relative; min-width: 0; }
+  .pk-kropka { position: absolute; top: 2px; left: -48px; width: 26px; height: 26px; border: 7px solid var(--bialy); border-radius: 50%; background: var(--pomarancz); }
+  .pk-akcja { margin-top: clamp(40px, 5vw, 72px); }
+
+  @media (min-width: 900px) {
+    /* Poziomy kropek (od góry sceny) i trzy równe kolumny; kropka stoi na lewym brzegu swojej kolumny. */
+    .pk-scena {
+      --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); --kol: calc((100% - 2 * var(--zew)) / 3); --r: 20px;
+      --p: 356px; --y0: 310px; --y1: 200px; --y2: 90px; --k: 6px;
+      margin-top: -40px;
+    }
+    .pk-linia { inset: 0; width: auto; border-radius: 0; background: none; }
+    .pk-odc { position: absolute; display: block; overflow: visible; fill: none; stroke: var(--pomarancz); stroke-width: 10px; }
+    .pk-odc path { vector-effect: non-scaling-stroke; }
+    .pk-odc--0 { left: 0; width: calc(var(--zew) + var(--r)); top: var(--y0); height: calc(var(--p) - var(--y0)); }
+    .pk-odc--1 { left: calc(var(--zew) + var(--r)); width: var(--kol); top: var(--y1); height: calc(var(--y0) - var(--y1)); }
+    .pk-odc--2 { left: calc(var(--zew) + var(--r) + var(--kol)); width: var(--kol); top: var(--y2); height: calc(var(--y1) - var(--y2)); }
+    .pk-odc--3 { left: calc(var(--zew) + var(--r) + 2 * var(--kol)); width: calc(100% - var(--zew) - var(--r) - 2 * var(--kol)); top: var(--k); height: calc(var(--y2) - var(--k)); }
+    .pk-kroki { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding-inline: var(--zew); align-items: start; }
+    .pk-kroki li { padding: calc(var(--y0) + 52px) clamp(24px, 2.6vw, 48px) 0 0; }
+    .pk-kroki li:nth-child(2) { padding-top: calc(var(--y1) + 52px); }
+    .pk-kroki li:nth-child(3) { padding-top: calc(var(--y2) + 52px); }
+    .pk-kropka { top: calc(var(--y0) - var(--r)); left: 0; width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-width: 10px; }
+    .pk-kroki li:nth-child(2) .pk-kropka { top: calc(var(--y1) - var(--r)); }
+    .pk-kroki li:nth-child(3) .pk-kropka { top: calc(var(--y2) - var(--r)); }
+    .pk-akcja { margin-top: clamp(32px, 4vw, 56px); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .pk-linia { animation: pk-w-dol linear both; animation-timeline: --pk; animation-range: entry 10% cover 62%; }
+      .pk-kropka { animation: pk-zapal linear both; animation-timeline: view(); animation-range: entry 40px entry 180px; }
+      @media (min-width: 900px) {
+        .pk-linia { animation-name: pk-w-prawo; animation-range: cover 4% cover 32%; }
+        .pk-kropka { animation-timeline: --pk; animation-range: cover calc(6% + var(--nr) * 8%) cover calc(12% + var(--nr) * 8%); }
+      }
+    }
+  }
+  @keyframes pk-w-dol { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes pk-w-prawo { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
+  @keyframes pk-zapal { from { background: var(--czarny); border-color: #5B5B5B; scale: 0.6; } }
+}

@@ -12,7 +12,7 @@ const teamData = [
     roleEn: 'Performance • Scalability • Next.js',
     metricBadge: 'Cel: LCP ≤ 2,5 s · INP ≤ 200 ms · CLS ≤ 0,1',
     metricBadgeEn: 'Goal: LCP ≤ 2.5 s · INP ≤ 200 ms · CLS ≤ 0.1',
-    image: '/images/unsplash-1614729939124-032f0b56c9ce.jpg',
+    figura: 'okno',
     leadPl: 'Błyskawiczne działanie i perfekcyjny kod.',
     leadEn: 'Lightning fast performance and perfect code.',
     bodyPl: 'Zespół deweloperski odpowiedzialny jest za wdrażanie nowoczesnych rozwiązań opartych na Next.js i architekturze serverless. Każda stworzona przez nas linijka kodu ma jeden cel: dbać o dobre wyniki Twojej strony w narzędziach Google i wygodne korzystanie z niej.',
@@ -26,7 +26,7 @@ const teamData = [
     roleEn: 'Analytics • Link Building • AI',
     metricBadge: 'Cel: TOP 3',
     metricBadgeEn: 'Goal: TOP 3',
-    image: '/images/unsplash-1550745165-9bc0b252726f.jpg',
+    figura: 'wzrost',
     leadPl: 'Inżynieria widoczności oparta na danych.',
     leadEn: 'Data-driven visibility engineering.',
     bodyPl: 'Śledzimy zmiany w wyszukiwarkach i dokumentacji Google. Opieramy się na precyzyjnym mapowaniu słów kluczowych i rzetelnym link buildingu, aby zbudować organiczną widoczność Twojego biznesu.',
@@ -40,7 +40,7 @@ const teamData = [
     roleEn: 'Design System • Branding • Conversion',
     metricBadge: 'Maksymalizacja ROI',
     metricBadgeEn: 'ROI Maximization',
-    image: '/images/unsplash-1618005182384-a83a8bd57fbe.jpg',
+    figura: 'cel',
     leadPl: 'Projektowanie, które sprzedaje.',
     leadEn: 'Design that sells.',
     bodyPl: 'Nasz zespół kreatywny łączy bezkompromisową, minimalistyczną estetykę Apple z twardą psychologią konsumencką. Każdy interfejs, który projektujemy, nie tylko wygląda premium, ale przede wszystkim prowadzi klienta za rękę prosto do koszyka lub formularza kontaktowego.',
@@ -66,13 +66,12 @@ export default function AboutTeam() {
         </div>
         <ZespolFilary osoby={teamData.map((t) => ({
           nazwa: pl ? t.name : (t.nameEn || t.name),
-          alt: t.name,
           dodatek: t.skrot,
           rola: pl ? t.role : t.roleEn,
           cel: pl ? t.metricBadge : t.metricBadgeEn,
           lead: pl ? t.leadPl : t.leadEn,
           tresc: pl ? t.bodyPl : t.bodyEn,
-          obraz: t.image,
+          figura: t.figura,
         }))} />
       </div>
     </section>

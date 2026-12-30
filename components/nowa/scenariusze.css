@@ -1,0 +1,102 @@
+/* Scenariusze: wiersze na całą szerokość, otwarty staje się polem w kolorze. Przedrostek sc-. */
+@layer sekcje {
+  .sc { padding-block: var(--rytm); }
+  .sc .wstep { color: var(--czarny); }
+  .sc .wstep b { background: linear-gradient(transparent 62%, var(--brzoskwinia) 0); }
+
+  .sc-lista { border-bottom: 2px solid var(--czarny); }
+  .sc-w { border-top: 2px solid var(--czarny); transition: background-color var(--norma) var(--luk), color var(--norma) var(--luk); }
+  .sc-w[open] { --drugi: var(--czarny); --kreska: rgba(17, 17, 17, 0.36); }
+  .sc-w[open].sc-w--pomarancz { background: var(--pomarancz); }
+  .sc-w[open].sc-w--brzoskwinia { --drugi: var(--szary); --kreska: rgba(17, 17, 17, 0.22); background: var(--brzoskwinia); }
+  .sc-w[open].sc-w--czarne { --drugi: var(--szary-jasny); --kreska: rgba(255, 255, 255, 0.28); background: var(--czarny); color: var(--bialy); }
+
+  .sc-glowa { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nazwa kolo' 'kat kolo'; align-items: center; column-gap: 16px; row-gap: 6px; min-height: 96px; padding-block: 22px; }
+  .sc-nazwa { grid-area: nazwa; font-size: var(--t-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; transition: translate var(--norma) var(--luk); }
+  .sc-kat { grid-area: kat; font-weight: 600; line-height: 1.35; color: var(--drugi, var(--szary)); }
+  .sc-kolo { grid-area: kolo; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk), background-color var(--szybko), color var(--szybko); }
+  .sc-kolo svg { width: 20px; height: 20px; }
+  .sc-w[open] .sc-kolo { rotate: 45deg; }
+  .sc-w[open].sc-w--czarne .sc-kolo { background: var(--bialy); color: var(--czarny); }
+  .sc-glowa:focus-visible { outline-offset: -6px; border-radius: 16px; }
+  .sc-w[open].sc-w--pomarancz .sc-glowa:focus-visible { outline-color: var(--czarny); }
+  @media (hover: hover) and (pointer: fine) {
+    .sc-w:not([open]) .sc-glowa:hover .sc-nazwa { translate: 12px 0; }
+    .sc-w:not([open]) .sc-glowa:hover .sc-kolo { background: var(--pomarancz); color: var(--czarny); }
+  }
+
+  .sc-tresc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 0 32px; }
+  .sc-opis { max-width: 46ch; font-size: var(--t-wstep); line-height: 1.55; }
+  .sc-miary { display: grid; gap: 20px; align-content: start; }
+  .sc-miary > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding-top: 14px; border-top: 6px solid currentColor; }
+  .sc-miary dd { font-size: var(--t-h2); font-weight: 700; line-height: 1; letter-spacing: -0.055em; overflow-wrap: anywhere; }
+  .sc-miary dt { max-width: 34ch; font-weight: 600; line-height: 1.4; color: var(--drugi); }
+  .sc-w--czarne .sc-miary > div { border-color: var(--pomarancz); }
+  .sc-w--brzoskwinia .sc-miary > div { border-color: var(--pomarancz); }
+
+  .sc-rys { justify-self: center; width: 100%; max-width: 300px; height: auto; overflow: visible; }
+  .sc-rys .f-c { fill: var(--czarny); }
+  .sc-rys .f-b { fill: var(--bialy); }
+  .sc-rys .f-p { fill: var(--pomarancz); }
+  .sc-rys .f-br { fill: var(--brzoskwinia); }
+  .sc-rys .f-s { fill: var(--szary-jasny); }
+  /* Grube obrysy w kolorze wypełnienia zaokrąglają rogi. */
+  .sc-rys :is(.o-c, .o-b, .o-br, .o-p) { stroke-width: 18; stroke-linejoin: round; }
+  .sc-rys .o-c { stroke: var(--czarny); }
+  .sc-rys .o-b { stroke: var(--bialy); }
+  .sc-rys .o-br { stroke: var(--brzoskwinia); }
+  .sc-rys .o-p { stroke: var(--pomarancz); }
+  .sc-ulice { fill: none; stroke: var(--brzoskwinia); }
+  .sc-ptaszek { fill: none; stroke: var(--czarny); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-sznurek { fill: none; stroke: var(--bialy); stroke-width: 7; stroke-linecap: round; }
+  .sc-raczka { fill: none; stroke: var(--bialy); stroke-width: 34; stroke-linecap: round; }
+  .sc-szklo { stroke: var(--bialy); stroke-width: 18; }
+  .sc-waluta { fill: var(--czarny); font-size: 76px; font-weight: 700; letter-spacing: -0.05em; }
+  .sc-ogniwo, .sc-spinka { fill: none; stroke-width: 30; stroke-linecap: round; }
+  .sc-rys .s-c { stroke: var(--czarny); }
+  .sc-rys .s-b { stroke: var(--bialy); }
+
+  .sc-dol { margin-top: 32px; }
+  .sc-wiecej { gap: 12px; }
+  .sc-wiecej svg { flex: none; width: 22px; height: 22px; transition: translate var(--norma) var(--luk); }
+  @media (hover: hover) and (pointer: fine) { .sc-wiecej:hover svg { translate: 6px 0; } }
+
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sc-lista { interpolate-size: allow-keywords; }
+      .sc-w::details-content { block-size: 0; overflow: clip; transition: block-size var(--norma) var(--luk), content-visibility var(--norma) allow-discrete; }
+      .sc-w[open]::details-content { block-size: auto; }
+    }
+  }
+
+  /* Po otwarciu rusza się tylko rysunek: to, czego dotyczy wiersz. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sc-w[open] .sc-kulka { animation: sc-spada var(--dlugo) var(--luk) calc(var(--i) * 60ms) backwards; }
+    .sc-w[open] .sc-karta { animation: sc-wysuwa var(--dlugo) var(--luk) 160ms backwards; }
+    .sc-w[open] .sc-pin { animation: sc-wbija var(--dlugo) var(--luk) calc(var(--i) * 120ms) backwards; }
+    .sc-w[open] .sc-lupa { animation: sc-szuka var(--dlugo) var(--luk) backwards; }
+    .sc-w[open] .sc-ogniwo--l { animation: sc-lewe var(--dlugo) var(--luk) backwards; }
+    .sc-w[open] .sc-ogniwo--p { animation: sc-prawe var(--dlugo) var(--luk) backwards; }
+  }
+  @keyframes sc-spada { from { translate: 0 -36px; } }
+  @keyframes sc-wysuwa { from { translate: 0 22px; } }
+  @keyframes sc-wbija { from { translate: 0 -34px; } }
+  @keyframes sc-szuka { from { translate: -150px 12px; } }
+  @keyframes sc-lewe { from { translate: -34px 0; } }
+  @keyframes sc-prawe { from { translate: 34px 0; } }
+
+  @media (min-width: 760px) {
+    .sc-glowa { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'nazwa kat kolo'; column-gap: 32px; }
+    .sc-kat { text-align: right; }
+    .sc-tresc { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'opis miary' 'rys miary'; grid-template-rows: auto 1fr; column-gap: clamp(32px, 7vw, 112px); padding-block: 8px clamp(40px, 4vw, 56px); }
+    .sc-opis { grid-area: opis; }
+    .sc-miary { grid-area: miary; gap: clamp(32px, 4vw, 56px); }
+    .sc-rys { grid-area: rys; justify-self: start; align-self: end; max-width: 400px; }
+  }
+  /* Na szerokim ekranie przedmiot stoi między opisem a słowami, wiersz mieści się w jednym widoku. */
+  @media (min-width: 1280px) {
+    .sc-tresc { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 432px); grid-template-areas: 'opis rys miary'; grid-template-rows: auto; column-gap: 40px; }
+    .sc-rys { justify-self: center; align-self: center; max-width: 360px; }
+  }
+  @media (forced-colors: active) { .sc-w[open] { outline: 2px solid CanvasText; outline-offset: -2px; } }
+}

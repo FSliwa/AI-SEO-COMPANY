@@ -28,7 +28,7 @@ export default function AboutValues() {
   ];
 
   return (
-    <section className="om-sekcja om-pomarancz" id="about-values">
+    <section className="om-sekcja om-wartosci-pole" id="about-values">
       <div className="om-szer">
         <div className="section-header om-glowa">
           <div className="section-tag">{lang === 'pl' ? 'Nasze wartości' : 'Our values'}</div>
