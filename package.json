@@ -17,7 +17,6 @@
     "test:sitemap": "node --test \"scripts/sitemap/*.test.mjs\""
   },
   "dependencies": {
-    "framer-motion": "^12.42.2",
     "glob": "^13.0.6",
     "google-auth-library": "^11.3.4",
     "next": "16.2.12",

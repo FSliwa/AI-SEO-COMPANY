@@ -11,6 +11,7 @@ import Byline from '@/components/Byline';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import { Sekcja } from '@/components/narzedzia/Sekcja';
 import stPrzyklady from '@/components/narzedzia/makieta-przyklady.module.css';
+import SuwakPrzedPo from '@/components/narzedzia/SuwakPrzedPo';
 import * as s from '@/components/narzedzia/styl';
 import { UkladDe, WeitereToolsDe } from './UkladDe';
 import MakietaClientDe from './MakietaClientDe';
@@ -160,18 +161,7 @@ function VorherNachherDe() {
                 const o = k[urz];
                 return (
                   <figure className={`${stPrzyklady.panel} ${klasa} mak-panel`} key={urz}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- statische WebP-Dateien in 3 Auflösungen */}
-                    <img
-                      className={urz === 'komputer' ? stPrzyklady.obrazKomputer : stPrzyklady.obrazTelefon}
-                      src={o.src}
-                      srcSet={o.srcSet}
-                      sizes={urz === 'komputer' ? '(max-width: 900px) calc(100vw - 2rem), 860px' : '(max-width: 760px) calc(100vw - 2rem), 760px'}
-                      alt={o.alt}
-                      width={o.width}
-                      height={o.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <SuwakPrzedPo rodzaj={urz} src={o.src} srcSet={o.srcSet} alt={o.alt} przed="Vorher" po="Nachher" etykieta={`Vorher-Nachher-Regler: ${k.nazwa}`} />
                     <figcaption className={stPrzyklady.podpis}>
                       <span><strong>Vorher:</strong> {o.przed}</span>
                       <span><strong>Nachher:</strong> {o.po}</span>
@@ -320,7 +310,7 @@ export default function MakietaStronaDe() {
           </li>
         </ul>
         {projektowanie && (
-          <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+          <div style={{ marginTop: '1.25rem' }}>
             <Link href={projektowanie} className="btn btn-primary" data-cta="makieta_de_wycena">
               Umsetzung des Relaunchs anfragen
             </Link>

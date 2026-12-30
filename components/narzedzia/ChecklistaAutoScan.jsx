@@ -10,20 +10,20 @@ import { WALID_DE } from '@/lib/walidacjaDe';
 import { track } from '@/lib/track';
 
 const CSS_SCAN = `
-.cas-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 22px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(243, 183, 156, 0.65); box-shadow: 0 18px 44px rgba(10, 19, 55, 0.07); display: grid; gap: 1rem; }
+.cas-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 24px; background: var(--w-karta, #ffffff); border: 1px solid #E2E2E2; box-shadow: var(--w-cien-karta); display: grid; gap: 1rem; }
 .cas-wiersz { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: stretch; }
-.cas-pole { flex: 1 1 240px; min-height: 48px; padding: 0.65rem 0.95rem; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.16); background: var(--w-papier, #f6f4ef); color: var(--w-tusz); font: inherit; font-size: 0.96rem; }
-.cas-pole:focus-visible { outline: 2px solid var(--w-pomarancz, #d85a30); outline-offset: 2px; background: #ffffff; }
-.cas-podsumowanie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); font-variant-numeric: tabular-nums; }
+.cas-pole { flex: 1 1 240px; min-height: 52px; padding: 0.65rem 0.95rem; border-radius: 12px; border: 1px solid #8B8B8B; background: #FDF3EE; color: var(--w-tusz); font: inherit; font-size: 1rem; }
+.cas-pole:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; border-color: #B63A18; }
+.cas-podsumowanie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); font-variant-numeric: tabular-nums; }
 .cas-siatka { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 0.6rem; }
-.cas-punkt { padding: 0.75rem 0.9rem; border-radius: 14px; border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); background: #ffffff; display: grid; gap: 0.25rem; align-content: start; }
+.cas-punkt { padding: 0.75rem 0.9rem; border-radius: 14px; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); background: #ffffff; display: grid; gap: 0.25rem; align-content: start; }
 .cas-punkt--ok { border-color: rgba(4, 120, 87, 0.25); background: rgba(4, 120, 87, 0.04); }
 .cas-punkt--blad { border-color: rgba(180, 83, 9, 0.32); background: rgba(180, 83, 9, 0.05); }
 .cas-punkt-gora { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--w-tusz); }
 .cas-stan { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cas-stan--ok { background: rgba(4, 120, 87, 0.14); color: #047857; }
 .cas-stan--blad { background: rgba(179, 38, 30, 0.13); color: #b3261e; }
-.cas-stan--brak { background: rgba(30, 30, 30, 0.08); color: var(--w-tusz-2); }
+.cas-stan--brak { background: rgba(17, 17, 17, 0.08); color: var(--w-tusz-2); }
 `;
 
 function odmienWymagaPoprawyPl(n) {
@@ -294,6 +294,7 @@ export default function ChecklistaAutoScan({ locale = 'pl' }) {
         <input
           ref={poleRef}
           id="cas-url"
+          aria-describedby={stan.status === 'error' ? 'cas-blad' : undefined}
           name="url"
           type="text"
           inputMode="url"
@@ -308,6 +309,7 @@ export default function ChecklistaAutoScan({ locale = 'pl' }) {
         />
         <button
           type="submit"
+          aria-describedby={stan.status === 'error' ? 'cas-blad' : undefined}
           className="btn btn-primary"
           disabled={stan.status === 'loading'}
           aria-busy={stan.status === 'loading' ? 'true' : undefined}
@@ -318,7 +320,7 @@ export default function ChecklistaAutoScan({ locale = 'pl' }) {
       </form>
 
       {stan.status === 'error' && (
-        <p role="alert" className="narz-blad" style={{ margin: 0 }}>{stan.blad}</p>
+        <p id="cas-blad" role="alert" className="narz-blad" style={{ margin: 0 }}>{stan.blad}</p>
       )}
 
       {r && (
@@ -328,14 +330,14 @@ export default function ChecklistaAutoScan({ locale = 'pl' }) {
               <strong style={{ color: 'var(--color-text-dark)' }}>
                 {T.wynikNaglowek(r.spelnione, r.zmierzone, r.braki)}
               </strong>
-              <span style={{ display: 'block', fontSize: '0.84rem', color: 'var(--w-tusz-2)' }}>
+              <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>
                 {r.domena}{Number.isFinite(r.wynik) ? ` · ${T.ocenaSeo}: ${r.wynik}/100` : ''}
               </span>
             </div>
             <button
               type="button"
               className="btn btn-secondary"
-              style={{ padding: '0.55rem 1rem', fontSize: '0.88rem' }}
+              style={{ padding: '0.55rem 1rem', fontSize: '0.875rem' }}
               onClick={eksportujCsv}
               data-cta="checklista_autoscan_csv"
             >
@@ -356,7 +358,7 @@ export default function ChecklistaAutoScan({ locale = 'pl' }) {
                   </span>
                 </div>
                 {poz.status === 'blad' && (
-                  <p className="sz-przypis" style={{ margin: 0, fontSize: '0.82rem' }}>{poz.wskazowka}</p>
+                  <p className="sz-przypis" style={{ margin: 0, fontSize: '0.8125rem' }}>{poz.wskazowka}</p>
                 )}
               </li>
             ))}

@@ -1,12 +1,15 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import { Reveal } from './ScrollReveal';
 import { Link } from '../i18n/routing';
+import Wiersze from './Wiersze';
+import Figura from './Figura';
+import './cennik/Cennik.css';
 
 // Warunki współpracy i zasady celu TOP 3 w jednym miejscu (decyzje D2 i plan przewagi
 // z 28.10.2026). Kotwice #uczciwa-umowa i #cel-top-3 są linkowane z FAQ cennika,
 // pozycjonowania i SEO lokalnego, więc nie zmieniać ich bez poprawienia tych linków.
+// 30.12.2026 (runda 9): zasady umowy jako trzy wiersze z figurami (po dwie zasady), cel TOP 3 na pomarańczowym tle.
 const fairRules = {
   pl: [
     'Umowa miesięczna w SEO Standard i SEO Premium. Booster Pack z nową stroną: minimum 3 miesiące.',
@@ -45,37 +48,55 @@ const top3Rules = {
   ],
 };
 
-const card = { background: '#FFFFFF', borderRadius: '32px', padding: 'clamp(1.75rem, 5vw, 3rem)', boxShadow: '0 10px 40px rgba(0,0,0,0.03)', scrollMarginTop: '110px' };
-const h2 = { fontSize: '1.6rem', fontWeight: 700, marginBottom: '1.25rem', color: 'var(--color-text-dark)' };
-const list = { margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.75rem', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--color-text-main)' };
+const FIGURY_UMOWY = ['umowa', 'lista', 'zapytania'];
+
+/** Sześć zasad w trzech wierszach: umowa i wypowiedzenie, co zostaje u klienta, czyje są konta i raporty. */
+export function Zasady({ id, etykieta, tytul, reguly, dopisek, lang }) {
+  const pozycje = FIGURY_UMOWY.map((figura, i) => ({ figura, tytul: reguly[i * 2], tresc: reguly[i * 2 + 1] }));
+  return (
+    <section id={id} className="cn-sekcja cn-umowa" lang={lang}>
+      <div className="container">
+        <div className="section-header">
+          {etykieta && <div className="section-tag">{etykieta}</div>}
+          <h2>{tytul}</h2>
+        </div>
+        <Wiersze pozycje={pozycje} Tytul="p" className="cn-zasady" />
+        {dopisek && <p className="cn-dopisek-umowa">{dopisek}</p>}
+      </div>
+    </section>
+  );
+}
+
+export function CelTop3({ id, etykieta, tytul, reguly, lang }) {
+  return (
+    <section id={id} className="cn-sekcja cn-top3" lang={lang}>
+      <div className="container cn-top3-uklad">
+        <div className="cn-top3-bok z-figura">
+          {etykieta && <div className="section-tag">{etykieta}</div>}
+          <h2>{tytul}</h2>
+          <Figura nazwa="podium" motyw="pomarancz" />
+        </div>
+        <ul className="cn-top3-lista">
+          {reguly.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export default function FairDeal() {
   const lang = useLocale() === 'en' ? 'en' : 'pl';
   return (
-    <section style={{ padding: '0 0 80px 0' }} aria-label={lang === 'pl' ? 'Warunki współpracy' : 'Terms of cooperation'}>
-      <div className="container" style={{ maxWidth: '850px', margin: '0 auto', display: 'grid', gap: '2rem' }}>
-        <Reveal>
-          <div id="uczciwa-umowa" style={card}>
-            <h2 style={h2}>{lang === 'pl' ? 'Uczciwa umowa: sześć zasad' : 'A fair contract: six rules'}</h2>
-            <ol style={list}>
-              {fairRules[lang].map((r) => <li key={r}>{r}</li>)}
-            </ol>
-            {lang === 'pl' && (
-              <p style={{ margin: '1.25rem 0 0', fontSize: '1rem', lineHeight: 1.6, color: 'var(--color-text-main)' }}>
-                Odchodzisz od innej agencji? <Link href="/zmiana-agencji-seo" style={{ textDecoration: 'underline', fontWeight: 600 }}>Poradnik i checklista: jak zmienić agencję SEO bez kar i utraty pozycji</Link>.
-              </p>
-            )}
-          </div>
-        </Reveal>
-        <Reveal>
-          <div id="cel-top-3" style={card}>
-            <h2 style={h2}>{lang === 'pl' ? 'Cel TOP 3: jak go liczymy' : 'The TOP 3 goal: how we measure it'}</h2>
-            <ul style={list}>
-              {top3Rules[lang].map((r) => <li key={r}>{r}</li>)}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <>
+      <Zasady
+        id="uczciwa-umowa"
+        tytul={lang === 'pl' ? 'Uczciwa umowa: sześć zasad' : 'A fair contract: six rules'}
+        reguly={fairRules[lang]}
+        dopisek={lang === 'pl' && (
+          <>Odchodzisz od innej agencji? <Link href="/zmiana-agencji-seo">Poradnik i checklista: jak zmienić agencję SEO bez kar i utraty pozycji</Link>.</>
+        )}
+      />
+      <CelTop3 id="cel-top-3" tytul={lang === 'pl' ? 'Cel TOP 3: jak go liczymy' : 'The TOP 3 goal: how we measure it'} reguly={top3Rules[lang]} />
+    </>
   );
 }

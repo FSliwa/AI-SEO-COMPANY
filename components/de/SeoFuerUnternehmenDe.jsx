@@ -1,4 +1,6 @@
-import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Karten, Preise, Referenzen, CtaZeile, Faq, LINK } from './UslugiBausteine';
+import { Seite, Hero, Absatz, Unterueberschrift, Preise, Referenzen, CtaZeile, Faq, LINK, fest } from './UslugiBausteine';
+import { Pas, Glowa, Warstwy } from '@/components/lokalne/Klocki';
+import Proces from '@/components/service/Proces';
 import ServiceSchema from '@/components/ServiceSchema';
 import { Link } from '@/i18n/routing';
 import { B2B_SAEULEN, B2B_SCHRITTE, B2B_FAQ } from '@/lib/de/seoFuerUnternehmen';
@@ -17,17 +19,39 @@ export default function SeoFuerUnternehmenDe() {
           beweis="✓ Google Unternehmensprofil im Preis · ✓ Monatsbericht · ✓ Antwort in 24 Stunden an Werktagen"
           cta="Kostenloses Angebot anfordern"
         />
-        <Karten titel="Was B2B SEO bei uns leistet" untertitel="Die Mechanismen, die das Wachstum Ihres Geschäfts in der Google-Suche antreiben." items={B2B_SAEULEN} spalten={260} />
-        <Karten szklo titel="So arbeiten wir" untertitel="Eine Wachstumsstrategie in drei Schritten, gestützt auf belastbare Analysedaten." items={B2B_SCHRITTE} />
+        <Pas>
+          <Glowa lang="de" tag="Leistungen" tytul="Was B2B SEO bei uns leistet">
+            <p lang="de">Die Mechanismen, die das Wachstum Ihres Geschäfts in der Google-Suche antreiben.</p>
+          </Glowa>
+          <Warstwy
+            lang="de"
+            pozycje={B2B_SAEULEN.map((k, i) => ({ figura: ['wzrost', 'podium', 'klaster', 'linki'][i], etykieta: k.kicker, tytul: fest(k.titel), tresc: <p>{fest(k.text)}</p> }))}
+          />
+        </Pas>
+        <Pas ton="papier">
+          <Glowa lang="de" tag="Prozess" tytul="So arbeiten wir">
+            <p lang="de">Eine Wachstumsstrategie in drei Schritten, gestützt auf belastbare Analysedaten.</p>
+          </Glowa>
+          <Proces etykieta="Schritt" kroki={B2B_SCHRITTE.map((k) => ({ tytul: fest(k.titel), tresc: <p>{fest(k.text)}</p> }))} />
+        </Pas>
         <CtaZeile />
 
-        <Abschnitt titel="Content und Strategie im B2B-Marketing" id="strategie">
+        <Pas id="strategie">
+          <Glowa lang="de" tag="Redaktion" tytul="Content und Strategie im B2B-Marketing" />
+          <div className="lb-szpalty">
           <Absatz>Wir arbeiten mit Unternehmen, deren Kunden lange recherchieren, bevor sie sich überhaupt melden. Deshalb beginnt jede Zusammenarbeit mit der Frage, welche Suchanfragen diese Kunden tatsächlich zu Ihnen führen. Inhalte planen wir für eine bestimmte Phase dieses Wegs und nicht, weil „man veröffentlichen muss“: Jeder Text hat eine Aufgabe, und wir prüfen, ob er sie erfüllt.</Absatz>
           <Absatz>SEO, Analytik und Marketing betreut ein Team, sodass nichts losgelöst vom Rest optimiert wird. Wir arbeiten auch als Zulieferer für Marketingabteilungen und andere Agenturen, denen Kapazität fehlt.</Absatz>
           <Absatz style={{ marginBottom: 0 }}>Als SEO Agentur für B2B mit Kundenportal begleiten wir Ihr Projekt langfristig: mit gründlicher technischer Analyse und fortlaufenden Maßnahmen, die Ihre Positionen verbessern.</Absatz>
-        </Abschnitt>
+          </div>
+        </Pas>
 
-        <Abschnitt titel="SEO für Unternehmen: Von welchen Faktoren die Wirkung abhängt" id="wirkung">
+        <Pas ton="brzoskwinia" id="wirkung">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <div className="section-tag">Einflussfaktoren</div>
+              <h2 lang="de">SEO für Unternehmen: Von welchen Faktoren die Wirkung abhängt</h2>
+            </div>
+            <div>
           <Absatz>Wirksames SEO für Unternehmenswebsites beruht auf drei Dingen: einer Website, die Google schnell indexiert, Inhalten, die die Fragen Ihrer Kunden beantworten, und Links von Websites mit echtem Traffic. Wir beginnen mit einem {maWersjeDe('/audyt-seo') ? <Link href="/audyt-seo" style={LINK}>SEO Audit</Link> : 'SEO Audit'} und der Liste der Keywords, die Anfragen bringen. Im Kundenportal sehen Sie jede Woche, wie sich die Arbeit in Positionen und Anfragen niederschlägt.</Absatz>
           <Unterueberschrift>SEO in Google und in KI-Antworten</Unterueberschrift>
           <Absatz>Dieselben Grundlagen entscheiden, ob ChatGPT oder die KI-Antworten in Google Ihr Unternehmen nennen: Die Modelle stellen ihre Antworten aus Seiten zusammen, die gut ranken und Fragen klar beantworten. Deshalb verbinden wir SEO in Google mit der Messung der Sichtbarkeit in KI-Antworten. {maWersjeDe('/pozycjonowanie-w-ai') ? <>Umfang und Preise beschreiben wir auf der Seite <Link href="/pozycjonowanie-w-ai" style={LINK}>Generative Engine Optimization (GEO)</Link>.</> : null}</Absatz>
@@ -41,9 +65,11 @@ export default function SeoFuerUnternehmenDe() {
             {maWersjeDe('/seo-dla-restauracji-i-gastronomii') && <><Link href="/seo-dla-restauracji-i-gastronomii" style={LINK}>SEO für Restaurants &amp; Gastronomie</Link> sowie </>}
             {maWersjeDe('/seo-dla-firm-szkoleniowych-i-iso') && <><Link href="/seo-dla-firm-szkoleniowych-i-iso" style={LINK}>SEO für Schulungsanbieter &amp; ISO-Beratung</Link>.</>}
           </Absatz>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
-        <Referenzen ids={['staniax', 'tql']} titel="B2B SEO in der Praxis" />
+        <Referenzen tag="Ergebnisse" ids={['staniax', 'tql']} titel="B2B SEO in der Praxis" />
 
         <Preise />
         <Faq eintraege={B2B_FAQ} titel="Häufige Fragen zu B2B SEO" />

@@ -15,6 +15,7 @@
 // Parametry adresu (Z-06): ?url=domena&porownaj=a.pl,b.pl tylko WYPEŁNIAJĄ pola, bez automatycznego startu.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/track';
 import { DEMO, PANEL_API, wywolajNarzedzie } from '@/lib/narzedziaApi';
@@ -176,10 +177,12 @@ export default function AutorytetClient() {
           <label htmlFor="dr-domena" className="narz-etykieta">{en ? 'Your domain' : 'Twoja domena'}</label>
           <div className="narz-bramka-wiersz">
             <input ref={poleRef} id="dr-domena" name="domena" required maxLength={300} aria-invalid={stan.status === 'error' ? 'true' : undefined} aria-describedby={stan.status === 'error' ? 'dr-blad' : undefined} value={pola.domena} onChange={(e) => setPola((x) => ({ ...x, domena: e.target.value }))} placeholder={en ? 'e.g. yourcompany.com' : 'np. twojafirma.pl'} className="narz-pole" inputMode="url" autoComplete="url" />
-            <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_dr_start">
+            <button type="submit" aria-describedby={stan.status === 'error' ? 'dr-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_dr_start">
               {stan.status === 'loading' ? (en ? 'Checking…' : 'Sprawdzam…') : (en ? 'Check authority' : 'Sprawdź autorytet')}
             </button>
           </div>
+          {stan.status === 'error' && <p id="dr-blad" role="alert" className="narz-blad">{stan.blad}</p>}
+          {stan.status === 'loading' && <Postep kroki={en ? ['Looking up the domain in the Common Crawl link graph', 'Calculating the score from its position in the graph', 'Comparing with competitors'] : ['Szukamy domeny w grafie linków Common Crawl', 'Liczymy wynik z pozycji w grafie', 'Porównujemy z konkurentami']} co={1200} />}
           <PrzykladAdresu onWybierz={(a) => { setPola((x) => ({ ...x, domena: a })); poleRef.current?.focus(); }} />
           <fieldset style={{ border: 0, padding: 0, margin: '1rem 0 0', minWidth: 0 }}>
             <legend className="narz-etykieta" style={{ padding: 0 }}>{en ? `Competitors to compare (optional, up to ${AUTORYTET.konkurentow})` : `Konkurenci do porównania (opcjonalnie, do ${AUTORYTET.konkurentow})`}</legend>
@@ -208,8 +211,6 @@ export default function AutorytetClient() {
               : `Za darmo, bez rejestracji i bez e-maila: wynik autorytetu 0-100 i porównanie od razu. Do ${AUTORYTET.limitIp} domen dziennie z jednego adresu IP; każdy konkurent to jedna domena.`}
           </p>
           <p className="narz-mikro"><Podpis en={en} />{en ? '. This is our own metric, not Ahrefs DR or Moz DA.' : '. To nasza metryka, a nie DR Ahrefs ani DA Moz.'}</p>
-          {stan.status === 'loading' && <Postep kroki={en ? ['Looking up the domain in the Common Crawl link graph', 'Calculating the score from its position in the graph', 'Comparing with competitors'] : ['Szukamy domeny w grafie linków Common Crawl', 'Liczymy wynik z pozycji w grafie', 'Porównujemy z konkurentami']} co={1200} />}
-          {stan.status === 'error' && <p id="dr-blad" role="alert" className="narz-blad">{stan.blad}</p>}
         </form>
       </Zwin>
 
@@ -218,7 +219,7 @@ export default function AutorytetClient() {
         <div className="narz-wynik" aria-live="polite">
           <div className="narz-wynik-glowa">
             <div className="narz-dr" aria-label={flaga === 'poza_zbiorem' ? (en ? `Authority score at most ${maksPoza(p)} out of 100` : `Wynik autorytetu najwyżej ${maksPoza(p)} na 100`) : (en ? `Authority score ${wartosc(p)} out of 100` : `Wynik autorytetu ${wartosc(p)} na 100`)}>
-              <span className="narz-dr-liczba" style={flaga === 'poza_zbiorem' ? { fontSize: '2.4rem' } : undefined}>{wartosc(p)}</span>
+              <span className="narz-dr-liczba" style={flaga === 'poza_zbiorem' ? { fontSize: '2.25rem' } : undefined}>{wartosc(p)}</span>
               <span className="narz-dr-skala">{en ? 'out of 100' : 'na 100'}</span>
             </div>
             <div>
@@ -237,14 +238,15 @@ export default function AutorytetClient() {
               <button type="button" className="narz-link" onClick={() => edytuj(false)}>{en ? 'Check another domain' : 'Sprawdź inną domenę'}</button>
             </div>
           </div>
+          <WycenNaprawe narzedzie="autorytet" />
 
           {kafle.length > 0 && (
             <div className={`narz-rozbicie${kafle.length === 3 ? ' narz-rozbicie--trzy' : ''}`} style={{ marginTop: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))' }}>
               {kafle.map((k) => (
                 <div key={k.id} style={{ padding: '0.75rem 1rem' }}>
                   <p className="narz-rozbicie-etykieta">{k.etykieta}</p>
-                  <p className="narz-rozbicie-kwota" style={{ fontSize: '1.15rem' }}>{k.wartosc}</p>
-                  <p className="narz-rozbicie-etykieta" style={{ fontSize: '0.8rem' }}>{k.dopisek}</p>
+                  <p className="narz-rozbicie-kwota" style={{ fontSize: '1.125rem' }}>{k.wartosc}</p>
+                  <p className="narz-rozbicie-etykieta" style={{ fontSize: '0.8125rem' }}>{k.dopisek}</p>
                 </div>
               ))}
             </div>

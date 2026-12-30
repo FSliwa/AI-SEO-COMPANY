@@ -43,9 +43,9 @@ export default function RaportBledowAkcje({ en = false, de = false, reguly = [],
   }
 
   return (
-    <div className={st.snippetKarta} style={{ marginTop: '1.25rem' }}>
+    <div className={`${st.snippetKarta} raport-akcje`}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
-        <strong style={{ fontSize: '0.95rem', color: 'var(--color-text-dark)' }}>
+        <strong style={{ fontSize: '1rem', color: 'var(--color-text-dark)' }}>
           {de
             ? 'Für Fachredaktionen und Studien: Zitat kopieren oder Rohdaten als CSV laden'
             : en
@@ -53,14 +53,14 @@ export default function RaportBledowAkcje({ en = false, de = false, reguly = [],
               : 'Dla dziennikarzy i autorów: gotowy cytat i surowe dane CSV'}
         </strong>
         <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <button type="button" className={st.przyciskKopiujLink} onClick={kopiujCytat} data-cta="raport_bledow_kopiuj_cytat">
+          <button type="button" className={st.przyciskKopiujLink} style={{ minHeight: 44 }} onClick={kopiujCytat} data-cta="raport_bledow_kopiuj_cytat">
             {de ? 'Zitat mit Quelle kopieren' : en ? 'Copy citation with source' : 'Kopiuj cytat ze źródłem'}
           </button>
-          <button type="button" className={st.przyciskUdostepnij} onClick={pobierzCsv} data-cta="raport_bledow_pobierz_csv">
+          <button type="button" className={st.przyciskUdostepnij} style={{ minHeight: 44 }} onClick={pobierzCsv} data-cta="raport_bledow_pobierz_csv">
             {de ? 'Vollständige CSV laden (49 Regeln)' : en ? 'Download full CSV (49 rules)' : 'Pobierz pełne CSV (49 reguł)'}
           </button>
           {skopiowano && (
-            <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.85rem', fontWeight: 600 }}>
+            <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.8125rem', fontWeight: 600 }}>
               {de ? 'Zitat kopiert' : en ? 'Citation copied' : 'Skopiowano cytat'}
             </span>
           )}

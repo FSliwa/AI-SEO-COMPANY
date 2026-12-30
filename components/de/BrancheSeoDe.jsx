@@ -4,123 +4,17 @@
 // Aufbau analog zu components/de/WordpressSeoDe.jsx; echte Google-Search-Console-Messungen unserer Kundenprojekte in Polen.
 
 import { Fragment } from 'react';
-import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Tabelle, Karten, CtaZeile, Faq, LINK } from './UslugiBausteine';
+import { Seite, Hero, Absatz, Unterueberschrift, Tabelle, CtaZeile, Faq, LINK, fest } from './UslugiBausteine';
+import { Pas, Glowa, Liczby, FIGURY_BRANZ } from '@/components/lokalne/Klocki';
+import Wiersze from '@/components/Wiersze';
 import AnswerBox from '@/components/AnswerBox';
+import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
 import { wpisDe, urlDe, maWersjeDe } from '@/lib/stronyDe';
 import { PREISE, PREIS_HINWEIS } from '@/lib/de/uslugiGemeinsam';
-import { liczba } from '@/lib/formatDe';
 import { BRANZE_SEO } from '@/lib/branzeSeo';
-
-function kurzerZeitraumDe(odIso, doIso) {
-  const [, m1, d1] = odIso.split('-');
-  const [, m2, d2] = doIso.split('-');
-  return `${d1}.${m1}.-${d2}.${m2}.`;
-}
-
-function WochenverlaufGscDe({ seria, klientNazwa }) {
-  const maxKlicks = Math.max(...seria.map((p) => p[2]), 1);
-
-  return (
-    <div
-      className="w-tafla-szklo"
-      style={{
-        maxWidth: '100%',
-        margin: '0 0 1.5rem',
-        padding: '1.1rem 1rem',
-        borderRadius: '16px',
-      }}
-    >
-      <div
-        role="region"
-        aria-label={`Wöchentlicher Google-Search-Console-Verlauf für ${klientNazwa} (Kundenprojekt in Polen)`}
-        tabIndex={0}
-        style={{
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch',
-          maxWidth: '100%',
-        }}
-      >
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${seria.length}, minmax(58px, 1fr))`,
-          gap: '0.5rem',
-          alignItems: 'end',
-          minWidth: `${seria.length * 62}px`,
-        }}
-      >
-        {seria.map(([od, doDaty, klicks, impr], idx) => {
-          const balkenHoehe = Math.max(Math.round((klicks / maxKlicks) * 92), klicks > 0 ? 10 : 4);
-          const letzte = idx === seria.length - 1;
-          return (
-            <div key={od} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.3rem' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--w-mono)',
-                  fontSize: '0.76rem',
-                  fontWeight: 500,
-                  color: letzte ? 'var(--w-pomarancz-tekst)' : 'var(--w-tusz)',
-                  fontVariantNumeric: 'tabular-nums',
-                }}
-              >
-                {klicks}
-              </span>
-              <div style={{ height: '96px', width: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-                <div
-                  aria-hidden="true"
-                  style={{
-                    width: '100%',
-                    maxWidth: '30px',
-                    height: `${balkenHoehe}px`,
-                    borderRadius: '6px 6px 3px 3px',
-                    background: letzte ? 'var(--w-pomarancz)' : 'rgba(29, 29, 31, 0.22)',
-                  }}
-                />
-              </div>
-              <span
-                style={{
-                  fontFamily: 'var(--w-mono)',
-                  fontSize: '0.68rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.2,
-                }}
-              >
-                W{idx + 1}
-              </span>
-              <span
-                style={{
-                  fontSize: '0.66rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.15,
-                  whiteSpace: 'nowrap',
-                }}
-                title={`${od} - ${doDaty}: ${liczba(impr, 'de')} Impressionen`}
-              >
-                {kurzerZeitraumDe(od, doDaty)}
-              </span>
-              <span
-                style={{
-                  fontSize: '0.65rem',
-                  color: 'var(--w-tusz-2)',
-                  fontVariantNumeric: 'tabular-nums',
-                  lineHeight: 1.15,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {liczba(impr, 'de')} Impr.
-              </span>
-            </div>
-          );
-        })}
-        </div>
-      </div>
-    </div>
-  );
-}
+import { glownyKpi } from '@/lib/glownyKpi';
 
 export default function BrancheSeoDe({ kluczBranzy }) {
   const d = BRANZE_SEO[kluczBranzy];
@@ -197,68 +91,58 @@ export default function BrancheSeoDe({ kluczBranzy }) {
           cta={de.cta}
         />
 
-        <Abschnitt titel={`Kurzantwort: ${d.breadcrumbs.de}`} id="kurzantwort">
+        <Pas id="kurzantwort">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa"><h2 lang="de">{`Kurzantwort: ${d.breadcrumbs.de}`}</h2></div>
+            <div>
           <AnswerBox etykieta="Kurzantwort">
             <p lang="de" style={{ margin: 0 }}>{de.kurzantwort}</p>
           </AnswerBox>
-        </Abschnitt>
-
-        <Karten
-          id="schwerpunkte"
-          titel={de.baustellenTitel}
-          untertitel={de.baustellenUntertitel}
-          items={de.baustellen}
-        />
-
-        <Abschnitt szklo tag={de.caseStudy.tag} titel={de.caseStudy.titel} id="search-console-studie">
-          <Absatz>{de.caseStudy.einleitung}</Absatz>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(155px, 100%), 1fr))',
-              gap: '0.85rem',
-              margin: '1.25rem 0 1.75rem',
-            }}
-          >
-            {de.caseStudy.kpis.map((k) => (
-              <div
-                key={k.etykieta}
-                lang="de"
-                className="w-tafla-szklo"
-                style={{
-                  padding: '1rem 1.05rem',
-                  borderRadius: '16px',
-                  fontVariantNumeric: 'tabular-nums',
-                }}
-              >
-                <div style={{ fontSize: '0.78rem', color: 'var(--w-tusz-2)', marginBottom: '0.35rem', lineHeight: 1.35 }}>
-                  {k.etykieta}
-                </div>
-                <div style={{ fontSize: 'clamp(1.45rem, 2.8vw, 1.85rem)', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--color-text-dark)', lineHeight: 1.1 }}>
-                  {k.wartosc}
-                </div>
-                <div style={{ fontSize: '0.76rem', color: 'var(--w-tusz-2)', marginTop: '0.35rem', lineHeight: 1.35 }}>
-                  {k.opis}
-                </div>
-              </div>
-            ))}
+            </div>
           </div>
+        </Pas>
 
-          <Unterueberschrift>{de.caseStudy.untertitelWochen}</Unterueberschrift>
-          <WochenverlaufGscDe seria={d.gscSeria} klientNazwa={d.gscMetryki.nazwa} />
+        <Pas id="schwerpunkte">
+          <Glowa lang="de" tag="Baustellen" tytul={de.baustellenTitel}>
+            <p lang="de">{fest(de.baustellenUntertitel)}</p>
+          </Glowa>
+          <Wiersze
+            pozycje={de.baustellen.map((k, i) => ({
+              figura: FIGURY_BRANZ[d.klucz]?.[i],
+              tytul: fest(k.titel),
+              tresc: (
+                <>
+                  <p><strong>{k.kicker}</strong></p>
+                  <p>{fest(k.text)}</p>
+                  {k.lieferung && <ul className="lb-lista-dost">{k.lieferung.map((l) => <li key={l}>{l}</li>)}</ul>}
+                </>
+              ),
+            }))}
+          />
+        </Pas>
 
+        <Pas ton="noc" id="search-console-studie">
+          <Glowa lang="de" tag={de.caseStudy.tag} tytul={de.caseStudy.titel}>
+            <p lang="de">{de.caseStudy.einleitung}</p>
+          </Glowa>
+          <Liczby lang="de" kpis={de.caseStudy.kpis} glowny={glownyKpi(de.caseStudy.kpis)} />
+          <h3 lang="de" className="lb-podtytul">{de.caseStudy.untertitelWochen}</h3>
+          <SeriaTygodniowaGsc jezyk="de" seria={d.gscSeria} klientNazwa={d.gscMetryki.nazwa} />
+        </Pas>
+
+        <Pas>
           <Tabelle
             beschriftung={de.caseStudy.beschriftung}
             spalten={de.caseStudy.spalten}
             zeilen={de.caseStudy.zeilen}
             fussnote={de.caseStudy.fussnote}
           />
-        </Abschnitt>
+        </Pas>
 
         <CtaZeile text={de.ctaMid} />
 
-        <Abschnitt titel={de.vergleich.titel} id="branchenvergleich">
+        <Pas ton="brzoskwinia" id="branchenvergleich">
+          <Glowa lang="de" tag="Vergleich" tytul={de.vergleich.titel} />
           <Absatz>{de.vergleich.einleitung}</Absatz>
           <Tabelle
             beschriftung={de.vergleich.beschriftung}
@@ -292,9 +176,15 @@ export default function BrancheSeoDe({ kluczBranzy }) {
               .
             </Absatz>
           )}
-        </Abschnitt>
+        </Pas>
 
-        <Abschnitt titel={de.preise.titel} id="preise">
+        <Pas id="preise">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <div className="section-tag">Preise</div>
+              <h2 lang="de">{de.preise.titel}</h2>
+            </div>
+            <div>
           <Absatz>{de.preise.einleitung}</Absatz>
           <Tabelle
             beschriftung={de.preise.beschriftung}
@@ -306,11 +196,13 @@ export default function BrancheSeoDe({ kluczBranzy }) {
             {maWersjeDe('/cennik-pozycjonowania') && <>Alle Paketdetails im Direktvergleich finden Sie unter <Link href="/cennik-pozycjonowania" style={LINK}>SEO Kosten</Link>. </>}
             {maWersjeDe('/narzedzia/kalkulator-strat-seo') && <>Den voraussichtlichen Amortisationsmonat berechnen Sie im <Link href="/narzedzia/kalkulator-strat-seo" style={LINK}>SEO-Verlust- &amp; ROI-Rechner</Link>.</>}
           </Absatz>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
         <Faq eintraege={de.faq} titel={de.faqTitel} id="faq" />
 
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingBottom: '3.5rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingBottom: '3.5rem' }}>
           <ZrodlaDe zrodla={de.quellen} />
         </div>
       </Seite>

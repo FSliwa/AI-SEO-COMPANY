@@ -14,6 +14,7 @@ import { wpisPublikacji } from '@/lib/publikacja';
 import { PANEL_API } from '@/lib/narzedziaApi';
 import { POMIAR_AIO } from '@/lib/porownania';
 import styles from '@/components/porownania/porownania.module.css';
+import Cytowania from '@/components/ai/Cytowania';
 
 const BASE = 'https://www.ai-seo-company.pl';
 const SCIEZKA = '/raporty-ai';
@@ -186,68 +187,84 @@ export default async function RaportyAiHubPage({ params }) {
       ];
 
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="tresc-2kol" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
       <Header />
       <Breadcrumbs pl="Raporty i dane własne" en="AI & SEO Research Reports" de="KI-SEO Studien" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="container" style={{ maxWidth: '920px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '2.5rem' }}>
-        <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-          <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span>{' '}
-          {de ? 'PRIMÄRSTUDIEN · CC BY 4.0' : en ? 'PRIMARY RESEARCH · CC BY 4.0' : 'BADANIA WŁASNE · CC BY 4.0'}
-        </div>
-        <h1 style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.25rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
-          {de
-            ? 'KI-SEO Studien & offene Datensätze: Messdaten zu Technik und KI-Zitaten'
-            : en
-              ? 'AI Search & Technical SEO Research Reports (Open Data)'
-              : 'Raporty AI SEO COMPANY: otwarte dane o SEO technicznym i widoczności w AI'}
-        </h1>
-        {de ? (
-          <BylineDe stand="2026-11-24" style={{ margin: '0 0 1.25rem' }} />
-        ) : (
-          <Byline sciezka={SCIEZKA} data="2026-11-24" takzeEn style={{ margin: '0 0 1.25rem' }} />
-        )}
-
-        <AnswerBox {...(de ? { etykieta: 'Wichtigste Ergebnisse' } : en ? { etykieta: 'Summary of key findings' } : {})}>
-          <p className={styles.tresc} style={{ margin: 0 }}>
+      <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
+        <div className="hero-2kol hero-uklad">
+          <div className="section-tag">
+            {de ? 'Primärstudien · CC BY 4.0' : en ? 'Primary research · CC BY 4.0' : 'Badania własne · CC BY 4.0'}
+          </div>
+          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
             {de
-              ? `Unsere offenen Datensätze bündeln ${liczbaDomen} eindeutige Domains im 49-Regeln-SEO-Audit, ${POMIAR_AIO.cytowan} Zitate aus Google AI Overviews (${POMIAR_AIO.procent} % Überschneidung mit den klassischen Top 10), 62 lokale ChatGPT-Links (95,2 % auf Google Maps) sowie echte 90-Tage-Zeitreihen aus der Google Search Console.`
+              ? 'KI-SEO Studien & offene Datensätze: Messdaten zu Technik und KI-Zitaten'
               : en
-                ? `Our open datasets combine ${liczbaDomen} unique domains audited across 49 technical SEO rules, ${POMIAR_AIO.cytowan} Google AI Overview citations (${POMIAR_AIO.procent}% overlap with classic TOP 10), 62 ChatGPT local search links (95.2% pointing to Google Maps), and live 90-day Search Console series.`
-                : `Nasze otwarte zbiory danych łączą ${liczbaDomen} unikalnych domen przebadanych pod kątem 49 reguł technicznego SEO, ${POMIAR_AIO.cytowan} cytowań Google AI Overviews (${POMIAR_AIO.procent}% pokrycia z klasycznym TOP 10), 62 linki lokalne z ChatGPT (95,2% prowadzących do Map Google) oraz żywe 90-dniowe serie z Search Console.`}
-          </p>
-        </AnswerBox>
+                ? 'AI Search & Technical SEO Research Reports (Open Data)'
+                : 'Raporty AI SEO COMPANY: otwarte dane o SEO technicznym i widoczności w AI'}
+          </h1>
+          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="raporty_hero_checker">
+              {de ? 'Eigene Marke in KI-Systemen prüfen' : en ? 'Test your brand across 6 AI engines' : 'Sprawdź swoją firmę w 6 silnikach AI'}{' '}<span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {de ? (
+            <BylineDe stand="2026-11-24" />
+          ) : (
+            <Byline sciezka={SCIEZKA} data="2026-11-24" takzeEn />
+          )}
+          <div className="hero-bok">
+            <AnswerBox {...(de ? { etykieta: 'Wichtigste Ergebnisse' } : en ? { etykieta: 'Summary of key findings' } : {})}>
+              <p className={styles.tresc} style={{ margin: 0 }}>
+                {de
+                  ? `Unsere offenen Datensätze bündeln ${liczbaDomen} eindeutige Domains im 49-Regeln-SEO-Audit, ${POMIAR_AIO.cytowan} Zitate aus Google AI Overviews (${POMIAR_AIO.procent} % Überschneidung mit den klassischen Top 10), 62 lokale ChatGPT-Links (95,2 % auf Google Maps) sowie echte 90-Tage-Zeitreihen aus der Google Search Console.`
+                  : en
+                    ? `Our open datasets combine ${liczbaDomen} unique domains audited across 49 technical SEO rules, ${POMIAR_AIO.cytowan} Google AI Overview citations (${POMIAR_AIO.procent}% overlap with classic TOP 10), 62 ChatGPT local search links (95.2% pointing to Google Maps), and live 90-day Search Console series.`
+                    : `Nasze otwarte zbiory danych łączą ${liczbaDomen} unikalnych domen przebadanych pod kątem 49 reguł technicznego SEO, ${POMIAR_AIO.cytowan} cytowań Google AI Overviews (${POMIAR_AIO.procent}% pokrycia z klasycznym TOP 10), 62 linki lokalne z ChatGPT (95,2% prowadzących do Map Google) oraz żywe 90-dniowe serie z Search Console.`}
+              </p>
+            </AnswerBox>
+          </div>
+        </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: '1.15rem', marginTop: '2rem' }}>
-          {karty.map((k) => (
-            <article key={k.href} className={styles.kartaPorownania} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+      </div>
+
+      <Cytowania pomiar={POMIAR_AIO} lang={de ? 'de' : en ? 'en' : 'pl'} />
+
+      <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
+        {/* Cztery raporty jako wiersze z wielkością próby dużym pismem (runda 9). */}
+        <ul className="ai-raporty">
+          {karty.map((k, i) => (
+            <li key={k.href}>
               <div>
-                <p style={{ margin: '0 0 0.4rem', fontFamily: 'var(--w-mono)', fontSize: '0.76rem', color: 'var(--w-pomarancz-tekst)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                  {k.proba}
-                </p>
-                <h2 style={{ fontSize: '1.22rem', lineHeight: 1.28, fontWeight: 600, margin: '0 0 0.55rem', color: 'var(--w-tusz)' }}>
-                  <Link href={k.href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <p className="ai-proba-duza" aria-hidden="true">{[liczbaDomen, POMIAR_AIO.cytowan + 62, 5, 441][i]}</p>
+                <p className="ai-proba">{k.proba}</p>
+              </div>
+              <div>
+                <h2>
+                  <Link href={k.href}>
                     {k.tytul} <span aria-hidden="true">→</span>
                   </Link>
                 </h2>
-                <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>
-                  {k.opis}
-                </p>
-              </div>
-              <div>
-                <Link href={k.href} style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-primary)', textDecoration: 'underline' }}>
+                <p className="ai-opis">{k.opis}</p>
+                <Link href={k.href} className="ai-otworz">
                   {de ? 'Studie & Methodik öffnen' : en ? 'Open dataset & methodology' : 'Otwórz raport i metodologię'}
                 </Link>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
+      </div>
 
-        <div className={styles.karta} style={{ marginTop: '2rem' }}>
-          <h2 className={styles.h2}>
+      {/* Zestawienie jak sekcje huba /porownania: nagłówek po lewej, tabela po prawej, bez ramki. */}
+      <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+        <div id="zestawienie" className={`${styles.karta} karta-tresci`} role="region" aria-labelledby="zestawienie-naglowek">
+          <div className="kolumna-tytul">
+            <div className="section-tag">{de ? 'Daten' : en ? 'Data' : 'Dane'}</div>
+          <h2 id="zestawienie-naglowek" className={styles.h2}>
             {de ? 'Übersicht der Datensätze und kostenlosen Prüftools' : en ? 'Dataset overview and verification tools' : 'Zestawienie zbiorów danych i narzędzi do samodzielnej weryfikacji'}
           </h2>
+          </div>
           <CompareTable
             id="tabela-raportow-ai"
             caption={de ? 'Veröffentlichte Primärstudien von AI SEO COMPANY (November 2026)' : en ? 'Published AI SEO COMPANY primary datasets (November 2026)' : 'Opublikowane zbiory danych pierwotnych AI SEO COMPANY (listopad 2026)'}

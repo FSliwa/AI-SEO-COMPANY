@@ -10,9 +10,11 @@
 // POST panel /api/narzedzia/monitoring z id audytu, tym samym e-mailem i zgodą (treść = ZGODA_MONITORINGU w panelu).
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
+import { useStartAudytu } from '@/lib/startAudytu';
 import { DEMO, PANEL_API, wywolajNarzedzie } from '@/lib/narzedziaApi';
 import { useLinkOsobisty } from '@/lib/narzedzia/linkOsobisty';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
@@ -21,6 +23,7 @@ import { useParametrUrl, zapiszParametry } from '@/lib/narzedzia/parametrUrl';
 import BramkaEmail from './BramkaEmail';
 import LinkWyniku, { PrzykladAdresu } from './LinkWyniku';
 import { Ocena, Odblokowano, PasekDemo, Postep } from './Wspolne';
+import Rozwin from './Rozwin';
 import Zwin from './Zwin';
 import { czasWyjscia, przewinDoNarzedzia } from './wyjscie';
 import './ruch-b.css';
@@ -30,6 +33,13 @@ const KATEGORIE_EN = { techniczne: 'Technical', tresc: 'Content', wydajnosc: 'Pe
 const WAGI = { blad: 'Błąd', ostrzezenie: 'Ostrzeżenie', uwaga: 'Uwaga' };
 const WAGI_EN = { blad: 'Error', ostrzezenie: 'Warning', uwaga: 'Notice' };
 const KROKI_EN = ['Checking the address, HTTPS and redirects', 'Reading robots.txt, the sitemap and llms.txt', 'Crawling your pages (up to 25)', 'Measuring speed with PageSpeed Insights', 'Calculating the score'];
+// Etykiety wiersza „Ustawienia audytu” (25.12.2026, runda 7): zakres i urządzenie są schowane pod przyciskiem głównym,
+// bo formularz ma jedno zadanie (adres -> sprawdź). Wersja DE (components/de/narzedzia/AudytSeoClientDe.jsx) może wziąć stąd teksty.
+export const ETYKIETY_USTAWIEN = {
+  ustawienia: { pl: 'Ustawienia audytu', en: 'Audit settings', de: 'Audit-Einstellungen' },
+  zakres: { pl: 'Zakres skanowania', en: 'Audit scope', de: 'Prüfumfang' },
+  urzadzenie: { pl: 'Urządzenie pomiaru', en: 'PageSpeed device', de: 'PageSpeed-Gerät' },
+};
 const KROKI = ['Sprawdzamy adres, HTTPS i przekierowania', 'Czytamy robots.txt, mapę strony i llms.txt', 'Przechodzimy po podstronach (do 25)', 'Mierzymy szybkość w PageSpeed Insights', 'Liczymy ocenę'];
 
 function liczbaProblemow(n) {
@@ -341,7 +351,9 @@ function zapiszOdblokowane(id, pelny) {
 }
 
 export default function AudytSeoClient() {
-  const en = useLocale() === 'en';
+  const jezyk = useLocale();
+  const en = jezyk === 'en';
+  const etykieta = (k) => ETYKIETY_USTAWIEN[k][jezyk] ?? ETYKIETY_USTAWIEN[k].pl;
   const kat = en ? KATEGORIE_EN : KATEGORIE;
   const wagi = en ? WAGI_EN : WAGI;
   const [stan, setStan] = useState({ status: 'idle', blad: null, id: null, podglad: null, pelny: null, historia: null });
@@ -365,6 +377,9 @@ export default function AudytSeoClient() {
   const emailBramki = useRef('');
   // ?url= tylko wypełnia pole (Z-06); audyt startuje dopiero po kliknięciu (limit IP).
   useParametrUrl(['url'], ({ url }) => setAdres(url));
+  // Adres z paska na stronie głównej: użytkownik kliknął już „Sprawdź”, więc audyt startuje sam.
+  const formularz = useRef(null);
+  useStartAudytu({ adres, ustawAdres: setAdres, formularz });
   // ?r=<kod>: osobisty link z follow-upu (trasa /r/<kod>); wizytę zgłasza skrypt, start audytu to osobny etap.
   const zglosAudytLinku = useLinkOsobisty();
   useEffect(() => {
@@ -456,62 +471,75 @@ export default function AudytSeoClient() {
           z nich nie zmienia położenia drugiego i lista wyniku nie ucieka w dół (CLS). */}
       <div className="narz-faza">
       <Zwin otwarte={stan.status !== 'done'} wejscie={powrot} className="r-zwin--karta">
-        <form className="narz-formularz" onSubmit={start}>
+        <form ref={formularz} className="narz-formularz" onSubmit={start}>
           <label htmlFor="audyt-url" className="narz-etykieta">{en ? 'Website address' : 'Adres strony'}</label>
           <input ref={pole} id="audyt-url" name="url" required maxLength={300} aria-invalid={stan.status === 'error' ? 'true' : undefined} aria-describedby={stan.status === 'error' ? 'audyt-blad' : undefined} value={adres} onChange={(e) => setAdres(e.target.value)} placeholder={en ? 'e.g. yourcompany.com' : 'np. twojafirma.pl'} className="narz-pole" inputMode="url" autoComplete="url" />
-          <PrzykladAdresu onWybierz={(a) => { setAdres(a); pole.current?.focus(); }} />
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem', alignItems: 'center' }}>
-            <div className="narz-filtry" role="group" aria-label={en ? 'Audit scope' : 'Zakres skanowania'} style={{ margin: 0 }}>
-              <button type="button" aria-pressed={zakres === 'witryna'} onClick={() => setZakres('witryna')}>
-                {en ? 'Full site (up to 25 pages)' : 'Cała witryna (do 25 podstron)'}
-              </button>
-              <button type="button" aria-pressed={zakres === 'strona'} onClick={() => setZakres('strona')}>
-                {en ? 'Single URL only' : 'Tylko ten adres URL'}
-              </button>
-            </div>
-            <div className="narz-filtry" role="group" aria-label={en ? 'PageSpeed device' : 'Urządzenie pomiaru'} style={{ margin: 0 }}>
-              <button type="button" aria-pressed={urzadzenie === 'mobile'} onClick={() => setUrzadzenie('mobile')}>
-                {en ? 'Mobile' : 'Telefon (Mobile)'}
-              </button>
-              <button type="button" aria-pressed={urzadzenie === 'desktop'} onClick={() => setUrzadzenie('desktop')}>
-                {en ? 'Desktop' : 'Komputer (Desktop)'}
-              </button>
-            </div>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-            <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_audyt_start">
-              {stan.status === 'loading' ? (en ? 'Checking…' : 'Sprawdzam…') : (en ? 'Check your site for free' : 'Sprawdź stronę za darmo')}
-            </button>
+          {/* Przycisk zaraz pod polem: wcześniej był pod pierwszym ekranem na telefonie i na laptopie. */}
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'audyt-blad' : undefined} className="btn btn-primary narz-start" disabled={stan.status === 'loading'} data-cta="narzedzie_audyt_start">
+            {stan.status === 'loading' ? (en ? 'Checking…' : 'Sprawdzam…') : (en ? 'Check your site for free' : 'Sprawdź stronę za darmo')}
+          </button>
+          {stan.status === 'error' && <p id="audyt-blad" role="alert" className="narz-blad">{stan.blad}</p>}
+          {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={9000} />}
+          {/* Pod przyciskiem tylko tekst: przykład adresu i przykładowy wynik. Jedna akcja główna na ekranie (25.12.2026). */}
+          <div className="narz-pod-startem">
+            <PrzykladAdresu onWybierz={(a) => { setAdres(a); pole.current?.focus(); }} />
             <button
               type="button"
-              className="btn btn-secondary"
+              className="narz-link narz-link-demo"
               disabled={stan.status === 'loading'}
               data-cta="narzedzie_audyt_demo"
               onClick={async () => {
                 const mod = await import('@/lib/narzedziaDemo');
                 const r = await mod.demoNarzedzia('audyt_seo', { url: adres.trim() || (en ? 'example.com' : 'przyklad.pl'), zakres, urzadzenie, lang: en ? 'en' : 'pl' });
                 if (!r?.podglad) return;
-                const demoPodglad = wzbogacDemoAudytu({ ...r.podglad, wynik: 91, zablokowane: [] }, zakres, urzadzenie, en);
+                const demoPodglad = wzbogacDemoAudytu({ ...r.podglad, zablokowane: [] }, zakres, urzadzenie, en);
                 track('narzedzie_demo', { narzedzie: 'audyt_seo', lang: en ? 'en' : 'pl' });
-                setStan({ status: 'done', blad: null, id: null, podglad: demoPodglad, pelny: demoPodglad, historia: null });
+                setStan({ status: 'done', blad: null, id: null, podglad: demoPodglad, pelny: demoPodglad, historia: null, trybDemo: true });
               }}
             >
               {en ? 'Load DEMO audit' : 'Załaduj przykładowy audyt DEMO'}
             </button>
           </div>
+          {/* Zakres i urządzenie to stan komponentu (nie pola formularza): zwinięcie niczego nie zmienia w wysyłanych danych. */}
+          <Rozwin etykieta={etykieta('ustawienia')}>
+            <div className="narz-ustawienia">
+              <div className="narz-ustawienia-grupa">
+                <span id="audyt-zakres-etykieta" className="narz-ustawienia-etykieta">{etykieta('zakres')}</span>
+                <div className="narz-filtry narz-opcje" role="group" aria-labelledby="audyt-zakres-etykieta" style={{ margin: 0 }}>
+                  <button type="button" aria-pressed={zakres === 'witryna'} onClick={() => setZakres('witryna')}>
+                    {en ? 'Full site (up to 25 pages)' : 'Cała witryna (do 25 podstron)'}
+                  </button>
+                  <button type="button" aria-pressed={zakres === 'strona'} onClick={() => setZakres('strona')}>
+                    {en ? 'Single URL only' : 'Tylko ten adres URL'}
+                  </button>
+                </div>
+              </div>
+              <div className="narz-ustawienia-grupa">
+                <span id="audyt-urzadzenie-etykieta" className="narz-ustawienia-etykieta">{etykieta('urzadzenie')}</span>
+                <div className="narz-filtry narz-opcje" role="group" aria-labelledby="audyt-urzadzenie-etykieta" style={{ margin: 0 }}>
+                  <button type="button" aria-pressed={urzadzenie === 'mobile'} onClick={() => setUrzadzenie('mobile')}>
+                    {en ? 'Mobile' : 'Telefon (Mobile)'}
+                  </button>
+                  <button type="button" aria-pressed={urzadzenie === 'desktop'} onClick={() => setUrzadzenie('desktop')}>
+                    {en ? 'Desktop' : 'Komputer (Desktop)'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Rozwin>
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <p className="narz-mikro">{en
             ? `No sign-up. Up to ${AUDYT.limitIp} audits per day from one IP address. An audit usually takes 20 to 90 seconds. Data: our AISEOCompanyAudit crawler and Google PageSpeed Insights.`
             : `Bez rejestracji. Do ${AUDYT.limitIp} audytów dziennie z jednego adresu IP. Audyt trwa zwykle 20 do 90 sekund. Dane: nasz robot AISEOCompanyAudit i Google PageSpeed Insights.`}</p>
           {en && <p className="narz-mikro">Not sure what you will get? Read an <Link href="/narzedzia/seo-audit-example">SEO audit example</Link>: the finished report for our own website, rule by rule.</p>}
-          {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={9000} />}
-          {stan.status === 'error' && <p id="audyt-blad" role="alert" className="narz-blad">{stan.blad}</p>}
         </form>
       </Zwin>
 
       <Zwin otwarte={stan.status === 'done' && !wychodzi} className="r-zwin--karta">
       {stan.status === 'done' && w && (
         <div className="narz-wynik" aria-live="polite">
+          {/* Podpis przykładu stoi nad oceną: wcześniej był 2,5 ekranu niżej i wynik wyglądał jak prawdziwy (24.12.2026). */}
+          {stan.trybDemo && stan.pelny && <Odblokowano demo />}
           <div className="narz-wynik-glowa">
             <Ocena wynik={w.wynik} podpis={en ? 'SEO score' : 'ocena SEO'} />
             <div>
@@ -553,6 +581,7 @@ export default function AudytSeoClient() {
               </div>
             </div>
           </div>
+          <WycenNaprawe narzedzie="audyt_seo" opis={en ? `Website: ${w.domenaWyswietlana || w.domena}. SEO audit score: ${w.wynik}/100.` : `Strona: ${w.domenaWyswietlana || w.domena}. Wynik audytu SEO: ${w.wynik}/100.`} />
           <ul className="narz-kategorie">
             {Object.entries(w.kategorie).map(([k, v]) => (
               <li key={k}>
@@ -577,7 +606,7 @@ export default function AudytSeoClient() {
                 : w.psi.przebiegi === 1 ? (en ? ' Performance comes from a single run; a single run can vary by about 10 points.' : ' Wydajność pochodzi z jednego pomiaru; pojedynczy pomiar może się różnić o ok. 10 punktów.') : null}</p>
           )}
           {cruxPole && (cruxPole.lcpMs != null || cruxPole.inpMs != null || cruxPole.cls != null) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier, #f6f4ef)', fontSize: '0.84rem', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: '0.8125rem', fontVariantNumeric: 'tabular-nums' }}>
               <strong style={{ color: 'var(--w-tusz)' }}>
                 {en ? 'Chrome CrUX field data (28d):' : 'Dane polowe Chrome CrUX (28 dni):'}
               </strong>
@@ -628,7 +657,7 @@ export default function AudytSeoClient() {
               a reszta listy pod nimi. Nic nie wstawia się nad listą, więc nic, co widać na ekranie, nie ucieka w dół. */}
           <div className="audyt-lista">
             <ul className="narz-problemy">{gora.map((p) => <KartaProblemu key={p.id} p={p} en={en} />)}</ul>
-            {stan.pelny && <Odblokowano newsletter={stan.newsletter} mailOk={stan.mailOk} />}
+            {stan.pelny && !stan.trybDemo && <Odblokowano newsletter={stan.newsletter} mailOk={stan.mailOk} />}
             {stan.pelny && stan.id && <Monitoring id={stan.id} email={stan.email} domena={w.domena} en={en} />}
             {stan.pelny && (
               <div className="narz-filtry" role="group" aria-label={en ? 'Category filter' : 'Filtr kategorii'}>
@@ -639,7 +668,13 @@ export default function AudytSeoClient() {
             )}
             {dol.length > 0 && <ul className="narz-problemy">{dol.map((p) => <KartaProblemu key={p.id} p={p} en={en} />)}</ul>}
           </div>
-          {problemy.length === 0 && <p className="narz-wynik-opis">{en ? 'We found no issues in the scope we checked.' : 'W sprawdzonym zakresie nie znaleźliśmy problemów.'}</p>}
+          {problemy.length === 0 && (
+            <div className="narz-bramka narz-bramka--gotowe narz-bez-problemow">
+              <p className="narz-wynik-opis"><span className="narz-bez-problemow-znak" aria-hidden="true">✓</span>{en ? 'We found no issues in the scope we checked.' : 'W sprawdzonym zakresie nie znaleźliśmy problemów.'}</p>
+              {/* Poniżej 80 ten sam link stoi już w ramce z ofertą niżej. */}
+              {w.wynik >= 80 && <p><Link href={pelnyAudyt} className="narz-link" data-cta="audyt_wynik_bez_problemow">{en ? 'See what the SEO audit covers' : 'Zobacz zakres audytu SEO'}</Link></p>}
+            </div>
+          )}
 
           {!stan.pelny && stan.podglad.zablokowane.length > 0 && (
             <div className="narz-zablokowane" onSubmitCapture={(e) => { if (e.target instanceof HTMLFormElement) emailBramki.current = String(new FormData(e.target).get('email') || '').trim(); }}>
@@ -724,7 +759,7 @@ export default function AudytSeoClient() {
               </div>
 
               {fixPack && (
-                <details style={{ border: '1px solid rgba(15,23,42,0.12)', borderRadius: '16px', padding: '0.85rem 1rem', background: 'var(--w-papier, #f6f4ef)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
+                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--w-tusz)' }}>
                     {en ? 'Copy-Paste Fix Pack (ready snippets for your site)' : 'Copy-Paste Fix Pack (gotowe bloki kodu do wdrożenia)'}
                   </summary>
@@ -764,7 +799,7 @@ export default function AudytSeoClient() {
                         {skopiowanoFix ? (en ? 'Copied!' : 'Skopiowano!') : (en ? 'Copy code' : 'Kopiuj kod')}
                       </button>
                     </div>
-                    <pre style={{ margin: 0, padding: '0.8rem 0.95rem', borderRadius: '12px', background: '#0f172a', color: '#f8fafc', fontSize: '0.78rem', lineHeight: 1.5, overflowX: 'auto', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' }}>
+                    <pre style={{ margin: 0, padding: '0.8rem 0.95rem', borderRadius: '12px', background: '#111111', color: '#FFFFFF', fontSize: '0.875rem', lineHeight: 1.5, overflowX: 'auto', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' }}>
                       <code>{fixPack[zakladkaFix] || ''}</code>
                     </pre>
                   </div>
@@ -798,7 +833,7 @@ export default function AudytSeoClient() {
                   />
                 ) : (
                   <svg width="236" height="32" viewBox="0 0 236 32" role="img" aria-label={`SEO Score ${w.wynik}/100`} style={{ flexShrink: 0 }}>
-                    <rect width="236" height="32" rx="8" fill="#101935" />
+                    <rect width="236" height="32" rx="8" fill="#111111" />
                     <rect x="152" width="84" height="32" rx="8" fill="#047857" />
                     <rect x="152" width="8" height="32" fill="#047857" />
                     <text x="12" y="20" fill="#ffffff" fontSize="11.5" fontWeight="600" fontFamily="system-ui, sans-serif">AI SEO Audit</text>
@@ -807,7 +842,7 @@ export default function AudytSeoClient() {
                 )}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', marginTop: '0.55rem', minWidth: 0, maxWidth: '100%' }}>
-                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '8px', background: '#ffffff', border: '1px solid rgba(15,23,42,0.12)', fontSize: '0.74rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '8px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
                   {kodHtmlBadge}
                 </code>
                 <button
@@ -828,7 +863,7 @@ export default function AudytSeoClient() {
                   {skopiowanoBadge ? (en ? 'Copied!' : 'Skopiowano!') : (en ? 'Copy badge HTML' : 'Kopiuj kod odznaki')}
                 </button>
               </div>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: '0.82rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={badgeNofollow}

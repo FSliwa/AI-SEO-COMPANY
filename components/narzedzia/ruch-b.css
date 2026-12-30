@@ -18,7 +18,7 @@
 .narz-app .audyt-lista { display: grid; gap: 1rem; }
 
 /* Kalkulator: pola wypełnione przykładem rozjaśniają się raz (tło brzoskwiniowe -> białe). */
-@keyframes kalk-wypelnione { from { background-color: var(--w-brzoskwinia-tlo, #fbe6da); } }
+@keyframes kalk-wypelnione { from { background-color: var(--w-brzoskwinia-tlo, #FBE6DD); } }
 @media (prefers-reduced-motion: no-preference) {
   .narz-app .narz-pole.kalk-wypelnione { animation: kalk-wypelnione var(--r-d-std) var(--r-ease) both; }
   /* Kwota po „Policz”: delikatne wejście (liczby dochodzą w komponencie Kwota, bez zmiany układu). */

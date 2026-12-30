@@ -2,14 +2,16 @@
 // Serverkomponenten ohne Hooks. AppleFaq liest für lang !== 'pl' die Felder questionEn/answerEn,
 // deshalb tragen die Einträge den deutschen Text in beiden Feldpaaren (faqFuerAppleFaq).
 import { Link } from '@/i18n/routing';
+import PodpisPortret from '@/components/PodpisPortret';
 import { data as datumDe } from '@/lib/formatDe';
 
-const STIL = { margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
+const STIL = { margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
 
 /** „Verfasst von: Filip Śliwa, SEO-Spezialist · Stand: 18.11.2026“ (Datum = Datum der letzten inhaltlichen Änderung). */
 export function BylineDe({ stand, style }) {
   return (
     <p className="byline" lang="de" style={style ? { ...STIL, ...style } : STIL}>
+      <PodpisPortret>
       Verfasst von:{' '}
       <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>
       , SEO-Spezialist
@@ -19,6 +21,7 @@ export function BylineDe({ stand, style }) {
           <time dateTime={stand}>{datumDe(stand, 'de')}</time>
         </>
       )}
+      </PodpisPortret>
     </p>
   );
 }

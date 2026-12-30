@@ -11,7 +11,6 @@ import CompareTable from '@/components/CompareTable';
 import AppleFaq from '@/components/service/AppleFaq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
@@ -30,7 +29,7 @@ export default function BlogArtikelDe({ klucz, dane }) {
   const powiazane = (dane.powiazane || []).filter((p) => maWersjeDe(p.href));
 
   return (
-    <main style={{ backgroundColor: '#FFFFFF', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main style={{ backgroundColor: '#FFFFFF', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs parent={{ href: '/blog', pl: 'Blog', en: 'Blog', de: 'Blog' }} pl={dane.okruszek} en={dane.okruszek} de={dane.okruszek} />
       <ArticleSchema
@@ -45,23 +44,23 @@ export default function BlogArtikelDe({ klucz, dane }) {
       />
 
       <article style={{ paddingTop: 'clamp(24px, 3.5vw, 44px)', paddingBottom: '72px' }}>
-        <div className="container" style={{ maxWidth: '760px', margin: '0 auto', padding: '0 1.5rem' }}>
-          <Reveal>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', padding: '0 1.5rem' }}>
+          <div>
             <div style={{ marginBottom: '1rem' }}>
-              <span style={{ fontSize: '0.78rem', fontFamily: 'var(--w-mono)', fontWeight: 500, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
                 {dane.kategoria}
               </span>
             </div>
-            <h1 lang="de" style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.35rem)', fontWeight: 500, color: 'var(--w-tusz)', margin: '0 0 1.25rem', lineHeight: 1.1, letterSpacing: '-0.025em', hyphens: 'auto', overflowWrap: 'break-word' }}>
+            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', margin: '0 0 1.25rem', lineHeight: 1.1, letterSpacing: '-0.025em', hyphens: 'auto', overflowWrap: 'break-word' }}>
               {wpis?.h1 ?? dane.h1}
             </h1>
             <BylineDe stand={dane.aktualisiert} />
             <AnswerBox etykieta="Kurzantwort">
               <p lang="de" style={{ margin: 0 }}>{dane.kurzantwort}</p>
             </AnswerBox>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12}>
+          <div>
             <div className="article-content" lang="de" style={{ marginTop: '2rem' }}>
               <p className="lead">{dane.lead}</p>
               <ArticleTOC items={tocItems} />
@@ -86,12 +85,12 @@ export default function BlogArtikelDe({ klucz, dane }) {
               ))}
 
               {powiazane.length > 0 && (
-                <section aria-labelledby="weiterfuehrend-h" style={{ marginTop: '2.75rem', padding: '1.6rem 1.75rem', borderRadius: '20px', background: 'var(--w-papier-2)', border: '1px solid var(--w-linia)' }}>
-                  <h2 id="weiterfuehrend-h" style={{ marginTop: 0, fontSize: '1.3rem' }}>Passende Tools und Leitfäden auf Deutsch</h2>
-                  <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.2rem' }}>
+                <section aria-labelledby="weiterfuehrend-h" className="de-dalej">
+                  <h2 id="weiterfuehrend-h">Passende Tools und Leitfäden auf Deutsch</h2>
+                  <ul>
                     {powiazane.map((p) => (
-                      <li key={p.href} style={{ marginBottom: '0.45rem' }}>
-                        <Link href={p.href} style={{ fontWeight: 600, textDecoration: 'underline' }}>{p.tekst}</Link>
+                      <li key={p.href}>
+                        <Link href={p.href}>{p.tekst}</Link>
                         {p.opis ? `: ${p.opis}` : ''}
                       </li>
                     ))}
@@ -101,12 +100,12 @@ export default function BlogArtikelDe({ klucz, dane }) {
 
               {dane.zrodla?.length > 0 && <ZrodlaDe zrodla={dane.zrodla} id="quellen" />}
             </div>
-          </Reveal>
+          </div>
         </div>
       </article>
 
       {dane.faq?.length > 0 && (
-        <AppleFaq
+        <AppleFaq waska
           faqData={faqFuerAppleFaq(dane.faq)}
           title={dane.faqTytul || 'Häufige Fragen'}
           sectionId="faq"

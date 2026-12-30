@@ -1,0 +1,44 @@
+/* Filary usługi: components/service/ServiceCarousel.jsx */
+.filary { padding-block: var(--w-odstep); overflow: clip; }
+.filary-rzad { display: grid; gap: 12px; }
+.filar { position: relative; display: grid; gap: 24px; padding: 28px 24px 24px; border-radius: 24px; overflow: hidden; background: var(--fi-tlo); color: var(--fi-tekst); }
+.filar[data-motyw='noc'] { --fi-tlo: #111111; --fi-tekst: #FFFFFF; --fi-tekst-2: rgba(255, 255, 255, 0.74); }
+.filar[data-motyw='pomarancz'] { --fi-tlo: #E1532C; --fi-tekst: #111111; --fi-tekst-2: #111111; }
+.filar[data-motyw='brzoskwinia'] { --fi-tlo: #FBE6DD; --fi-tekst: #111111; --fi-tekst-2: #111111; }
+.filar .filar-etykieta { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+.filar-metryka { font-size: clamp(2.25rem, 9vw, 2.5rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance; }
+.filar h3 { margin: 16px 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: inherit; }
+.filar p { margin: 0; max-width: 46ch; font-size: 1rem; line-height: 1.6; color: var(--fi-tekst-2); }
+.filar-figura { max-width: 220px; }
+.filar-przycisk { display: none; }
+
+@media (min-width: 1024px) {
+  /* --grz: szerokość grzbietu, --prz: przerwa, --pan: szerokość otwartego panelu. */
+  .filary-rzad { --grz: 112px; --prz: 12px; --pan: calc(100% - (var(--ile) - 1) * (var(--grz) + var(--prz))); position: relative; display: block; height: 460px; }
+  .filar {
+    position: absolute; inset: 0 auto 0 0; width: var(--pan); padding: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 40px; align-items: stretch; overflow: visible; border-radius: 0;
+    /* translate liczone od szerokości panelu: panele za otwartym odsuwają się o jego szerokość minus grzbiet. */
+    translate: calc(var(--nr) * (var(--grz) + var(--prz)) + var(--za) * (100% - var(--grz))) 0;
+    clip-path: inset(0 calc(100% - var(--grz)) 0 0 round 24px);
+    transition: translate 560ms var(--r-ease), clip-path 560ms var(--r-ease);
+  }
+  .filar[data-otwarty] { clip-path: inset(0 0 0 0 round 24px); }
+  .filar-tresc { display: flex; flex-direction: column; }
+  .filar-metryka { font-size: clamp(3rem, 4.6vw, 4.25rem); }
+  .filar h3 { margin-top: auto; font-size: 1.5rem; }
+  .filar p { font-size: 1.125rem; }
+  .filar-figura { align-self: center; max-width: 460px; width: 100%; justify-self: end; }
+  .filar-tresc, .filar-figura { opacity: 0; transition: opacity 200ms var(--r-ease); }
+  .filar[data-otwarty] :is(.filar-tresc, .filar-figura) { opacity: 1; transition: opacity 320ms var(--r-ease) 140ms; }
+  /* Napis na grzbiecie jest powtórzeniem nagłówka panelu, dlatego stoi w CSS, a nie w treści. */
+  .filar::before { content: attr(data-grzbiet); position: absolute; left: 0; bottom: 32px; width: var(--grz); display: grid; justify-items: center; writing-mode: vertical-rl; rotate: 180deg; font-size: 1.75rem; line-height: var(--grz); font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; transition: opacity 240ms var(--r-ease) 160ms; }
+  .filar[data-otwarty]::before { opacity: 0; transition: opacity 120ms var(--r-ease); }
+  .filar-przycisk { position: absolute; inset: 0; display: block; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; }
+  .filar[data-otwarty] .filar-przycisk { cursor: default; }
+  .filar-przycisk:focus-visible { outline: 3px solid var(--fi-tekst); outline-offset: -8px; }
+  .filar:not([data-otwarty]) .filar-przycisk { right: auto; width: var(--grz); }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .filar { grid-template-columns: minmax(0, 1fr) 240px; align-items: center; padding: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .filar, .filar::before, .filar-tresc, .filar-figura { transition: none !important; } }

@@ -11,6 +11,7 @@ import { szablonDe } from '@/lib/szablony/de';
 import AudytPrzykladStrona from '@/components/narzedzia/AudytPrzykladStrona';
 import { TYLKO_EN, slugiTylkoEn } from '@/lib/stronyTylkoEn';
 import { metadataTylkoEn, wymagajTylkoEn } from '@/lib/stronaTylkoEn';
+import { obrazOg } from '@/lib/obrazyOg';
 import AudytSeoStronaDe from '@/components/de/narzedzia/AudytSeoStronaDe';
 import GeneratorLlmsTxtDe from '@/components/de/narzedzia/GeneratorLlmsTxtDe';
 import AutorytetStronaDe from '@/components/de/narzedzia/AutorytetStronaDe';
@@ -94,7 +95,7 @@ export async function generateMetadata({ params }) {
   if (!stronaNarzedzia(slug)) return {};
   const sciezka = `/narzedzia/${slug}`;
   const { title, description } = metaStrony(sciezka);
-  return metadataStronyPl({ locale, sciezka, title, description, ogType: slug === 'raport-seo' || szablonBySlug(slug) ? 'article' : 'website' });
+  return metadataStronyPl({ locale, sciezka, title, description, ogType: slug === 'raport-seo' || szablonBySlug(slug) ? 'article' : 'website', obraz: slug === 'audyt-seo' ? obrazOg('audyt', locale) : undefined });
 }
 
 export default async function NarzedziePage({ params }) {

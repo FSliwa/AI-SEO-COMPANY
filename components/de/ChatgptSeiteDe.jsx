@@ -10,7 +10,9 @@ import CompareTable from '@/components/CompareTable';
 import AppleFaq from '@/components/service/AppleFaq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import { Reveal } from '@/components/ScrollReveal';
+import Rozmowa from '@/components/ai/Rozmowa';
+import '@/components/ai/ai.css';
 import { Link } from '@/i18n/routing';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
@@ -18,8 +20,7 @@ import { maWersjeDe, wpisDe } from '@/lib/stronyDe';
 import { CHATGPT_DE, STAND_CHATGPT_DE } from '@/lib/de/chatgpt';
 
 const KLUCZ = '/pozycjonowanie-w-ai/chatgpt';
-const card = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)' };
-const tekstStyl = { margin: 0, fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
+const tekstStyl = { margin: 0, fontSize: '1rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
 const linkStyl = { textDecoration: 'underline' };
 
 function Verweis({ schluessel, children }) {
@@ -51,26 +52,20 @@ export default function ChatgptSeiteDe() {
       />
 
       <section className="sekcja-po-okruszkach">
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
-              <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {CHATGPT_DE.tag}
-            </div>
-            <h1 lang="de" style={{ fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{CHATGPT_DE.tag}</div>
+            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
               {h1}
             </h1>
-            <BylineDe stand={STAND_CHATGPT_DE} />
-            <AnswerBox etykieta="Kurzantwort">
-              <p lang="de" style={{ margin: 0 }}>{CHATGPT_DE.kurzantwort}</p>
-            </AnswerBox>
-            <p lang="de" style={{ ...tekstStyl, marginTop: '1.25rem' }}>
+            <p lang="de" className="hero-wstep" style={tekstStyl}>
               {CHATGPT_DE.lead}{' '}Den übergeordneten Rahmen über alle Systeme hinweg beschreiben wir auf unserer Seite zu{' '}
               <Verweis schluessel="/pozycjonowanie-w-ai">Generative Engine Optimization (GEO)</Verweis>.
             </p>
-            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               {maWersjeDe('/sprawdz-widocznosc-w-ai') && (
                 <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="chatgpt_de_checker">
-                  {CHATGPT_DE.ctaPruefen}
+                  {CHATGPT_DE.ctaPruefen}{' '}<span aria-hidden="true">→</span>
                 </Link>
               )}
               {maWersjeDe('/pozycjonowanie-w-ai/audyt-widocznosci') ? (
@@ -83,17 +78,26 @@ export default function ChatgptSeiteDe() {
                 </a>
               )}
             </div>
+            <BylineDe stand={STAND_CHATGPT_DE} />
+            <div className="hero-bok">
+              <AnswerBox etykieta="Kurzantwort">
+                <p lang="de" style={{ margin: 0 }}>{CHATGPT_DE.kurzantwort}</p>
+              </AnswerBox>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section id="quellen-messung" className="sekcja-kompakt">
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <Reveal className="section-header">
-            <h2 lang="de">Woher ChatGPT seine Unternehmens-Empfehlungen nimmt: Unsere Messung</h2>
-          </Reveal>
-          <Reveal style={{ display: 'grid', gap: '1.1rem', marginTop: '1.4rem' }}>
-            <p lang="de" style={tekstStyl}>
+      <Rozmowa lang="de" />
+
+      <section id="quellen-messung" className="ai-sek ai-papier">
+        <div className="ai-szer">
+          <div className="section-header ai-glowa">
+            <div className="section-tag">Datenquellen</div>
+            <h2 lang="de" className="w-kropka">Woher ChatGPT seine Unternehmens-Empfehlungen nimmt: Unsere Messung</h2>
+          </div>
+          <div className="ai-tekst ai-tekst--tabela">
+            <p lang="de">
               ChatGPT besitzt keine fest hinterlegte Empfehlungsliste für Dienstleister. Entscheidend ist, ob das Modell aus seinem Trainingswissen antwortet (ohne Links) oder die Live-Websuche (<em>ChatGPT search</em>) auslöst. In unserem Test griff ChatGPT bei <strong>jeder</strong> Bitte um eine Anbieter-Empfehlung und bei <strong>jeder</strong> Preisfrage auf die Websuche zurück - mit einer klaren Zweiteilung der Quellen:
             </p>
             <CompareTable
@@ -103,34 +107,35 @@ export default function ChatgptSeiteDe() {
               rows={CHATGPT_DE.tabelleMessung.rows}
               przypis={CHATGPT_DE.tabelleMessung.przypis}
             />
-            <p lang="de" style={tekstStyl}>
+            <p lang="de">
               Die praktische Konsequenz für Unternehmen im DACH-Raum und in Polen: Ein gepflegtes Unternehmensprofil beantwortet die Frage <em>„Wen empfiehlst du?“</em>, während eine Website mit klarer Leistungsbeschreibung und transparenten Preisen (wie unsere Seite zu <Verweis schluessel="/cennik-pozycjonowania">SEO Kosten</Verweis>) bei Fragen nach Budget, Ablauf und Vergleich zitiert wird.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section id="schritte" className="sekcja-kompakt">
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <Reveal className="section-header">
-            <h2 lang="de">ChatGPT SEO in 7 konkreten Schritten</h2>
-          </Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.1rem', marginTop: '1.6rem' }}>
-            {CHATGPT_DE.schritte.map(([titel, text]) => (
-              <RevealItem key={titel} style={{ ...card, padding: '1.4rem 1.6rem' }}>
-                <h3 lang="de" style={{ fontSize: '1.12rem', fontWeight: 600, margin: '0 0 0.45rem', color: 'var(--color-text-dark)' }}>{titel}</h3>
-                <p lang="de" style={tekstStyl}>{text}</p>
-              </RevealItem>
-            ))}
-          </RevealStagger>
-          <Reveal style={{ marginTop: '1.5rem' }}>
-            <p lang="de" style={tekstStyl}>
+      <section id="schritte" className="ai-sek">
+        <div className="ai-szer ai-dwie">
+          <div className="section-header ai-glowa">
+            <div className="section-tag">Ablauf</div>
+            <h2 lang="de" className="w-kropka">ChatGPT SEO in 7 konkreten Schritten</h2>
+          </div>
+          <div className="ai-tekst">
+            <ul className="ai-linia">
+              {CHATGPT_DE.schritte.map(([titel, text]) => (
+                <li key={titel} data-w-oknie="">
+                  <h3 lang="de">{titel}</h3>
+                  <p lang="de">{text}</p>
+                </li>
+              ))}
+            </ul>
+            <p lang="de">
               Ob Ihre Website den OpenAI-Suchcrawler <code>OAI-SearchBot</code> zulässt und Ihre Texte ohne JavaScript lesbar ausliefert, testen Sie kostenlos mit unserem{' '}
               <Verweis schluessel="/narzedzia/audyt-seo">kostenlosen SEO Audit</Verweis> sowie im{' '}
               <Verweis schluessel="/narzedzia/generator-llms-txt">llms.txt Generator</Verweis>. Den Unterschied zwischen klassischer Suchmaschinenoptimierung und KI-Antworten zeigt außerdem unser Leitfaden{' '}
               <Verweis schluessel="/porownania/seo-vs-geo">SEO vs GEO</Verweis>.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -141,7 +146,7 @@ export default function ChatgptSeiteDe() {
       />
 
       <section style={{ padding: '0 0 3.5rem' }}>
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
           <ZrodlaDe zrodla={CHATGPT_DE.zrodla} id="quellen" />
         </div>
       </section>

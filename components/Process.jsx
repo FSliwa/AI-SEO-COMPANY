@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations, useLocale } from 'next-intl';
 import kosm from './KosmetykaSekcji.module.css';
 
@@ -57,7 +56,7 @@ export default function Process() {
   const totalSteps = String(steps.length).padStart(2, '0');
 
   // Obrot kola od przewijania. Wczesniej kazde zdarzenie scroll wolalo setRotation, czyli
-  // przerenderowanie calego komponentu (6 wezlow, AnimatePresence) wiele razy na klatke.
+  // przerenderowanie calego komponentu (6 wezlow) wiele razy na klatke.
   // Teraz: jedna zmienna CSS --rot na obudowie kola, zapis najwyzej raz na klatke (rAF),
   // nasluch tylko gdy sekcja jest blisko ekranu (IntersectionObserver), bez renderu Reacta.
   const diagramRef = useRef(null);
@@ -125,9 +124,8 @@ export default function Process() {
             >
               {tab}
               {activeTab === idx && (
-                <motion.div
-                  layoutId="activeKotaTabPill"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                <span
+                  className="proces-pigulka"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -154,15 +152,8 @@ export default function Process() {
 
           {/* Central Description Box with Cross-Fade Transition */}
           <div className="process-center-text">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${activeTab}-${activeStep}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-              >
-                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#38BDF8', fontWeight: 800, marginBottom: '0.2rem' }}>
+            <div key={`${activeTab}-${activeStep}`} className="proces-centrum">
+                <div style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', fontWeight: 800, marginBottom: '0.2rem' }}>
                   {tabs[activeTab]}
                 </div>
                 <span className={kosm.procesCentrumMeta} aria-hidden="true">
@@ -171,11 +162,10 @@ export default function Process() {
                 <span className={kosm.procesCentrumNagl}>
                   0{steps[activeStep].num}. {steps[activeStep].title}
                 </span>
-                <p style={{ margin: 0, fontSize: '0.83rem', color: 'var(--color-text-main)', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: '1.5' }}>
                   {steps[activeStep].desc}
                 </p>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
 
           {/* Rotating Wheel of Node Circles */}

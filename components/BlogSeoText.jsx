@@ -5,21 +5,21 @@ import { useLocale } from 'next-intl';
 export default function BlogSeoText() {
   const locale = useLocale();
 
-  // Horizontal padding must match .container (0 1.5rem); an inline `padding: 2rem 0`
-  // zeroed it and made this box overhang the contact section by 24px per side.
+  // Runda 7 (25.12.2026): akordeon stoi tuż pod pytaniami (32 px), bez własnego górnego odstępu sekcji.
+  // Cały wiersz nagłówka jest polem dotyku; odstępy i wyrównanie: .blog-baza w app/r7-tresc.css.
   return (
-    <section className="container" style={{ padding: '2rem 1.5rem' }}>
-      <details style={{ maxWidth: '800px', margin: '0 auto', background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '12px', padding: '1.25rem 1.5rem', cursor: 'pointer' }}>
-        <summary style={{ fontSize: '1.1rem', fontWeight: 500, color: 'var(--w-tusz)', listStyle: 'none', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <section className="container blog-baza">
+      <details className="blog-baza-pole">
+        <summary className="blog-baza-naglowek">
           <span>{locale === 'en' ? 'Explore our SEO Knowledge Base & Strategies' : 'Rozwiń bazę wiedzy o pozycjonowaniu i projektowaniu'}</span>
-          <span aria-hidden="true" style={{ color: 'var(--w-pomarancz)', fontSize: '1.5rem', lineHeight: 1 }}>+</span>
+          <span className="blog-baza-plus" aria-hidden="true">+</span>
         </summary>
-        <div style={{ marginTop: '2rem', cursor: 'text' }}>
+        <div className="blog-baza-tresc">
           {locale === 'en' ? (
-          <div style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: '1.8' }}>
-            <h2 style={{ color: 'var(--w-tusz)', fontSize: '2rem', marginBottom: '1.5rem', fontWeight: '700' }}>Articles by a top company for SEO and Web Design</h2>
+          <div style={{ color: 'var(--color-text-main)', fontSize: '1rem', lineHeight: '1.8' }}>
+            <h2 style={{ color: 'var(--w-tusz)', fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, letterSpacing: '-0.035em', marginBottom: '1.5rem', fontWeight: 500 }}>Articles by a top company for SEO and Web Design</h2>
             <p style={{ marginBottom: '1.5rem' }}>
-              As a premier <span style={{ fontWeight: 'bold' }}>search engine optimization company</span>, welcome to our ultimate resource for business owners, marketers, and developers looking to scale their online presence. Our blog is a meticulously curated knowledge base where we dive deep into the intricacies of Search Engine Optimization (SEO), modern Web Design, and conversion rate optimization (CRO). In today's highly competitive digital landscape, relying on outdated marketing tactics is no longer sufficient. That is why our team of experts continuously analyzes Google algorithm updates, artificial intelligence (AI) trends, and user behavior patterns to bring you actionable strategies that actually work.
+              As a premier <span style={{ fontWeight: 'bold' }}>search engine optimization company</span>, welcome to our ultimate resource for business owners, marketers, and developers looking to scale their online presence. Our blog is a meticulously curated knowledge base where we dive deep into the intricacies of Search Engine Optimization (SEO), modern Web Design, and conversion rate optimization (CRO). In today&apos;s highly competitive digital landscape, relying on outdated marketing tactics is no longer sufficient. That is why our team of experts continuously analyzes Google algorithm updates, artificial intelligence (AI) trends, and user behavior patterns to bring you actionable strategies that actually work.
             </p>
             <h3 style={{ color: 'var(--w-tusz)', fontSize: '1.5rem', marginBottom: '1rem', fontWeight: '600' }}>Expert SEO Insights: Tools, Strategies & Industry Best Practices</h3>
             <p style={{ marginBottom: '1.5rem' }}>
@@ -35,8 +35,8 @@ export default function BlogSeoText() {
             </p>
           </div>
         ) : (
-          <div style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: '1.8' }}>
-            <h2 style={{ color: 'var(--w-tusz)', fontSize: '2rem', marginBottom: '1.5rem', fontWeight: '700' }}>Nasze Najnowsze Artykuły o Pozycjonowaniu i Web Designie</h2>
+          <div style={{ color: 'var(--color-text-main)', fontSize: '1rem', lineHeight: '1.8' }}>
+            <h2 style={{ color: 'var(--w-tusz)', fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, letterSpacing: '-0.035em', marginBottom: '1.5rem', fontWeight: 500 }}>Nasze Najnowsze Artykuły o Pozycjonowaniu i Web Designie</h2>
             <p style={{ marginBottom: '1.5rem' }}>
               Witamy w najważniejszym miejscu dla właścicieli firm, marketerów i deweloperów, którzy chcą skutecznie skalować swoją obecność w internecie. Nasz blog to skrupulatnie opracowana baza wiedzy, w której dogłębnie analizujemy zawiłości pozycjonowania stron internetowych (SEO), nowoczesnego projektowania stron (Web Design) oraz optymalizacji współczynnika konwersji (CRO). W dzisiejszym, wysoce konkurencyjnym środowisku cyfrowym, poleganie na przestarzałych taktykach marketingowych to za mało. Dlatego nasz zespół ekspertów nieustannie bada aktualizacje algorytmów Google, trendy sztucznej inteligencji (AI) i wzorce zachowań użytkowników, aby dostarczać strategie, które realnie działają.
             </p>
@@ -50,7 +50,7 @@ export default function BlogSeoText() {
             </p>
             <h3 style={{ color: 'var(--w-tusz)', fontSize: '1.5rem', marginBottom: '1rem', fontWeight: '600' }}>Projektowanie Nastawione na Konwersję (UX/CRO)</h3>
             <p>
-              Przyciąganie ruchu to tylko połowa sukcesu; zamiana tego ruchu w płacących klientów to moment, w którym następuje prawdziwy rozwój biznesu. Nasze artykuły o projektowaniu stron skupiają się na skrzyżowaniu estetyki i funkcjonalności. Omawiamy, jak budować intuicyjne interfejsy użytkownika, optymalizować ścieżki zakupowe i projektować landing page'e, które generują najwyższe konwersje. Łącząc zasady UX oparte na twardych danych analitycznych z najnowocześniejszymi technologiami webowymi (np. Headless), pomagamy przekształcić Twoją stronę z prostej cyfrowej ulotki w zautomatyzowaną maszynę do generowania leadów. Przeczytaj nasze case studies i przekonaj się, jak strategiczne decyzje projektowe prowadzą do wykładniczego wzrostu przychodów.
+              Przyciąganie ruchu to tylko połowa sukcesu; zamiana tego ruchu w płacących klientów to moment, w którym następuje prawdziwy rozwój biznesu. Nasze artykuły o projektowaniu stron skupiają się na skrzyżowaniu estetyki i funkcjonalności. Omawiamy, jak budować intuicyjne interfejsy użytkownika, optymalizować ścieżki zakupowe i projektować landing page&apos;e, które generują najwyższe konwersje. Łącząc zasady UX oparte na twardych danych analitycznych z najnowocześniejszymi technologiami webowymi (np. Headless), pomagamy przekształcić Twoją stronę z prostej cyfrowej ulotki w zautomatyzowaną maszynę do generowania leadów. Przeczytaj nasze case studies i przekonaj się, jak strategiczne decyzje projektowe prowadzą do wykładniczego wzrostu przychodów.
             </p>
           </div>
         )}

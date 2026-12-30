@@ -76,8 +76,8 @@ export default function WebdesignAgenturDe() {
         </Abschnitt>
 
         <Karten
-          id="leistungen"
-          szklo
+          uklad="okno"
+          tag="Leistungen" id="leistungen"
           titel="Leistungen: vom Seitenplan bis zum Relaunch"
           untertitel="Vier Arbeitsschritte, die in jedem Projekt gleich ablaufen. Sie geben jeden Schritt frei, bevor der nächste beginnt."
           items={WD_LEISTUNGEN}
@@ -85,7 +85,7 @@ export default function WebdesignAgenturDe() {
 
         <CtaZeile text="Unverbindliches Angebot innerhalb von 24 Stunden an Werktagen" />
 
-        <Abschnitt titel="Website Relaunch ohne vermeidbare Ranking-Verluste" id="relaunch">
+        <Abschnitt voll tag="Umzug" titel="Website Relaunch ohne vermeidbare Ranking-Verluste" id="relaunch">
           <Absatz>
             Beim Website Relaunch gehen Besucher meist nicht wegen des neuen Designs verloren, sondern weil alte Adressen ins Leere führen. Darum gehört die Liste der Weiterleitungen bei uns zum Angebot und nicht zur Nacharbeit.
           </Absatz>
@@ -105,7 +105,7 @@ export default function WebdesignAgenturDe() {
           </Absatz>
         </Abschnitt>
 
-        <Abschnitt szklo titel="Was kostet eine Website? Preise ohne Anfrageformular" id="preise">
+        <Abschnitt tag="Preise" szklo titel="Was kostet eine Website? Preise ohne Anfrageformular" id="preise">
           <Absatz>
             Den Einstiegspreis nennen wir offen, das genaue Angebot folgt nach einem kurzen Gespräch über Seitenzahl, Texte und Schnittstellen.
           </Absatz>
@@ -113,6 +113,7 @@ export default function WebdesignAgenturDe() {
             beschriftung="Preise für Webdesign und Website Relaunch (netto)"
             spalten={['Leistung', 'Preis', 'Umfang']}
             zeilen={WD_PREIS_ZEILEN}
+            preisSpalte={1}
             fussnote={PREIS_HINWEIS}
           />
           <Absatz style={{ marginTop: '1rem', marginBottom: 0 }}>
@@ -125,14 +126,20 @@ export default function WebdesignAgenturDe() {
           </Absatz>
         </Abschnitt>
 
-        <Abschnitt titel="Für wen wir passen und für wen nicht" id="passt-das">
-          <Unterueberschrift>Gute Voraussetzungen</Unterueberschrift>
-          <Liste punkte={WD_PASST} />
-          <Unterueberschrift>Dann sind andere Anbieter besser</Unterueberschrift>
-          <Liste punkte={WD_PASST_NICHT} />
+        <Abschnitt voll tag="Zielgruppe" titel="Für wen wir passen und für wen nicht" id="passt-das">
+          <div className="ub-dwa">
+            <div className="ub-strona ub-strona--tak">
+              <Unterueberschrift>Gute Voraussetzungen</Unterueberschrift>
+              <Liste punkte={WD_PASST} />
+            </div>
+            <div className="ub-strona ub-strona--nie">
+              <Unterueberschrift>Dann sind andere Anbieter besser</Unterueberschrift>
+              <Liste punkte={WD_PASST_NICHT} />
+            </div>
+          </div>
         </Abschnitt>
 
-        <Abschnitt titel="Woran Sie eine schnelle Website erkennen" id="tempo">
+        <Abschnitt figura="predkosc" tag="Ladezeit" titel="Woran Sie eine schnelle Website erkennen" id="tempo">
           <Absatz>
             Google nennt drei Zielwerte für die Nutzererfahrung: größtes sichtbares Element (LCP) in höchstens 2,5 Sekunden, Reaktion auf Eingaben (INP) in höchstens 200 Millisekunden und kaum Verschiebungen im Layout (CLS höchstens 0,1). Gemessen wird bei echten Besuchern, und 75 Prozent der Seitenaufrufe sollen die Werte erreichen.
           </Absatz>
@@ -147,7 +154,7 @@ export default function WebdesignAgenturDe() {
 
         <Faq eintraege={WD_FAQ} titel="Häufige Fragen an unsere Webdesign Agentur" id="faq" />
 
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingBottom: '3.5rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingBottom: '3.5rem' }}>
           <ZrodlaDe zrodla={WD_QUELLEN} />
         </div>
       </Seite>

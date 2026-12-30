@@ -21,8 +21,38 @@ import { BlokCta, Sekcja } from '@/components/porownania/PorownanieLayout';
 import { hash } from '@/lib/anchors';
 import { LASTMOD, pierwszaPublikacja } from '@/lib/lastmod';
 import styles from '@/components/porownania/porownania.module.css';
+import Figura from '@/components/Figura';
+import './lokalne/lokalne.css';
+import './lokalne/StronaTresci.css';
 
 const BASE = 'https://www.ai-seo-company.pl';
+
+// Runda 9: układ sekcji według treści. Domyślnie nagłówek po lewej, treść po prawej. Ton (tło) i figura według id
+// sekcji; „os” = lista numerowana jako duża pomarańczowa oś, „szeroka” = tabela na całą szerokość.
+const UKLAD = {
+  // /pozycjonowanie-stron-w-niemczech
+  'rynek-niemiecki-w-liczbach': { ton: 'brzoskwinia' },
+  'dlaczego-samo-tlumaczenie-nie-wystarcza': {},
+  'krok-po-kroku': { ton: 'noc' },
+  'wizytowka-google-w-niemczech': { ton: 'pomarancz', figura: 'mapa' },
+  'kiedy-to-nie-ma-sensu': { ton: 'papier' },
+  // /en/b2b-seo-agency
+  'weekly-series': { ton: 'noc' },
+  'how-b2b-search-differs': { figura: 'zapytania' },
+  'first-three-months': { ton: 'brzoskwinia' },
+  'who-we-are-not-for': { ton: 'pomarancz', figura: 'cel' },
+  // /en/seo-agency-poland
+  'polish-search-market': { ton: 'brzoskwinia' },
+  'translated-keywords': { ton: 'pomarancz', figura: 'mapa' },
+  'what-we-do': { ton: 'noc' },
+  'contact-and-language': { figura: 'rozmowa' },
+  'when-not-needed': { ton: 'papier' },
+  // /en/ai-visibility-tracking
+  'what-we-measure': { ton: 'brzoskwinia' },
+  'one-week': { ton: 'noc' },
+  limits: { ton: 'papier', figura: 'lupa' },
+  'how-to-start': { ton: 'pomarancz' },
+};
 
 function SchemaUslugi({ u, url, en }) {
   const jsonLd = {
@@ -56,7 +86,7 @@ export default function StronaTresci({ strona: p, url, locale = 'pl' }) {
   const adres = `${BASE}${url}`;
   const data = LASTMOD[adres] ?? p.published;
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className={p.usluga ? 'tresc-2kol st-strona' : undefined} style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: p.usluga ? undefined : 'hidden' }}>
       <Header />
       <Breadcrumbs pl={p.okruszek} en={p.okruszek} {...(p.rodzic ? { parent: p.rodzic } : {})} />
       {p.usluga
@@ -75,40 +105,75 @@ export default function StronaTresci({ strona: p, url, locale = 'pl' }) {
         )}
 
       <article>
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: '1.5rem' }}>
-          <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-            <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {p.tag}
+        {/* Strona usługi: hero jak na pozostałych stronach oferty (.hero-uklad, app/r7-uslugi.css): przycisk na pierwszym
+            ekranie telefonu, od 1100 px „Krótka odpowiedź” w prawej kolumnie. */}
+        {p.usluga ? (
+          <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--w-odstep-tekst)' }}>
+            <div className="hero-2kol hero-uklad">
+              <div className="section-tag"><span className="asterisk" aria-hidden="true">✳</span> {p.tag}</div>
+              <h1>{p.h1}</h1>
+              {p.ujawnienie && <p className="hero-wstep">{p.ujawnienie}</p>}
+              <div className="hero-cta-row" style={{ display: 'flex', flexWrap: 'wrap' }}>
+                <a href={hash('kontakt', locale)} className="hero-btn-primary" data-cta={`${p.dataCta}_hero`} {...(p.cta.plan ? { 'data-plan': p.cta.plan } : {})}>
+                  {p.ctaHero ?? p.cta.tekst}{' '}<span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <Byline sciezka={p.sciezka} data={data} takzeEn />
+              <div className="hero-bok">
+                <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
+                  <p className={styles.tresc} style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: p.answer }} />
+                </AnswerBox>
+                {p.zrodlaDanych && <p className="dane-nota">{p.zrodlaDanych}</p>}
+              </div>
+            </div>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.1rem, 5vw, 3.25rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
-            {p.h1}
-          </h1>
-          {p.ujawnienie && (
-            <p style={{ margin: '0 0 0.75rem', fontSize: '1rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.ujawnienie}</p>
-          )}
-          <Byline sciezka={p.sciezka} data={data} takzeEn style={{ margin: '0 0 0.25rem' }} />
-          {p.zrodlaDanych && <p style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.zrodlaDanych}</p>}
-          <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
-            <p className={styles.tresc} style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: p.answer }} />
-          </AnswerBox>
-          {p.usluga && (
-            <p style={{ margin: '1.5rem 0 0' }}>
-              <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta={`${p.dataCta}_hero`} {...(p.cta.plan ? { 'data-plan': p.cta.plan } : {})}>
-                {p.ctaHero ?? p.cta.tekst}
-              </a>
-            </p>
-          )}
-        </div>
+        ) : (
+          <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: '1.5rem' }}>
+            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontWeight: 500, fontSize: '0.875rem' }}>
+              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {p.tag}
+            </div>
+            <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
+              {p.h1}
+            </h1>
+            {p.ujawnienie && (
+              <p style={{ margin: '0 0 0.75rem', fontSize: '1rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.ujawnienie}</p>
+            )}
+            <Byline sciezka={p.sciezka} data={data} takzeEn style={{ margin: '0 0 1.25rem' }} />
+            <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
+              <p className={styles.tresc} style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: p.answer }} />
+            </AnswerBox>
+            {p.zrodlaDanych && <p className="dane-nota">{p.zrodlaDanych}</p>}
+          </div>
+        )}
 
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem' }}>
-          {p.sections.map((s) => (
-            <Sekcja key={s.id} sekcja={s} porownanie={p} locale={locale} />
-          ))}
+        {/* Poradniki o błędach (bez p.usluga) zostają przy wąskiej kolumnie; pasy dostają tylko strony usług. */}
+        {!p.usluga ? (
+          <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem' }}>
+            {p.sections.map((s) => <Sekcja key={s.id} sekcja={s} porownanie={p} locale={locale} />)}
+          </div>
+        ) : (
+        <div className="st-sekcje">
+          {p.sections.map((s) => {
+            const u = UKLAD[s.id] ?? (s.seria ? { ton: 'noc' } : {});
+            const os = /<ol[\s>]/.test(s.html ?? '');
+            const kolumny = [s.tabela, ...(s.h3 ?? []).map((h) => h.tabela)].map((t) => (t === 'glowna' ? p.columns : t?.columns)?.length ?? 0);
+            const szeroka = Boolean(s.seria || s.obraz || Math.max(0, ...kolumny) > 3);
+            return (
+              <div key={s.id} className={['st-pas', `st-pas--${u.ton ?? 'bialy'}`, u.ton === 'noc' && 'w-ciemne', os && 'st-pas--os', szeroka && 'st-pas--szeroka', u.figura && 'st-pas--figura'].filter(Boolean).join(' ')}>
+                <div className="container">
+                  {u.figura && <div className="st-figura"><Figura nazwa={u.figura} motyw={u.ton} /></div>}
+                  <Sekcja sekcja={s} porownanie={p} locale={locale} />
+                </div>
+              </div>
+            );
+          })}
         </div>
+        )}
       </article>
 
-      <AppleFaq faqData={p.faq} title={p.faqTytul} sectionId={en ? 'faq' : 'pytania'} />
+      <AppleFaq waska={!p.usluga} faqData={p.faq} title={p.faqTytul} sectionId={en ? 'faq' : 'pytania'} />
 
-      <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+      <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         <Zrodla zrodla={p.sources} en={en} />
       </div>
 

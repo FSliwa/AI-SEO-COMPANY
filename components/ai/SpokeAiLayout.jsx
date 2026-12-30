@@ -2,8 +2,8 @@
 // Komponent serwerowy: treść z lib/pytaniaAi.js renderuje się w HTML (bez JavaScriptu), a do
 // przeglądarki idą tylko części klienckie (Header, Breadcrumbs, Byline, AppleFaq, Contact...).
 //
-// Kolejność: okruszki 3-poziomowe -> H1 -> Krótka odpowiedź (AnswerBox) -> autor i data (Byline)
-// -> lead -> [spis treści] -> sekcje H2/H3 -> FAQ (H2 w AppleFaq, FAQPage) -> CTA -> Źródła
+// Kolejność: okruszki 3-poziomowe -> H1 -> lead -> przyciski -> autor i data (Byline)
+// -> Krótka odpowiedź (AnswerBox, od 1100 px w prawej kolumnie) -> [spis treści] -> sekcje H2/H3 -> FAQ (H2 w AppleFaq, FAQPage) -> CTA -> Źródła
 // -> formularz <Contact isMainContent /> (PLAN-v2 6.0: strona z ofertą kończy się formularzem).
 //
 // Dane strukturalne (CB-05): BreadcrumbList WYŁĄCZNIE z <Breadcrumbs parent> (3 pozycje, bez
@@ -32,6 +32,8 @@ import { PREFIKS } from '@/lib/pytaniaAi';
 import { hrefWJezyku } from '@/lib/linkiEn';
 import SpokeAiTresc, { idSekcji, Segmenty, Przyciski } from './SpokeAiTresc';
 import { faqDoAppleFaq } from './segmenty';
+import Rozmowa from './Rozmowa';
+import './ai.css';
 
 const BASE = 'https://www.ai-seo-company.pl';
 // Rodzic w okruszkach: hub GEO (pl i en).
@@ -43,9 +45,8 @@ const ID_ZRODEL = 'lista-zrodel';
 const ID_FAQ_EN = 'faq';
 const ID_ZRODEL_EN = 'sources-list';
 
-const kontener = { maxWidth: '860px', margin: '0 auto' };
-const leadStyl = { fontSize: '1.12rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.5rem' };
-const kartaCta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', padding: 'clamp(1.5rem, 4vw, 2.5rem)', boxShadow: 'none', display: 'grid', gap: '1rem' };
+const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
+const leadStyl = { fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.5rem' };
 
 // Service JSON-LD wersji EN (kwoty w PLN, jak widoczne na stronie).
 function ServiceEn({ u }) {
@@ -87,9 +88,11 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
     ? [...wpis.sections.map((s) => ({ id: idSekcji(s, locale), title: s.h2 })), { id: idFaq, title: wpis.faqTytul }]
     : null;
   const Tresc = artykul ? 'article' : 'div';
+  // Jedna główna akcja pod H1: przyciski hero z danych, a gdy ich brak - główny przycisk z karty końcowej.
+  const przyciskiHero = wpis.hero ?? wpis.cta?.przyciski.filter((b) => b.glowny);
 
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="spoke-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
       <Header />
       <Breadcrumbs pl={wpis.okruszek} en={wpis.okruszek} parent={RODZIC} />
       {artykul ? (
@@ -112,24 +115,26 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
       <Tresc>
         <section className="sekcja-po-okruszkach">
           <div className="container" style={kontener}>
-            <Reveal>
-              <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-                <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {wpis.tag}
-              </div>
-              <h1 style={{ fontSize: 'clamp(2.1rem, 5vw, 3.25rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.5rem', color: 'var(--w-tusz)' }}>
+            <Reveal className="hero-2kol hero-uklad">
+              <div className="section-tag">{wpis.tag}</div>
+              <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.5rem', color: 'var(--w-tusz)' }}>
                 {wpis.h1}
               </h1>
-              <AnswerBox etykieta={en ? 'Short answer' : undefined}>{wpis.answer}</AnswerBox>
-              <Byline sciezka={sciezka} takzeEn={en} data={en ? dataModyfikacji : undefined} />
-              <p style={leadStyl}>
+              <p className="hero-wstep" style={leadStyl}>
                 <Segmenty segs={wpis.lead} locale={locale} />
               </p>
-              {wpis.hero && <Przyciski przyciski={wpis.hero} style={{ marginBottom: '1rem' }} locale={locale} />}
+              {przyciskiHero?.length > 0 && <Przyciski hero przyciski={przyciskiHero} locale={locale} />}
+              <Byline sciezka={sciezka} takzeEn={en} data={en ? dataModyfikacji : undefined} />
+              <div className="hero-bok">
+                <AnswerBox etykieta={en ? 'Short answer' : undefined}>{wpis.answer}</AnswerBox>
+              </div>
             </Reveal>
           </div>
         </section>
 
-        <div className="container" style={{ ...kontener, paddingBottom: '24px' }}>
+        <Rozmowa lang={locale} />
+
+        <div className={spis ? 'container spis-kontener' : 'container'} style={{ ...kontener, paddingBottom: '24px' }}>
           {spis && <ArticleTOC items={spis} />}
           <SpokeAiTresc sections={wpis.sections} locale={locale} />
         </div>
@@ -138,16 +143,14 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
       <AppleFaq faqData={faq} title={wpis.faqTytul} sectionId={idFaq} />
 
       {wpis.cta && (
-        <section className="de-abschnitt">
-          <div className="container" style={kontener}>
-            <Reveal>
-              {/* Tytuł CTA to <p>, nie nagłówek: H1/H2 „Audyt widoczności w AI” ma tylko A5 (CS-07). */}
-              <div style={kartaCta}>
-                <p style={{ margin: 0, fontSize: 'clamp(1.25rem, 2.6vw, 1.55rem)', fontWeight: 600, letterSpacing: '-0.025em', color: 'var(--w-tusz)' }}>{wpis.cta.tytul}</p>
-                <p style={{ ...leadStyl, margin: 0 }}>{wpis.cta.tekst}</p>
-                <Przyciski przyciski={wpis.cta.przyciski} locale={locale} />
-              </div>
-            </Reveal>
+        <section className="spoke-cta">
+          <div className="ai-szer">
+            {/* Tytuł CTA to <p>, nie nagłówek: H1/H2 „Audyt widoczności w AI” ma tylko A5 (CS-07). */}
+            <p className="spoke-cta-tytul">{wpis.cta.tytul}</p>
+            <div>
+              <p className="spoke-cta-tekst">{wpis.cta.tekst}</p>
+              <Przyciski przyciski={wpis.cta.przyciski} locale={locale} />
+            </div>
           </div>
         </section>
       )}

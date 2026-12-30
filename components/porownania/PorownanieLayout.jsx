@@ -13,6 +13,7 @@ import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
 import ComparisonSchema from '@/components/porownania/ComparisonSchema';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
+import Naprzeciw from './Naprzeciw';
 import styles from './porownania.module.css';
 
 // 9.11.2026: prop locale ('pl' | 'en'): dane EN z lib/porownania.en.js, ten sam układ.
@@ -44,7 +45,7 @@ function Obraz({ obraz: o }) {
   if (!o) return null;
   return (
     <figure style={{ margin: '1.25rem 0 0' }}>
-      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 900px) 92vw, 780px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)' }} />
+      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 900px) 92vw, 780px" style={{ width: '100%', height: 'auto', borderRadius: '16px', }} />
       {o.podpis && <figcaption className={styles.uwaga}>{o.podpis}</figcaption>}
     </figure>
   );
@@ -52,9 +53,24 @@ function Obraz({ obraz: o }) {
 
 export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl' }) {
   const naglowekId = `${s.id}-naglowek`;
+  // Strony o błędach (/bledy-seo): odsetek z treści rozdziału „Jak często to widzimy” powtórzony dużą liczbą
+  // z paskiem. Ozdoba (aria-hidden), liczba pochodzi z tego samego akapitu.
+  const odsetek = s.id === 'jak-czesto' ? /(\d{1,3}(?:[.,]\d+)?)\s?%/.exec(s.html || '')?.[1] : null;
   return (
-    <div id={s.id} className={styles.karta} role="region" aria-labelledby={naglowekId}>
-      <h2 id={naglowekId} className={styles.h2}>{s.h2}</h2>
+    <div id={s.id} className={`${styles.karta} karta-tresci`} role="region" aria-labelledby={naglowekId}>
+      {/* etykieta: tylko strony usług z StronaTresci (pole w danych sekcji); porównania i artykuły mają sam H2. */}
+      {s.etykieta ? (
+        <div className="kolumna-tytul">
+          <div className="section-tag"><span className="asterisk" aria-hidden="true">✳</span> {s.etykieta}</div>
+          <h2 id={naglowekId} className={styles.h2}>{s.h2}</h2>
+        </div>
+      ) : <h2 id={naglowekId} className={styles.h2}>{s.h2}</h2>}
+      {odsetek && (
+        <div className="wielki-odsetek" aria-hidden="true" data-w-oknie="">
+          <span className="wielki-odsetek-liczba">{odsetek}%</span>
+          <span className="wielki-odsetek-tor"><span style={{ '--v': Number(odsetek.replace(',', '.')) / 100 }} /></span>
+        </div>
+      )}
       <Html html={s.html} />
       {s.seria && <div style={{ marginTop: '1.25rem' }}><SeriaTygodniowaGsc seria={s.seria.dane} en={locale === 'en'} klientNazwa={s.seria.nazwa} /></div>}
       <Tabela tabela={s.tabela} porownanie={p} />
@@ -62,8 +78,8 @@ export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl' }) {
       <Obraz obraz={s.obraz} />
       {s.uwaga && <p className={styles.uwaga}>{s.uwaga}</p>}
       {s.checklista && (
-        <div style={{ borderTop: '1px solid var(--w-linia)', marginTop: '1.5rem', paddingTop: '1.5rem', display: 'grid', gap: '1rem' }}>
-          <p style={{ margin: 0, fontWeight: 600, fontSize: '1.1rem', lineHeight: 1.4, color: 'var(--w-tusz)' }}>{s.checklista.naglowek}</p>
+        <div className="porown-checklista">
+          <p className="porown-checklista-tytul">{s.checklista.naglowek}</p>
           <ChecklistForm plan={s.checklista.plan} idPrefiks={s.checklista.idPrefiks} />
         </div>
       )}
@@ -79,24 +95,36 @@ export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl' }) {
   );
 }
 
+// Karta zamykająca (runda 7, 25.12.2026). Etykietą linku jest całe zdanie z danych (cta.tekst), więc zamiast
+// pigułki z trzema wierszami tekstu jest wiersz: zdanie po lewej, pomarańczowa strzałka po prawej. Cały wiersz
+// to jeden link (tekst kotwicy bez zmian), dodatkowe linki stoją pod kreską. Wygląd: .cta-karta w app/r7-tresc.css.
 export function BlokCta({ cta, dataCta, locale = 'pl' }) {
-  const KONTAKT = hash('kontakt', locale);
+  // cta.href: link główny prowadzi do narzędzia (np. darmowy audyt), bez niego do formularza.
+  const cel = cta.href ?? hash('kontakt', locale);
+  const wiersz = {
+    className: 'cta-wiersz',
+    'data-cta': dataCta,
+    ...(cta.plan && !cta.href ? { 'data-plan': cta.plan } : {}),
+  };
+  const srodek = (
+    <>
+      <span className="cta-wiersz-tekst">{cta.tekst}</span>
+      <span className="cta-wiersz-strzalka" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </span>
+    </>
+  );
   return (
-    <div className="container" style={{ maxWidth: '860px', margin: '0 auto', padding: '2rem 1.5rem 3rem' }}>
-      <div className={styles.karta} style={{ display: 'grid', gap: '1rem', justifyItems: 'center', textAlign: 'center' }}>
-        <a
-          href={KONTAKT}
-          className="btn btn-primary"
-          data-cta={dataCta}
-          {...(cta.plan ? { 'data-plan': cta.plan } : {})}
-          style={{ whiteSpace: 'normal', textAlign: 'center', textWrap: 'balance' }}
-        >
-          {cta.tekst}
-        </a>
+    <div className="container cta-kontener" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
+      <div className="cta-karta">
+        {cta.href ? <Link href={cel} {...wiersz}>{srodek}</Link> : <a href={cel} {...wiersz}>{srodek}</a>}
         {cta.linki && cta.linki.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <div className="cta-linki">
             {cta.linki.map((l) => (
-              <Link key={l.href} href={l.href} className="btn btn-secondary" style={{ whiteSpace: 'normal', textAlign: 'center' }}>
+              <Link key={l.href} href={l.href}>
                 {l.tekst}
               </Link>
             ))}
@@ -110,39 +138,40 @@ export function BlokCta({ cta, dataCta, locale = 'pl' }) {
 export default function PorownanieLayout({ porownanie: p, locale = 'pl' }) {
   const en = locale === 'en';
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="porown-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs pl={p.okruszek} en={p.okruszek} parent={{ href: '/porownania', pl: 'Porównania', en: 'Comparisons' }} />
       <ComparisonSchema porownanie={p} locale={locale} />
 
       <article>
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: '1.5rem' }}>
-          <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-            <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {p.tag}
-          </div>
-          <h1 style={{ fontSize: 'clamp(2.1rem, 5vw, 3.25rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: '1.5rem' }}>
+          <div className="section-tag">{p.tag}</div>
+          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
             {p.h1}
           </h1>
           {p.ujawnienie && (
             <p style={{ margin: '0 0 0.75rem', fontSize: '1rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.ujawnienie}</p>
           )}
-          <Byline sciezka={`/porownania/${p.slug}`} data={p.updated} takzeEn style={{ margin: '0 0 0.25rem' }} />
-          <p style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.zrodlaDanych}</p>
+          <Byline sciezka={`/porownania/${p.slug}`} data={p.updated} takzeEn style={{ margin: '0 0 1.25rem' }} />
           <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
             <p className={styles.tresc} style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: p.answer }} />
           </AnswerBox>
+          {/* Skąd dane: pod odpowiedzią, żeby na telefonie odpowiedź była wyżej (.dane-nota w app/r7-tresc.css). */}
+          {p.zrodlaDanych && <p className="dane-nota">{p.zrodlaDanych}</p>}
         </div>
 
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem' }}>
+        <Naprzeciw porownanie={p} />
+
+        <div className="container porown-sekcje" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
           {p.sections.map((s) => (
             <Sekcja key={s.id} sekcja={s} porownanie={p} />
           ))}
         </div>
       </article>
 
-      <AppleFaq faqData={p.faq} title={p.faqTytul} sectionId="pytania" />
+      <AppleFaq waska faqData={p.faq} title={p.faqTytul} sectionId="pytania" />
 
-      <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+      <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         <Zrodla zrodla={p.sources} en={en} />
       </div>
 

@@ -1,0 +1,28 @@
+/* Słupki tygodni: components/SeriaTygodniowaGsc.jsx */
+.seria-slupki { container-type: inline-size; max-width: 100%; margin: 0 0 24px; font-variant-numeric: tabular-nums; --s-tor: #FBE6DD; --s-akcent: #E1532C; --s-tekst: #111111; --s-tekst-2: #5B5B5B; }
+.w-ciemne .seria-slupki { --s-tor: #FFFFFF; --s-tekst: #FFFFFF; --s-tekst-2: #CAC6C3; }
+.seria-slupki ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.seria-slupki li { display: grid; grid-template-columns: minmax(40px, auto) minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; max-width: none; margin: 0; color: var(--s-tekst); font-size: 0.875rem; line-height: 1.35; }
+.seria-slupki .seria-nr { grid-area: 1 / 1; font-weight: 600; white-space: nowrap; }
+.seria-slupki .seria-daty { grid-area: 1 / 2; color: var(--s-tekst-2); white-space: nowrap; }
+.seria-slupki .seria-wysw { grid-area: 1 / 3; color: var(--s-tekst-2); white-space: nowrap; text-align: right; }
+.seria-slupki .seria-tor { grid-area: 2 / 1 / 3 / 3; display: block; height: 16px; }
+.seria-slupki .seria-tor i { display: block; width: calc(var(--h) * 100%); height: 100%; border-radius: 0 4px 4px 0; background: var(--s-tor); transform-origin: 0 50%; }
+.seria-slupki li:last-child .seria-tor i { background: var(--s-akcent); }
+.seria-slupki .seria-klik { grid-area: 2 / 3; font-size: 1.25rem; font-weight: 600; text-align: right; }
+@container (min-width: 1100px) {
+  .seria-slupki ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+  .seria-slupki li { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px; text-align: center; }
+  .seria-slupki .seria-klik { order: 1; font-size: clamp(1.25rem, 2.6cqi, 2.25rem); font-weight: 500; letter-spacing: -0.04em; text-align: center; line-height: 1.2; margin-top: auto; }
+  .seria-slupki .seria-tor { order: 2; display: flex; align-items: flex-end; height: calc(var(--h) * 320px); border-bottom: 0; }
+  .seria-slupki .seria-tor i { width: 100%; height: 100%; border-radius: 8px 8px 0 0; transform-origin: 50% 100%; }
+  .seria-slupki .seria-nr { order: 3; padding-top: 12px; border-top: 2px solid var(--s-tekst); }
+  .seria-slupki .seria-daty { order: 4; display: flex; flex-direction: column; white-space: nowrap; }
+  .seria-slupki .seria-wysw { order: 5; text-align: center; }
+  .seria-slupki li:last-child .seria-klik { color: var(--s-akcent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seria-slupki .seria-tor i { transition: transform 640ms var(--r-ease) calc(var(--i) * 30ms); }
+  .seria-slupki[data-w-oknie='czeka'] .seria-tor i { transform: scaleX(0); }
+  @container (min-width: 1100px) { .seria-slupki[data-w-oknie='czeka'] .seria-tor i { transform: scaleY(0); } }
+}

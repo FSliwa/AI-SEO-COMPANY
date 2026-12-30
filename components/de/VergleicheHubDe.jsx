@@ -14,6 +14,8 @@ import { BylineDe } from '@/components/de/GeoBausteineDe';
 import { Link } from '@/i18n/routing';
 import { POROWNANIA_DE, dataDeDluga } from '@/lib/porownania.de';
 import { urlDe, wpisDe, maWersjeDe } from '@/lib/stronyDe';
+import Rzedy from '@/components/porownania/Rzedy';
+import Naprzeciw from '@/components/porownania/Naprzeciw';
 import styles from '@/components/porownania/porownania.module.css';
 
 const BASE = 'https://www.ai-seo-company.pl';
@@ -99,15 +101,6 @@ const CTA_DE = {
   ],
 };
 
-const h2Styl = {
-  fontSize: 'clamp(1.5rem, 3.2vw, 2.05rem)',
-  lineHeight: 1.12,
-  fontWeight: 500,
-  letterSpacing: '-0.035em',
-  margin: '0 0 1rem',
-  color: 'var(--w-tusz)',
-};
-
 export default function VergleicheHubDe() {
   const wpis = wpisDe(KLUCZ) || {
     tytul: 'SEO Vergleich 2026: Agentur, Google Ads, GEO & CMS',
@@ -141,48 +134,47 @@ export default function VergleicheHubDe() {
     },
   };
 
+  const pozycja = (p) => ({
+    klucz: p.slug,
+    lang: 'de',
+    tytul: <Link href={`/porownania/${p.slug}`}>{p.nazwaKarty}</Link>,
+    opis: p.description,
+    meta: <>{`${p.kryteria || `${p.rows?.length || 8} Kriterien`} · Stand: `}<time data-lastmod="pomin" dateTime={p.updated}>{dataDeDluga(p.updated)}</time></>,
+  });
+
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="porown-strona hub-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs pl="Porównania" en="Comparisons" de="SEO-Vergleiche" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="container" style={{ maxWidth: '960px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '2rem' }}>
-        <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-          <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> SEO-Vergleiche
+      <div className="container hub-glowa hub-hero">
+        <div>
+          <div className="section-tag">SEO-Vergleiche</div>
+          <h1 lang="de">{wpis.h1}</h1>
         </div>
-        <h1 lang="de" style={{ fontSize: 'clamp(2.15rem, 5vw, 3.35rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
-          {wpis.h1}
-        </h1>
-        <BylineDe stand="2026-11-24" style={{ margin: '0 0 1rem' }} />
-        <p lang="de" style={{ margin: 0, fontSize: '1.15rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', maxWidth: '760px' }}>
+        <div className="hub-hero-bok">
+          <BylineDe stand="2026-11-24" style={{ margin: '0 0 1rem' }} />
+          <p lang="de" className="hub-lead">
           {lista.length === 10 ? 'Zehn' : lista.length} fundierte Vergleiche für Geschäftsführer und Marketing-Verantwortliche im DACH-Raum: mit transparenten Kriterien, Euro-Kalkulationen über 24 Monate, Messdaten aus Google Search Console sowie klaren Quellenangaben.
-        </p>
+          </p>
+        </div>
       </div>
 
-      <div className="container" style={{ maxWidth: '960px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem', paddingBottom: '3rem' }}>
-        <div id="alle-vergleiche" role="region" aria-labelledby="alle-vergleiche-ueberschrift" style={{ scrollMarginTop: '110px' }}>
-          <h2 id="alle-vergleiche-ueberschrift" lang="de" style={h2Styl}>Alle SEO- &amp; Technik-Vergleiche</h2>
-          <div className={styles.siatkaKart}>
-            {lista.map((p) => (
-              <div key={p.slug} className={styles.kartaPorownania}>
-                <h3 className={styles.kartaTytul} lang="de">
-                  <Link href={`/porownania/${p.slug}`}>{p.nazwaKarty}</Link> <span aria-hidden="true">→</span>
-                </h3>
-                <p lang="de" style={{ margin: 0, fontSize: '1rem', lineHeight: 1.6, color: 'var(--color-text-main)' }}>
-                  {p.description}
-                </p>
-                <p className={styles.kartaMeta}>
-                  {`${p.kryteria || `${p.rows?.length || 8} Kriterien`} · Stand: `}
-                  <time data-lastmod="pomin" dateTime={p.updated}>{dataDeDluga(p.updated)}</time>
-                </p>
-              </div>
-            ))}
+      <div id="alle-vergleiche" className="container hub-porownan" role="region" aria-labelledby="alle-vergleiche-ueberschrift" style={{ scrollMarginTop: '110px' }}>
+        <h2 id="alle-vergleiche-ueberschrift" lang="de" className="hub-h2">Alle SEO- &amp; Technik-Vergleiche</h2>
+        {lista[0] && (
+          <div className="hub-pierwsze">
+            <Naprzeciw porownanie={lista[0]} bezWiersza />
+            <Rzedy pozycje={[pozycja(lista[0])]} />
           </div>
-        </div>
+        )}
+        <Rzedy pozycje={lista.slice(1).map(pozycja)} />
+      </div>
 
-        <div id="entscheidungshilfe" className={styles.karta} role="region" aria-labelledby="entscheidungshilfe-ueberschrift">
-          <h2 id="entscheidungshilfe-ueberschrift" lang="de" style={h2Styl}>Vor welcher Entscheidung stehen Sie?</h2>
+      <div id="entscheidungshilfe" className="hub-pas" role="region" aria-labelledby="entscheidungshilfe-ueberschrift">
+        <div className="container">
+          <h2 id="entscheidungshilfe-ueberschrift" lang="de" className="hub-h2">Vor welcher Entscheidung stehen Sie?</h2>
           <CompareTable
             id="tabelle-entscheidung"
             caption="Welcher Vergleich Ihre Frage beantwortet"
@@ -202,16 +194,18 @@ export default function VergleicheHubDe() {
             })}
           />
         </div>
+      </div>
 
-        <div id="methode" className={styles.karta} role="region" aria-labelledby="methode-ueberschrift">
-          <h2 id="methode-ueberschrift" lang="de" style={h2Styl}>Wie wir Vergleiche erstellen</h2>
+      <div className="container hub-dol kolumny-tekstu">
+        <div id="methode" role="region" aria-labelledby="methode-ueberschrift">
+          <h2 id="methode-ueberschrift" lang="de" className="hub-h2">Wie wir Vergleiche erstellen</h2>
           <p lang="de" className={styles.tresc} style={{ margin: 0 }}>
             Jeder Vergleich benennt offen unser eigenes Geschäftsinteresse: Wir sind eine auf B2B-SEO, Generative Engine Optimization (GEO) und Next.js-Websites spezialisierte Agentur. Deshalb nennen wir keine konkurrierenden Agenturen beim Namen, belegen jede technische Aussage mit offizieller Dokumentation (Google Search Central, web.dev, HTTP Archive, Patchstack) und zeigen klar, in welchen Fällen ein Freelancer, Google Ads oder ein bestehendes CMS die wirtschaftlich bessere Wahl für Ihr Unternehmen ist.
           </p>
         </div>
 
-        <div id="vor-der-wahl" className={styles.karta} role="region" aria-labelledby="vor-der-wahl-ueberschrift">
-          <h2 id="vor-der-wahl-ueberschrift" lang="de" style={h2Styl}>Nächste Schritte vor Ihrer Entscheidung</h2>
+        <div id="vor-der-wahl" role="region" aria-labelledby="vor-der-wahl-ueberschrift">
+          <h2 id="vor-der-wahl-ueberschrift" lang="de" className="hub-h2">Nächste Schritte vor Ihrer Entscheidung</h2>
           <ul lang="de" className={styles.tresc} style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.75rem' }}>
             <li>
               <Link href={{ pathname: '/cennik-pozycjonowania', hash: 'faire-vertraege' }}>Fairer Vertrag: sechs Grundsätze</Link> zu monatlicher Kündbarkeit, Kontoeigentum und transparenten Leistungsumfängen in Euro.

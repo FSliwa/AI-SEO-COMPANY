@@ -1,0 +1,38 @@
+/* Przegląd funkcji: components/Przeglad.jsx */
+.przeglad { position: relative; }
+.przeglad-poz { border-top: 1px solid var(--w-linia); }
+.przeglad-poz:last-child { border-bottom: 1px solid var(--w-linia); }
+.przeglad-tytul { margin: 0; font-size: inherit; }
+.przeglad-przycisk { display: flex; align-items: center; width: 100%; min-height: 60px; padding: 12px 0; border: 0; background: none; font: 500 1.25rem/1.25 var(--w-sans); letter-spacing: -0.025em; color: var(--w-tusz-2); text-align: left; cursor: pointer; }
+.przeglad-poz[data-wybrana] .przeglad-przycisk { color: var(--w-tusz); }
+.przeglad-przycisk:focus-visible { outline: 3px solid var(--w-pomarancz-tekst); outline-offset: -3px; border-radius: 12px; }
+.przeglad-zwin { display: grid; grid-template-rows: 0fr; }
+.przeglad-poz[data-wybrana] .przeglad-zwin { grid-template-rows: 1fr; }
+.przeglad-srodek { min-height: 0; overflow: hidden; }
+.przeglad-opis { padding-bottom: 20px; font-size: 1rem; line-height: 1.6; color: var(--w-tusz-2); }
+.przeglad-opis p { margin: 0; }
+.przeglad-kadr { overflow: hidden; border-radius: 24px; }
+.przeglad-kadr :is(img, video) { display: block; max-width: 100%; }
+@media (max-width: 999.98px) { .przeglad-kadr:not([data-stan='jest']) { display: none; } .przeglad-kadr { margin-bottom: 24px; } }
+@media (min-width: 1000px) {
+  .przeglad { min-height: 560px; }
+  .przeglad-lista { width: calc(38% - 32px); }
+  .przeglad-poz[data-wybrana] .przeglad-przycisk { font-size: 1.5rem; }
+  .przeglad-przycisk { min-height: 48px; padding: 8px 0; }
+  .przeglad-kadr { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; border-radius: 32px; background: var(--w-papier-2); visibility: hidden; clip-path: inset(100% 0 0 0 round 32px); z-index: 0; }
+  .przeglad-kadr[data-stan] { visibility: visible; }
+  .przeglad-kadr[data-stan='byl'] { clip-path: inset(0 0 0 0 round 32px); z-index: 1; }
+  .przeglad-kadr[data-stan='jest'] { clip-path: inset(0 0 0 0 round 32px); z-index: 2; }
+}
+@media (hover: hover) { .przeglad-przycisk:hover { color: var(--w-tusz); } }
+@media (prefers-reduced-motion: no-preference) {
+  .przeglad-przycisk { transition: color var(--r-d-mikro) var(--r-ease); }
+  .przeglad-zwin { transition: grid-template-rows var(--r-d-wyj) var(--r-ease-in); }
+  .przeglad-poz[data-wybrana] .przeglad-zwin { transition: grid-template-rows 420ms var(--r-ease); }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .przeglad-kadr[data-stan='jest'][data-od='dol'] { animation: kadr-dol 620ms var(--r-ease) both; }
+  .przeglad-kadr[data-stan='jest'][data-od='gora'] { animation: kadr-gora 620ms var(--r-ease) both; }
+}
+@keyframes kadr-dol { from { clip-path: inset(100% 0 0 0 round 32px); } }
+@keyframes kadr-gora { from { clip-path: inset(0 0 100% 0 round 32px); } }

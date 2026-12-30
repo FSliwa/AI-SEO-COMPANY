@@ -1,0 +1,66 @@
+/* components/OknoBudowa.jsx */
+/* globals.css daje body overflow-x: hidden, co robi z body kontener przewijania: nie działa wtedy ani sticky,
+   ani animation-timeline: view(). „clip” przycina tak samo, ale bez tego skutku. */
+body:has(.ob) { overflow-x: clip; }
+.ob { display: grid; gap: 40px; }
+.ob-kroki { order: 2; margin: 0; padding: 0; list-style: none; display: grid; gap: 40px; }
+.ob-krok { max-width: none; margin: 0; padding-top: 24px; border-top: 2px solid #E1532C; }
+.ob-tytul { margin: 0 0 12px; font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em; color: #FFFFFF; text-wrap: balance; overflow-wrap: break-word; }
+.ob-tresc { max-width: 52ch; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, 0.76); }
+.ob-tresc p { margin: 0; }
+.ob-tresc p + p { margin-top: 12px; }
+.ob-tresc a { color: #F06A45; text-decoration: underline; text-underline-offset: 3px; }
+.ob-scena { order: 1; margin: 0; min-width: 0; }
+.ob figcaption { margin-top: 12px; font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); }
+.ob-okno { overflow: hidden; border-radius: 16px; background: #FFFFFF; }
+.ob-pasek { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #E2E2E2; }
+.ob-pasek i { width: 9px; height: 9px; border-radius: 50%; background: #8B8B8B; }
+.ob-pasek b { width: 46%; height: 14px; margin-left: 12px; border-radius: 7px; background: #FFFFFF; }
+.ob-plotno { position: relative; aspect-ratio: 16 / 11; }
+.ob-warstwa { position: absolute; inset: 0; }
+.ob-gotowe { background: #FFFFFF; }
+.ob-blok { position: absolute; display: block; border-radius: 6px; background: #E2E2E2; }
+.ob-blok--menu, .ob-blok--wiersz { border-radius: 999px; }
+.ob-blok--akcja { border-radius: 999px; background: #CAC6C3; }
+.ob-blok--obraz, .ob-blok--kafel1, .ob-blok--kafel2, .ob-blok--kafel3 { border-radius: 12px; }
+.ob-gotowe .ob-blok { background: #111111; }
+.ob-gotowe .ob-blok--wiersz { background: #CAC6C3; }
+.ob-gotowe .ob-blok--menu { background: #8B8B8B; }
+.ob-gotowe .ob-blok--akcja { background: #E1532C; }
+.ob-gotowe .ob-blok--obraz { overflow: hidden; background: #FBE6DD; }
+.ob-gotowe .ob-blok--obraz::before { content: ''; position: absolute; width: 42%; aspect-ratio: 1; right: 14%; top: 13%; border-radius: 50%; background: #E1532C; }
+.ob-gotowe .ob-blok--obraz::after { content: ''; position: absolute; inset: 42% 0 0; background: #111111; clip-path: polygon(0 100%, 0 70%, 28% 22%, 46% 56%, 64% 0, 100% 64%, 100% 100%); }
+.ob-gotowe .ob-blok--kafel1 { background: #E1532C; }
+.ob-gotowe .ob-blok--kafel2 { background: #FBE6DD; }
+.ob-gotowe .ob-blok--kafel3 { background: #111111; }
+.ob-ciecie { display: none; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.ob-ciecie span { position: absolute; top: 0; bottom: 0; right: -3px; width: 6px; background: #E1532C; }
+
+@media (min-width: 960px) {
+  .ob { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; }
+  .ob-kroki { order: 1; gap: 0; }
+  .ob-krok { display: flex; flex-direction: column; justify-content: center; min-height: max(340px, calc(130vh / var(--ile, 2))); padding: 40px 0; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+  .ob-krok:last-child { border-bottom: 0; }
+  .ob-scena { order: 2; }
+  .ob-lepka { position: sticky; top: max(112px, calc(50vh - 280px)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 35%) {
+    .ob-scena { view-timeline: --ob block; }
+    .ob-makieta .ob-blok { animation: ob-blok linear both; animation-timeline: --ob; animation-range: entry calc(20% + var(--i) * 4%) entry calc(52% + var(--i) * 4%); }
+    .ob-gotowe { animation: ob-odslon linear both; animation-timeline: --ob; animation-range: cover 34% cover 54%; }
+    .ob-ciecie { display: block; animation: ob-ciecie linear both, ob-linia linear both; animation-timeline: --ob, --ob; animation-range: cover 34% cover 54%, cover 34% cover 54%; }
+    @media (min-width: 960px) {
+      .ob { view-timeline: --ob block; }
+      .ob-scena { view-timeline: none; }
+      .ob-makieta .ob-blok { animation-range: cover calc(16% + var(--i) * 1.3%) cover calc(25% + var(--i) * 1.3%); }
+      .ob-gotowe, .ob-ciecie { animation-range: cover 44% cover 63%; }
+      .ob-ciecie { animation-range: cover 44% cover 63%, cover 44% cover 63%; }
+    }
+  }
+}
+@keyframes ob-blok { from { opacity: 0; translate: 0 36px; scale: 0.86; } }
+@keyframes ob-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ob-ciecie { from { translate: -100% 0; } to { translate: 0 0; } }
+@keyframes ob-linia { 0%, 100% { opacity: 0; } 4%, 96% { opacity: 1; } }

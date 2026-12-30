@@ -1,0 +1,38 @@
+/* Proces: components/service/Proces.jsx */
+.proces { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; view-timeline: --proces block; }
+.proces::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 14px; border-radius: 7px; background: #E1532C; transform-origin: 50% 0; }
+.proces-krok { position: relative; padding-left: 48px; }
+.proces-punkt { position: absolute; left: 3px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: #111111; }
+.proces-nr { display: block; font-size: 3rem; line-height: 0.95; font-weight: 500; letter-spacing: -0.05em; color: var(--w-tusz); }
+.proces-tytul { margin: 16px 0 8px; font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--w-tusz); }
+.proces-tresc { max-width: 44ch; font-size: 1rem; line-height: 1.6; color: var(--w-tusz-2); }
+.proces-tresc p { margin: 0; }
+.w-ciemne :is(.proces-nr, .proces-tytul) { color: #FFFFFF; }
+.w-ciemne .proces-tresc { color: var(--w-noc-tekst); }
+@media (min-width: 900px) {
+  .proces { grid-template-columns: repeat(var(--ile), minmax(0, 1fr)); gap: 40px; padding-top: 72px; }
+  .proces::before { left: 0; right: calc(50% - 50vw); top: 0; bottom: auto; width: auto; height: 20px; border-radius: 10px; transform-origin: 0 50%; }
+  .proces-krok { padding-left: 0; }
+  .proces-punkt { left: 6px; top: -66px; }
+  .proces-nr { font-size: clamp(4.5rem, 7vw, 6.5rem); }
+  .proces-tytul { margin-top: 24px; }
+  .proces-tresc { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 35%) {
+    .proces::before { animation: proces-linia linear both; animation-timeline: --proces; animation-range: entry 20% cover 62%; }
+    .proces-krok { animation: proces-krok linear both; animation-timeline: --proces; animation-range: entry calc(30% + var(--nr) * 22%) entry calc(70% + var(--nr) * 22%); }
+    .proces-punkt { animation: proces-punkt linear both; animation-timeline: --proces; animation-range: entry calc(30% + var(--nr) * 22%) entry calc(60% + var(--nr) * 22%); }
+  }
+}
+/* Telefon: lista jest wyższa niż ekran, więc każdy krok ma własną oś i jest czytelny, zanim dojdzie do środka. */
+@media (max-width: 899.98px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 35%) {
+    .proces::before { animation-range: entry 10% cover 72%; }
+    .proces-krok, .proces-punkt { animation-timeline: view(); animation-range: entry 0px entry 160px; }
+  }
+}
+@keyframes proces-linia { from { transform: scaleY(0); } }
+@media (min-width: 900px) { @keyframes proces-linia { from { transform: scaleX(0); } } }
+@keyframes proces-krok { from { opacity: 0.25; translate: 0 16px; } }
+@keyframes proces-punkt { from { scale: 0; } }

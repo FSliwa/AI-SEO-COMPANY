@@ -11,7 +11,6 @@ import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import WebAppSchema from '@/components/WebAppSchema';
 import AppleFaq from '@/components/service/AppleFaq';
-import Ozdoba from '@/components/narzedzia/Ozdoba';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import ZrzutWyniku from '@/components/narzedzia/ZrzutWyniku';
 import { Sekcja } from '@/components/narzedzia/Sekcja';
@@ -115,7 +114,6 @@ export function KiCrawlerStronaDe() {
       />
 
       <section className={st.hero} style={s.hero}>
-        <Ozdoba rodzaj="llms" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>

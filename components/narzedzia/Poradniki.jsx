@@ -30,7 +30,7 @@ export default function Poradniki({ narzedzie, pozycje, locale = 'pl', tytul, id
           return (
             <li key={p.href}>
               <Link href={p.href} style={s.podkreslenie}>{t}</Link>
-              {opis ? <>: {opis}</> : null}
+              {opis ? <><span className={st.dwukropek}>: </span>{opis}</> : null}
             </li>
           );
         })}

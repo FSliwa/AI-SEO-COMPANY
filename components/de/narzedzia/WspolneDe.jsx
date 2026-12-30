@@ -17,6 +17,7 @@ import { tekstPotwierdzenia } from '@/lib/narzedziaPotwierdzenie';
 import { linkZParametrami } from '@/lib/narzedzia/parametrUrl';
 import st from '@/components/narzedzia/narzedzia.module.css';
 import Zwin from '@/components/narzedzia/Zwin';
+import KrokZnak from '@/components/narzedzia/KrokZnak';
 import NawBokBaza from '@/components/narzedzia/NawBok';
 import { SIEDZIBA } from '@/lib/firma';
 import '@/app/ruch.css'; // tokeny i utility ruchu (jak components/narzedzia/Zwin.jsx)
@@ -55,13 +56,15 @@ export function Postep({ kroki, co = 6000 }) {
     <Zwin otwarte className={st.postepOkno}>
     <div className={st.postepBlok}>
       <div className={st.pasek} style={{ '--p': (i + 0.5) / kroki.length }} aria-hidden="true"><i /></div>
-      <ol className="narz-postep" aria-live="polite">
+      <ol className="narz-postep narz-postep--znaki" style={{ '--krok-czas': `${co}ms` }}>
         {kroki.map((k, n) => (
           <li key={k} className={n < i ? 'zrobione' : n === i ? 'teraz' : ''} aria-current={n === i ? 'step' : undefined}>
+            <KrokZnak />
             {k}
           </li>
         ))}
       </ol>
+      <p className="sr-only" aria-live="polite">{`Schritt ${i + 1} von ${kroki.length}: ${kroki[i]}`}</p>
       <div className={st.szkielet} aria-hidden="true">
         <span className={st.szkPierscien} />
         <span className={st.szkLinie}><i /><i /><i /></span>
@@ -77,7 +80,15 @@ export function PasekDemo() {
 }
 
 /** Potwierdzenie po bramce; tylkoRaport = wynik był widoczny bez e-maila. */
-export function Odblokowano({ tylkoRaport = false, potwRef = null, mailOk }) {
+export function Odblokowano({ tylkoRaport = false, potwRef = null, mailOk, demo = false }) {
+  // DEMO: es wurde keine E-Mail angegeben und nichts verschickt.
+  if (demo) {
+    return (
+      <div className="narz-bramka narz-bramka--gotowe r-stan" role="status">
+        <p className="narz-bramka-tytul">Beispiel (DEMO): Musterdaten, kein Ergebnis Ihrer Website.</p>
+      </div>
+    );
+  }
   const potw = tekstPotwierdzenia({ lang: 'de', tylkoRaport, mailOk });
   return (
     <div className="narz-bramka narz-bramka--gotowe r-stan" role="status" ref={potwRef} tabIndex={potwRef ? -1 : undefined}>
@@ -171,11 +182,12 @@ export function BramkaEmail({ narzedzie, id = null, naglowek, opis, korzysci = [
       )}
       <div className="narz-bramka-wiersz">
         <label htmlFor={`email-${narzedzie}`} className="sr-only">E-Mail-Adresse</label>
-        <input id={`email-${narzedzie}`} name="email" type="email" required {...WALID_DE} maxLength={200} disabled={zostaje} autoComplete="email" inputMode="email" placeholder="sie@beispiel.de" className="narz-pole" />
-        <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading' || zostaje} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta={`narzedzie_${narzedzie}_odblokuj`}>
+        <input id={`email-${narzedzie}`} name="email" type="email" aria-describedby={stan.status === 'error' ? `bramka-${narzedzie}-blad` : undefined} required {...WALID_DE} maxLength={200} disabled={zostaje} autoComplete="email" inputMode="email" placeholder="sie@beispiel.de" className="narz-pole" />
+        <button type="submit" aria-describedby={stan.status === 'error' ? `bramka-${narzedzie}-blad` : undefined} className="btn btn-primary" disabled={stan.status === 'loading' || zostaje} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta={`narzedzie_${narzedzie}_odblokuj`}>
           {stan.status === 'loading' ? 'Wird gesendet…' : zostaje ? 'Gesendet' : przycisk}
         </button>
       </div>
+      <Zwin otwarte={stan.status === 'error' || (tylkoRaport && gotowe && !potw.wyslano)}><p id={`bramka-${narzedzie}-blad`} role="alert" className="narz-blad">{stan.status === 'error' ? stan.blad : tytulPotw}</p></Zwin>
       <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
       <label className="narz-zgoda">
         <input type="checkbox" name="zgodaWynik" required disabled={zostaje} {...WALID_DE} />
@@ -184,7 +196,6 @@ export function BramkaEmail({ narzedzie, id = null, naglowek, opis, korzysci = [
         </span>
       </label>
       <p className="narz-bramka-mikro">{tylkoRaport ? 'Der Bericht erreicht Ihr Postfach innerhalb einer Minute.' : 'Der Bericht erreicht Ihr Postfach innerhalb einer Minute. Das vollständige Ergebnis sehen Sie außerdem sofort hier.'}</p>
-      <Zwin otwarte={stan.status === 'error' || (tylkoRaport && gotowe && !potw.wyslano)}><p role="alert" className="narz-blad">{stan.status === 'error' ? stan.blad : tytulPotw}</p></Zwin>
     </form>
     </Zwin>
     {gotowe && !tylkoRaport && <Odblokowano tylkoRaport={tylkoRaport} potwRef={potwRef} mailOk={stan.mailOk} />}

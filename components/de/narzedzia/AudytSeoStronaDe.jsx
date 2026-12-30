@@ -37,7 +37,7 @@ const zewn = { ...s.podkreslenie };
 
 // Zrzut przykładowego wyniku z trybu demo (NEXT_PUBLIC_NARZEDZIA_DEMO=1) z niemieckim interfejsem; domena example.com,
 // ocena i problemy to dane demonstracyjne, a podpis mówi to wprost. Plik powstaje w kroku renderu (RAPORT de-narzedzia).
-const ZRZUT = { src: '/images/narzedzia/przyklady/kostenloser-seo-audit-beispielergebnis-2026-11-19.webp', width: 1200, height: 1638 };
+const ZRZUT = { src: '/images/narzedzia/przyklady-li/kostenloser-seo-audit-beispielergebnis-2026-11-19.webp', width: 1200, height: 1638 };
 
 const FAQ = [
   { id: 'audyt-seo-za-darmo', question: 'Ist das kostenlose SEO Audit wirklich kostenlos?', answer: 'Ja. Punktzahl, Kategorien und die drei wichtigsten Probleme sehen Sie sofort und ohne Anmeldung. Die vollständige Problemliste mit den Adressen der Unterseiten zeigen wir Ihnen, nachdem Sie Ihre E-Mail-Adresse angegeben haben; dorthin schicken wir auch den Bericht. Für die Anmeldung zum Newsletter gibt es keinen Zwang: Das Ergebnis erhalten Sie in jedem Fall.' },
@@ -101,7 +101,7 @@ export default function AudytSeoStronaDe() {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Was Sie damit tun:</strong> Beginnen Sie mit den Fehlern und beheben Sie danach die Warnungen. Hinweise erledigen Sie bei Gelegenheit zusammen mit anderen Änderungen. Starten Sie das Audit nach den Korrekturen erneut und vergleichen Sie die Punktzahl.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT}
             sizes="(max-width: 700px) 100vw, 640px"
@@ -231,7 +231,7 @@ export default function AudytSeoStronaDe() {
           przypis="Preise netto zzgl. gesetzlicher MwSt."
         />
         {audyt && (
-          <p style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+          <p style={{ marginTop: '1.25rem' }}>
             <Link href={audyt} className="btn btn-secondary" data-cta="audyt_darmowy_pelny">Leistungsumfang des SEO Audits ansehen</Link>
           </p>
         )}

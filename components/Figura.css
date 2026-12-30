@@ -1,0 +1,29 @@
+/* Figury (components/Figura.jsx). f1 = bryła, f2 = akcent, f3 = tło pomocnicze, f4 = jasny szczegół na bryle,
+   f5 = drugi szczegół na bryle, fna = znak na akcencie. Barwy tylko z palety marki. */
+.figura { --f1: #111111; --f2: #E1532C; --f3: #FBE6DD; --f4: #FFFFFF; --f5: #FBE6DD; --fna: #111111; display: block; width: 100%; height: auto; overflow: visible; }
+[data-motyw='noc'] .figura, .figura[data-motyw='noc'] { --f1: #FFFFFF; --f3: rgba(255, 255, 255, 0.18); --f4: #111111; --f5: #CAC6C3; }
+[data-motyw='pomarancz'] .figura, .figura[data-motyw='pomarancz'] { --f2: #FFFFFF; --f3: #F06A45; --f5: #F06A45; }
+[data-motyw='brzoskwinia'] .figura, .figura[data-motyw='brzoskwinia'] { --f3: #FFFFFF; }
+.fg-liczba { font: 600 36px/1 var(--w-sans); letter-spacing: -0.04em; text-anchor: middle; }
+.fg-liczba--d { font-size: 56px; }
+
+/* Składanie: stan początkowy obowiązuje tylko od chwili, gdy RuchStrony oznaczy figurę poza ekranem jako „czeka”.
+   Przejścia, nie klatki, więc ruch da się przerwać w każdej chwili. */
+.fg, .fg-najazd { transform-box: fill-box; transform-origin: 50% 50%; }
+.fg-rosnie { transform-origin: 50% 100%; }
+.fg-ciagnie { transform-origin: 0 50%; }
+.fg-igla { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .fg { transition: transform 640ms var(--r-ease) calc(var(--i, 0) * 60ms), opacity 240ms var(--r-ease) calc(var(--i, 0) * 60ms); }
+  [data-w-oknie='czeka'] .fg-rosnie { transform: scaleY(0); }
+  [data-w-oknie='czeka'] .fg-ciagnie { transform: scaleX(0); }
+  [data-w-oknie='czeka'] .fg-wyskok { transform: scale(0.6); opacity: 0; }
+  [data-w-oknie='czeka'] .fg-leci { transform: translate(var(--dx, 0), var(--dy, 0)); opacity: 0; }
+  [data-w-oknie='czeka'] .fg-igla { transform: rotate(-132deg); }
+}
+/* Po najechaniu na kartę rusza się jeden element figury, karta stoi w miejscu. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fg-najazd { transition: transform 280ms var(--r-ease); }
+  :is(a, article, li, .z-figura):hover > .figura .fg-najazd,
+  :is(a, article, li, .z-figura):hover :is(.karta-figura, .filar-figura) .fg-najazd { transform: translate(var(--hx, 0), var(--hy, 0)) rotate(var(--hr, 0deg)); }
+}

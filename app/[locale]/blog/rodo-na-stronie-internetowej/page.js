@@ -62,12 +62,13 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
 
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Compliance Stron Internetowych
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             RODO na stronie internetowej: co musisz mieć i jak to wdrożyć
           </h1>
           <Byline sciezka="/blog/rodo-na-stronie-internetowej" />
@@ -78,7 +79,7 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
                   legal (YMYL) territory written by an SEO team, and the reader has
                   to know that before the first recommendation, not after it. */}
               <div style={{ padding: '1.25rem 1.5rem', border: '1px solid var(--w-linia)', borderLeft: '4px solid var(--color-cta)', borderRadius: '10px', background: 'var(--w-papier-2)', marginBottom: '2rem' }}>
-                <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.6, color: '#4B5563' }}>
+                <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.6, color: '#5B5B5B' }}>
                   <strong>Zastrzeżenie.</strong> Ten artykuł napisał zespół SEO, nie prawnik. Opisujemy stan przepisów i to, na co zwracamy uwagę przy audytach technicznych stron - ale nie jesteśmy kancelarią i nie świadczymy usług prawnych. Treść dokumentów i ocenę podstaw prawnych dla Twojej firmy powierz radcy prawnemu lub adwokatowi. Stan prawny: sierpień 2026; przy każdej rewizji sprawdzaj, czy przywołane przepisy nadal obowiązują.
                 </p>
               </div>
@@ -102,7 +103,7 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
 
               <p>Dalsze sekcje rozpisują każdy z tych punktów: co wchodzi do polityki, jak zbudować baner zgodny z przepisami i gdzie najczęściej rozjeżdża się dokument z rzeczywistym działaniem strony.</p>
 
-              <h2 style={{ fontSize: '1.6rem', fontWeight: 500, marginBottom: '1rem' }}>Kluczowe wnioski</h2>
+              <h2 style={{ fontSize: 'var(--w-h2-tekst)', fontWeight: 500, marginBottom: '1rem' }}>Kluczowe wnioski</h2>
 
               <p>Obowiązki RODO w sieci sprowadzają się do trzech rzeczy naraz: pełnej polityki prywatności zgodnej z art. 13 i 14, poprawnie skonfigurowanego banera cookies oraz podpisanych umów powierzenia z każdym podwykonawcą przetwarzającym dane.</p>
 
@@ -257,19 +258,19 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
 
               <h3>Notka przy formularzu kontaktowym</h3>
 
-              <p style={{ fontStyle: 'italic', color: '#4B5563' }}>„Administratorem Twoich danych osobowych jest [nazwa firmy, adres]. Dane przetwarzamy w celu odpowiedzi na Twoje zapytanie. Szczegóły, w tym podstawę prawną i okres przechowywania, znajdziesz w polityce prywatności [link].&quot;</p>
+              <p style={{ fontStyle: 'italic', color: '#5B5B5B' }}>„Administratorem Twoich danych osobowych jest [nazwa firmy, adres]. Dane przetwarzamy w celu odpowiedzi na Twoje zapytanie. Szczegóły, w tym podstawę prawną i okres przechowywania, znajdziesz w polityce prywatności [link].&quot;</p>
 
               <p>Podstawa prawna bywa tu różna: przy zapytaniu ofertowym prowadzącym do umowy zwykle art. 6 ust. 1 lit. b RODO, przy zwykłym kontakcie - lit. f. Wybór ma znaczenie, bo od niego zależy zakres praw użytkownika. To pytanie do prawnika, nie do szablonu.</p>
 
               <h3>Zgoda na newsletter</h3>
 
-              <p style={{ fontStyle: 'italic', color: '#4B5563' }}>„Wyrażam zgodę na otrzymywanie newslettera na podany adres e-mail od [nazwa firmy]. Zgodę mogę wycofać w każdej chwili, klikając link w każdej wiadomości.&quot;</p>
+              <p style={{ fontStyle: 'italic', color: '#5B5B5B' }}>„Wyrażam zgodę na otrzymywanie newslettera na podany adres e-mail od [nazwa firmy]. Zgodę mogę wycofać w każdej chwili, klikając link w każdej wiadomości.&quot;</p>
 
               <p>Zgoda na przetwarzanie danych w celach marketingowych powinna wskazywać kanał. Jeśli planujesz też SMS albo kontakt telefoniczny, potrzebujesz osobnych zgód - art. 398 PKE nie dopuszcza jednego ogólnego przyzwolenia na wszystkie kanały naraz.</p>
 
               <h3>Skrót polityki cookies</h3>
 
-              <p style={{ fontStyle: 'italic', color: '#4B5563' }}>„Strona używa plików cookies niezbędnych do jej działania oraz, po Twojej zgodzie, cookies analitycznych i marketingowych. Szczegóły i możliwość zmiany ustawień znajdziesz w polityce cookies [link].&quot;</p>
+              <p style={{ fontStyle: 'italic', color: '#5B5B5B' }}>„Strona używa plików cookies niezbędnych do jej działania oraz, po Twojej zgodzie, cookies analitycznych i marketingowych. Szczegóły i możliwość zmiany ustawień znajdziesz w polityce cookies [link].&quot;</p>
 
               <p>Porada profesjonalisty: <em>Rozdziel zgody zamiast łączyć je w jeden checkbox. Osobno newsletter, osobno SMS, osobno przekazanie danych partnerom, jeśli to robisz. Jeden checkbox „zgadzam się na wszystko&quot; jest wygodny we wdrożeniu i bezużyteczny przy kontroli.</em></p>
 

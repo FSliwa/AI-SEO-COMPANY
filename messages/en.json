@@ -26,7 +26,7 @@
     "tag": "Our Clients & Partners"
   },
   "services": {
-    "tag": "OUR SERVICES",
+    "tag": "Our services",
     "title": "Leading SEO company & agencies driving scalable search strategies that shape brands",
     "subtitle": "We blend brand strategy, bespoke web design, and SEO architecture to propel your business into sustainable growth.",
     "pillars": [
@@ -48,13 +48,13 @@
     ]
   },
   "results": {
-    "tag": "OUR RESULTS",
+    "tag": "Our results",
     "title": "Projects - high-performance websites with measurable impact",
     "subtitle": "Explore analytics-backed growth metrics across our client case studies.",
     "btnView": "View Project →"
   },
   "pricing": {
-    "tag": "PRICING PLANS",
+    "tag": "Pricing plans",
     "title": "Transparent pricing with no hidden fees",
     "subtitle": "Choose a flexible monthly subscription or get a free custom website with our Booster Pack.",
     "standardTitle": "Standard Plan",
@@ -68,7 +68,7 @@
     "boosterTitle": "Booster Pack",
     "boosterPrice": "€590",
     "boosterPeriod": "net / mo.",
-    "boosterBadge": "FREE CUSTOM WEBSITE INCLUDED",
+    "boosterBadge": "Free custom website included",
     "boosterDesc": "Free custom website included with a 3-month contract combined with full SEO support.",
     "btnChoose": "Select Plan",
     "note": "All prices are net (+VAT). Flexible subscriptions with no long-term lock-in (except Booster Pack min 3 mo)."
@@ -91,7 +91,7 @@
     "title": "Client Experiences & Endorsements"
   },
   "blog": {
-    "tag": "BLOG & ARTICLES",
+    "tag": "Blog & articles",
     "title": "Trends & Insights",
     "subtitle": "Explore expert articles and outrank your competition in organic search.",
     "btnRead": "Read Article →"

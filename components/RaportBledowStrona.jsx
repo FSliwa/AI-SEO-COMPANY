@@ -264,7 +264,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
   const regulyZDe = (d.reguly || []).map((r) => ({ ...r, tytulDe: REGULA_DE[r.id] || r.tytulEn }));
 
   return (
-    <main style={{ backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="porown-strona raport-strona" style={{ backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-main)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs
         pl="Raport błędów SEO i blokad botów AI"
@@ -274,9 +274,9 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }} />
 
       <article>
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
           {d.podgladTechniczny && (
-            <p role="note" style={{ padding: '0.75rem 1rem', borderRadius: '12px', background: '#FEF3C7', color: '#92400E', fontSize: '0.9rem', fontWeight: 600, marginBottom: '1rem' }}>
+            <p role="note" style={{ padding: '0.75rem 1rem', borderRadius: '12px', background: '#FBE6DD', color: '#B63A18', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1rem' }}>
               {de
                 ? `Technische Vorschau: Beispieldaten bis zum Erreichen von N >= ${d.prog} eindeutigen Domains in der Datenbank (aktuell: ${d.rzeczywisteDomenyWBazie ?? 0}/${d.prog}).`
                 : en
@@ -284,11 +284,10 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                   : `Podgląd techniczny: prezentacja układu do czasu zebrania próby N >= ${d.prog} unikalnych domen w bazie (obecnie zebrano: ${d.rzeczywisteDomenyWBazie ?? 0}/${d.prog}).`}
             </p>
           )}
-          <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
-            <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span>{' '}
+          <div className="section-tag">
             {de ? 'Live-Primärdaten · Lizenz CC BY 4.0' : en ? 'Live First-Party Benchmark · CC BY 4.0' : 'Żywe dane własne · Licencja CC BY 4.0'}
           </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.02em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.02em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)' }}>
             {de
               ? 'Häufigste technische SEO-Fehler und KI-Bot-Sperren: Live-Benchmark geprüfter Websites'
               : en
@@ -300,7 +299,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
           ) : (
             <Byline sciezka="/raport-bledow-seo-w-polsce" data={d.doDnia || '2026-11-20'} takzeEn style={{ margin: '0 0 0.5rem' }} />
           )}
-          <p style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
+          <p style={{ margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
             {de
               ? `Stichprobe: N = ${d.domen} eindeutige Domains (1 Domain = 1 aktueller Vektor) · Messfenster: ${d.odDnia} bis ${d.doDnia} · Crawler: AISEOCompanyAudit (bis 25 Unterseiten, 49 Regeln) + Google PageSpeed Insights.`
               : en
@@ -317,16 +316,16 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
             </p>
           </AnswerBox>
 
-          <div className="w-szklo-otoczenie" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 145px), 1fr))', gap: '0.85rem', marginTop: '1.5rem' }}>
+          <div className="raport-liczby">
             {[
               { k: de ? 'Geprüfte Domains (N)' : en ? 'Unique domains (N)' : 'Unikalne domeny (N)', v: String(d.domen) },
               { k: de ? 'Median SEO-Wert' : en ? 'Median SEO score' : 'Mediana oceny SEO', v: `${lb(d.medianaOceny)}/100` },
               { k: de ? 'Ø KI-Tauglichkeit' : en ? 'Avg. AI readiness' : 'Śr. gotowość na AI', v: `${lb(d.kategorieSrednie.ai)}/100` },
               { k: de ? 'KI-Suche gesperrt' : en ? 'Sites blocking AI search' : 'Blokada wyszukiwania AI', v: procent(blokadaSzukania) },
             ].map((x) => (
-              <div key={x.k} className="w-tafla-szklo" style={{ borderRadius: '16px', padding: '1rem 1.15rem' }}>
-                <div style={{ fontSize: '0.8rem', color: 'var(--w-tusz-2)', marginBottom: '0.25rem' }}>{x.k}</div>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--color-text-dark)', fontVariantNumeric: 'tabular-nums' }}>{x.v}</div>
+              <div key={x.k} className="raport-liczba">
+                <div className="raport-liczba-nazwa">{x.k}</div>
+                <div className="raport-liczba-wartosc">{x.v}</div>
               </div>
             ))}
           </div>
@@ -340,8 +339,8 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
           />
         </div>
 
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem' }}>
-          <div id="top-bledy" className={styles.karta}>
+        <div className="container porown-sekcje" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
+          <div id="top-bledy" className={`${styles.karta} karta-tresci`}>
             <h2 className={styles.h2}>
               {de ? 'Die 15 häufigsten technischen SEO- und KI-Mängel' : en ? 'Top 15 most frequent SEO and AI readiness issues' : '15 najczęstszych błędów technicznych, treściowych i wydajnościowych'}
             </h2>
@@ -364,7 +363,12 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                 id: r.id,
                 regula: de ? (REGULA_DE[r.id] || r.tytulEn) : en ? (REGULA_EN_POPRAWKI[r.id] || r.tytulEn) : (REGULA_PL_POPRAWKI[r.id] || r.tytulPl),
                 kat: etykietyKat[r.kategoria] || r.kategoria,
-                odsetek: `${procent(r.odsetek)} (${r.domenZProblemem}/${d.domen})`,
+                odsetek: (
+                  <span className="raport-slupek" data-w-oknie="">
+                    <span>{`${procent(r.odsetek)} (${r.domenZProblemem}/${d.domen})`}</span>
+                    <span className="raport-slupek-tor" aria-hidden="true"><span style={{ '--v': r.odsetek / 100 }} /></span>
+                  </span>
+                ),
               }))}
               przypis={de ? 'Die vollständige Verteilung aller 49 Regeln ist oben als CSV-Download verfügbar.' : en ? 'Full 49-rule distribution available in the CSV export above.' : 'Pełny rozkład wszystkich 49 reguł znajdziesz w pliku CSV do pobrania wyżej.'}
             />
@@ -372,16 +376,16 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
               <>
                 <h3 id="jak-naprawic-bledy" className={styles.h3}>Jak naprawić te błędy: 10 instrukcji</h3>
                 <p className={styles.tresc}>Każda instrukcja podaje odsetek domen z naszej próby, stanowisko Google i kroki dla WordPressa oraz własnego kodu.</p>
-                <ul className={styles.tresc} style={{ paddingLeft: '1.25rem', display: 'grid', gap: '0.45rem' }}>
+                <ul className="raport-instrukcje">
                   {BLEDY_SEO.map((b) => (
-                    <li key={b.slug}><Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: b.slug } }} style={{ textDecoration: 'underline' }}>{b.okruszek}</Link></li>
+                    <li key={b.slug}><Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: b.slug } }} >{b.okruszek}</Link></li>
                   ))}
                 </ul>
               </>
             )}
           </div>
 
-          <div id="boty-ai" className={styles.karta}>
+          <div id="boty-ai" className={`${styles.karta} karta-tresci`}>
             <h2 className={styles.h2}>
               {de ? 'Wie oft Unternehmen KI-Crawler in der robots.txt aussperren' : en ? 'How often websites block AI bots in robots.txt' : 'Jak często firmy blokują boty AI w pliku robots.txt'}
             </h2>
@@ -411,7 +415,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
             />
           </div>
 
-          <div id="metodologia" className={styles.karta}>
+          <div id="metodologia" className={`${styles.karta} karta-tresci`}>
             <h2 className={styles.h2}>{de ? 'Messmethodik und Grenzen der Stichprobe' : en ? 'Methodology and sample limitations' : 'Metodologia pomiaru i ograniczenia próby'}</h2>
             <p className={styles.tresc}>
               {de
@@ -443,9 +447,9 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
         </div>
       </article>
 
-      <AppleFaq faqData={faq} title={de ? 'Häufige Fragen zur Studie' : en ? 'Frequently asked questions' : 'Najczęstsze pytania o raport'} sectionId="faq" />
+      <AppleFaq waska faqData={faq} title={de ? 'Häufige Fragen zur Studie' : en ? 'Frequently asked questions' : 'Najczęstsze pytania o raport'} sectionId="faq" />
 
-      <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+      <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         {de ? (
           <ZrodlaDe zrodla={zrodlaDe} id="quellen" />
         ) : (

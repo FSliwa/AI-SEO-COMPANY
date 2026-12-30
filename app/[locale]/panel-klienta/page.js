@@ -1,11 +1,13 @@
 import PanelPageClient from '@/components/PanelPageClient';
 import KundenportalDe from '@/components/de/KundenportalDe';
 import { hreflangDe, metadataDe } from '@/lib/stronyDe';
+import { obrazOg, openGraphStrony } from '@/lib/obrazyOg';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   if (locale === 'de') {
     return metadataDe('/panel-klienta', {
+      obraz: obrazOg('panel', 'de'),
       languages: {
         pl: 'https://www.ai-seo-company.pl/panel-klienta',
         en: 'https://www.ai-seo-company.pl/en/client-portal',
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }) {
         ...hreflangDe('/panel-klienta'),
       }
     },
+    openGraph: openGraphStrony('panel', locale),
   };
 }
 

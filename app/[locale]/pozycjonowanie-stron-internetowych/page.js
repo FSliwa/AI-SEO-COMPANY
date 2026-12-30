@@ -97,8 +97,8 @@ const faqData = [
 // Nazwy plików i alty EN (imgAltEn, frazy strażnika /en/seo-services) bez zmian.
 const portfolioCases = [
   {
-    tag: 'SKALOWANIE SPRZEDAŻY',
-    tagEn: 'SALES SCALING',
+    tag: 'Skalowanie sprzedaży',
+    tagEn: 'Sales scaling',
     title: 'Model Skalowania Leadów i Zapytań',
     titleEn: 'Lead and Inquiry Scaling Model',
     description: 'Strategiczna architektura informacji dla branż inżynieryjnych i usługowych. Model budowania autorytetu domeny od podstaw.',
@@ -120,8 +120,8 @@ const portfolioCases = [
     metric2LabelEn: 'What we track: clicks on commercial queries'
   },
   {
-    tag: 'MODEL LOCAL B2C',
-    tagEn: 'LOCAL B2C MODEL',
+    tag: 'Model local B2C',
+    tagEn: 'Local B2C model',
     title: 'Wizytówki i strony lokalne dla sieci oddziałów',
     titleEn: 'Business Profiles and Local Pages for Branch Networks',
     description: 'Model dla firm z kilkoma oddziałami: osobna strona tylko dla lokalizacji z unikalną treścią (zespół, realizacje, dojazd, lokalne FAQ) i zweryfikowana wizytówka każdego oddziału. Nie tworzymy stron miejskich z podmienioną nazwą miasta.',
@@ -141,8 +141,8 @@ const portfolioCases = [
     metric2LabelEn: 'Unique to every location'
   },
   {
-    tag: 'MODEL SAAS TECH',
-    tagEn: 'SAAS TECH MODEL',
+    tag: 'Model SaaS tech',
+    tagEn: 'SaaS tech model',
     title: 'Optymalizacja Pod Zapytania BOFU',
     titleEn: 'BOFU Query Optimization',
     description: 'Pozycjonowanie trudnych fraz kluczowych o najwyższej intencji zakupowej na rynku globalnym, napędzające wzrost stałych przychodów subskrypcyjnych.',
@@ -162,8 +162,8 @@ const portfolioCases = [
     metric2LabelEn: 'What we track: subscriptions from BOFU queries'
   },
   {
-    tag: 'MODEL PREMIUM',
-    tagEn: 'PREMIUM MODEL',
+    tag: 'Model premium',
+    tagEn: 'Premium model',
     title: 'Budowanie Autorytetu i Digital PR',
     titleEn: 'Authority Building & Digital PR',
     description: 'Strategia pozyskiwania wartościowych odnośników editorialnych i budowania autorytetu domeny w segmentach marek premium.',
@@ -183,8 +183,8 @@ const portfolioCases = [
 
 const carouselItems = [
   {
-    number: '01 / WIDOCZNOŚĆ',
-    numberEn: '01 / VISIBILITY',
+    number: 'Widoczność',
+    numberEn: 'Visibility',
     metric: 'Scenariusz',
     metricEn: 'Scenario',
     title: 'Ruch z zapytań komercyjnych (model)',
@@ -195,8 +195,8 @@ const carouselItems = [
     minHeight: '380px'
   },
   {
-    number: '02 / STRATEGIA',
-    numberEn: '02 / STRATEGY',
+    number: 'Strategia',
+    numberEn: 'Strategy',
     metric: 'TOP 3',
     title: 'Kluczowe frazy branżowe',
     titleEn: 'Key Industry Phrases',
@@ -205,8 +205,8 @@ const carouselItems = [
     width: 'min(75vw, 370px)'
   },
   {
-    number: '03 / ARCHITEKTURA',
-    numberEn: '03 / ARCHITECTURE',
+    number: 'Architektura',
+    numberEn: 'Architecture',
     metric: 'Klastry',
     metricEn: 'Clusters',
     title: 'Topic Clusters & Authority',
@@ -217,8 +217,8 @@ const carouselItems = [
     minHeight: '370px'
   },
   {
-    number: '04 / AUTORYTET',
-    numberEn: '04 / AUTHORITY',
+    number: 'Autorytet',
+    numberEn: 'Authority',
     metric: 'Wysoki autorytet',
     metricEn: 'High authority',
     title: 'Jakościowy Link Building',

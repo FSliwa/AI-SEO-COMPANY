@@ -75,7 +75,7 @@
   .tlo-gory-hero { --tg-k: 0.72; }
   /* oba przyciski tej samej szerokosci, rowno w kolumnie */
   .tlo-gory-hero a.hero-btn-primary,
-  .tlo-gory-hero a.hero-btn-secondary { width: 100%; max-width: 420px; box-sizing: border-box; justify-content: center; margin-left: auto; margin-right: auto; }
+  .tlo-gory-hero a.hero-btn-secondary { width: 100%; max-width: 420px; box-sizing: border-box; justify-content: center; }
 }
 
 .tlo-gory-obraz {
@@ -84,9 +84,9 @@
   right: 0;
   bottom: 0;
   height: min(100%, max(30vw, 420px));
-  background: url('/images/wyglad/hero-tlo-v2.webp?v=4x') no-repeat 100% 100% / cover;
+  background: url('/images/li/hero-tlo-v2.webp?v=4x') no-repeat 100% 100% / cover;
   /* 19.11.2026 + 24.11.2026: AVIF i WebP w rozdzielczosci 4x (6400x4776) */
-  background-image: image-set(url('/images/wyglad/hero-tlo-v3-1600.avif?v=4x') type('image/avif'), url('/images/wyglad/hero-tlo-v2.webp?v=4x') type('image/webp'));
+  background-image: image-set(url('/images/li/hero-tlo-v3-1600.avif?v=4x') type('image/avif'), url('/images/li/hero-tlo-v2.webp?v=4x') type('image/webp'));
   /* gorna krawedz warstwy zlewa sie z papierem: niebo z grafiki ma lekki odcien */
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
@@ -133,7 +133,7 @@
   right: 0;
   bottom: 0;
   height: clamp(70px, 9vw, 150px);
-  background: linear-gradient(180deg, rgba(253, 249, 244, 0) 0%, rgba(253, 249, 244, 0.7) 55%, var(--w-papier, #FDF9F4) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.7) 55%, var(--w-papier, #FFFFFF) 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -151,7 +151,7 @@
 
 /* Znacznik sekcji w hero: ten sam pomarancz co akcenty strony glownej. */
 .tlo-gory-hero .section-tag {
-  color: var(--w-pomarancz-tekst, #D85A30) !important;
+  color: var(--w-pomarancz-tekst, #E1532C) !important;
 }
 
 @keyframes tlo-gory-kolys {
@@ -185,99 +185,105 @@
 }
 
 /* ==========================================================================
-   HERO PODSTRON USLUGOWYCH NA LAPTOPACH I DUZYCH EKRANACH (18.11.2026, uslugi-hero)
-   --------------------------------------------------------------------------
-   Przyczyna "gory widac tylko na jednej stronie": H1 i H2 stały w 96 / 64 px (clamp
-   z min. 3,5 rem i vw bez limitu wysokosci), wiec naglowek mial 3-4 wiersze, hero
-   mialo 1209-1315 px, a pas gor (przyklejony do dolu sekcji) lądowal 860-1040 px pod
-   gorna krawedzia, czyli pod zagieciem okna 900-1115 px. Czasza (wysoko nad pasem)
-   byla widoczna, gory i przyciski nie. Widac je bylo tylko tam, gdzie H1 mial 2 wiersze
-   (/en/web-design). Markup i obrazy sa na wszystkich 6 adresach identyczne.
-   Naprawa: rozmiary plynne z szerokoscia i WYSOKOSCIA okna, H1 w max. 2 wierszach
-   (text-wrap: balance), gorny odstep = wysokosc naglowka + szczelina, dol hero tak, by
-   pas gor byl w pierwszym ekranie. Dziala od 601 px; telefon (<= 600 px) bez zmian.
+   HERO JAK NA STRONIE GLOWNEJ (runda 8, 30.12.2026): tekst do lewej w kontenerze strony, antena po
+   prawej. Kolejnosc: etykieta, H1, podtytul, lead, przyciski, wiersz zaufania, dodatki.
    ========================================================================== */
+.tlo-gory-hero > .container {
+  max-width: var(--container-width) !important;
+  margin-inline: auto;
+}
+
+.tlo-gory-hero .section-tag { display: flex; justify-content: flex-start; margin: 0 0 16px; scroll-margin-top: calc(var(--w-naglowek, 96px) + 16px); }
+
+/* !important przebija ogolny rozmiar H1 hero na telefonie (globals.css). */
+.subpage-hero.tlo-gory-hero h1.hu-h1 {
+  max-width: 19em;
+  margin: 0 0 16px;
+  font-size: var(--w-h1) !important;
+  line-height: 1.08 !important;
+  text-wrap: balance;
+}
+
+/* Dawny drugi naglowek: tekst bez zmian, w randze podtytulu. */
+.tlo-gory-hero .hu-pod {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--w-pomarancz-tekst);
+  text-wrap: balance;
+}
+
+.tlo-gory-hero .hero-lead {
+  max-width: 60ch !important;
+  margin: 0 0 24px !important;
+  font-size: var(--w-lead, 1.125rem) !important;
+  font-weight: 400;
+  line-height: 1.6 !important;
+  color: var(--w-tusz-2);
+  text-align: left;
+}
+
+.tlo-gory-hero .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 0; }
+
+.tlo-gory-hero .hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 0;
+  margin: 16px 0 0 !important;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--w-tusz-2);
+}
+
+/* Pojedyncza obietnica z kropka, jak mikrotekst na stronie glownej. */
+.tlo-gory-hero .hu-mikro { align-items: center; gap: 8px; }
+.tlo-gory-hero .hu-mikro::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--w-pomarancz); }
+
+.tlo-gory-hero .cena-hero { align-self: flex-start; margin: 24px 0 0; }
+.tlo-gory-hero .cena-hero li { text-align: left; }
+
+/* Druga etykieta z SEO lokalnego: zostaje slowo w slowo, ale nie konkuruje z pierwsza. */
+.tlo-gory-hero .hu-dodatek {
+  margin: 24px 0 0;
+  font-size: 0.8125rem;
+  color: var(--w-tusz-2);
+}
+
+/* Rysunek stacji przechodzil przez linie z autorem: biala pigulka pod tekstem. */
+.tlo-gory-hero a.hero-btn-secondary { background: #FFFFFF; }
+.tlo-gory-hero .byline {
+  width: fit-content;
+  margin: 24px 0 0 !important;
+  padding: 4px 16px 4px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
 @media (min-width: 601px) {
   .subpage-hero.tlo-gory-hero {
-    --tg-h1: clamp(2.4rem, min(6.2vw, 7vh), 4.5rem);
-    --tg-h1-krok: 1;
-    --tg-h2: clamp(1.45rem, min(3.6vw, 4.6vh), 2.6rem);
-    --tg-lead: clamp(1rem, min(2vw, 2.45vh), 1.25rem);
     --tg-pb: max(190px, calc(38.1vw - 30px));
-    /* lewa krawedz czaszy (px od lewej okna) i dostepna szerokosc srodkowej kolumny tekstu */
+    /* lewa krawedz czaszy (px od lewej okna): tekst konczy sie przed nia */
     --tg-w: min(100vw, 2560px);
     --tg-dl: calc((100vw - var(--tg-w)) / 2 + var(--tg-w) * (0.55125 + 0.3438 * (1 - var(--tg-k))));
     padding-top: clamp(20px, 3.2vh, 44px) !important;
     padding-bottom: var(--tg-pb) !important;
-    /* pas gor ma byc w pierwszym ekranie: hero nie wyzsze niz okno minus gorny pas strony */
   }
-
-  .tlo-gory-hero > .container {
-    max-width: min(1180px, 100% - 3rem) !important;
-  }
-
-  .tlo-gory-hero h1 {
-    font-size: calc(var(--tg-h1) * var(--tg-h1-krok)) !important;
-    line-height: 1.06 !important;
-    max-width: 19em;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    text-wrap: balance;
-  }
-
-  .tlo-gory-hero h1 + div + div,
-  .tlo-gory-hero h1 + div + h2 {
-    font-size: var(--tg-h2) !important;
-    line-height: 1.12 !important;
-    margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem) !important;
-    text-wrap: balance;
-  }
-
-  .tlo-gory-hero h1 + div {
-    margin-bottom: clamp(1rem, 2.2vh, 1.75rem) !important;
-  }
-
-  .tlo-gory-hero .section-tag {
-    margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem) !important;
-    scroll-margin-top: calc(var(--w-naglowek, 96px) + 16px);
-  }
-
-  .tlo-gory-hero h1 ~ p:not(.hero-proof):not(.byline) {
-    font-size: var(--tg-lead) !important;
-    line-height: 1.5 !important;
-    max-width: min(700px, 46vw) !important;
-    margin-bottom: clamp(0.9rem, 2vh, 1.6rem) !important;
-  }
-
-  .tlo-gory-hero .hero-lead { margin-bottom: 0.9rem !important; }
-
-  .tlo-gory-hero .hero-proof {
-    margin: 0 auto clamp(0.9rem, 2vh, 1.5rem) auto !important;
-    font-size: clamp(0.82rem, 1.5vh, 0.95rem) !important;
-  }
-
-  .tlo-gory-hero .byline {
-    margin: clamp(0.75rem, 1.6vh, 1.25rem) auto 0 !important;
-  }
+  .tlo-gory-hero > .container > div { max-width: 720px; }
 }
 
-/* Laptop / desktop (od 900 px): czasza stoi wysoko nad pasem gor. Wysokosc czaszy nad dolem
-   sekcji = (0,2271 + 0,3063 k) x szerokosc sceny (k = skala czaszy, pivot w jej podstawie),
-   wiec hero ma min-height = ta wysokosc + gorna czesc (znacznik + H1), dzieki czemu czasza
-   nigdy nie wchodzi na naglowek, a pas gor wchodzi do pierwszego ekranu. Tresc pod H1 jest
-   waska (srodek) i konczy sie na lewo od czaszy. */
 @media (min-width: 900px) {
   .subpage-hero.tlo-gory-hero {
     --tg-pb: clamp(235px, 28vh, 265px);
-    min-height: min(calc(var(--tg-w) * (0.2271 + 0.3063 * var(--tg-k)) + clamp(230px, 31vh, 300px)), max(760px, 95vh));
+    min-height: min(calc(var(--tg-w) * (0.2271 + 0.3063 * var(--tg-k)) + 120px), 95vh);
   }
-  .tlo-gory-hero h1 ~ p:not(.hero-proof):not(.byline) { max-width: min(620px, max(380px, calc(2 * (var(--tg-dl) - 50vw) - 24px))) !important; }
-  .tlo-gory-hero .hero-proof,
-  .tlo-gory-hero .byline,
-  .tlo-gory-hero .hero-cta-row {
-    max-width: min(640px, max(400px, calc(2 * (var(--tg-dl) - 50vw) - 20px)));
-    margin-left: auto;
-    margin-right: auto;
+  .tlo-gory-hero > .container > div {
+    max-width: min(720px, calc(var(--tg-dl) - max(24px, (100vw - var(--container-width)) / 2 + 24px) - 24px));
   }
 }
 
@@ -285,12 +291,6 @@
   .subpage-hero.tlo-gory-hero {
     --tg-pb: clamp(110px, 17vh, 200px);
   }
-}
-
-/* Dlugi H1 (np. 65 znakow "Tworzenie stron internetowych i projektowanie stron internetowych"):
-   o stopien mniejszy, zeby na desktopie zmiescil sie w 2 wierszach. Klasa ustawiana w JSX. */
-@media (min-width: 901px) {
-  .tlo-gory-hero h1.tlo-gory-h1--dlugi { --tg-h1-krok: 0.84; max-width: 21em; }
 }
 
 /* Tablet pionowy (601-899 px): czasza ma wlasne pietro pod trescia (dol hero = jej wysokosc nad dolem + 12 px). */
@@ -307,7 +307,21 @@
   }
 }
 
-/* Telefon: dlugi H1 o stopien mniejszy (4 wiersze spychaly przyciski pod zagiecie 844 px). */
+/* Telefon: przyciski pod podtytulem (pierwszy ekran), potem wiersz zaufania, lead i dodatki. */
 @media (max-width: 600px) {
-  .tlo-gory-hero h1.tlo-gory-h1--dlugi { font-size: calc(var(--w-h1) * 0.84) !important; }
+  .subpage-main .subpage-hero.tlo-gory-hero { padding-top: 16px !important; }
+  .tlo-gory-hero .hu-pod { font-size: 1.125rem; }
+  .tlo-gory-hero .hero-cta-row { margin: 8px 0 0; }
+  .tlo-gory-hero .hero-proof { order: 4; margin: 16px 0 0 !important; }
+  .tlo-gory-hero .hero-proof--lista { flex-direction: column; align-items: flex-start; }
+  .tlo-gory-hero .hero-lead { order: 5; margin: 16px 0 0 !important; }
+  .tlo-gory-hero .cena-hero { order: 6; }
+  .tlo-gory-hero .hu-dodatek { order: 7; }
+  .tlo-gory-hero .byline { order: 8 !important; }
+}
+
+/* Telefon: lekkie wersje grafik (30.12.2026), ostre na ekranie 3x: 30 + 27 kB zamiast 98 + 146 kB. */
+@media (max-width: 767.98px) {
+  .tlo-gory-obraz { background-image: image-set(url('/images/li/tel/hero-tlo.avif') type('image/avif'), url('/images/li/tel/hero-tlo.webp') type('image/webp')); }
+  .tlo-gory-chmury > span { background-image: image-set(url('/images/li/tel/chmury.avif') type('image/avif'), url('/images/li/tel/chmury.webp') type('image/webp')); }
 }

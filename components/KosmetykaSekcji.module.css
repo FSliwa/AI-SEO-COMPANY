@@ -17,7 +17,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(30, 30, 30, 0.22);
+  background: rgba(17, 17, 17, 0.22);
 }
 
 .mozaikaKropki {
@@ -33,7 +33,7 @@
   width: 4.5px;
   height: 4.5px;
   border-radius: 50%;
-  background: rgba(30, 30, 30, 0.24);
+  background: rgba(17, 17, 17, 0.24);
 }
 
 /* ---------- B1: Process.jsx ---------- */
@@ -43,11 +43,9 @@
   justify-content: center;
   gap: 6px;
   margin-bottom: 0.2rem;
-  font-family: var(--w-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
   color: var(--w-pomarancz-tekst);
 }
 
@@ -57,7 +55,7 @@
   margin-bottom: 0.42rem;
   border-bottom: 1px solid var(--w-linia);
   font-family: var(--font-geist), system-ui, sans-serif;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--w-tusz);
@@ -65,11 +63,9 @@
 
 .procesWezelLicznik {
   display: inline-block;
-  font-family: var(--w-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
   line-height: 1.2;
   padding-bottom: 3px;
   margin-bottom: 5px;
@@ -77,7 +73,7 @@
 }
 
 .procesWezelLicznikJasny {
-  border-bottom-color: rgba(15, 23, 42, 0.22);
+  border-bottom-color: rgba(17, 17, 17, 0.22);
 }
 
 .procesSiatka {
@@ -86,51 +82,22 @@
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)) !important;
 }
 
-.procesSiatka::before {
-  content: '';
-  position: absolute;
-  inset: -44px -32px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 42% at 28% 36%, rgba(216, 90, 48, 0.10) 0%, rgba(251, 230, 218, 0.30) 32%, rgba(251, 230, 218, 0.12) 54%, rgba(253, 249, 244, 0.03) 70%, rgba(253, 249, 244, 0) 84%),
-    radial-gradient(42% 44% at 72% 64%, rgba(235, 214, 190, 0.46) 0%, rgba(243, 183, 156, 0.22) 34%, rgba(243, 183, 156, 0.09) 56%, rgba(253, 249, 244, 0.025) 72%, rgba(253, 249, 244, 0) 84%);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.22) 20px, rgba(0, 0, 0, 0.68) 48px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.68) calc(100% - 48px), rgba(0, 0, 0, 0.22) calc(100% - 20px), transparent 100%),
-    linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.22) 22px, rgba(0, 0, 0, 0.68) 52px, #000 92px, #000 calc(100% - 92px), rgba(0, 0, 0, 0.68) calc(100% - 52px), rgba(0, 0, 0, 0.22) calc(100% - 22px), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.22) 20px, rgba(0, 0, 0, 0.68) 48px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.68) calc(100% - 48px), rgba(0, 0, 0, 0.22) calc(100% - 20px), transparent 100%),
-    linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.22) 22px, rgba(0, 0, 0, 0.68) 52px, #000 92px, #000 calc(100% - 92px), rgba(0, 0, 0, 0.68) calc(100% - 52px), rgba(0, 0, 0, 0.22) calc(100% - 22px), transparent 100%);
-  mask-composite: intersect;
-}
 @media (max-width: 767px) {
-  .procesSiatka::before {
-    inset: -28px -10px;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.28) 12px, rgba(0, 0, 0, 0.72) 28px, #000 50px, #000 calc(100% - 50px), rgba(0, 0, 0, 0.72) calc(100% - 28px), rgba(0, 0, 0, 0.28) calc(100% - 12px), transparent 100%),
-      linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.24) 20px, rgba(0, 0, 0, 0.70) 48px, #000 84px, #000 calc(100% - 84px), rgba(0, 0, 0, 0.70) calc(100% - 48px), rgba(0, 0, 0, 0.24) calc(100% - 20px), transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.28) 12px, rgba(0, 0, 0, 0.72) 28px, #000 50px, #000 calc(100% - 50px), rgba(0, 0, 0, 0.72) calc(100% - 28px), rgba(0, 0, 0, 0.28) calc(100% - 12px), transparent 100%),
-      linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.24) 20px, rgba(0, 0, 0, 0.70) 48px, #000 84px, #000 calc(100% - 84px), rgba(0, 0, 0, 0.70) calc(100% - 48px), rgba(0, 0, 0, 0.24) calc(100% - 20px), transparent 100%);
-    mask-composite: intersect;
-  }
 }
 
 .krokKarta {
   position: relative;
   isolation: isolate;
   background: var(--w-szklo-tlo);
-  backdrop-filter: var(--w-szklo-blur);
   -webkit-backdrop-filter: var(--w-szklo-blur);
+  backdrop-filter: var(--w-szklo-blur);
   border: 1px solid var(--w-szklo-krawedz);
   box-shadow: var(--w-szklo-cien);
   border-radius: 20px;
   padding: 1.35rem 1.45rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease);
 }
 
 .krokKarta::before {
@@ -145,7 +112,7 @@
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .krokKarta {
-    background: rgba(255, 252, 248, 0.94);
+    background: rgba(255, 255, 255, 0.94);
   }
 }
 
@@ -154,12 +121,11 @@
   background: linear-gradient(
     145deg,
     rgba(255, 254, 252, 0.78) 0%,
-    rgba(251, 230, 218, 0.48) 54%,
-    rgba(255, 251, 246, 0.68) 100%
+    rgba(251, 230, 221, 0.48) 54%,
+    rgba(255, 255, 255, 0.68) 100%
   );
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    0 16px 36px -16px rgba(216, 90, 48, 0.36);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
 }
 
 .krokNaglowek {
@@ -172,19 +138,16 @@
 }
 
 .krokLicznik {
-  font-family: var(--w-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--w-pomarancz-tekst);
   line-height: 1.2;
 }
 
 .krokNaglowek h3 {
   margin: 0 !important;
-  font-size: 1.18rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--w-tusz);
@@ -192,7 +155,7 @@
 
 .krokKarta p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--w-tusz-2);
 }
@@ -244,7 +207,7 @@
 }
 
 .oknoDomena {
-  font-family: var(--w-mono);
+  font-family: var(--w-kod);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -261,13 +224,11 @@
   flex: none;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(4, 120, 87, 0.08);
-  border: 1px solid rgba(4, 120, 87, 0.22);
-  font-family: var(--w-mono);
+  background: rgba(225, 83, 44, 0.08);
+  border: 1px solid rgba(225, 83, 44, 0.22);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #065F46;
+  color: #111111;
   white-space: nowrap;
   line-height: 1.3;
 }
@@ -277,7 +238,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--w-wzrost);
-  box-shadow: 0 0 0 2.5px rgba(4, 120, 87, 0.15);
+  box-shadow: var(--w-pierscien);
   flex: none;
 }
 
@@ -303,35 +264,34 @@
   place-items: center;
   flex: none;
   text-decoration: none !important;
-  font-family: var(--w-mono);
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1;
   opacity: 0.92;
   color: var(--w-pomarancz-tekst);
-  background: rgba(216, 90, 48, 0.08);
-  border: 1px solid rgba(216, 90, 48, 0.22);
-  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+  background: rgba(225, 83, 44, 0.08);
+  border: 1px solid rgba(225, 83, 44, 0.22);
+  transition: transform var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease);
 }
 
 :global(.gory-oferta) .uslugaStrzalkaNarozna {
-  color: #FF9E7A;
+  color: #E1532C;
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(243, 183, 156, 0.24);
+  border-color: rgba(251, 230, 221, 0.24);
 }
 
 :global(.service-card:hover) .uslugaStrzalkaNarozna,
 .uslugaStrzalkaNarozna:hover {
   opacity: 1;
   transform: translate(2px, -2px);
-  background: rgba(216, 90, 48, 0.18);
-  border-color: rgba(216, 90, 48, 0.45);
+  background: rgba(225, 83, 44, 0.18);
+  border-color: rgba(225, 83, 44, 0.45);
 }
 
 :global(.gory-oferta .service-card:hover) .uslugaStrzalkaNarozna,
 :global(.gory-oferta) .uslugaStrzalkaNarozna:hover {
   color: #FFFFFF;
-  background: rgba(216, 90, 48, 0.28);
-  border-color: rgba(243, 183, 156, 0.52);
+  background: rgba(225, 83, 44, 0.28);
+  border-color: rgba(251, 230, 221, 0.52);
 }
 
 .uslugaEfektPill {
@@ -343,13 +303,10 @@
   border-radius: 999px;
   max-width: 100%;
   background: var(--w-brzoskwinia-tlo);
-  border: 1px solid rgba(216, 90, 48, 0.22);
-  font-family: var(--w-mono);
+  border: 1px solid rgba(225, 83, 44, 0.22);
   font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   line-height: 1.35;
   color: var(--w-pomarancz-tekst);
 }
@@ -363,19 +320,19 @@
 }
 
 :global(.gory-oferta) .uslugaEfektPill {
-  background: rgba(216, 90, 48, 0.14);
-  border-color: rgba(243, 183, 156, 0.26);
-  color: #FFD2BF;
+  background: rgba(225, 83, 44, 0.14);
+  border-color: rgba(251, 230, 221, 0.26);
+  color: #FBE6DD;
 }
 
 :global(.gory-oferta) .uslugaEfektKropka {
-  background: #FF9E7A;
+  background: #E1532C;
 }
 
 .uslugaStrzalkaDolna {
   display: inline-block;
   opacity: 1;
-  transition: transform 0.22s ease, color 0.22s ease;
+  transition: transform var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease);
 }
 
 :global(.service-geo-link:hover) .uslugaStrzalkaDolna {
@@ -391,12 +348,10 @@
   padding-bottom: 0.55rem;
   margin-bottom: 0.6rem;
   border-bottom: 1px solid var(--w-linia);
-  font-family: var(--w-mono);
+  font-family: var(--w-kod);
   font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   line-height: 1.2;
 }
 
@@ -410,46 +365,7 @@
   font-weight: 500;
 }
 
-.kontaktStatusNagl {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px solid var(--w-linia);
-  font-family: var(--w-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--w-tusz-2);
-  line-height: 1.35;
-}
-
-.kontaktStatusLewa {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-
-.kontaktStatusKropka {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--w-wzrost);
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
-  flex: none;
-}
-
-.kontaktStatusSla {
-  color: var(--w-pomarancz-tekst);
-  font-weight: 600;
-  white-space: nowrap;
-}
+/* 25.12.2026: pasek statusu formularza (.kontaktStatus*) usunięty razem z blokiem w Contact.jsx. */
 
 /* ---------- B5: PorownaniaHub.jsx & BlogGrid.jsx ---------- */
 .pasekSkrotow {
@@ -465,54 +381,55 @@
   margin-top: 0;
   margin-bottom: 1.6rem;
 }
+@media (min-width: 900px) { .pasekSkrotowBlog > .pigulkaSkrotu { padding-inline: 13px; } }
 
 .pigulkaSkrotu {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex: none;
-  min-height: 38px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: var(--w-szklo-tlo);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid var(--w-szklo-krawedz);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 8px 18px -10px rgba(24, 18, 12, 0.11);
+  background: var(--w-karta);
+  border: 1px solid #CAC6C3;
   color: var(--w-tusz);
   font-family: var(--w-sans);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease);
 }
 
 .pigulkaSkrotu:hover {
-  border-color: rgba(216, 90, 48, 0.52);
-  background: linear-gradient(145deg, rgba(255, 254, 252, 0.82) 0%, rgba(251, 230, 218, 0.52) 100%);
+  border-color: var(--w-tusz);
   transform: translateY(-1px);
+}
+
+.pigulkaSkrotu:focus-visible {
+  outline: 3px solid var(--w-pomarancz-tekst);
+  outline-offset: 2px;
 }
 
 .pigulkaSkrotuAktywna {
   border-color: var(--w-pomarancz);
-  background: linear-gradient(145deg, rgba(255, 254, 252, 0.86) 0%, rgba(251, 230, 218, 0.58) 100%);
+  background: var(--w-brzoskwinia);
   color: var(--w-tusz);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 8px 18px -10px rgba(216, 90, 48, 0.45);
 }
 
 .pigulkaKod {
-  font-family: var(--w-mono);
+  font-family: var(--w-kod);
   font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--w-pomarancz-tekst);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pigulkaSkrotu { transition: none; }
+  .pigulkaSkrotu:hover { transform: none; }
 }
 
 .kartaPorownaniaKicker {
@@ -523,12 +440,9 @@
   padding-bottom: 0.55rem;
   margin-bottom: 0.15rem;
   border-bottom: 1px solid var(--w-linia);
-  font-family: var(--w-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--w-tusz-2);
 }
 
@@ -541,7 +455,10 @@
   .pasekSkrotow {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 4px;
+    /* Zapas na obrys fokusu, który przewijany rząd inaczej by obciął. */
+    padding: 6px;
+    margin-inline: -6px;
+    max-width: calc(100% + 12px);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -573,12 +490,11 @@
   min-height: 34px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(255, 252, 248, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.82);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(30, 30, 30, 0.11);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(17, 17, 17, 0.11);
   color: var(--w-tusz) !important;
-  font-family: var(--w-mono);
   font-size: 0.73rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -586,12 +502,12 @@
   text-decoration: none !important;
   text-align: center;
   max-width: 100%;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease);
 }
 
 .klienciKotwicaLink:hover {
   border-color: var(--w-pomarancz);
-  background: rgba(255, 252, 248, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--w-pomarancz-tekst) !important;
   transform: translateY(1px);
 }
@@ -601,16 +517,16 @@
   height: 6px;
   border-radius: 50%;
   background: var(--w-wzrost);
-  box-shadow: 0 0 0 2.5px rgba(4, 120, 87, 0.15);
+  box-shadow: var(--w-pierscien);
   flex: none;
 }
 
 .klienciKotwicaStrzalka {
   flex: none;
   color: var(--w-pomarancz-tekst);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   line-height: 1;
-  transition: transform 0.2s ease;
+  transition: transform var(--r-d-std) var(--r-ease);
 }
 
 .klienciKotwicaLink:hover .klienciKotwicaStrzalka {
@@ -630,8 +546,8 @@
     max-width: 284px;
     padding: 7px 16px;
     gap: 10px;
-    background: rgba(255, 252, 248, 0.92);
-    box-shadow: 0 6px 18px rgba(10, 19, 55, 0.1);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--w-cien-karta);
     font-family: var(--font-geist), system-ui, sans-serif;
     font-size: 0.8125rem;
     letter-spacing: 0;
@@ -661,5 +577,14 @@
   .klienciKotwicaStrzalka {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* Telefon: napisy od 13 px (24.12.2026, opis w app/wyglad.css). */
+@media (max-width: 599.98px) {
+  .oknoStatusPill,
+  .oknoStatusPill > span,
+  .cennikKodNagl > span {
+    font-size: 0.8125rem;
   }
 }

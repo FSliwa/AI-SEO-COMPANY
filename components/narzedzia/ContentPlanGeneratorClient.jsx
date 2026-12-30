@@ -10,24 +10,24 @@ import { WALID_DE } from '@/lib/walidacjaDe';
 import { track } from '@/lib/track';
 
 const CSS_CPG = `
-.cpg-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 22px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(243, 183, 156, 0.65); box-shadow: 0 18px 44px rgba(10, 19, 55, 0.07); display: grid; gap: 1rem; }
+.cpg-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 22px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(251, 230, 221, 0.65); box-shadow: 0 18px 44px rgba(17, 17, 17, 0.07); display: grid; gap: 1rem; }
 .cpg-pola { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
 .cpg-etykieta { display: block; font-size: 0.86rem; font-weight: 600; color: var(--color-text-dark); margin: 0 0 0.3rem; }
-.cpg-pole { width: 100%; min-height: 48px; padding: 0.65rem 0.9rem; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.16); background: var(--w-papier, #f6f4ef); color: var(--w-tusz); font: inherit; font-size: 0.95rem; }
-.cpg-pole:focus-visible { outline: 2px solid var(--w-pomarancz, #d85a30); outline-offset: 2px; background: #ffffff; }
-.cpg-pasek-wyniku { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); }
-.cpg-tabela-wrap { overflow-x: auto; border: 1px solid var(--w-linia, rgba(30,30,30,0.12)); border-radius: 16px; background: #ffffff; }
+.cpg-pole { width: 100%; min-height: 52px; padding: 0.65rem 0.9rem; border-radius: 12px; border: 1px solid #8B8B8B; background: #FDF3EE; color: var(--w-tusz); font: inherit; font-size: 1rem; }
+.cpg-pole:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; border-color: #B63A18; }
+.cpg-pasek-wyniku { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
+.cpg-tabela-wrap { overflow-x: auto; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); border-radius: 16px; background: #ffffff; }
 .cpg-tabela { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.45; }
-.cpg-tabela th, .cpg-tabela td { padding: 0.68rem 0.8rem; border-bottom: 1px solid var(--w-linia, rgba(30,30,30,0.1)); text-align: left; vertical-align: top; }
-.cpg-tabela th { background: var(--w-papier-2, #f2ede4); font-weight: 600; color: var(--color-text-dark); white-space: nowrap; }
+.cpg-tabela th, .cpg-tabela td { padding: 0.68rem 0.8rem; border-bottom: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); text-align: left; vertical-align: top; }
+.cpg-tabela th { background: var(--w-papier-2, #FDF3EE); font-weight: 600; color: var(--color-text-dark); white-space: nowrap; }
 .cpg-tabela tr:last-child td { border-bottom: 0; }
 .cpg-intencja { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
-.cpg-intencja--bofu { background: rgba(216, 90, 48, 0.14); color: #b4471f; }
-.cpg-intencja--mofu { background: rgba(180, 83, 9, 0.13); color: #92400e; }
-.cpg-intencja--vs { background: rgba(30, 64, 175, 0.12); color: #1e40af; }
+.cpg-intencja--bofu { background: rgba(225, 83, 44, 0.14); color: #B63A18; }
+.cpg-intencja--mofu { background: rgba(180, 83, 9, 0.13); color: #B63A18; }
+.cpg-intencja--vs { background: rgba(225, 83, 44, 0.12); color: #B63A18; }
 .cpg-intencja--geo { background: rgba(4, 120, 87, 0.13); color: #047857; }
 .cpg-meta-pod { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin-top: 0.25rem; font-size: 0.76rem; color: var(--w-tusz-2); align-items: center; }
-.cpg-slug { font-family: var(--w-mono, monospace); background: rgba(15, 23, 42, 0.05); padding: 0.08rem 0.4rem; border-radius: 6px; color: var(--color-text-dark); }
+.cpg-slug { font-family: var(--w-mono, monospace); background: rgba(17, 17, 17, 0.05); padding: 0.08rem 0.4rem; border-radius: 6px; color: var(--color-text-dark); }
 `;
 
 const TEKSTY = {
@@ -375,6 +375,7 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
             <input
               ref={poleUrlRef}
               id="cpg-url"
+              aria-describedby={stan.status === 'error' ? 'cpg-blad' : undefined}
               name="url"
               type="text"
               inputMode="url"
@@ -406,6 +407,7 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
           <button
             type="submit"
+            aria-describedby={stan.status === 'error' ? 'cpg-blad' : undefined}
             className="btn btn-primary"
             disabled={stan.status === 'loading'}
             aria-busy={stan.status === 'loading' ? 'true' : undefined}
@@ -423,21 +425,20 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
             {T.demo}
           </button>
         </div>
+        {stan.status === 'error' && (
+          <p id="cpg-blad" role="alert" className="narz-blad" style={{ margin: 0 }}>{stan.blad}</p>
+        )}
       </form>
-
-      {stan.status === 'error' && (
-        <p role="alert" className="narz-blad" style={{ margin: 0 }}>{stan.blad}</p>
-      )}
 
       {stan.status === 'done' && stan.wiersze.length > 0 && (
         <div aria-live="polite" style={{ display: 'grid', gap: '0.85rem' }}>
           <div className="cpg-pasek-wyniku">
             <div>
-              <strong style={{ color: 'var(--color-text-dark)', fontSize: '0.95rem', display: 'block' }}>
+              <strong style={{ color: 'var(--color-text-dark)', fontSize: '1rem', display: 'block' }}>
                 {T.podsumowanie(stan.domena)}
               </strong>
               {stan.wykrytaBranza && (
-                <span style={{ fontSize: '0.82rem', color: 'var(--w-tusz-2)' }}>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>
                   {T.wykrytoBranze}: {stan.wykrytaBranza}
                 </span>
               )}
@@ -445,7 +446,7 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
             <button
               type="button"
               className="btn btn-secondary"
-              style={{ padding: '0.55rem 1rem', fontSize: '0.88rem' }}
+              style={{ padding: '0.55rem 1rem', fontSize: '0.875rem' }}
               onClick={pobierzCsv}
               data-cta="content_plan_ai_csv"
             >
@@ -469,7 +470,7 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
                   <tr key={`${w.tydzien}-${w.tytul}`}>
                     <td style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
                       <strong>{T.tydz(w.tydzien)}</strong>
-                      <span style={{ display: 'block', fontSize: '0.76rem', color: 'var(--w-tusz-2)' }}>
+                      <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>
                         {T.miesiac(w.miesiac)}
                       </span>
                     </td>
@@ -482,7 +483,7 @@ export default function ContentPlanGeneratorClient({ locale = 'pl' }) {
                         </div>
                       )}
                     </td>
-                    <td style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.82rem' }}>{w.fraza}</td>
+                    <td style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem' }}>{w.fraza}</td>
                     <td>
                       <span className={`cpg-intencja cpg-intencja--${klasaIntencji(w.intencja)}`}>
                         {w.intencja}

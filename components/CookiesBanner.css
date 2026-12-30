@@ -11,7 +11,7 @@
   right: 0;
   bottom: 0;
   z-index: 100000;
-  background: rgba(10, 19, 55, 0.97);
+  background: rgba(17, 17, 17, 0.97);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   color: #FFFFFF;
@@ -34,7 +34,7 @@
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: #E2E8F0;
+  color: #E2E2E2;
   font-weight: 400;
   /* body ma overflow-wrap: anywhere - tu lamiemy tylko na spacjach. */
   overflow-wrap: normal;
@@ -79,21 +79,21 @@ button.cookie-banner__link {
   padding: 0.5rem 0.75rem;
   background: #FFFFFF;
   border: 1px solid #FFFFFF;
-  color: #0A1337;
+  color: #111111;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease);
 }
 
 .cookie-banner__btn:hover {
-  background: #E2E8F0;
-  border-color: #E2E8F0;
+  background: #E2E2E2;
+  border-color: #E2E2E2;
 }
 
 @media (min-width: 601px) {

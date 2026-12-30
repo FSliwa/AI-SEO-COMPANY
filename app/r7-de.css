@@ -1,0 +1,172 @@
+/* Runda 7 (25.12.2026): strona główna DE i podstrony DE. Poprawki po przeglądzie sekcji; zasady w DESIGN.md. */
+
+/* ==========================================================================
+   1. STRONA GŁÓWNA DE (components/de/HomeDe.jsx, klasa .glowna na <main>)
+   Ten sam system co PL: jeden wzór nagłówka, --g-odstep u góry i u dołu sekcji, karty tylko tam,
+   gdzie się je klika albo porównuje. Punkty i kroki to tekst z linią, bez ramek.
+   ========================================================================== */
+
+/* ---------- Nagłówek sekcji: #arbeitsweise i #portfolio dostają wzór, który #uslugi i #vorgehen mają z glowna.css ---------- */
+.glowna :is(#arbeitsweise, #portfolio.w-szklo-otoczenie) .section-header.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: auto;
+  max-width: none !important;
+  margin: 0 0 var(--g-pod-glowa) !important;
+  text-align: left;
+}
+@media (min-width: 1000px) {
+  /* Wprowadzenie jest tu wyższe od jednowierszowego H2: wyrównanie do góry, żeby H2 stał 16 px pod etykietą. */
+  .glowna :is(#arbeitsweise, #portfolio.w-szklo-otoczenie) .section-header.section-header { grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); column-gap: clamp(40px, 5vw, 88px); align-items: start; }
+  .glowna :is(#arbeitsweise, #portfolio.w-szklo-otoczenie) .section-header.section-header > p { margin: 8px 0 0 !important; }
+}
+.glowna .section-header > h2[lang="de"] { hyphens: manual; overflow-wrap: break-word; }
+/* Dwa wiersze nagłówka równoważą wprowadzenie po prawej („Warum / AI SEO COMPANY”, „Referenzen mit / Messwerten”). */
+.glowna #arbeitsweise .section-header > h2 { max-width: 16ch !important; }
+.glowna #portfolio.w-szklo-otoczenie .section-header > h2 { max-width: 15ch !important; }
+
+/* ---------- Sekcje tekstu z linią (#arbeitsweise, #vorgehen) ---------- */
+.glowna .de-pasmo { padding-block: var(--g-odstep) !important; background: #FFFFFF; color: #111111; }
+.glowna .de-pasmo--ton { background: #FDF3EE; }
+
+/* Pięć zasad pracy: numer mono, zdanie 16 px, linia u góry. Do 999 px wiersze (linia na całą szerokość, tekst do 68 znaków),
+   od 1000 px siatka 3 + 2 na tych samych osiach co karty „Warum wir”, od 1200 px jeden rząd pięciu kolumn. */
+.glowna .de-punkte { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; counter-reset: de-punkt; }
+.glowna .de-punkte > li { position: relative; counter-increment: de-punkt; max-width: none; margin: 0; padding: 16px max(0px, 100% - 48px - 68ch) 16px 48px; border-top: 1px solid #E2E2E2; font-size: 1rem; line-height: 1.6; color: #111111; overflow-wrap: break-word; }
+.glowna .de-punkte > li:last-child { border-bottom: 1px solid #E2E2E2; }
+.glowna .de-punkte > li::before { content: counter(de-punkt, decimal-leading-zero); position: absolute; top: 16px; left: 0; font-size: 0.8125rem; line-height: 1.6rem; color: #B63A18; }
+@media (min-width: 1000px) {
+  .glowna .de-punkte { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 24px; }
+  .glowna .de-punkte > li { grid-column: span 2; padding: 16px 0 0; }
+  .glowna .de-punkte > li:nth-child(n + 4) { grid-column: span 3; padding-right: max(0px, 100% - 68ch); }
+  .glowna .de-punkte > li:last-child { border-bottom: 0; }
+  .glowna .de-punkte > li::before { position: static; display: block; margin-bottom: 12px; line-height: 1.2; }
+}
+@media (min-width: 1200px) {
+  .glowna .de-punkte { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .glowna .de-punkte > li, .glowna .de-punkte > li:nth-child(n + 4) { grid-column: auto; padding-right: 0; }
+}
+
+/* Cztery kroki na osi: telefon ma linię z lewej, od 700 px linia biegnie górą przez wszystkie kolumny. */
+.glowna .de-schritte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0; padding: 0 0 0 20px; border-left: 1px solid rgba(17, 17, 17, 0.16); list-style: none; }
+.glowna .de-schritt { position: relative; margin: 0; }
+.glowna .de-schritt::before { content: ''; position: absolute; top: 5px; left: -24px; width: 7px; height: 7px; border-radius: 2px; background: #E1532C; }
+.glowna .de-schritt-nr { display: block; font-size: 0.8125rem; line-height: 1.3; color: #B63A18; }
+.glowna .de-schritt h3 { margin: 8px 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: #111111; hyphens: manual; overflow-wrap: break-word; }
+.glowna .de-schritt p { max-width: 46ch; margin: 0; font-size: 1rem; line-height: 1.6; color: #111111; }
+@media (min-width: 700px) {
+  .glowna .de-schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; padding: 0; border-left: 0; }
+  .glowna .de-schritt { padding: 24px 24px 0 0; border-top: 1px solid rgba(17, 17, 17, 0.16); }
+  .glowna .de-schritt::before { top: -4px; left: 0; }
+}
+@media (min-width: 1100px) {
+  .glowna .de-schritte { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Leistungen (#uslugi): karty jak w PL, link jako pole 48 px, wstęp pod siatką ---------- */
+.glowna #uslugi .de-karten-grid { gap: var(--g-przerwa) !important; }
+.glowna #uslugi .de-karte { padding: clamp(20px, 2vw, 28px) !important; border-radius: 24px !important; }
+.glowna #uslugi .de-karte .usluga-pills { margin-bottom: 16px !important; }
+.glowna #uslugi .de-karte h3 { margin-bottom: 8px !important; font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem) !important; text-wrap: balance; }
+.glowna #uslugi .de-karte p { font-size: 1rem !important; }
+.glowna #uslugi .de-karte .usluga-dostarczenie { padding-top: 16px; }
+.glowna #uslugi .de-karte-link { align-self: stretch; justify-content: space-between; min-height: 48px; margin-top: 16px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: border-color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease); }
+.glowna #uslugi .de-karte-pfeil { color: #F06A45; }
+@media (hover: hover) { .glowna #uslugi .de-karte-link:hover { border-color: #E1532C; background: rgba(225, 83, 44, 0.16); } }
+
+.glowna #uslugi .de-karten-nachsatz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: clamp(28px, 3.6vw, 52px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.glowna #uslugi .de-karten-nachsatz p { max-width: 68ch; margin: 0; font-size: 1rem; line-height: 1.6; color: #CAC6C3; }
+.glowna #uslugi .de-karten-nachsatz p:first-child { color: #FFFFFF; }
+@media (min-width: 1000px) {
+  .glowna #uslugi .de-karten-nachsatz { grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); column-gap: clamp(40px, 5vw, 88px); }
+  .glowna #uslugi .de-karten-nachsatz p:first-child { font-size: var(--w-lead); }
+}
+
+/* Siódma karta (rynek polski) zajmuje cały rząd: od 1100 px tekst po lewej, dane dostawy i link po prawej. */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child .de-karte-link { align-self: flex-start; width: min(100%, 420px); }
+}
+@media (min-width: 1100px) {
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child :is(.de-karte-zw, .zw-tresc) { display: contents; }
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child :is(.usluga-pills, h3, p) { grid-column: 1; }
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child .usluga-dostarczenie { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; padding: 0; }
+  .glowna #uslugi .de-karten-grid > .de-karte:nth-child(7):last-child .de-karte-link { grid-column: 2; grid-row: 3; align-self: start; margin-top: 12px; }
+}
+
+/* Karta z wierszem rozwijanym (components/Zwijka.jsx): od 760 px zwykły blok, na telefonie tekst i dane dostawy za wierszem „Details”. */
+@media (min-width: 760px) {
+  .de-karte-zw, .de-karte-zw > .zw-tresc { display: flex; flex: 1 1 auto; flex-direction: column; }
+  .de-karte-zw > .zw-glowa { display: none; }
+}
+@media (max-width: 759.98px) {
+  .glowna #uslugi .de-karte-zw { margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .glowna #uslugi .de-karte-zw .zw-glowa { min-height: 52px; font-size: 1rem; font-weight: 500; color: #FFFFFF; }
+  .glowna #uslugi .de-karte-zw .zw-przycisk::after { height: 52px; }
+  .glowna #uslugi .de-karte-zw + .de-karte-link { margin-top: 8px; }
+}
+
+/* ---------- Referenzen (#portfolio) na stronie głównej: odstępy jak .portfolio w PL, bez poświaty pod kartami ---------- */
+/* Dół: karty mają pełną ramkę, więc nie mogą dotykać górnej krawędzi gór (w PL mozaika zrzutów wchodzi w góry celowo). */
+.glowna #portfolio.w-szklo-otoczenie { padding-block: var(--g-odstep) clamp(24px, 3.4vw, 48px) !important; }
+.glowna #portfolio.w-szklo-otoczenie::before { content: none; }
+
+/* ==========================================================================
+   2. WSPÓLNE KLOCKI STRON DE (components/de/UslugiBausteine.jsx, ReferenzenLiveDe.jsx)
+   ========================================================================== */
+
+/* ---------- Karty referencji: płaskie, z wypełnieniem, bez ramki; liczba 48 px, opis 16 px, okres 13 px nad linią ---------- */
+.de-ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--g-przerwa, 20px); }
+.de-ref-karte { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 2vw, 28px); border: 0; border-radius: 24px; background: #FDF3EE; color: #111111; }
+.de-ref-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.de-ref-kopf > img { flex: 0 1 auto; min-width: 0; }
+.de-ref-quelle { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 500; color: #5B5B5B; white-space: nowrap; }
+.de-ref-punkt { width: 7px; height: 7px; border-radius: 999px; background: #5B5B5B; }
+.de-ref-punkt[data-live] { background: #E1532C; }
+.de-ref-art { margin-top: 16px; font-size: 0.875rem; line-height: 1.4; color: #5B5B5B; }
+.de-ref-zahl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 16px; }
+.de-ref-wert { font-size: 3rem; font-weight: 600; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.de-ref-einheit { font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.de-ref-text { flex: 1 1 auto; margin: 12px 0 0; font-size: 1rem; line-height: 1.55; color: #111111; }
+.de-ref-fuss { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #CAC6C3; font-size: 0.8125rem; line-height: 1.45; color: #5B5B5B; }
+@media (min-width: 600px) {
+  /* Cztery karty w rzędzie: liczby stoją na jednej wysokości, także gdy opis branży ma dwa wiersze. */
+  .de-ref-grid--4 .de-ref-art { min-height: 2.8em; }
+}
+@media (min-width: 600px) and (max-width: 1119.98px) {
+  /* Cztery karty jako 2 + 2 zamiast 3 + 1. */
+  .de-ref-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Karty (Karten): link z polem dotyku 44 px, pięć kart w układzie 3 + 2, długa etykieta zawija się w karcie ---------- */
+.de-karte-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 8px; color: var(--w-pomarancz-tekst); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.de-karte-pfeil { flex: none; }
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .de-karten-grid--5 > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .de-karten-grid--5 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .de-karten-grid--5 > * { grid-column: span 2; }
+  .de-karten-grid--5 > :nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* Etykiety kart DE: 13 px na każdej szerokości (wcześniej 11 px na komputerze). */
+.de-karten-grid .usluga-pill, .de-karten-grid .usluga-pill > span { font-size: 0.8125rem; letter-spacing: 0.06em; }
+.de-karten-grid .usluga-etykieta { font-size: 0.8125rem; letter-spacing: 0; }
+.de-karten-grid .usluga-pills { min-width: 0; max-width: 100%; }
+/* Etykieta karty jak na stronach PL: sam tekst, bez obrysu pigułki (30.12.2026). */
+.de-karten-grid .usluga-pill { min-width: 0; max-width: 100%; padding: 0; border: 0; border-radius: 0; background: none; }
+.de-karten-grid .usluga-pill > .usluga-pill-gl:only-child { flex: 0 1 auto; min-width: 0; white-space: normal; }
+
+/* ---------- Hero podstron DE: etykieta z gwiazdką, atuty jako lista, przyciski na telefonie ---------- */
+.hero-lewy .section-tag { align-items: flex-start; }
+.hero-lewy .section-tag > .asterisk { margin-top: 0.15em; }
+.hero-beweis { display: flex; flex-wrap: wrap; gap: 8px 16px; max-width: 1000px; margin: 0 0 1.75rem; padding: 0; list-style: none; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--w-tusz-2); text-align: left; }
+.hero-beweis > li { display: flex; gap: 6px; margin: 0; }
+.hero-beweis > li > span[aria-hidden] { flex: none; color: var(--w-pomarancz-tekst); }
+@media (max-width: 600px) {
+  .hero-beweis { flex-direction: column; margin-bottom: 1.25rem; }
+  .hero-lewy .hero-cta-row :is(.hero-btn-primary, .hero-btn-secondary) { min-height: 52px; padding: 14px 16px; font-size: 1rem; line-height: 1.25; text-align: center; text-wrap: balance; }
+}

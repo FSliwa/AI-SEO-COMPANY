@@ -24,6 +24,7 @@
 
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/track';
 import { DEMO, PANEL_API, wywolajNarzedzie } from '@/lib/narzedziaApi';
@@ -33,6 +34,7 @@ import { zachowaniePrzewijania } from '@/lib/ruch';
 import BramkaEmail from './BramkaEmail';
 import LinkWyniku from './LinkWyniku';
 import { Ocena, Odblokowano, PasekDemo, Postep } from './Wspolne';
+import Rozwin from './Rozwin';
 import './ruch-c.css';
 
 const PYTAMY = WIDOCZNOSC.grok ? ['ChatGPT, Gemini, Perplexity, Claude and Grok', 'ChatGPT, Gemini, Perplexity, Claude i Grok'] : ['ChatGPT, Gemini, Perplexity and Claude', 'ChatGPT, Gemini, Perplexity i Claude'];
@@ -140,7 +142,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = s.split(re);
   if (czesci.length <= 1) return s;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(216, 90, 48, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -215,8 +217,16 @@ function liniaNaZywo(en, kraj = 'PL') {
   return `Bez rejestracji. Do ${n} firm dziennie z jednego adresu IP. Pytamy na żywo przez API: ${szukaja}, a przegląd AI sprawdzamy w wynikach Google ${kPl.dla}.${WIDOCZNOSC.grok ? ' Grok odpowiada z wiedzy modelu, bez wyszukiwania.' : ''} ChatGPT to tu model OpenAI z wyszukiwaniem przez API; odpowiedzi aplikacji ChatGPT mogą się różnić.`;
 }
 
+// Wiersz, który na telefonie rozwija pola Miasto, Strona i Kraj (25.12.2026, runda 7): bez nich przycisk „Sprawdź”
+// mieści się na pierwszym ekranie. Pola zostają w formularzu i wysyłają się także zwinięte (kraj ma wartość domyślną).
+const WIECEJ_POL = {
+  pl: ['Miasto, strona, kraj', '(opcjonalnie)'],
+  en: ['City, website, country', '(optional)'],
+  de: ['Stadt, Website, Land', '(optional)'],
+};
+
 // Dopisek przy polach opcjonalnych mniejszy niż etykieta: w 2 kolumnach na telefonie etykieta mieści się w 1 wierszu.
-const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
+const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
 
 // 1 firma, 2-4 firmy, 5+ firm (12-14 zawsze „wiele”).
 function odmiana(n, [jeden, kilka, wiele]) {
@@ -284,7 +294,7 @@ function etykietaSentymentu(sent, en) {
 function stylSentymentu(sent) {
   if (sent === 'pozytywny') return { background: 'rgba(4, 120, 87, 0.12)', color: '#047857' };
   if (sent === 'negatywny') return { background: 'rgba(179, 38, 30, 0.12)', color: '#b3261e' };
-  return { background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)' };
+  return { background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)' };
 }
 
 function PigulkiPozycjiISentymentu({ pozycja, sentyment, en, kompakt = false }) {
@@ -307,8 +317,8 @@ function PigulkiPozycjiISentymentu({ pozycja, sentyment, en, kompakt = false }) 
         <span
           style={{
             ...stylBazowy,
-            background: pozycja <= 3 ? 'rgba(216, 90, 48, 0.14)' : 'rgba(15, 23, 42, 0.08)',
-            color: pozycja <= 3 ? '#b4471f' : 'var(--w-tusz)',
+            background: pozycja <= 3 ? 'rgba(225, 83, 44, 0.14)' : 'rgba(17, 17, 17, 0.08)',
+            color: pozycja <= 3 ? '#B63A18' : 'var(--w-tusz)',
           }}
           title={en ? `Recommendation rank #${pozycja}` : `Pozycja na liście rekomendacji: #${pozycja}`}
         >
@@ -366,7 +376,11 @@ function wzbogacDemoWidocznosci(obiekt, en) {
 }
 
 export default function WidocznoscAiClient() {
-  const en = useLocale() === 'en';
+  const jezyk = useLocale();
+  const en = jezyk === 'en';
+  const wiecejPol = WIECEJ_POL[jezyk] ?? WIECEJ_POL.pl;
+  // Telefon: pola opcjonalne są zwinięte, dopóki nie mają wartości (z adresu, z poprzedniego sprawdzenia albo wpisanej).
+  const [wiecej, setWiecej] = useState(false);
   const listaKrajow = en ? KRAJE_EN : KRAJE_PL;
   const dozwoloneKraje = listaKrajow.map(([k]) => k);
   const [stan, setStan] = useState({ status: 'idle', blad: null, id: null, podglad: null, pelny: null, dane: null });
@@ -388,6 +402,7 @@ export default function WidocznoscAiClient() {
     const pola = { firma: w.firma ?? w.marka, branza: w.branza, miasto: w.miasto, www: w.url };
     const f = formRef.current;
     for (const [k, v] of Object.entries(pola)) if (v && f?.elements[k]) f.elements[k].value = v.slice(0, Number(f.elements[k].maxLength) > 0 ? Number(f.elements[k].maxLength) : 200);
+    if (pola.miasto || pola.www || w.kraj) setWiecej(true);
     const kParam = String(w.kraj || '').toUpperCase();
     if (dozwoloneKraje.includes(kParam)) {
       setKraj(kParam);
@@ -455,6 +470,7 @@ export default function WidocznoscAiClient() {
     const wybranyKraj = String(fd.get('kraj') || kraj || (en ? 'US' : 'PL')).toUpperCase();
     const body = { firma: String(fd.get('firma') || ''), branza: String(fd.get('branza') || ''), miasto: String(fd.get('miasto') || ''), www: String(fd.get('www') || ''), nick: String(fd.get('nick') || ''), lang: en ? 'en' : 'pl', kraj: wybranyKraj };
     setWstepne({ firma: body.firma, branza: body.branza, miasto: body.miasto, www: body.www });
+    if (body.miasto.trim() || body.www.trim()) setWiecej(true);
     setStan({ status: 'pytania', blad: null, id: null, podglad: null, pelny: null, dane: null });
     const r = await pobierzPytania(body);
     if (r.ok) {
@@ -535,44 +551,46 @@ export default function WidocznoscAiClient() {
         <form ref={formRef} className="narz-formularz narz-siatka-formularza" onSubmit={start} style={{ columnGap: '0.75rem', alignItems: 'end' }}>
           <div>
             <label htmlFor="ai-firma" className="narz-etykieta">{en ? 'Company name' : 'Nazwa firmy'}</label>
-            <input id="ai-firma" name="firma" required minLength={2} maxLength={100} defaultValue={wstepne.firma} placeholder={en ? 'e.g. Smith Carpentry' : 'np. Stolarnia Kowalski'} className="narz-pole" />
+            <input id="ai-firma" name="firma" autoComplete="organization" required minLength={2} maxLength={100} defaultValue={wstepne.firma} placeholder={en ? 'e.g. Smith Carpentry' : 'np. Stolarnia Kowalski'} className="narz-pole" aria-describedby={stan.status === 'error' ? 'widocznoscai-0-blad' : undefined} />
           </div>
           <div>
             <label htmlFor="ai-branza" className="narz-etykieta">{en ? 'Industry or service' : 'Branża albo usługa'}</label>
             <input id="ai-branza" name="branza" required minLength={2} maxLength={60} defaultValue={wstepne.branza} placeholder={en ? 'e.g. carpenter' : 'np. stolarz'} className="narz-pole" />
           </div>
-          <div>
-            <label htmlFor="ai-miasto" className="narz-etykieta">{en ? 'City' : 'Miasto'} <span style={OPCJONALNIE}>{en ? '(optional)' : '(opcjonalnie)'}</span></label>
-            <input id="ai-miasto" name="miasto" maxLength={60} defaultValue={wstepne.miasto} placeholder={en ? (kraj === 'US' ? 'e.g. Chicago' : kraj === 'GB' ? 'e.g. London' : kraj === 'DE' ? 'e.g. Berlin' : kraj === 'AT' ? 'e.g. Vienna' : kraj === 'CH' ? 'e.g. Zurich' : 'e.g. Warsaw') : (kraj === 'DE' ? 'np. Berlin' : kraj === 'AT' ? 'np. Wiedeń' : kraj === 'CH' ? 'np. Zurych' : kraj === 'GB' ? 'np. Londyn' : kraj === 'US' ? 'np. Chicago' : 'np. Warszawa')} className="narz-pole" aria-describedby="ai-miasto-opis" />
-          </div>
-          <div>
-            <label htmlFor="ai-www" className="narz-etykieta">{en ? 'Website' : 'Strona'} <span style={OPCJONALNIE}>{en ? '(optional)' : '(opcjonalnie)'}</span></label>
-            <input id="ai-www" name="www" maxLength={200} defaultValue={wstepne.www} onChange={onWwwZmiana} placeholder={en ? 'e.g. company.com' : (kraj === 'DE' ? 'np. firma.de' : kraj === 'AT' ? 'np. firma.at' : kraj === 'CH' ? 'np. firma.ch' : 'np. firma.pl')} className="narz-pole" inputMode="url" aria-describedby="ai-www-opis" />
-          </div>
-          <div style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="ai-kraj" className="narz-etykieta">{en ? 'Country / target market' : 'Kraj / rynek docelowy'}</label>
-            <select
-              id="ai-kraj"
-              name="kraj"
-              value={kraj}
-              onChange={(e) => { setKraj(e.target.value); setKrajReczny(true); }}
-              className="narz-pole"
-            >
-              {listaKrajow.map(([kod, nazwa]) => (
-                <option key={kod} value={kod}>{nazwa}</option>
-              ))}
-            </select>
-          </div>
+          <Rozwin wariant="pola" otwarte={wiecej} onZmiana={setWiecej} etykieta={<>{wiecejPol[0]} <span style={OPCJONALNIE}>{wiecejPol[1]}</span></>}>
+            <div>
+              <label htmlFor="ai-miasto" className="narz-etykieta">{en ? 'City' : 'Miasto'} <span style={OPCJONALNIE}>{en ? '(optional)' : '(opcjonalnie)'}</span></label>
+              <input id="ai-miasto" name="miasto" autoComplete="address-level2" maxLength={60} defaultValue={wstepne.miasto} placeholder={en ? (kraj === 'US' ? 'e.g. Chicago' : kraj === 'GB' ? 'e.g. London' : kraj === 'DE' ? 'e.g. Berlin' : kraj === 'AT' ? 'e.g. Vienna' : kraj === 'CH' ? 'e.g. Zurich' : 'e.g. Warsaw') : (kraj === 'DE' ? 'np. Berlin' : kraj === 'AT' ? 'np. Wiedeń' : kraj === 'CH' ? 'np. Zurych' : kraj === 'GB' ? 'np. Londyn' : kraj === 'US' ? 'np. Chicago' : 'np. Warszawa')} className="narz-pole" aria-describedby="ai-miasto-opis" />
+            </div>
+            <div>
+              <label htmlFor="ai-www" className="narz-etykieta">{en ? 'Website' : 'Strona'} <span style={OPCJONALNIE}>{en ? '(optional)' : '(opcjonalnie)'}</span></label>
+              <input id="ai-www" name="www" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} defaultValue={wstepne.www} onChange={onWwwZmiana} placeholder={en ? 'e.g. company.com' : (kraj === 'DE' ? 'np. firma.de' : kraj === 'AT' ? 'np. firma.at' : kraj === 'CH' ? 'np. firma.ch' : 'np. firma.pl')} className="narz-pole" inputMode="url" aria-describedby="ai-www-opis" />
+            </div>
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label htmlFor="ai-kraj" className="narz-etykieta">{en ? 'Country / target market' : 'Kraj / rynek docelowy'}</label>
+              <select
+                id="ai-kraj"
+                name="kraj"
+                value={kraj}
+                onChange={(e) => { setKraj(e.target.value); setKrajReczny(true); }}
+                className="narz-pole"
+              >
+                {listaKrajow.map(([kod, nazwa]) => (
+                  <option key={kod} value={kod}>{nazwa}</option>
+                ))}
+              </select>
+            </div>
+          </Rozwin>
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <div className="narz-kalk-akcja">
-            <button type="submit" className="btn btn-primary c-zajety" disabled={stan.status === 'loading' || stan.status === 'pytania'} aria-busy={stan.status === 'loading' || stan.status === 'pytania' ? 'true' : undefined} data-cta="ai_check_submit">
+            <button type="submit" aria-describedby={stan.status === 'error' ? 'widocznoscai-0-blad' : undefined} className="btn btn-primary c-zajety" disabled={stan.status === 'loading' || stan.status === 'pytania'} aria-busy={stan.status === 'loading' || stan.status === 'pytania' ? 'true' : undefined} data-cta="ai_check_submit">
               {stan.status === 'loading' ? (en ? 'Asking the AI models… (up to 2 min)' : 'Pytamy modele AI… (do 2 min)') : stan.status === 'pytania' ? (en ? 'Drafting the questions…' : 'Układamy pytania…') : (en ? 'Check your AI visibility for free' : 'Sprawdź widoczność w AI za darmo')}
             </button>
           </div>
+          {stan.status === 'error' && <p id="widocznoscai-0-blad" role="alert" className="narz-blad">{stan.blad}</p>}
+          {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={20000} />}
           <p className="narz-mikro">{liniaNaZywo(en, kraj)}</p>
           <p className="narz-mikro">{en ? 'First you will see the 3 questions we will ask, and you can change each one. ' : 'Najpierw zobaczysz 3 pytania, które zadamy, i możesz zmienić każde z nich. '}<span id="ai-miasto-opis">{en ? `No city = we ask across ${NAZWY_KRAJOW_EN[kraj] || 'the United States'}. ` : `Bez miasta pytamy o ${(NAZWY_KRAJOW_PL[kraj] || NAZWY_KRAJOW_PL.PL).cala}. `}</span><span id="ai-www-opis">{en ? 'If you add a page in English (e.g. company.com/en), we build one of the 3 questions from its title and description.' : 'Z tytułu i opisu podanej strony spróbujemy ułożyć jedno z 3 pytań.'}</span></p>
-          {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={20000} />}
-          {stan.status === 'error' && <p role="alert" className="narz-blad">{stan.blad}</p>}
         </form>
       )}
 
@@ -623,13 +641,13 @@ export default function WidocznoscAiClient() {
             );
           })}
           <div className="narz-kalk-akcja">
-            <button type="submit" className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="ai_check_run">
+            <button type="submit" aria-describedby={stan.status === 'error' ? 'widocznoscai-1-blad' : undefined} className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="ai_check_run">
               {stan.status === 'loading' ? (en ? 'Asking the AI models… (up to 2 min)' : 'Pytamy modele AI… (do 2 min)') : (en ? 'Ask these questions' : 'Zadaj te pytania')}
             </button>
           </div>
-          <p className="narz-mikro">{en ? `Each question goes to every engine once (${listaSilnikow('en')}). Changing the questions does not use up an extra check.` : `Każde pytanie trafia raz do każdego silnika (${listaSilnikow('pl')}). Zmiana pytań nie zużywa dodatkowego sprawdzenia.`}</p>
+          {stan.status === 'error' && <p id="widocznoscai-1-blad" role="alert" className="narz-blad">{stan.blad}</p>}
           {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={20000} />}
-          {stan.status === 'error' && <p role="alert" className="narz-blad">{stan.blad}</p>}
+          <p className="narz-mikro">{en ? `Each question goes to every engine once (${listaSilnikow('en')}). Changing the questions does not use up an extra check.` : `Każde pytanie trafia raz do każdego silnika (${listaSilnikow('pl')}). Zmiana pytań nie zużywa dodatkowego sprawdzenia.`}</p>
         </form>
       )}
 
@@ -660,6 +678,7 @@ export default function WidocznoscAiClient() {
               </div>
             </div>
           </div>
+          <WycenNaprawe narzedzie="widocznosc_ai" />
 
           <div className="narz-tabela-wrap">
             <table className="narz-tabela">
@@ -727,7 +746,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.72rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -740,7 +759,7 @@ export default function WidocznoscAiClient() {
                     {resztaZrodel > 0 && (en ? ` And ${resztaZrodel} more ${resztaZrodel === 1 ? 'site' : 'sites'} after you enter your email.` : ` I jeszcze ${resztaZrodel} ${odmiana(resztaZrodel, ['strona', 'strony', 'stron'])} po podaniu e-maila.`)}
                   </p>
                   {lukaPodglad.length > 0 && (
-                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(216, 90, 48, 0.07)', border: '1px solid rgba(216, 90, 48, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
+                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
                       <strong>
                         {en
                           ? `Citation Gap detected (${lukaPodglad.length} ${lukaPodglad.length === 1 ? 'source' : 'sources'}):`
@@ -798,7 +817,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.72rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -813,7 +832,7 @@ export default function WidocznoscAiClient() {
                 <div
                   role="region"
                   aria-labelledby="ai-luka-cytowan"
-                  style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier, #f6f4ef)', border: '1px solid rgba(216, 90, 48, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                  style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                 >
                   <div>
                     <h2 id="ai-luka-cytowan" className="narz-h2" style={{ margin: 0 }}>
@@ -835,7 +854,7 @@ export default function WidocznoscAiClient() {
                         <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                           <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                             <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                            <span style={{ fontSize: '0.73rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                            <span style={{ fontSize: '0.8125rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                               {etykietaKategoriiZrodla(kat, en)}
                             </span>
                             <span>

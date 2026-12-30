@@ -63,8 +63,8 @@ const coKtory = Math.round(100 / PRZYKLADY.usluga.konwersja);
 // Po zmianie cennika (CENY), założeń (ZALOZENIA/ZWROT) albo PRZYKLADY.remont zrobić zrzut ponownie
 // (ai-seo-prace/poprawki-audyt3/narzedzia-strona/zrzut-kalk.cjs), bo liczby na obrazie przestaną się zgadzać z tekstem przykładu.
 const ZRZUT = {
-  pl: { src: '/images/narzedzia/przyklady/kalkulator-strat-seo-przykladowy-wynik-2026-11-19.webp', width: 1200, height: 1793 },
-  en: { src: '/images/narzedzia/przyklady/seo-loss-calculator-example-result-2026-11-19.webp', width: 1200, height: 1793 },
+  pl: { src: '/images/narzedzia/przyklady-li/kalkulator-strat-seo-przykladowy-wynik-2026-11-19.webp', width: 1200, height: 1793 },
+  en: { src: '/images/narzedzia/przyklady-li/seo-loss-calculator-example-result-2026-11-19.webp', width: 1200, height: 1793 },
 };
 const schemaZrzutu = (z) => ({ url: z.src, width: z.width, height: z.height });
 const R = PRZYKLADY.remont;
@@ -137,7 +137,7 @@ export function KalkulatorStrona({ locale = 'pl' } = {}) {
         poEmailu={['Zestawienie e-mailem: wynik, założenia, źródła i krótki plan działań']}
         przypis="Wynik liczy Twoja przeglądarka. Adres e-mail podajesz tylko wtedy, gdy chcesz dostać zestawienie."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.pl}
             sizes="(max-width: 700px) 100vw, 640px"
@@ -281,7 +281,7 @@ function KalkulatorEn() {
         poEmailu={['A summary by email: the result, assumptions, sources and a short action plan']}
         przypis="Your browser calculates the result. You only enter an email address if you want the summary."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.en}
             sizes="(max-width: 700px) 100vw, 640px"

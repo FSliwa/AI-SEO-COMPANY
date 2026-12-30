@@ -17,7 +17,6 @@ import { BASE, RODZIC_OKRUSZKOW, stronaNarzedzia } from '@/lib/narzedzia';
 import { stronaNarzedziaL } from '@/lib/narzedzia.en';
 import { obrazKarty } from '@/lib/narzedziaObrazy';
 import { cena } from '@/lib/narzedziaLiczby';
-import Ozdoba from '@/components/narzedzia/Ozdoba';
 import NawBok from '@/components/narzedzia/NawBok';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import ZrzutWyniku from '@/components/narzedzia/ZrzutWyniku';
@@ -140,7 +139,6 @@ export function LokalneNapStrona({ locale = 'pl' } = {}) {
       />
 
       <section className={st.hero} style={s.hero}>
-        <Ozdoba rodzaj="kalkulator" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>

@@ -1,0 +1,8 @@
+/* Strona /projektowanie-stron-internetowych (runda 9): components/ProjektowanieClient.jsx */
+section.pr-standardy.pr-standardy { padding-block: var(--w-odstep) !important; }
+.pr-standardy strong, .pr-standardy b { color: #111111; }
+/* Bez overflow na przodkach sekcji: inaczej okno nie przykleja się przy przewijaniu. */
+section.pr-budowa.pr-budowa { background: #111111; color: #FFFFFF; padding-block: var(--w-odstep) !important; overflow: visible; }
+.pr-budowa .section-header h2 { color: #FFFFFF; }
+.pr-budowa .section-header p { color: rgba(255, 255, 255, 0.76); }
+.pr-budowa strong { color: #FFFFFF; font-weight: 600; }

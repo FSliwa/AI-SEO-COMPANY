@@ -5,6 +5,7 @@
 // Obsługuje ?a=&b=&ruch=&wartosc= (także zapasowo ?url=) oraz tryb DEMO.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
@@ -19,32 +20,32 @@ import st from './narzedzia.module.css';
 
 const CSS_CWV = `
 .cwv-pola-url { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.9rem; }
-.cwv-suwaki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; padding: 1rem 1.15rem; border-radius: 16px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); }
+.cwv-suwaki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; padding: 1rem 1.15rem; border-radius: 16px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
 .cwv-suwak-naglowek { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem; }
 .cwv-suwak-wartosc { font-weight: 700; font-size: 1.05rem; color: var(--w-tusz); font-variant-numeric: tabular-nums; }
 .cwv-tabela th, .cwv-tabela td { padding: 0.75rem 0.7rem; vertical-align: top; }
-.cwv-kol-next { background: rgba(216, 90, 48, 0.06); }
+.cwv-kol-next { background: rgba(225, 83, 44, 0.06); }
 .cwv-metr { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700; font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cwv-metr--dobra { background: rgba(4, 120, 87, 0.12); color: #047857; }
 .cwv-metr--srednia { background: rgba(180, 83, 9, 0.13); color: #b45309; }
 .cwv-metr--slaba { background: rgba(179, 38, 30, 0.13); color: #b3261e; }
-.cwv-metr--brak { background: rgba(30, 30, 30, 0.07); color: var(--w-tusz-2); }
+.cwv-metr--brak { background: rgba(17, 17, 17, 0.07); color: var(--w-tusz-2); }
 .cwv-wtyczki { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; margin-top: 0.25rem; }
-.cwv-wtyczka { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.12)); font-size: 0.75rem; color: var(--w-tusz); }
-.cwv-wyciek-karta { padding: clamp(1.2rem, 3vw, 1.65rem); border-radius: 20px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.12)); display: grid; gap: 1rem; }
+.cwv-wtyczka { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); font-size: 0.75rem; color: var(--w-tusz); }
+.cwv-wyciek-karta { padding: clamp(1.2rem, 3vw, 1.65rem); border-radius: 20px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; gap: 1rem; }
 .cwv-wyciek-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
-.cwv-wyciek-boks { padding: 0.95rem 1.05rem; border-radius: 14px; background: #ffffff; border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); }
+.cwv-wyciek-boks { padding: 0.95rem 1.05rem; border-radius: 14px; background: #ffffff; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
 .cwv-tco-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; }
-.cwv-tco-kol { min-width: 0; padding: 1.15rem 1.25rem; border-radius: 18px; border: 1px solid var(--w-linia, rgba(30,30,30,0.12)); background: #ffffff; display: grid; gap: 0.55rem; align-content: start; }
+.cwv-tco-kol { min-width: 0; padding: 1.15rem 1.25rem; border-radius: 18px; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); background: #ffffff; display: grid; gap: 0.55rem; align-content: start; }
 .cwv-tco-kol .btn { width: 100%; max-width: 100%; white-space: normal; text-align: center; justify-content: center; height: auto; line-height: 1.3; }
-.cwv-tco-kol--booster { background: linear-gradient(135deg, #101935 0%, #1d2b53 100%); color: #ffffff; border-color: transparent; }
+.cwv-tco-kol--booster { background: linear-gradient(135deg, #111111 0%, #111111 100%); color: #ffffff; border-color: transparent; }
 .cwv-tco-kol--booster p, .cwv-tco-kol--booster li { color: rgba(255, 255, 255, 0.88); }
 .cwv-tco-lista { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.35rem; font-size: 0.9rem; line-height: 1.5; }
 .cwv-crux-wrap { margin-top: 0.45rem; display: grid; gap: 0.22rem; text-align: left; font-variant-numeric: tabular-nums; }
-.cwv-crux-pasek { display: flex; width: 100%; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(15, 23, 42, 0.08); }
+.cwv-crux-pasek { display: flex; width: 100%; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(17, 17, 17, 0.08); }
 .cwv-crux-opis { font-size: 0.72rem; line-height: 1.35; color: var(--w-tusz-2); }
-.cwv-selektor { display: block; max-width: 100%; margin-top: 0.38rem; padding: 0.2rem 0.45rem; border-radius: 6px; background: rgba(15, 23, 42, 0.06); font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.72rem; color: var(--w-tusz); overflow-wrap: anywhere; text-align: left; }
-.cwv-odznaka-cache { display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.12); font-size: 0.74rem; font-weight: 600; color: var(--w-tusz-2); font-variant-numeric: tabular-nums; }
+.cwv-selektor { display: block; max-width: 100%; margin-top: 0.38rem; padding: 0.2rem 0.45rem; border-radius: 6px; background: rgba(17, 17, 17, 0.06); font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.72rem; color: var(--w-tusz); overflow-wrap: anywhere; text-align: left; }
+.cwv-odznaka-cache { display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(17, 17, 17, 0.06); border: 1px solid rgba(17, 17, 17, 0.12); font-size: 0.74rem; font-weight: 600; color: var(--w-tusz-2); font-variant-numeric: tabular-nums; }
 `;
 
 const BENCHMARK_DOMYSLNY = {
@@ -92,7 +93,7 @@ function PasekRozkladuCrux({ trojka, en, zwiezly = false }) {
     <div className="cwv-crux-wrap" title={tytul}>
       <div className="cwv-crux-pasek" role="img" aria-label={tytul}>
         {dobre > 0 && <span style={{ width: `${dobre}%`, background: '#047857' }} />}
-        {poprawa > 0 && <span style={{ width: `${poprawa}%`, background: '#d97706' }} />}
+        {poprawa > 0 && <span style={{ width: `${poprawa}%`, background: '#B45309' }} />}
         {wolne > 0 && <span style={{ width: `${wolne}%`, background: '#b3261e' }} />}
       </div>
       <span className="cwv-crux-opis">
@@ -538,7 +539,7 @@ export function PorownywarkaCwvClient() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cwv_vs_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'cwv-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cwv_vs_start">
             {stan.status === 'loading'
               ? (en ? 'Running live CrUX & CMS X-Ray...' : 'Pobieram dane CrUX i prześwietlam CMS...')
               : (en ? 'Compare Core Web Vitals & Leak' : 'Porównaj Core Web Vitals i stratę')}
@@ -549,7 +550,11 @@ export function PorownywarkaCwvClient() {
               : 'Pobiera 28-dniowe dane użytkowników Chrome (CrUX) + PageSpeed oraz prześwietla wtyczki i skrypty blokujące.'}
           </span>
         </div>
-
+        {stan.status === 'error' && (
+          <p id="cwv-blad" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
         {stan.status === 'loading' && (
           <Postep
             kroki={en
@@ -567,11 +572,6 @@ export function PorownywarkaCwvClient() {
           />
         )}
 
-        {stan.status === 'error' && (
-          <p id="cwv-blad" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(stronaA)}>
@@ -621,14 +621,14 @@ export function PorownywarkaCwvClient() {
                     </th>
                     {kolumny.map((k) => (
                       <th key={k.klucz} scope="col" className={k.next ? 'cwv-kol-next' : undefined} style={{ minWidth: '185px' }}>
-                        <span style={{ display: 'block', fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: k.next ? 'var(--w-pomarancz)' : 'var(--w-tusz-2)' }}>
+                        <span style={{ display: 'block', fontSize: '0.8125rem', color: k.next ? 'var(--w-pomarancz)' : 'var(--w-tusz-2)' }}>
                           {k.naglowek}
                         </span>
-                        <span style={{ display: 'block', fontSize: '0.96rem', fontWeight: 700, color: 'var(--w-tusz)', marginTop: '0.15rem' }}>
+                        <span style={{ display: 'block', fontSize: '1rem', fontWeight: 700, color: 'var(--w-tusz)', marginTop: '0.15rem' }}>
                           {k.dane.domena || k.dane.nazwa}
                         </span>
                         {k.dane.zrodlo && (
-                          <span style={{ display: 'block', fontSize: '0.74rem', fontWeight: 400, color: 'var(--w-tusz-2)', marginTop: '0.1rem' }}>
+                          <span style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 400, color: 'var(--w-tusz-2)', marginTop: '0.1rem' }}>
                             {k.dane.zrodlo}
                           </span>
                         )}
@@ -686,7 +686,7 @@ export function PorownywarkaCwvClient() {
                           {Number.isFinite(k.dane.metryki?.inpMs) ? `${k.dane.metryki.inpMs.toLocaleString(jezyk)} ms` : (en ? 'no data' : 'brak')}
                         </span>
                         {k.dane.metryki?.inpEstymowany && (
-                          <span className="narz-mikro" style={{ display: 'block', margin: '0.12rem 0 0', fontSize: '0.72rem' }}>
+                          <span className="narz-mikro" style={{ display: 'block', margin: '0.12rem 0 0', fontSize: '0.8125rem' }}>
                             {en ? 'Lab TBT estimate' : 'est. z TBT (Lab)'}
                           </span>
                         )}
@@ -776,7 +776,7 @@ export function PorownywarkaCwvClient() {
                       {en ? 'HTML Weight & Unsized Images' : 'Waga HTML i obrazy bez wymiarów'}
                     </th>
                     {kolumny.map((k) => (
-                      <td key={k.klucz} className={k.next ? 'cwv-kol-next' : undefined} style={{ fontSize: '0.88rem' }}>
+                      <td key={k.klucz} className={k.next ? 'cwv-kol-next' : undefined} style={{ fontSize: '0.875rem' }}>
                         {k.dane.wagaHtmlKb != null ? `${Number(k.dane.wagaHtmlKb).toLocaleString(jezyk)} KB HTML` : '-'}
                         {k.dane.obrazyBezWymiarow != null && (
                           <span className="narz-mikro" style={{ display: 'block', margin: '0.15rem 0 0' }}>
@@ -873,10 +873,10 @@ export function PorownywarkaCwvClient() {
               </h2>
               <div className="cwv-tco-siatka">
                 <div className="cwv-tco-kol">
-                  <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--w-tusz-2)' }}>
+                  <p style={{ margin: 0, fontSize: '0.8125rem', fontWeight: 700, color: 'var(--w-tusz-2)' }}>
                     {en ? 'Traditional Agency Path' : 'Klasyczny model rynkowy'}
                   </p>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--w-tusz)' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.125rem', color: 'var(--w-tusz)' }}>
                     {en ? 'WordPress Rebuild + Hosting + SEO' : 'Nowa strona WordPress + opieka + SEO'}
                   </h3>
                   <ul className="cwv-tco-lista">
@@ -906,10 +906,10 @@ export function PorownywarkaCwvClient() {
                 </div>
 
                 <div className="cwv-tco-kol cwv-tco-kol--booster">
-                  <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#ffd7c2' }}>
+                  <p style={{ margin: 0, fontSize: '0.8125rem', fontWeight: 700, color: '#FBE6DD' }}>
                     {en ? 'All-in-One Next.js + SEO + GEO' : 'Strona Next.js + SEO + GEO w jednym abonamencie'}
                   </p>
-                  <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#ffffff' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#ffffff' }}>
                     {en
                       ? `Booster Pack: €${CENY.boosterPack.eur} net/mo (€0 upfront)`
                       : `Booster Pack: ${CENY.boosterPack.pln.toLocaleString('pl-PL')} zł netto/mies. (0 zł na start)`}
@@ -949,7 +949,7 @@ export function PorownywarkaCwvClient() {
                     </a>
                     <Link
                       href="/porownania/nextjs-vs-wordpress-seo"
-                      style={{ color: '#ffd7c2', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 600, fontSize: '0.9rem' }}
+                      style={{ color: '#FBE6DD', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 600, fontSize: '0.875rem' }}
                     >
                       {en ? 'Next.js vs WordPress comparison' : 'Porównanie Next.js vs WordPress'}
                     </Link>
@@ -972,6 +972,7 @@ export function PorownywarkaCwvClient() {
                 ? `Core Web Vitals comparison for ${stronaA.domena}: LCP ${formatSekund(stronaA.metryki?.lcpMs)}, INP ${stronaA.metryki?.inpMs ?? '-'} ms`
                 : `Porównanie Core Web Vitals dla ${stronaA.domena}: LCP ${formatSekund(stronaA.metryki?.lcpMs)}, INP ${stronaA.metryki?.inpMs ?? '-'} ms`}
             />
+            <WycenNaprawe narzedzie="cwv" />
           </div>
         )}
       </Zwin>

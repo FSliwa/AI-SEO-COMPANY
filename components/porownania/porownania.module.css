@@ -3,9 +3,9 @@
    i linki dostają styl tutaj (moduł zamiast zmian w globals.css). */
 
 .tresc {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.7;
-  color: #333336;
+  color: var(--w-tusz); /* runda 7: #333333 było spoza palety */
 }
 
 .tresc p {
@@ -37,18 +37,14 @@
 }
 
 .karta {
-  background: var(--w-karta);
-  border: 1px solid var(--w-linia);
-  border-radius: 24px;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  box-shadow: none;
   scroll-margin-top: 110px;
   min-width: 0;
   max-width: 100%;
 }
 
 .h2 {
-  font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+  /* Token H2 kolumny tekstu; w szablonach artykułowych ma wartość 24-28 px (app/r7-tresc.css). */
+  font-size: var(--w-h2-tekst, clamp(1.5rem, 3.2vw, 2.05rem));
   line-height: 1.12;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -57,7 +53,7 @@
 }
 
 .h3 {
-  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  font-size: clamp(1.125rem, 2.4vw, 1.25rem);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -68,124 +64,8 @@
 
 .uwaga {
   margin: 1rem 0 0;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--w-tusz-2);
 }
 
-.siatkaKart {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-}
-
-.siatkaKart::before {
-  content: '';
-  position: absolute;
-  inset: -3.25rem -2.5rem;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 38% at 28% 30%, rgba(216, 90, 48, 0.09) 0%, rgba(251, 230, 218, 0.30) 32%, rgba(251, 230, 218, 0.12) 54%, rgba(253, 249, 244, 0.03) 70%, rgba(253, 249, 244, 0) 84%),
-    radial-gradient(42% 40% at 72% 68%, rgba(235, 214, 190, 0.46) 0%, rgba(243, 183, 156, 0.22) 34%, rgba(243, 183, 156, 0.09) 56%, rgba(253, 249, 244, 0.025) 72%, rgba(253, 249, 244, 0) 84%);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.22) 20px, rgba(0, 0, 0, 0.68) 48px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.68) calc(100% - 48px), rgba(0, 0, 0, 0.22) calc(100% - 20px), transparent 100%),
-    linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.22) 24px, rgba(0, 0, 0, 0.68) 56px, #000 100px, #000 calc(100% - 100px), rgba(0, 0, 0, 0.68) calc(100% - 56px), rgba(0, 0, 0, 0.22) calc(100% - 24px), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.22) 20px, rgba(0, 0, 0, 0.68) 48px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.68) calc(100% - 48px), rgba(0, 0, 0, 0.22) calc(100% - 20px), transparent 100%),
-    linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.22) 24px, rgba(0, 0, 0, 0.68) 56px, #000 100px, #000 calc(100% - 100px), rgba(0, 0, 0, 0.68) calc(100% - 56px), rgba(0, 0, 0, 0.22) calc(100% - 24px), transparent 100%);
-  mask-composite: intersect;
-}
-@media (max-width: 767px) {
-  .siatkaKart::before {
-    inset: -2.25rem -0.75rem;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.28) 12px, rgba(0, 0, 0, 0.72) 28px, #000 50px, #000 calc(100% - 50px), rgba(0, 0, 0, 0.72) calc(100% - 28px), rgba(0, 0, 0, 0.28) calc(100% - 12px), transparent 100%),
-      linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.24) 20px, rgba(0, 0, 0, 0.70) 48px, #000 84px, #000 calc(100% - 84px), rgba(0, 0, 0, 0.70) calc(100% - 48px), rgba(0, 0, 0, 0.24) calc(100% - 20px), transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0px, rgba(0, 0, 0, 0.28) 12px, rgba(0, 0, 0, 0.72) 28px, #000 50px, #000 calc(100% - 50px), rgba(0, 0, 0, 0.72) calc(100% - 28px), rgba(0, 0, 0, 0.28) calc(100% - 12px), transparent 100%),
-      linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.24) 20px, rgba(0, 0, 0, 0.70) 48px, #000 84px, #000 calc(100% - 84px), rgba(0, 0, 0, 0.70) calc(100% - 48px), rgba(0, 0, 0, 0.24) calc(100% - 20px), transparent 100%);
-    mask-composite: intersect;
-  }
-}
-
-.kartaPorownania {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  background: var(--w-szklo-tlo);
-  backdrop-filter: var(--w-szklo-blur);
-  -webkit-backdrop-filter: var(--w-szklo-blur);
-  border-radius: 24px;
-  padding: 1.5rem;
-  box-shadow: var(--w-szklo-cien);
-  border: 1px solid var(--w-szklo-krawedz);
-  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.kartaPorownania::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: var(--w-szklo-blask);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .kartaPorownania {
-    background: rgba(255, 252, 248, 0.94);
-  }
-}
-
-.kartaPorownania:hover,
-.kartaPorownania:focus-within {
-  border-color: rgba(216, 90, 48, 0.44);
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 1px 0 0 rgba(255, 255, 255, 0.66),
-    0 24px 52px -20px rgba(10, 19, 55, 0.16),
-    0 6px 16px -4px rgba(10, 19, 55, 0.06);
-}
-
-.kartaTytul {
-  font-size: 1.2rem;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 0;
-  color: var(--w-tusz);
-}
-
-.kartaTytul a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.kartaTytul a:hover {
-  text-decoration: underline;
-}
-
-.kartaMeta {
-  margin: auto 0 0;
-  font-size: 0.88rem;
-  color: var(--w-tusz-2);
-}
-
-@media (max-width: 600px) {
-  .karta {
-    padding: 1rem 0.6rem;
-    border-radius: 20px;
-  }
-  .karta :global(.tabela-przewijana) {
-    margin-inline: -0.35rem;
-  }
-}

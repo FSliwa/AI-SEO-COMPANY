@@ -1,0 +1,46 @@
+/* Lista scenariuszy: components/service/SubpagePortfolio.jsx */
+.scen { padding-block: var(--w-odstep); }
+.scen-lista { border-bottom: 1px solid #111111; }
+.scen-wiersz { position: relative; border-top: 1px solid #111111; }
+.scen-glowa { margin: 0; }
+.scen-przycisk { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 96px; padding: 24px 0; border: 0; background: none; color: #111111; font: inherit; text-align: left; cursor: pointer; }
+.scen-tytul { font-size: clamp(1.5rem, 2.9vw, 2.5rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; text-wrap: balance; }
+.scen-znak { position: relative; flex: 0 0 48px; height: 48px; border-radius: 50%; background: #FBE6DD; }
+.scen-znak::before, .scen-znak::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 2.5px; margin: -1.25px 0 0 -9px; border-radius: 2px; background: #111111; }
+.scen-znak::after { rotate: 90deg; }
+.scen-wiersz[data-otwarty] .scen-znak { background: #E1532C; }
+.scen-wiersz[data-otwarty] .scen-znak::after { rotate: 0deg; }
+.scen-przycisk:focus-visible { outline: 3px solid #111111; outline-offset: -3px; border-radius: 12px; }
+/* Rodzaj scenariusza stoi przy tytule na komputerze, a pod nim na telefonie. */
+.scen-tag { margin: -20px 0 20px; font-size: 0.875rem; color: #5B5B5B; }
+.scen-zwin { display: grid; grid-template-rows: 0fr; }
+.scen-srodek { min-height: 0; overflow: hidden; }
+.scen-wiersz[data-otwarty] .scen-zwin { grid-template-rows: 1fr; }
+.scen-siatka { display: grid; gap: 32px; padding: 8px 0 40px; }
+.scen-opis > p { max-width: 52ch; margin: 0; font-size: 1.125rem; line-height: 1.6; color: #111111; }
+.scen-miary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; }
+.scen-miary dd { margin: 4px 0 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; color: #111111; overflow-wrap: anywhere; }
+.scen-miary dt { font-size: 0.875rem; line-height: 1.45; color: #5B5B5B; }
+.scen-miary > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+/* Kadr w dwóch barwach marki: światła zdjęcia na pomarańczowym polu (multiply robił z ciemnych tekstur czarną plamę). */
+.scen-kadr { position: relative; min-height: 240px; border-radius: 24px; overflow: hidden; background: #E1532C; clip-path: inset(0 0 0 0 round 24px); }
+.scen-kadr img { object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.15); mix-blend-mode: screen; }
+.scen-wiecej { margin-top: 40px; }
+@media (min-width: 900px) {
+  .scen-siatka { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 64px; }
+  .scen-kadr { min-height: 300px; }
+  .scen-tag { position: absolute; right: 80px; top: 38px; margin: 0; font-size: 1rem; }
+  .scen-tytul { max-width: 24ch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scen-zwin { transition: grid-template-rows var(--r-d-wyj) var(--r-ease-in); }
+  .scen-wiersz[data-otwarty] .scen-zwin { transition: grid-template-rows 480ms var(--r-ease); }
+  .scen-kadr { transition: clip-path 640ms var(--r-ease) 80ms; }
+  .scen-wiersz:not([data-otwarty]) .scen-kadr { clip-path: inset(0 100% 0 0 round 24px); }
+  .scen-kadr img { transition: scale 900ms var(--r-ease); }
+  .scen-wiersz:not([data-otwarty]) .scen-kadr img { scale: 1.12; }
+  .scen-znak { transition: background-color var(--r-d-std) var(--r-ease); }
+  .scen-znak::after { transition: rotate var(--r-d-std) var(--r-ease); }
+  .scen-tytul { transition: translate var(--r-d-std) var(--r-ease); }
+}
+@media (hover: hover) { .scen-wiersz:not([data-otwarty]) .scen-przycisk:hover .scen-tytul { translate: 12px 0; } .scen-przycisk:hover .scen-znak { background: #E1532C; } }

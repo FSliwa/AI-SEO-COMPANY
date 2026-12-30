@@ -1,5 +1,7 @@
 // Deutsche Leistungsseite /de/google-unternehmensprofil-optimieren (Faza 2 DE, 22.11.2026; Schlüssel PL: /pozycjonowanie-wizytowki-google).
-import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Tabelle, Karten, CtaZeile, Faq } from './UslugiBausteine';
+import { Seite, Hero, Absatz, Unterueberschrift, Tabelle, CtaZeile, Faq, fest } from './UslugiBausteine';
+import { Pas, Glowa, Mapa } from '@/components/lokalne/Klocki';
+import Wiersze from '@/components/Wiersze';
 import AnswerBox from '@/components/AnswerBox';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
@@ -69,31 +71,47 @@ export default function GoogleUnternehmensprofilDe() {
           cta="Angebot in 24 Std. anfragen"
         />
 
-        <Abschnitt titel="Kurzantwort: Was bringt die Optimierung des Google Unternehmensprofils?" id="kurzantwort">
+        <Pas id="kurzantwort">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <h2 lang="de">Kurzantwort: Was bringt die Optimierung des Google Unternehmensprofils?</h2>
+            </div>
+            <div>
           <AnswerBox etykieta="Kurzantwort">
             <p lang="de" style={{ margin: 0 }}>{GBP_KURZANTWORT}</p>
           </AnswerBox>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
-        <Karten
-          id="rankingfaktoren"
-          titel="Wonach Google Unternehmensprofile sortiert"
-          untertitel="Google nennt in seiner offiziellen Dokumentation drei Faktoren für das lokale Ranking: Relevanz, Entfernung und Bekanntheit."
-          items={GBP_FAKTOREN}
-        />
+        <Pas ton="pomarancz" id="rankingfaktoren">
+          <Glowa lang="de" tag="Ranking-Faktoren" tytul="Wonach Google Unternehmensprofile sortiert">
+            <p lang="de">Google nennt in seiner offiziellen Dokumentation drei Faktoren für das lokale Ranking: Relevanz, Entfernung und Bekanntheit.</p>
+          </Glowa>
+          <Mapa>
+            <Wiersze pozycje={GBP_FAKTOREN.map((k) => ({ tytul: fest(k.titel), tresc: <><p><strong>{k.kicker}</strong></p><p>{fest(k.text)}</p></> }))} />
+          </Mapa>
+        </Pas>
 
-        <Karten
-          id="leistungen"
-          szklo
-          titel="Was wir an Ihrem Google Unternehmensprofil laufend umsetzen"
-          untertitel="Keine einmalige Kosmetik, sondern ein dokumentierter Monatsprozess mit Eigentum auf Ihrem eigenen Google-Konto."
-          items={GBP_LEISTUNGEN}
-          spalten={260}
-        />
+        <Pas ton="noc" id="leistungen">
+          <Glowa lang="de" tag="Leistungen" tytul="Was wir an Ihrem Google Unternehmensprofil laufend umsetzen">
+            <p lang="de">Keine einmalige Kosmetik, sondern ein dokumentierter Monatsprozess mit Eigentum auf Ihrem eigenen Google-Konto.</p>
+          </Glowa>
+          <ol className="lb-os" lang="de">
+            {GBP_LEISTUNGEN.map((k) => (
+              <li key={k.titel} data-w-oknie="">
+                <span className="lb-os-etykieta">{k.kicker}</span>
+                <h3>{fest(k.titel)}</h3>
+                <p>{fest(k.text)}</p>
+              </li>
+            ))}
+          </ol>
+        </Pas>
 
         <CtaZeile text="Google Unternehmensprofil prüfen lassen - Angebot in 24 Std." />
 
-        <Abschnitt titel="Warum das Google Unternehmensprofil auch über ChatGPT-Empfehlungen entscheidet" id="chatgpt-maps">
+        <Pas ton="brzoskwinia" id="chatgpt-maps">
+          <Glowa lang="de" tag="KI-Suche" tytul="Warum das Google Unternehmensprofil auch über ChatGPT-Empfehlungen entscheidet" />
           <Absatz>
             Ein gepflegtes Profil wirkt längst nicht mehr nur in der klassischen Google-Suche. In unserer eigenen API-Messung vom 4. und 5. November 2026 (Modell <code>gpt-4.1-mini</code> mit aktivierter Live-Websuche) haben wir untersucht, wohin ChatGPT verlinkt, wenn potenzielle Kunden nach einem konkreten Anbieter vor Ort fragen:
           </Absatz>
@@ -109,9 +127,15 @@ export default function GoogleUnternehmensprofilDe() {
             {maWersjeDe('/pozycjonowanie-w-ai') && <>Wie Kartendaten und KI-Antworten zusammenspielen, lesen Sie unter <Link href="/pozycjonowanie-w-ai" style={LNK}>Generative Engine Optimization (GEO)</Link>. </>}
             {maWersjeDe('/sprawdz-widocznosc-w-ai') && <>Ob KI-Modelle Ihre Marke heute schon nennen, testen Sie sofort im <Link href="/sprawdz-widocznosc-w-ai" style={LNK}>kostenlosen KI-Sichtbarkeit Check</Link>.</>}
           </Absatz>
-        </Abschnitt>
+        </Pas>
 
-        <Abschnitt titel="Was kostet die Betreuung des Google Unternehmensprofils?" id="preise">
+        <Pas id="preise">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <div className="section-tag">Preise</div>
+              <h2 lang="de">Was kostet die Betreuung des Google Unternehmensprofils?</h2>
+            </div>
+            <div>
           <Absatz>
             Weil Google die organische Stärke Ihrer verknüpften Website unmittelbar in die Bewertung des Unternehmensprofils einbezieht, betreuen wir Profil und Website gemeinsam in unseren Monatspaketen - ohne Einrichtungsgebühr und ohne Jahresbindung in SEO Standard und SEO Premium:
           </Absatz>
@@ -125,12 +149,14 @@ export default function GoogleUnternehmensprofilDe() {
             {maWersjeDe('/cennik-pozycjonowania') && <>Alle Paketdetails finden Sie unter <Link href="/cennik-pozycjonowania" style={LNK}>SEO Kosten</Link>. </>}
             {maWersjeDe('/narzedzia/audyt-seo') && <>Den technischen Zustand Ihrer verknüpften Website prüfen Sie vorab im <Link href="/narzedzia/audyt-seo" style={LNK}>kostenlosen SEO Audit</Link>.</>}
           </Absatz>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
         <Faq eintraege={GBP_FAQ} titel="Häufige Fragen zum Google Unternehmensprofil" />
 
         <section style={{ padding: '0 0 3.5rem' }}>
-          <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
+          <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
             <ZrodlaDe zrodla={GBP_QUELLEN} />
           </div>
         </section>

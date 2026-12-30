@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useId, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { Reveal } from '@/components/ScrollReveal';
 import { useTranslations, useLocale } from 'next-intl';
 import { zachowaniePrzewijania } from '@/lib/ruch';
@@ -24,7 +23,7 @@ const tekst = (lang, pl, en) => (lang === 'pl' ? pl : (en || pl));
 // typografia z tokenow zamiast wpisanych var(--w-tusz) / var(--color-text-main)). wariant="panel"
 // (strona glowna): tytul po lewej, pytania po prawej z numeracja "01" - numer
 // to licznik CSS (app/wyglad.css), nie tekst w HTML; tresc pytan bez zmian.
-export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extraSchema = [], schema = true, sectionId, wariant, stopkaLink }) {
+export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extraSchema = [], schema = true, sectionId, wariant, stopkaLink, waska = false }) {
   const panel = wariant === 'panel';
   const lang = useLocale();
   const [openIndex, setOpenIndex] = useState(0);
@@ -39,7 +38,7 @@ export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extr
   };
 
   // Otwarcie pytania z #kotwica: przy wejsciu i przy zmianie hasha (link w obrebie strony).
-  // Przewijamy po animacji (0,3 s), bo zamkniecie pierwszego pytania przesuwa uklad.
+  // Przewijamy po animacji (400 ms), bo zamkniecie pierwszego pytania przesuwa uklad.
   useEffect(() => {
     if (!kotwiceKlucz.replace(/\|/g, '')) return undefined;
     const lista = kotwiceKlucz.split('|');
@@ -55,7 +54,7 @@ export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extr
       timer = setTimeout(() => {
         const el = document.getElementById(lista[index]);
         if (el) el.scrollIntoView({ behavior: zachowaniePrzewijania(), block: 'start' });
-      }, 350);
+      }, 450);
     };
     otworzZHasha();
     window.addEventListener('hashchange', otworzZHasha);
@@ -79,27 +78,27 @@ export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extr
   };
 
   return (
-    <section id={sectionId} className={`faq-apple${panel ? ' faq-apple--panel' : ''}`} style={{ padding: '6rem 0' }}>
+    <section id={sectionId} className={`faq-apple${panel ? ' faq-apple--panel' : waska ? '' : ' faq-apple--2kol'}`} style={{ padding: '6rem 0' }}>
       {schema && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <div className="container" style={panel ? undefined : { maxWidth: '800px', margin: '0 auto' }}>
+      <div className="container" style={panel || !waska ? undefined : { maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         <div className="faq-apple-uklad">
         <Reveal>
-          <h2 className="faq-apple-tytul" style={{ 
-            fontSize: 'clamp(2rem, 4vw, 3rem)', 
+          <h2 className="faq-apple-tytul" data-pytajnik={/[?!.]$/.test(title) || undefined} style={{ 
+            fontSize: 'var(--w-h2)', 
             fontWeight: 700, 
-            marginBottom: '3rem',
-            textAlign: 'center',
+            marginBottom: '1.5rem',
+            textAlign: 'left',
             letterSpacing: '-0.02em'
           }}>
             {title}
           </h2>
           {/* 7.11.2026: wariant panelu (strona glowna) - odsylacz do formularza pod tytulem, jak w makiecie. */}
-          {panel && (
+          {(panel || !waska) && (
             <p className="faq-apple-kontakt">
               <span>{lang === 'de' ? 'Noch eine Frage?' : lang === 'pl' ? 'Masz inne pytanie?' : 'Another question?'}</span>
               <a href={hash('kontakt', lang)} data-cta="faq_kontakt">{lang === 'de' ? 'Kontaktieren Sie uns' : lang === 'pl' ? 'Skontaktuj się z nami' : 'Contact us'}{'\u00A0'}→</a>
@@ -153,17 +152,16 @@ export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extr
                         dangerouslySetInnerHTML={{ __html: lang === 'pl' ? faq.question : (faq.questionEn || faq.question) }}
                       />
                     </span>
-                    <motion.div
+                    <div
                       className="faq-apple-ikona"
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      data-otwarte={isOpen ? '' : undefined}
                       style={{ color: isOpen ? 'var(--color-primary)' : 'var(--w-tusz)', flexShrink: 0 }}
                     >
                       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                       </svg>
-                    </motion.div>
+                    </div>
                   </button>
 
                   {/* Answers stay mounted and collapse by height rather than unmounting.
@@ -173,26 +171,14 @@ export default function AppleFaq({ faqData, title = "Najczęstsze Pytania", extr
                       wypada z drzewa dostepnosci i z kolejnosci Tab (link w
                       odpowiedzi cennika), a tresc dalej jest w HTML dla robotow.
                       React 19 renderuje inert="" tylko w stanie zamknietym. */}
-                  <motion.div
-                    id={odpId}
-                    role="region"
-                    aria-labelledby={pytId}
-                    inert={!isOpen}
-                    initial={false}
-                    animate={isOpen ? 'open' : 'collapsed'}
-                    variants={{
-                      open: { opacity: 1, height: 'auto', marginBottom: '1.5rem' },
-                      collapsed: { opacity: 0, height: 0, marginBottom: 0 }
-                    }}
-                    transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
-                    className="faq-apple-odp"
-                    style={{ overflow: 'hidden' }}
-                  >
-                    <p
-                      style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.6, margin: 0 }}
-                      dangerouslySetInnerHTML={{ __html: lang === 'pl' ? faq.answer : (faq.answerEn || faq.answer) }}
-                    />
-                  </motion.div>
+                  <div className="faq-zwin" data-otwarte={isOpen ? '' : undefined}>
+                    <div id={odpId} role="region" aria-labelledby={pytId} inert={!isOpen} className="faq-apple-odp">
+                      <p
+                        style={{ color: 'var(--color-text-main)', fontSize: '1.125rem', lineHeight: 1.6, margin: 0, paddingBottom: '1.5rem' }}
+                        dangerouslySetInnerHTML={{ __html: lang === 'pl' ? faq.answer : (faq.answerEn || faq.answer) }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </Reveal>
             );

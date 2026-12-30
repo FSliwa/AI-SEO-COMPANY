@@ -6,21 +6,23 @@ import CompareTable from '@/components/CompareTable';
 import AppleFaq from '@/components/service/AppleFaq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import Wiersze from '@/components/Wiersze';
+import WyborPakietu from '@/components/cennik/WyborPakietu';
+import '@/components/cennik/Cennik.css';
 import { Link } from '@/i18n/routing';
 import { BylineDe } from '@/components/de/GeoBausteineDe';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { maWersjeDe, urlDe, wpisDe } from '@/lib/stronyDe';
 import { PREISE, faqFuerAppleFaq } from '@/lib/de/uslugiGemeinsam';
 import { KI_KOSTEN_DE, STAND_KI_KOSTEN_DE } from '@/lib/de/kiKostenDe';
+import { eur } from '@/lib/formatDe';
 
 const KLUCZ = '/pozycjonowanie-w-ai/cennik';
-const card = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)' };
-const tekstStyl = { margin: 0, fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
-const linkStyl = { textDecoration: 'underline', fontWeight: 600 };
+const FIGURY = ['zapytania', 'tekst', 'mapa', 'okno'];
+const e = (n) => eur(n, 'de');
 
 function Verweis({ schluessel, children }) {
-  return maWersjeDe(schluessel) ? <Link href={schluessel} style={linkStyl}>{children}</Link> : <>{children}</>;
+  return maWersjeDe(schluessel) ? <Link href={schluessel}>{children}</Link> : <>{children}</>;
 }
 
 export default function KiKostenDe() {
@@ -104,122 +106,129 @@ export default function KiKostenDe() {
         de={KI_KOSTEN_DE.okruszek}
       />
 
-      <section className="sekcja-po-okruszkach">
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
-              <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {KI_KOSTEN_DE.tag}
-            </div>
-            <h1 lang="de" style={{ fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
+      <section className="sekcja-po-okruszkach cn-hero">
+        <div className="container">
+          <div className="hero-2kol hero-uklad">
+            <div className="section-tag">{KI_KOSTEN_DE.tag}</div>
+            <h1 lang="de" className="cn-h1-dlugi">
               {h1}
             </h1>
-            <BylineDe stand={STAND_KI_KOSTEN_DE} />
-            <AnswerBox etykieta="Kurzantwort">
-              <p lang="de" style={{ margin: 0 }}>{KI_KOSTEN_DE.kurzantwort}</p>
-            </AnswerBox>
-            <p lang="de" style={{ ...tekstStyl, marginTop: '1.25rem' }}>
+            <p lang="de" className="hero-wstep">
               {KI_KOSTEN_DE.lead}{' '}Den methodischen Rahmen finden Sie auf unserer Hauptseite zu{' '}
               <Verweis schluessel="/pozycjonowanie-w-ai">Generative Engine Optimization (GEO)</Verweis>.
             </p>
-            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+            <div className="hero-cta-row">
               <a href="#kontakt" className="hero-btn-primary" data-cta="ki_kosten_de_hero" data-plan="audyt-ai">
-                {KI_KOSTEN_DE.ctaAudit}
+                {KI_KOSTEN_DE.ctaAudit}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href="#unsere-preise" className="hero-btn-secondary" data-cta="ki_kosten_de_tabelle">
                 {KI_KOSTEN_DE.ctaPakete}
               </a>
             </div>
-          </Reveal>
+            <BylineDe stand={STAND_KI_KOSTEN_DE} />
+            <div className="hero-bok">
+              <AnswerBox etykieta="Kurzantwort">
+                <p lang="de" style={{ margin: 0 }}>{KI_KOSTEN_DE.kurzantwort}</p>
+              </AnswerBox>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id="marktmodelle">
-        <div className="container" style={{ maxWidth: '920px', margin: '0 auto' }}>
-          <Reveal className="section-header">
+      <section className="cn-sekcja" id="marktmodelle">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Marktüberblick</div>
             <h2 lang="de">3 Abrechnungsmodelle für GEO im Marktvergleich (2026)</h2>
-          </Reveal>
-          <Reveal style={{ display: 'grid', gap: '1.2rem' }}>
-            <p lang="de" style={tekstStyl}>
+          </div>
+          <div className="cn-budzet-wstep">
+            <p lang="de">
               Google betont in seiner offiziellen Dokumentation zu generativen KI-Funktionen, dass es weder bezahlte Einreichungen noch spezielle Pflicht-Tags für AI Overviews gibt: Entscheidend bleiben saubere Indexierung, hilfreiche Inhalte und verlässliche Unternehmenssignale. Je nach interner Aufstellung treffen Sie am Markt auf drei Preismodelle:
             </p>
-            <CompareTable
-              id={KI_KOSTEN_DE.marktModelleTabelle.id}
-              caption={KI_KOSTEN_DE.marktModelleTabelle.caption}
-              columns={KI_KOSTEN_DE.marktModelleTabelle.columns}
-              rows={KI_KOSTEN_DE.marktModelleTabelle.rows}
-              przypis={KI_KOSTEN_DE.marktModelleTabelle.przypis}
-            />
-          </Reveal>
+          </div>
+          <CompareTable
+            id={KI_KOSTEN_DE.marktModelleTabelle.id}
+            caption={KI_KOSTEN_DE.marktModelleTabelle.caption}
+            columns={KI_KOSTEN_DE.marktModelleTabelle.columns}
+            rows={KI_KOSTEN_DE.marktModelleTabelle.rows}
+            przypis={KI_KOSTEN_DE.marktModelleTabelle.przypis}
+          />
         </div>
       </section>
 
-      <section className="de-abschnitt" id="kostentreiber">
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <Reveal className="section-header">
+      <section className="cn-sekcja cn-budzet cn-faktory" id="kostentreiber">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Kalkulation</div>
             <h2 lang="de">Woraus sich die Kosten real zusammensetzen - API-Cents vs. Umsetzung</h2>
-          </Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.1rem' }}>
-            {KI_KOSTEN_DE.kostenTreiber.map(([titel, text]) => (
-              <RevealItem key={titel} style={{ ...card, padding: '1.4rem 1.6rem' }}>
-                <h3 lang="de" style={{ fontSize: '1.12rem', fontWeight: 600, margin: '0 0 0.45rem', color: 'var(--color-text-dark)' }}>{titel}</h3>
-                <p lang="de" style={tekstStyl}>{text}</p>
-              </RevealItem>
-            ))}
-          </RevealStagger>
-          <Reveal style={{ marginTop: '1.25rem' }}>
-            <p lang="de" style={tekstStyl}>
+          </div>
+          <Wiersze pozycje={KI_KOSTEN_DE.kostenTreiber.map(([titel, text], i) => ({ tytul: titel, tresc: text, figura: FIGURY[i] }))} />
+          <div className="cn-tekst">
+            <p lang="de">
               Zwei technische Vorarbeiten erledigen Sie bei uns sogar komplett kostenlos: Prüfen Sie den Zugang von 15 KI-Bots im{' '}
               <Verweis schluessel="/narzedzia/tester-robotow-ai-robots-txt">KI-Crawler- &amp; robots.txt-Prüfer</Verweis>{' '}
               und erstellen Sie Ihre Strukturdatei im <Verweis schluessel="/narzedzia/generator-llms-txt">kostenlosen llms.txt Generator</Verweis>.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id="unsere-preise">
-        <div className="container" style={{ maxWidth: '920px', margin: '0 auto' }}>
-          <Reveal className="section-header">
+      <section className="cn-sekcja" id="unsere-preise">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Angebot</div>
             <h2 lang="de">Unsere veröffentlichten GEO- &amp; KI-SEO-Preise in Euro</h2>
-          </Reveal>
-          <Reveal style={{ display: 'grid', gap: '1.2rem' }}>
-            <CompareTable
-              id={KI_KOSTEN_DE.eigenesPreisblatt.id}
-              caption={KI_KOSTEN_DE.eigenesPreisblatt.caption}
-              columns={KI_KOSTEN_DE.eigenesPreisblatt.columns}
-              rows={KI_KOSTEN_DE.eigenesPreisblatt.rows}
-              przypis={KI_KOSTEN_DE.eigenesPreisblatt.przypis}
-            />
-            <p lang="de" style={tekstStyl}>
+          </div>
+          <WyborPakietu
+            opis="Leistung wählen"
+            start={1}
+            pozycje={KI_KOSTEN_DE.eigenesPreisblatt.rows.map((r, i) => ({
+              id: r.id,
+              nazwa: r.leistung,
+              kwota: [e(0), e(PREISE.geoAudit), e(PREISE.standard + PREISE.geoZuschlag), e(PREISE.premium), e(PREISE.booster)][i],
+              okres: 'netto',
+              dopisek: r.bindung,
+              opis: r.umfang,
+            }))}
+          />
+          <CompareTable
+            id={KI_KOSTEN_DE.eigenesPreisblatt.id}
+            caption={KI_KOSTEN_DE.eigenesPreisblatt.caption}
+            columns={KI_KOSTEN_DE.eigenesPreisblatt.columns}
+            rows={KI_KOSTEN_DE.eigenesPreisblatt.rows}
+            przypis={KI_KOSTEN_DE.eigenesPreisblatt.przypis}
+          />
+          <div className="cn-tekst">
+            <p lang="de">
               Den genauen Ablauf der 30-Fragen-Analyse lesen Sie unter{' '}
               <Verweis schluessel="/pozycjonowanie-w-ai/audyt-widocznosci">KI-Sichtbarkeit Audit</Verweis>, unsere Testergebnisse zu Empfehlungen und Links unter{' '}
               <Verweis schluessel="/pozycjonowanie-w-ai/chatgpt">ChatGPT SEO</Verweis> und alle regulären SEO-Pakete unter{' '}
               <Verweis schluessel="/cennik-pozycjonowania">SEO Kosten</Verweis>. Vorab können Sie jederzeit eine kostenlose Stichprobe im{' '}
               <Verweis schluessel="/sprawdz-widocznosc-w-ai">KI-Sichtbarkeit Check</Verweis> abrufen.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id="prueffragen">
-        <div className="container" style={{ maxWidth: '920px', margin: '0 auto' }}>
-          <Reveal className="section-header">
+      <section className="cn-sekcja cn-dobor" id="prueffragen">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Kaufhilfe</div>
             <h2 lang="de">7 Prüffragen vor dem Kauf einer GEO-Dienstleistung</h2>
-          </Reveal>
-          <Reveal>
-            <CompareTable
-              id={KI_KOSTEN_DE.prueffragenTabelle.id}
-              caption={KI_KOSTEN_DE.prueffragenTabelle.caption}
-              columns={KI_KOSTEN_DE.prueffragenTabelle.columns}
-              rows={KI_KOSTEN_DE.prueffragenTabelle.rows}
-              przypis={KI_KOSTEN_DE.prueffragenTabelle.przypis}
-            />
-          </Reveal>
+          </div>
+          <CompareTable
+            id={KI_KOSTEN_DE.prueffragenTabelle.id}
+            caption={KI_KOSTEN_DE.prueffragenTabelle.caption}
+            columns={KI_KOSTEN_DE.prueffragenTabelle.columns}
+            rows={KI_KOSTEN_DE.prueffragenTabelle.rows}
+            przypis={KI_KOSTEN_DE.prueffragenTabelle.przypis}
+          />
         </div>
       </section>
 
       <AppleFaq faqData={faqFuerAppleFaq(KI_KOSTEN_DE.faq)} title="Häufige Fragen zu GEO-Kosten und Preismodellen" sectionId="faq" />
 
-      <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingBottom: '3.5rem' }}>
+      <div className="container cn-zrodla">
         <ZrodlaDe zrodla={KI_KOSTEN_DE.quellen} />
       </div>
 

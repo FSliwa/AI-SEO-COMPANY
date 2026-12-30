@@ -2,6 +2,7 @@ import AiCheckerClient from '@/components/AiCheckerClient';
 import { wpisEn } from '@/lib/stronyEn';
 import KiSichtbarkeitPruefenDe from '@/components/de/KiSichtbarkeitPruefenDe';
 import { hreflangDe, metadataDe } from '@/lib/stronyDe';
+import { obrazOg } from '@/lib/obrazyOg';
 
 // Sprawdzarka zadaje pytania firmom z Polski. Od 9.11.2026 ma wersję EN (/en/ai-visibility-check,
 // tytuł i opis z lib/stronyEn.js), z hreflang w obie strony.
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }) {
         type: 'website',
         locale: 'en_US',
         siteName: 'AI SEO COMPANY',
-        images: [{ url: `${BASE}/og-image.jpg`, width: 1024, height: 1024, alt: 'AI SEO COMPANY | Agencja SEO Warszawa' }],
+        images: [obrazOg('strona', 'en')],
       },
     };
   }

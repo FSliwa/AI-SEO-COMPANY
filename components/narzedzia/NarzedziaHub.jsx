@@ -20,6 +20,7 @@
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Byline from '@/components/Byline';
 import AnswerBox from '@/components/AnswerBox';
@@ -37,7 +38,8 @@ import { PORADNIKI } from '@/lib/narzedzia/poradniki';
 import { obrazKarty } from '@/lib/narzedziaObrazy';
 import AudytSeoClient from './AudytSeoClient';
 import Poradniki from './Poradniki';
-import Ikona, { ikonaNarzedzia } from './Ikony';
+import { HubNarzedzie, HubSzablon } from './HubKarty';
+import h from './hub.module.css';
 import st from './narzedzia.module.css';
 import * as s from './styl';
 
@@ -168,53 +170,31 @@ const TEKSTY = {
   },
 };
 
-const malyTekst = { fontSize: '0.92rem', lineHeight: 1.55, color: 'var(--color-text-main)', margin: '0.5rem 0 0' };
-// Szerokość ramki miniatury: 1 kolumna do 699 px (ekran minus 80 px), 2 kolumny do 1199 px (ok. 42% ekranu), dalej stałe 504 px.
-const ROZMIARY_MINIATURY = '(max-width: 699px) calc(100vw - 80px), (max-width: 1199px) 42vw, 504px';
-const podpisMiniatury = { fontSize: '0.8rem', lineHeight: 1.4, color: 'var(--w-tusz-2)', margin: '0.4rem 0 0' };
+// Wiersz, który na telefonie rozwija „Od razu / Po e-mailu” w karcie narzędzia (25.12.2026, runda 7): karta miała ok. 800 px
+// i na ekranie nie mieściło się jedno narzędzie. Na komputerze blok stoi jak dotąd, treść jest zawsze w HTML.
+const CO_DOSTAJESZ = { pl: 'Co dostajesz', en: 'What you get', de: 'Das bekommen Sie' };
 
-function Karta({ karta, t, locale, i = 0 }) {
+function Karta({ karta, t, locale, duze, ciemne }) {
   const narzedzie = karta.sekcja === 'narzedzia';
+  const wspolne = {
+    href: karta.href ? hrefWJezyku(karta.href, locale) ?? karta.href : null,
+    cta: `narzedzia_${karta.id}`,
+    nazwa: karta.nazwa,
+    opis: karta.opis,
+  };
   // Karty narzędzi stoją pod H3 grupy (Z-H6), więc ich nazwa to H4; karty szablonów stoją pod H2.
-  const Naglowek = narzedzie ? 'h4' : 'h3';
-  // hub-obrazy (12.11.2026): miniatura wyniku nad nazwą narzędzia (lib/narzedziaObrazy.js), pod pierwszym ekranem → lazy.
-  // mockupy (18.11.2026): gotowe pliki 720w / 1080w / 1440w z Figmy; width/height trzymają proporcję 16:10 (bez CLS).
-  const obraz = narzedzie ? obrazKarty(karta.id, locale) : null;
+  if (!narzedzie) return <HubSzablon {...wspolne} slug={String(karta.href ?? '').split('/').pop()} jezyk={locale} />;
   return (
-    <article className={`${st.kartaHuba}${narzedzie ? '' : ` ${st.kartaSzablonu}`}`} style={{ '--i': i % 6 }}>
-      {obraz ? (
-        <figure className={st.miniatura}>
-          <div className={st.miniaturaRamka}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pliki WebP w trzech szerokościach podajemy wprost (srcSet), bez optymalizatora */}
-            <img src={obraz.src} srcSet={obraz.srcSet} sizes={ROZMIARY_MINIATURY} alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
-          </div>
-          <figcaption style={podpisMiniatury}>{obraz.podpis}</figcaption>
-        </figure>
-      ) : (
-        <div className={st.miniKartka} aria-hidden="true" data-k={i % 3}><i /><b /><b /><b /><u /></div>
-      )}
-      {/* Strzałka poza nagłówkiem, żeby nie trafiała do jego tekstu; karta bez linku = bez strzałki (reguła 6.0). */}
-      <div className={st.kartaNaglowek}>
-        <span className={st.kafelIkona} aria-hidden="true"><Ikona nazwa={narzedzie ? ikonaNarzedzia(karta.id) : 'szablon'} /></span>
-        <Naglowek style={{ ...s.h3, margin: 0 }}>
-          {karta.href ? (
-            <Link href={hrefDlaLink(karta.href, locale)} data-cta={`narzedzia_${karta.id}`} className={st.kartaLink} style={{ color: 'inherit', textDecoration: 'none' }}>{karta.nazwa}</Link>
-          ) : karta.nazwa}
-        </Naglowek>
-        {karta.href && <span aria-hidden="true" className={st.strzalka}><Ikona nazwa="strzalka" rozmiar={20} /></span>}
-      </div>
-      <p style={{ ...s.akapit, margin: 0, fontSize: '1rem' }}>{karta.opis}</p>
-      {narzedzie && karta.odRazu ? (
-        <div className={st.odRazuBlok}>
-          <p style={malyTekst}><strong>{t.odRazu}</strong> {karta.odRazu}.</p>
-          <p style={malyTekst}>{karta.poEmailu ? <><strong>{t.poEmailu}</strong> {karta.poEmailu}.</> : <strong>{t.bezEmaila}</strong>}</p>
-        </div>
+    <HubNarzedzie {...wspolne} Naglowek="h4" duze={duze} ciemne={ciemne} obraz={obrazKarty(karta.id, locale)} etykieta={CO_DOSTAJESZ[locale] ?? CO_DOSTAJESZ.pl}>
+      {karta.odRazu ? (
+        <>
+          <p><strong>{t.odRazu}</strong> {karta.odRazu}.</p>
+          <p>{karta.poEmailu ? <><strong>{t.poEmailu}</strong> {karta.poEmailu}.</> : <strong>{t.bezEmaila}</strong>}</p>
+        </>
       ) : null}
-    </article>
+    </HubNarzedzie>
   );
 }
-
-
 
 // Poradniki huba: pierwszy poradnik każdego narzędzia + drugi z widoczności i audytu (bez powtórzeń).
 function poradnikiHuba() {
@@ -241,6 +221,8 @@ export default function NarzedziaHub({ locale = 'pl' }) {
   const karty = kartyHubaL(locale);
   const narzedzia = karty.filter((k) => k.sekcja === 'narzedzia');
   const szablony = karty.filter((k) => k.sekcja === 'szablony');
+  // Karta przykładowego raportu (tylko EN) to nie wzór do pobrania, więc nie liczy się do szablonów (MARKA1).
+  const liczbaSzablonow = szablony.filter((k) => k.id !== 'seo-audit-example').length;
   const grupy = ['seo', 'ai'].map((g) => ({ id: g, karty: narzedzia.filter((k) => k.grupa === g) })).filter((g) => g.karty.length);
   const hubGeo = hrefJesliOpublikowana('/pozycjonowanie-w-ai');
   const hrefAudytu = hrefJesliOpublikowana('/narzedzia/audyt-seo');
@@ -265,22 +247,22 @@ export default function NarzedziaHub({ locale = 'pl' }) {
       <Breadcrumbs pl="Narzędzia" en="Tools" />
       <CollectionPageSchema url={urlHuba} name={H1} description={opisHuba} language={en ? 'en' : 'pl'} elementy={elementy} />
 
-      <section className={st.hero} style={s.hero}>
+      <section className={`${st.hero} ${h.hero}`} style={s.hero}>
         <div className="container" style={s.kontener}>
           {/* 18.11.2026 (anim-system): bez Reveal (framer): H1 jest LCP, wchodzi własnym translate z CSS (nw-wznies). */}
-          <div className="section-header" style={{ textAlign: 'center', margin: '0 auto 1rem' }}>
+          <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t.tag}
             </div>
             <h1 style={s.h1}>{H1}</h1>
           </div>
-          <p className={st.lead} style={{ ...s.lead, margin: '0 auto 1.1rem' }}>{t.lead(szablony.filter((k) => k.id !== 'seo-audit-example').length)}</p>
+          <p className={st.lead} style={{ ...s.lead, margin: '0 0 1.1rem' }}>{t.lead(liczbaSzablonow)}</p>
 
-          <nav aria-label={en ? 'Quick jump' : 'Szybki skok'} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.45rem', margin: '0 auto 1.6rem' }}>
+          <nav aria-label={en ? 'Quick jump' : 'Szybki skok'} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', margin: '0 0 1.6rem' }}>
             {[
               { href: '#grupa-seo', label: en ? `Website & SEO (${narzedzia.filter((k) => k.grupa === 'seo').length})` : `Strona i SEO (${narzedzia.filter((k) => k.grupa === 'seo').length})` },
               { href: '#grupa-ai', label: en ? `AI & GEO (${narzedzia.filter((k) => k.grupa === 'ai').length})` : `Widoczność w AI (${narzedzia.filter((k) => k.grupa === 'ai').length})` },
-              { href: '#szablony', label: en ? `PDF Templates (${szablony.length})` : `Szablony PDF (${szablony.length})` },
+              { href: '#szablony', label: en ? `PDF Templates (${liczbaSzablonow})` : `Szablony PDF (${liczbaSzablonow})` },
               { href: '#pytania', label: 'FAQ' },
             ].map((item) => (
               <a key={item.href} href={item.href} className={st.pigulkaHuba}>
@@ -291,83 +273,80 @@ export default function NarzedziaHub({ locale = 'pl' }) {
 
           {/* Z-H7: pole darmowego audytu SEO w hubie (ten sam klient co na stronie audytu, bez automatycznego startu). */}
           {hrefAudytu ? (
-            <>
+            <div className={h.szukaj}>
               <AudytSeoClient />
-              <p style={{ ...s.przypis, textAlign: 'center', marginTop: '0.75rem' }}>
+              <p style={{ ...s.przypis, marginTop: '0.75rem' }}>
                 {t.poAudycie}{' '}
                 <Link href={hrefAudytu} style={s.podkreslenie}>{t.linkAudyt}</Link>.
               </p>
-            </>
+            </div>
           ) : null}
 
-          <div style={s.poNarzedziu}>
+          <div className={h.podSzukaj}>
             <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
               {t.odpowiedz}
             </AnswerBox>
+            <Byline sciezka={SCIEZKA_HUBA} takzeEn />
           </div>
-          <Byline sciezka={SCIEZKA_HUBA} takzeEn style={{ textAlign: 'center' }} />
 
-          <section aria-labelledby="narzedzia-online" data-header-box="" className={`${st.sekcja} ${st.sekcjaKatalogu}`} style={{ marginTop: '3rem' }}>
-            <h2 id="narzedzia-online" style={s.h2}>{t.h2Narzedzia}</h2>
-            <p style={s.akapit}>
-              {t.pNarzedzia}
-            </p>
-            {grupy.map((g) => (
+          <section aria-labelledby="narzedzia-online" data-header-box="" className={h.blok}>
+            <h2 id="narzedzia-online">{t.h2Narzedzia}</h2>
+            <p>{t.pNarzedzia}</p>
+            {grupy.map((g, nr) => (
               <div key={g.id}>
-                <h3 id={`grupa-${g.id}`} className={st.grupaH3} style={{ ...s.h3, margin: '2rem 0 1rem' }}>{t.grupy[g.id]}</h3>
-                <div className={st.siatkaHub}>
-                  {g.karty.map((k, n) => <Karta key={k.id} karta={k} t={t} locale={locale} i={n} />)}
+                <h3 id={`grupa-${g.id}`} className={h.grupa}>{t.grupy[g.id]}</h3>
+                <Karta karta={g.karty[0]} t={t} locale={locale} duze ciemne={nr === 0} />
+                <div className={h.wiersze}>
+                  {g.karty.slice(1).map((k) => <Karta key={k.id} karta={k} t={t} locale={locale} />)}
                 </div>
               </div>
             ))}
           </section>
 
           {kroki.length > 0 && (
-            <section aria-labelledby="od-czego-zaczac" className={st.sekcja} style={s.sekcja}>
-              <h2 id="od-czego-zaczac" style={s.h2}>{t.h2Kroki}</h2>
-              <p style={s.akapit}>{t.pKroki}</p>
-              <ol style={s.lista}>
+            <section aria-labelledby="od-czego-zaczac" className={h.blok}>
+              <h2 id="od-czego-zaczac">{t.h2Kroki}</h2>
+              <p>{t.pKroki}</p>
+              <ol className={h.kroki}>
                 {kroki.map((k) => (
                   <li key={k.href}>
-                    <Link href={k.href} style={{ ...s.podkreslenie, fontWeight: 700 }}>{k.link}</Link>{k.tekst}
+                    <Link href={k.href} style={s.podkreslenie}>{k.link}</Link>{k.tekst}
                   </li>
                 ))}
               </ol>
               {hrefMakiety ? (
-                <p style={s.akapit}>
+                <p className={h.po}>
                   {t.poKrokach} <Link href={hrefMakiety} style={s.podkreslenie}>{t.linkMakieta}</Link>.
                 </p>
               ) : null}
             </section>
           )}
 
-          <section aria-labelledby="dane-i-ograniczenia" className={st.sekcja} style={s.sekcja}>
-            <h2 id="dane-i-ograniczenia" style={s.h2}>{t.h2Dane}</h2>
-            <p style={s.akapit}>{t.pDane}</p>
-            <ul style={s.lista}>
+          <section aria-labelledby="dane-i-ograniczenia" className={`${h.blok} ${h.noc}`}>
+            <h2 id="dane-i-ograniczenia">{t.h2Dane}</h2>
+            <p>{t.pDane}</p>
+            <ul className={h.dane}>
               {daneNarzedzi.map((k) => (
                 <li key={k.id}><strong>{t.krotko[k.id]}:</strong> {t.dane[k.id]()}</li>
               ))}
             </ul>
           </section>
 
-          <section id="szablony" aria-labelledby="szablony-naglowek" data-header-box="" className={`${st.sekcja} ${st.sekcjaKatalogu}`} style={{ ...s.sekcja, scrollMarginTop: '110px' }}>
-            <h2 id="szablony-naglowek" style={s.h2}>{t.h2Szablony}</h2>
-            <p style={s.akapit}>
-              {t.pSzablony}
-            </p>
-            <div className={st.siatkaSzablonow}>
-              {szablony.map((k, n) => <Karta key={k.id} karta={k} t={t} locale={locale} i={n} />)}
+          <section id="szablony" aria-labelledby="szablony-naglowek" data-header-box="" className={h.blok}>
+            <h2 id="szablony-naglowek">{t.h2Szablony}</h2>
+            <p>{t.pSzablony}</p>
+            <div className={h.szablony}>
+              {szablony.map((k) => <Karta key={k.id} karta={k} t={t} locale={locale} />)}
             </div>
           </section>
 
-          <section aria-labelledby="co-dalej" className={st.sekcja} style={s.sekcja}>
-            <h2 id="co-dalej" style={s.h2}>{t.h2Dalej}</h2>
-            <p style={s.akapit}>
+          <section aria-labelledby="co-dalej" className={`${h.blok} ${h.dalej}`}>
+            <h2 id="co-dalej">{t.h2Dalej}</h2>
+            <p>
               {t.dalejA} <Link href={hrefDlaLink(ceny.audyt, locale)} style={s.podkreslenie}>{t.linkAudytPlatny}</Link>{t.dalejB}{' '}
               {hubGeo ? <Link href={hubGeo} style={s.podkreslenie}>{t.linkGeo}</Link> : t.linkGeo}.
             </p>
-            <p style={s.akapit}>{t.ceny(ceny)}</p>
+            <p>{t.ceny(ceny)}</p>
           </section>
 
           <Poradniki pozycje={poradnikiHuba()} locale={locale} tytul={t.poradnikiTytul} />
@@ -380,6 +359,7 @@ export default function NarzedziaHub({ locale = 'pl' }) {
           <Zrodla zrodla={zrodlaHuba(locale)} {...(en ? { en: true } : {})} />
         </div>
       </section>
+      <Contact isMainContent />
       <Footer />
     </main>
   );

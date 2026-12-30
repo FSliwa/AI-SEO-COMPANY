@@ -13,7 +13,7 @@ const reviewsData = [
     name: 'Michał Kowalski',
     role: 'Sektor FinTech',
     roleEn: 'FinTech Sector',
-    tag: 'FINTECH B2B',
+    tag: 'Fintech B2B',
     metricBadge: '+104% Ruchu B2B',
     metricBadgeEn: '+104% Organic Traffic',
     image: '/images/unsplash-1635776062127-d379bfcba9f8.jpg',
@@ -31,8 +31,8 @@ const reviewsData = [
     name: 'Anna Bielska',
     role: 'Branża Gastronomiczna',
     roleEn: 'Gastronomy & E-commerce',
-    tag: 'GASTRONOMIA',
-    tagEn: 'GASTRONOMY',
+    tag: 'Gastronomia',
+    tagEn: 'Gastronomy',
     metricBadge: 'Nowa Lokalizacja & Skalowanie',
     metricBadgeEn: 'New Location & Sales Scaling',
     image: '/images/unsplash-1620641788421-7a1c342ea42e.jpg',
@@ -50,7 +50,7 @@ const reviewsData = [
     name: 'Piotr Szymański',
     role: 'Branża Technologiczna B2B',
     roleEn: 'Tech B2B Sector',
-    tag: 'TECH B2B',
+    tag: 'Tech B2B',
     metricBadge: '2.8k+ Wyświetleń od 0',
     metricBadgeEn: '2.8k+ Impressions from 0',
     image: '/images/unsplash-1462556791646-c201b8241a94.jpg',
@@ -68,8 +68,8 @@ const reviewsData = [
     name: 'Karolina Wróbel',
     role: 'Branża Medyczna',
     roleEn: 'Healthcare Sector',
-    tag: 'MEDYCYNA',
-    tagEn: 'HEALTHCARE',
+    tag: 'Medycyna',
+    tagEn: 'Healthcare',
     metricBadge: '100% Obłożenia Kalendarza',
     metricBadgeEn: 'Fully Booked Schedule',
     image: '/images/unsplash-1558591710-4b4a1ae0f04d.jpg',
@@ -87,8 +87,8 @@ const reviewsData = [
     name: 'Tomasz Nowak',
     role: 'Branża Deweloperska',
     roleEn: 'Real Estate Sector',
-    tag: 'NIERUCHOMOŚCI',
-    tagEn: 'REAL ESTATE',
+    tag: 'Nieruchomości',
+    tagEn: 'Real estate',
     metricBadge: '+180% Leadów Ofertowych',
     metricBadgeEn: '+180% Property Inquiries',
     image: '/images/unsplash-1557682250-33bd709cbe85.jpg',
@@ -122,15 +122,15 @@ export default function Testimonials() {
 
   return (
     <section className="testimonials" id="testimonials" style={{ padding: '8rem 0', overflow: 'hidden' }}>
-      <div className="container" style={{ maxWidth: '1440px' }}>
+      <div className="container" style={{ maxWidth: 'var(--container-width)' }}>
         <Reveal>
           <div style={{ position: 'relative', marginBottom: '3.5rem', width: '100%' }}>
-            <div className="section-header center" style={{ textAlign: 'center', maxWidth: '840px', marginInline: 'auto' }}>
+            <div className="section-header" style={{ maxWidth: '840px' }}>
               <div className="section-tag" style={{ color: 'var(--color-primary)', marginBottom: '1rem', display: 'inline-flex' }}>
                 <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t('tag')}
               </div>
               <h2 style={{ 
-                fontSize: 'clamp(2.5rem, 4vw, 3.8rem)', 
+                fontSize: 'var(--w-h2)', 
                 fontWeight: 700, 
                 color: 'var(--w-tusz)', 
                 letterSpacing: '-0.04em',
@@ -160,13 +160,13 @@ export default function Testimonials() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  transition: 'all 0.2s ease'
+                  transition: 'color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease)'
                 }}
                 onMouseEnter={(e) => e.currentTarget.style.background = '#DCDCE0'}
                 onMouseLeave={(e) => e.currentTarget.style.background = 'var(--w-papier-2)'}
                 aria-label={lang === 'pl' ? 'Poprzednia opinia' : 'Previous'}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
@@ -183,13 +183,13 @@ export default function Testimonials() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  transition: 'all 0.2s ease'
+                  transition: 'color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease)'
                 }}
                 onMouseEnter={(e) => e.currentTarget.style.background = '#DCDCE0'}
                 onMouseLeave={(e) => e.currentTarget.style.background = 'var(--w-papier-2)'}
                 aria-label={lang === 'pl' ? 'Następna opinia' : 'Next'}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
@@ -210,9 +210,9 @@ export default function Testimonials() {
             msOverflowStyle: 'none', 
             gap: '2rem',
             paddingBottom: '2rem',
-            paddingLeft: 'calc(50vw - min(42.5vw, 600px))',
-            paddingRight: 'calc(50vw - min(42.5vw, 600px))',
-            scrollPaddingLeft: 'calc(50vw - min(42.5vw, 600px))'
+            paddingLeft: 'max(1.25rem, calc((100% - var(--container-width)) / 2 + 1.5rem))',
+            paddingRight: 'max(1.25rem, calc((100% - var(--container-width)) / 2 + 1.5rem))',
+            scrollPaddingLeft: 'max(1.25rem, calc((100% - var(--container-width)) / 2 + 1.5rem))'
           }}
         >
           <style jsx>{`
@@ -226,15 +226,15 @@ export default function Testimonials() {
                 key={item.id}
                 style={{
                   flex: isExpanded ? '0 0 min(90vw, 800px)' : '0 0 min(85vw, 400px)',
-                  transition: 'flex 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                  transition: 'flex var(--r-d-wej) var(--r-ease)',
                   minHeight: '600px',
-                  scrollSnapAlign: 'center',
-                  background: '#000000', 
+                  scrollSnapAlign: 'start',
+                  background: '#111111', 
                   borderRadius: '36px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
+                  boxShadow: 'var(--w-cien-okno)',
                   position: 'relative'
                 }}
               >
@@ -247,7 +247,7 @@ export default function Testimonials() {
 
                   {/* Top Text */}
                   <div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#FFFFFF', opacity: 0.9, marginBottom: '0.75rem', letterSpacing: '0.05em' }}>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF', opacity: 0.9, marginBottom: '0.75rem', letterSpacing: '0.05em' }}>
                       {lang === 'pl' ? item.tag : (item.tagEn || item.tag)}
                     </div>
                     <div style={{ color: '#FFFFFF', fontSize: '2rem', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
@@ -261,10 +261,10 @@ export default function Testimonials() {
                     opacity: isExpanded ? 1 : 0,
                     maxHeight: isExpanded ? '400px' : 0,
                     overflow: 'hidden',
-                    transition: 'opacity 0.4s ease, max-height 0.5s ease',
+                    transition: 'opacity var(--r-d-std) var(--r-ease), max-height var(--r-d-wej) var(--r-ease)',
                     color: '#FFFFFF'
                   }}>
-                    <p style={{ fontSize: '1.05rem', lineHeight: 1.6, opacity: 0.9, maxWidth: '500px' }}>
+                    <p style={{ fontSize: '1rem', lineHeight: 1.6, opacity: 0.9, maxWidth: '500px' }}>
                       {lang === 'pl' ? item.bodyPl : item.bodyEn}
                     </p>
                     
@@ -273,13 +273,13 @@ export default function Testimonials() {
                       <div style={{
                         width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255,255,255,0.2)',
                         backdropFilter: 'blur(10px)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFF', fontWeight: 700, fontSize: '0.9rem'
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFF', fontWeight: 700, fontSize: '0.875rem'
                       }}>
                         {item.initials}
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>{item.name}</div>
-                        <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
+                        <div style={{ fontSize: '1rem', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>{item.name}</div>
+                        <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
                           {lang === 'pl' ? item.role : (item.roleEn || item.role)}
                         </div>
                       </div>
@@ -289,7 +289,7 @@ export default function Testimonials() {
                   {/* Bottom Content */}
                   <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
                     <div>
-                      <div style={{ fontSize: '1.1rem', color: '#FFFFFF', opacity: 0.9, fontWeight: 500, marginBottom: '0.25rem' }}>
+                      <div style={{ fontSize: '1.125rem', color: '#FFFFFF', opacity: 0.9, fontWeight: 500, marginBottom: '0.25rem' }}>
                         {lang === 'pl' ? item.metricLabel : (item.metricLabelEn || item.metricLabel)}
                       </div>
                       <div style={{ fontSize: '3rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1 }}>
@@ -310,7 +310,7 @@ export default function Testimonials() {
                     >
                       <svg 
                         width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                        style={{ transform: isExpanded ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }}
+                        style={{ transform: isExpanded ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform var(--r-d-std) var(--r-ease)' }}
                       >
                         <path d="M12 5v14M5 12h14" />
                       </svg>

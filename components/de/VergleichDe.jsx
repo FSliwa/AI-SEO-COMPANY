@@ -11,6 +11,7 @@ import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
 import ArticleSchema from '@/components/ArticleSchema';
 import { BlokCta } from '@/components/porownania/PorownanieLayout';
+import Naprzeciw from '@/components/porownania/Naprzeciw';
 import styles from '@/components/porownania/porownania.module.css';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { urlDe } from '@/lib/stronyDe';
@@ -33,7 +34,7 @@ function Tabela({ tabela, porownanie: p }) {
 function Sekcja({ sekcja: s, porownanie: p }) {
   const naglowekId = `${s.id}-ueberschrift`;
   return (
-    <div id={s.id} className={styles.karta} role="region" aria-labelledby={naglowekId}>
+    <div id={s.id} className={`${styles.karta} karta-tresci`} role="region" aria-labelledby={naglowekId}>
       <h2 id={naglowekId} className={styles.h2} lang="de">{s.h2}</h2>
       <Html html={s.html} />
       <Tabela tabela={s.tabela} porownanie={p} />
@@ -54,7 +55,7 @@ export default function VergleichDe({ porownanie: p }) {
   // Adresse für JSON-LD: Pfad ohne Domain (ArticleSchema setzt BASE davor); Schlüssel = polnischer Pfad.
   const url = (urlDe(`/porownania/${p.slug}`) || `${BASE}/de/vergleiche/${p.slug}`).replace(BASE, '');
   return (
-    <main style={{ backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="porown-strona" style={{ backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-main)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs
         parent={{ href: '/porownania', pl: 'Porównania', en: 'Comparisons', de: 'SEO-Vergleiche' }}
@@ -75,30 +76,32 @@ export default function VergleichDe({ porownanie: p }) {
       />
 
       <article>
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
-          <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
-            <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {p.tag}
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
+          <div className="section-tag">
+            {p.tag}
           </div>
-          <h1 lang="de" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)', overflowWrap: 'break-word' }}>
+          <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)', overflowWrap: 'break-word' }}>
             {p.h1}
           </h1>
           <BylineDe stand={p.updated} style={{ margin: '0 0 0.25rem' }} />
-          <p lang="de" style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.zrodlaDanych}</p>
+          <p lang="de" style={{ margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.zrodlaDanych}</p>
           <AnswerBox etykieta="Kurz gesagt">
             <p lang="de" className={styles.tresc} style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: p.answer }} />
           </AnswerBox>
         </div>
 
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem' }}>
+        <Naprzeciw porownanie={p} />
+
+        <div className="container porown-sekcje" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
           {p.sections.map((s) => (
             <Sekcja key={s.id} sekcja={s} porownanie={p} />
           ))}
         </div>
       </article>
 
-      <AppleFaq faqData={faqFuerAppleFaq(p.faq)} title={p.faqTytul} sectionId="fragen" />
+      <AppleFaq waska faqData={faqFuerAppleFaq(p.faq)} title={p.faqTytul} sectionId="fragen" />
 
-      <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+      <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         <Zrodla zrodla={p.sources} naglowek="Quellen" id="quellen" />
       </div>
 

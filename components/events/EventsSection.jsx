@@ -8,7 +8,7 @@ import { eventsData, accordionData } from '@/lib/eventsData';
 
 export const EventsSection = () => {
   return (
-    <section className="bg-[#0b0b0b] text-white py-20 px-4 md:px-16 lg:px-24">
+    <section className="bg-[#111111] text-white py-20 px-4 md:px-16 lg:px-24">
       <div className="max-w-[1280px] mx-auto">
         <div className="mb-10 text-right">
           <p className="text-amber-500 font-sans text-sm tracking-wide mb-2 uppercase">

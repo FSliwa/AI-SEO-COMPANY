@@ -131,14 +131,15 @@ export default async function ArticleReviewsPage({ params }) {
       
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Google Business
             </span>
           </div>
 
           <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
+            fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
             marginBottom: '1.5rem', 
@@ -163,31 +164,31 @@ export default async function ArticleReviewsPage({ params }) {
                   Najskuteczniejszy i zgodny z wytycznymi sposób zdobywania opinii Google w 2026 roku to wysyłka imiennego e-maila lub SMS-a z bezpośrednim linkiem z Profilu Firmy w ciągu 24-48 godzin po wykonaniu usługi. Nie kupuj recenzji, nie oferuj rabatów za ocenę i odpowiadaj na każdy wpis - pozytywny i krytyczny - w 24-48 godzin.
                 </AnswerBox>
               )}
-              <p style={{ fontSize: '1.2rem', color: 'var(--w-tusz-2)', lineHeight: 1.6, maxWidth: '800px', margin: '0 auto 3rem auto' }}>
+              <p style={{ fontSize: '1.25rem', color: 'var(--w-tusz-2)', lineHeight: 1.6, maxWidth: '800px', margin: '0 auto 3rem auto' }}>
                 {locale === 'en' 
                   ? 'Learning how to effectively get Google reviews is one of the most critical steps for local SEO success. Positive customer feedback builds immediate trust and improves your local map pack rankings.' 
                   : 'Pozyskiwanie opinii w Google to jeden z najważniejszych elementów skutecznego pozycjonowania lokalnego. Pozytywne recenzje klientów budują zaufanie i przekładają się bezpośrednio na wyższe pozycje w Mapach Google.'}
               </p>
               {locale === 'en' ? (
                 <>
-                  <p style={{ fontSize: '1.4rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+                  <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                     A method that works well in practice for getting Google reviews is a personalized request sent 24-48 hours after the completed service, with one visible link to leave a review. There is no secret here, but a specific process: a trigger in the CRM system, a personalized message, and one clear CTA.
                   </p>
                   <ArticleTOC items={tocItemsEn} />
                   
                   <p>Three rules whose violation ruins the whole effort:</p>
                   <ul>
-                    <li>Do not ask for a specific rating such as &ldquo;5 stars&rdquo;: <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>Google forbids incentives for reviews and biased reviews</a>, and an open question gets more honest content.</li>
+                    <li>Do not ask for a specific rating such as &ldquo;5 stars&rdquo;: <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>Google forbids incentives for reviews and biased reviews</a>, and an open question gets more honest content.</li>
                     <li>Never offer rewards, discounts, or any benefits in exchange for a positive review.</li>
                     <li>Never buy reviews. The risk is not only the removal of the review but restricting the entire profile.</li>
                   </ul>
                   <p><em>Pro tip: Instead of &ldquo;Leave us a review,&rdquo; write: &ldquo;How do you rate our cooperation? Your honest comment will take 2 minutes and help us a lot.&rdquo; An open question instead of a rating request increases both conversion and review quality.</em></p>
 
                   <h2 id="gdzie-wyswietlaja-sie-opinie">Where Google reviews appear and why it matters</h2>
-                  <p>A Google review is user-generated content (UGC) linked to a Google Business Profile. It appears in several places simultaneously: on the Google Maps listing, in the <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#0066cc', textDecoration: 'underline' }}>Local Pack</Link> for local queries, and in the Google Business Profile panel, and in Google Ads extensions.</p>
+                  <p>A Google review is user-generated content (UGC) linked to a Google Business Profile. It appears in several places simultaneously: on the Google Maps listing, in the <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>Local Pack</Link> for local queries, and in the Google Business Profile panel, and in Google Ads extensions.</p>
 
                   <h2 id="jak-opinie-wplywaja-na-seo">How Google reviews impact SEO, CTR, and sales</h2>
-                  <p>Reviews are one of the levers of <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#0066cc', textDecoration: 'underline' }}>local SEO strategies</Link> and affect visibility through three independent mechanisms: freshness signal, search result click-through rates (CTR) via stars, and content delivering unique keywords and sales arguments.</p>
+                  <p>Reviews are one of the levers of <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>local SEO strategies</Link> and affect visibility through three independent mechanisms: freshness signal, search result click-through rates (CTR) via stars, and content delivering unique keywords and sales arguments.</p>
                   {/* Opakowanie z wlasnym przewijaniem - tak samo jak dwie pozostale
                       tabele tego wpisu. Bez niego tabela (636 px) wystawala poza
                       ekran telefonu i byla ucinana przez overflow na <main>. */}
@@ -219,7 +220,7 @@ export default async function ArticleReviewsPage({ params }) {
                   <p>Google precisely defines what is not allowed. Violations do not end with a warning, but with immediate action from algorithms or moderators. Do not buy reviews or offer incentives, and avoid logging customers into their Google accounts on company devices (conflict-of-interest and filter risk).</p>
 
                   <h2 id="proces-pozyskiwania-krok-po-kroku">How to build a review acquisition process step-by-step</h2>
-                  <p>An effective process does not happen overnight. Implement it in phases: <Link href="/audyt-seo" style={{ color: '#0066cc', textDecoration: 'underline' }}>Audit</Link> (days 1-14), Startup (days 15-45), and Optimization (days 46-90).</p>
+                  <p>An effective process does not happen overnight. Implement it in phases: <Link href="/audyt-seo" style={{ color: '#B63A18', textDecoration: 'underline' }}>Audit</Link> (days 1-14), Startup (days 15-45), and Optimization (days 46-90).</p>
 
                   <h2 id="szablony-wiadomosci">Message templates that actually work</h2>
                   <p>A good review request is short, personalized, and contains one CTA. The client must know it takes 2 minutes and must receive a direct link.</p>
@@ -228,7 +229,7 @@ export default async function ArticleReviewsPage({ params }) {
                   <p>Replying to a review is not a formality. It is content visible to all potential customers reading reviews before making a decision. Respond quickly (within 24-48h) and professionally.</p>
 
                   <h2 id="falszywa-opinia">When a review is fake or violates rules - what to do</h2>
-                  <p>Assess if the review actually violates Google&apos;s policies. Report it via the Business Profile panel (<a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>official Google support</a>), document everything, and reply neutrally publicly.</p>
+                  <p>Assess if the review actually violates Google&apos;s policies. Report it via the Business Profile panel (<a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>official Google support</a>), document everything, and reply neutrally publicly.</p>
 
                   <h2 id="automatyzacja-i-kpi">Automation and KPIs: what to measure and test</h2>
                   <p>Automating the review collection process does not mean sending massive, impersonal messages. It means triggering a precise CRM action to send a personalized message at the right time.</p>
@@ -243,18 +244,18 @@ export default async function ArticleReviewsPage({ params }) {
                   <p>Obsession with a perfect star rating is a trap. Profiles with a few negative reviews, where the company responds concretely and empathetically, can look more credible than profiles with only 5 stars and no replies.</p>
 
                   <h2 id="ai-seo-company-wdrozy">AI SEO COMPANY will implement this process for you</h2>
-                  <p><Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>Our local SEO service in Warsaw</Link> does exactly that. We do not sell guides, we implement processes. We assess your Business Profile and review status within local SEO; CRM integrations and automated review requests are quoted separately (check our <Link href="/cennik-pozycjonowania" style={{ color: '#0066cc', textDecoration: 'underline' }}>SEO packages</Link>). You can also start with a free analysis of your site, and set up your listing first with the <Link href="/narzedzia/checklista-wizytowki-google" style={{ color: '#0066cc', textDecoration: 'underline' }}>local SEO checklist</Link>.</p>
+                  <p><Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>Our local SEO service in Warsaw</Link> does exactly that. We do not sell guides, we implement processes. We assess your Business Profile and review status within local SEO; CRM integrations and automated review requests are quoted separately (check our <Link href="/cennik-pozycjonowania" style={{ color: '#B63A18', textDecoration: 'underline' }}>SEO packages</Link>). You can also start with a free analysis of your site, and set up your listing first with the <Link href="/narzedzia/checklista-wizytowki-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>local SEO checklist</Link>.</p>
                 </>
               ) : (
                 <>
-                  <p style={{ fontSize: '1.4rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+                  <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                     Metoda, która dobrze sprawdza się w praktyce przy pozyskiwaniu opinii Google, to spersonalizowana prośba wysłana 24-48 godzin po zrealizowanej usłudze, z jednym widocznym linkiem do wystawienia recenzji. Nie ma tu żadnej tajemnicy, jest za to konkretny proces: trigger w systemie CRM po zmianie statusu na „zrealizowano”, wiadomość z imieniem klienta i nazwą usługi, jedno wyraźne CTA. Jeden follow-up po 7 dniach, jeśli klient nie zareagował. Koniec.
                   </p>
                   <ArticleTOC items={tocItems} />
 
                   <p>Trzy zasady, których złamanie przekreśla cały wysiłek:</p>
                   <ul>
-                    <li>Nie proś o konkretną ocenę, np. „5 gwiazdek“. <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>Google zakazuje zachęt za opinie i opinii nieobiektywnych</a>, a pytanie otwarte daje szczerszą treść.</li>
+                    <li>Nie proś o konkretną ocenę, np. „5 gwiazdek“. <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>Google zakazuje zachęt za opinie i opinii nieobiektywnych</a>, a pytanie otwarte daje szczerszą treść.</li>
                     <li>Nigdy nie oferuj nagród, rabatów ani żadnych korzyści w zamian za pozytywną recenzję.</li>
                     <li>Nigdy nie kupuj opinii. Ryzyko to nie tylko usunięcie recenzji, ale ograniczenie całego profilu.</li>
                   </ul>
@@ -262,13 +263,13 @@ export default async function ArticleReviewsPage({ params }) {
                   <p><em>Porada profesjonalisty: Zamiast „Zostaw nam opinię“ napisz: „Jak oceniasz naszą współpracę? Twój szczery komentarz zajmie 2 minuty i bardzo nam pomoże.“ Pytanie otwarte zamiast prośby o ocenę podnosi zarówno konwersję, jak i jakość treści recenzji.</em></p>
 
                   <h2 id="gdzie-wyswietlaja-sie-opinie">Gdzie wyświetlają się opinie Google i dlaczego to ważne</h2>
-                  <p>Opinia Google to treść tworzona przez użytkownika (UGC) powiązana z Profilem Firmy w Google (Google Business Profile). Wyświetla się w kilku miejscach jednocześnie: w wizytówce w Mapach Google, w sekcji <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#0066cc', textDecoration: 'underline' }}>wyników lokalnych (Local Pack)</Link> przy zapytaniach z intencją lokalną, w panelu wizytówki Profilu Firmy oraz w rozszerzeniach reklam Google Ads.</p>
-                  <p>Dla zapytań z lokalną intencją, takich jak „restauracja Warszawa“ czy „dentysta Kraków“, Google priorytetowo traktuje wizytówki z większą liczbą aktualnych opinii. Liczba i świeżość recenzji to ważne sygnały rankingowe, ale nie działają w izolacji - algorytm bierze pod uwagę także średnią ocen, proximity (bliskość lokalizacji), relevance (zgodność kategorii i treści z zapytaniem), <Link href="/blog/seo-lokalne-dla-firm-w-warszawie#strategia-nap-name-address-phone" style={{ color: '#0066cc', textDecoration: 'underline' }}>kompletność danych NAP</Link> oraz poziom engagementu (odpowiedzi na opinie, zdjęcia, aktualizacje profilu).</p>
+                  <p>Opinia Google to treść tworzona przez użytkownika (UGC) powiązana z Profilem Firmy w Google (Google Business Profile). Wyświetla się w kilku miejscach jednocześnie: w wizytówce w Mapach Google, w sekcji <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>wyników lokalnych (Local Pack)</Link> przy zapytaniach z intencją lokalną, w panelu wizytówki Profilu Firmy oraz w rozszerzeniach reklam Google Ads.</p>
+                  <p>Dla zapytań z lokalną intencją, takich jak „restauracja Warszawa“ czy „dentysta Kraków“, Google priorytetowo traktuje wizytówki z większą liczbą aktualnych opinii. Liczba i świeżość recenzji to ważne sygnały rankingowe, ale nie działają w izolacji - algorytm bierze pod uwagę także średnią ocen, proximity (bliskość lokalizacji), relevance (zgodność kategorii i treści z zapytaniem), <Link href="/blog/seo-lokalne-dla-firm-w-warszawie#strategia-nap-name-address-phone" style={{ color: '#B63A18', textDecoration: 'underline' }}>kompletność danych NAP</Link> oraz poziom engagementu (odpowiedzi na opinie, zdjęcia, aktualizacje profilu).</p>
                   <p>Profil z większą liczbą aktualnych recenzji i dobrą średnią ocen ma wyraźną przewagę nad profilem z małą liczbą recenzji, nawet jeśli ten drugi ma nieco wyższą średnią. Świeżość i regularny przyrost opinii często waży więcej niż sama ocena, bo Google traktuje je jako dowód aktywnego, żyjącego biznesu.</p>
                   <p>Opinie wspierają też SEO przez unikalną treść, która zawiera naturalne frazy długiego ogona. Klient, który pisze „świetna pizza na Mokotowie, szybka dostawa“, tworzy treść, której żaden copywriter nie napisałby lepiej pod kątem lokalnych zapytań.</p>
 
                   <h2 id="jak-opinie-wplywaja-na-seo">Jak opinie Google wpływają na SEO, CTR i sprzedaż</h2>
-                  <p>Opinie działają na widoczność przez trzy niezależne mechanizmy. Pierwszy to sygnał świeżości: algorytmy <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#0066cc', textDecoration: 'underline' }}>lokalnego SEO</Link> traktują nowe recenzje jako dowód aktywności businessu, podobnie jak świeże wpisy na blogu. Drugi to gwiazdki w wynikach wyszukiwania, które bezpośrednio zwiększają klikalność. Trzeci to treść samych recenzji, która dostarcza unikalnych fraz i argumentów sprzedażowych (co potwierdza, jak ważna jest <Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>optymalizacja Profilu Firmy w Google</Link>).</p>
+                  <p>Opinie działają na widoczność przez trzy niezależne mechanizmy. Pierwszy to sygnał świeżości: algorytmy <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>lokalnego SEO</Link> traktują nowe recenzje jako dowód aktywności businessu, podobnie jak świeże wpisy na blogu. Drugi to gwiazdki w wynikach wyszukiwania, które bezpośrednio zwiększają klikalność. Trzeci to treść samych recenzji, która dostarcza unikalnych fraz i argumentów sprzedażowych (co potwierdza, jak ważna jest <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>optymalizacja Profilu Firmy w Google</Link>).</p>
                   
                   <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
@@ -306,7 +307,7 @@ export default async function ArticleReviewsPage({ params }) {
                   
                   <p>Opinie klientów Google to też źródło UGC wspierające sprzedaż: recenzje eksponowane na stronie głównej lub kartach produktów skracają ścieżkę zakupową. Firma, która systematycznie zbiera 5-10 opinii miesięcznie, buduje przewagę rankingową trwalszą niż jednorazowa kampania zbierająca 50 recenzji w tydzień.</p>
                   <p>Systematyczny przyrost opinii daje lepszy sygnał rankingowy niż jednorazowy skok, który algorytmy Google traktują jako anomalię.</p>
-                  <p>Opinie liczą się też poza Mapami. ChatGPT z wyszukiwaniem korzysta z wizytówek, opinii i katalogów firm, dlatego prowadzoną wizytówkę z opiniami uwzględniamy także w <Link href="/pozycjonowanie-w-ai" style={{ color: '#0066cc', textDecoration: 'underline' }}>pozycjonowaniu w AI</Link>.</p>
+                  <p>Opinie liczą się też poza Mapami. ChatGPT z wyszukiwaniem korzysta z wizytówek, opinii i katalogów firm, dlatego prowadzoną wizytówkę z opiniami uwzględniamy także w <Link href="/pozycjonowanie-w-ai" style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowaniu w AI</Link>.</p>
 
                   <h2 id="co-jest-zabronione">Co jest zabronione i jakie grożą konsekwencje za łamanie zasad</h2>
                   <p>Google precyzyjnie określa, co jest niedozwolone. Naruszenia nie kończą się ostrzeżeniem, lecz natychmiastowym działaniem algorytmów lub moderatorów.</p>
@@ -319,13 +320,13 @@ export default async function ArticleReviewsPage({ params }) {
                     <li>Logowanie klientów na ich konta Google na urządzeniach firmy (kioski, tablety w lokalu): ryzyko konfliktu interesów i filtrów Google.</li>
                   </ul>
                   <p><span style={{ fontWeight: 'bold' }}>Konsekwencje techniczne i reputacyjne:</span></p>
-                  <p>Nagłe skoki liczby recenzji włączają filtry Google. Opinie mogą zostać odfiltrowane i nie pojawić się publicznie, a profil może otrzymać ograniczenia widoczności. Użytkownicy, którzy odkryją, że firma kupuje recenzje, reagują falą negatywnych opinii, które są już trudne do usunięcia. Reputacyjny koszt wpadki wielokrotnie przewyższa krótkoterminowy zysk z kilku fałszywych gwiazdek. W razie podejrzenia nałożenia filtrów lub spadku widoczności, zalecamy profesjonalny <Link href="/audyt-seo" style={{ color: '#0066cc', textDecoration: 'underline' }}>audyt wizytówki Google</Link>.</p>
-                  <p>Gdy opinia narusza regulamin, właściciel firmy może ją zgłosić przez panel Profilu Firmy. Procedurę opisuje <a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>oficjalna pomoc Google</a>.</p>
+                  <p>Nagłe skoki liczby recenzji włączają filtry Google. Opinie mogą zostać odfiltrowane i nie pojawić się publicznie, a profil może otrzymać ograniczenia widoczności. Użytkownicy, którzy odkryją, że firma kupuje recenzje, reagują falą negatywnych opinii, które są już trudne do usunięcia. Reputacyjny koszt wpadki wielokrotnie przewyższa krótkoterminowy zysk z kilku fałszywych gwiazdek. W razie podejrzenia nałożenia filtrów lub spadku widoczności, zalecamy profesjonalny <Link href="/audyt-seo" style={{ color: '#B63A18', textDecoration: 'underline' }}>audyt wizytówki Google</Link>.</p>
+                  <p>Gdy opinia narusza regulamin, właściciel firmy może ją zgłosić przez panel Profilu Firmy. Procedurę opisuje <a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>oficjalna pomoc Google</a>.</p>
 
                   <h2 id="proces-pozyskiwania-krok-po-kroku">Jak zbudować proces pozyskiwania opinii krok po kroku</h2>
                   <p>Skuteczny proces nie powstaje z dnia na dzień. Poniższy plan trzech faz pozwala wdrożyć go bez ryzyka nagłego skoku liczby recenzji.</p>
                   <ol>
-                    <li><span style={{ fontWeight: 'bold' }}>Faza audytu (dni 1-14):</span> Sprawdź aktualny stan profilu (lub zleć <Link href="/audyt-seo" style={{ color: '#0066cc', textDecoration: 'underline' }}>pełny audyt SEO</Link>), policz istniejące opinie, oceń średnią i udział recenzji z treścią. Skonfiguruj link do wystawienia opinii (skrócony URL z Profilu Firmy). Przygotuj dwa szablony wiadomości: e-mail i SMS.</li>
+                    <li><span style={{ fontWeight: 'bold' }}>Faza audytu (dni 1-14):</span> Sprawdź aktualny stan profilu (lub zleć <Link href="/audyt-seo" style={{ color: '#B63A18', textDecoration: 'underline' }}>pełny audyt SEO</Link>), policz istniejące opinie, oceń średnią i udział recenzji z treścią. Skonfiguruj link do wystawienia opinii (skrócony URL z Profilu Firmy). Przygotuj dwa szablony wiadomości: e-mail i SMS.</li>
                     <li><span style={{ fontWeight: 'bold' }}>Faza rozruchu (dni 15-45):</span> Uruchom trigger w CRM powiązany ze statusem „zrealizowano“. Pierwsze 4 tygodnie: wysyłaj prośby do wszystkich klientów z zamkniętymi zleceniami. Cel: 3-5 nowych opinii tygodniowo.</li>
                     <li><span style={{ fontWeight: 'bold' }}>Faza optymalizacji (dni 46-90):</span> Rozszerz bazę odbiorców na wszystkich klientów z zamkniętymi zleceniami. Włącz follow-up po 7 dniach dla tych, którzy nie zareagowali. Analizuj conversion rate dla każdego kanału i dostosuj miks.</li>
                   </ol>
@@ -363,7 +364,7 @@ export default async function ArticleReviewsPage({ params }) {
                       Dwa przyklady z imionami (Pani Anna, Pan Tomasz) zastapione wzorami z miejscami do uzupelnienia -
                       bez fikcyjnych klientow. Id bez zmian. Link do L1 przez bramke publikacji (HREF_WIZYTOWKA). */}
                   <h2 id="jak-odpowiadac">Jak odpowiadać na opinie Google: 6 wzorów</h2>
-                  <p>Odpowiedź na opinię to nie formalność. To treść widoczna dla wszystkich potencjalnych klientów, którzy czytają recenzje przed podjęciem decyzji, a dobra odpowiedź na negatywną recenzję potrafi przekonać ich skuteczniej niż seria idealnych ocen. Profesjonalne <Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>zarządzanie opiniami Google</Link> to dzisiaj standard komunikacji z klientem.</p>
+                  <p>Odpowiedź na opinię to nie formalność. To treść widoczna dla wszystkich potencjalnych klientów, którzy czytają recenzje przed podjęciem decyzji, a dobra odpowiedź na negatywną recenzję potrafi przekonać ich skuteczniej niż seria idealnych ocen. Profesjonalne <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>zarządzanie opiniami Google</Link> to dzisiaj standard komunikacji z klientem.</p>
                   
                   <p><span style={{ fontWeight: 'bold' }}>Zasady odpowiedzi:</span></p>
                   <ul>
@@ -419,7 +420,7 @@ export default async function ArticleReviewsPage({ params }) {
                   </div>
                   <p>Pytanie o aktualizację zadaj tylko raz i bez presji. Nigdy nie łącz go z rabatem ani inną korzyścią.</p>
 
-                  <p>Odpowiedź na każdą opinię w ciągu 48 godzin to stały element naszej pracy, gdy prowadzimy <Link href={HREF_WIZYTOWKA} style={{ color: '#0066cc', textDecoration: 'underline' }}>pozycjonowanie wizytówki Google</Link>. Samą wizytówkę uzupełnisz według darmowej checklisty: <Link href="/narzedzia/checklista-wizytowki-google" style={{ color: '#0066cc', textDecoration: 'underline' }}>jak założyć wizytówkę Google</Link>.</p>
+                  <p>Odpowiedź na każdą opinię w ciągu 48 godzin to stały element naszej pracy, gdy prowadzimy <Link href={HREF_WIZYTOWKA} style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowanie wizytówki Google</Link>. Samą wizytówkę uzupełnisz według darmowej checklisty: <Link href="/narzedzia/checklista-wizytowki-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>jak założyć wizytówkę Google</Link>.</p>
 
                   <h2 id="falszywa-opinia">Gdy opinia jest fałszywa lub narusza zasady - co zrobić</h2>
                   <ol>
@@ -487,14 +488,14 @@ export default async function ArticleReviewsPage({ params }) {
                   <p>Skuteczne pozyskiwanie opinii Google wymaga spersonalizowanego procesu opartego na CRM, bezpiecznego tempa wzrostu i pełnej zgodności z zasadami Google.</p>
 
                   <h2 id="dlaczego-uczciwe-opinie">Dlaczego uczciwe opinie opłacają się bardziej, niż myślisz</h2>
-                  <p>Widzę regularnie ten sam schemat: firma inwestuje w <Link href="/pozycjonowanie-stron-internetowych" style={{ color: '#0066cc', textDecoration: 'underline' }}>pozycjonowanie</Link>, poprawia stronę, uruchamia reklamy, a potem traci klientów na etapie wizytówki Google, bo ma 12 opinii z 2021 roku i średnią 3,8. Potencjalny klient porównuje ją z konkurentem, który ma 90 recenzji z ostatnich 6 miesięcy i odpowiada na każdą z nich. Wybór jest oczywisty.</p>
-                  <p>Procesowy model zbierania opinii, systematyczny, zautomatyzowany, zgodny z zasadami Google, jest też najodporniejszy na zmiany algorytmów (podobnie jak dbanie o <Link href="/blog/core-web-vitals-a-pozycje-google" style={{ color: '#0066cc', textDecoration: 'underline' }}>Core Web Vitals</Link> czy architekturę strony). Autentyczność nie jest romantycznym ideałem. Jest strategią, która po prostu działa dłużej. Dlatego <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#0066cc', textDecoration: 'underline' }}>SEO lokalne</Link> bez rzetelnego pozyskiwania opinii to zwykle przepalanie budżetu.</p>
+                  <p>Widzę regularnie ten sam schemat: firma inwestuje w <Link href="/pozycjonowanie-stron-internetowych" style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowanie</Link>, poprawia stronę, uruchamia reklamy, a potem traci klientów na etapie wizytówki Google, bo ma 12 opinii z 2021 roku i średnią 3,8. Potencjalny klient porównuje ją z konkurentem, który ma 90 recenzji z ostatnich 6 miesięcy i odpowiada na każdą z nich. Wybór jest oczywisty.</p>
+                  <p>Procesowy model zbierania opinii, systematyczny, zautomatyzowany, zgodny z zasadami Google, jest też najodporniejszy na zmiany algorytmów (podobnie jak dbanie o <Link href="/blog/core-web-vitals-a-pozycje-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>Core Web Vitals</Link> czy architekturę strony). Autentyczność nie jest romantycznym ideałem. Jest strategią, która po prostu działa dłużej. Dlatego <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>SEO lokalne</Link> bez rzetelnego pozyskiwania opinii to zwykle przepalanie budżetu.</p>
 
                   <h2 id="ai-seo-company-wdrozy">AI SEO COMPANY wdroży ten proces za Ciebie</h2>
                   <p>Czytasz ten artykuł, bo chcesz więcej opinii Google. Wiesz już, co robić. Pytanie brzmi: kto to poprowadzi i zadba o to, żeby proces działał bez Twojego codziennego nadzoru?</p>
-                  <p><span style={{ fontWeight: 'bold' }}>AI SEO COMPANY</span> wspiera ten proces w ramach <Link href="/pozycjonowanie-wizytowki-google" style={{ color: '#0066cc', textDecoration: 'underline' }}>pozycjonowania wizytówki Google</Link> (sprawdź nasze <Link href="/cennik-pozycjonowania" style={{ color: '#0066cc', textDecoration: 'underline' }}>pakiety SEO</Link>). Ocenę Profilu Firmy i stanu opinii oraz zakres działań ustalamy indywidualnie; integracje z CRM i automatyczną wysyłkę próśb o opinie wyceniamy osobno.</p>
+                  <p><span style={{ fontWeight: 'bold' }}>AI SEO COMPANY</span> wspiera ten proces w ramach <Link href="/pozycjonowanie-wizytowki-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowania wizytówki Google</Link> (sprawdź nasze <Link href="/cennik-pozycjonowania" style={{ color: '#B63A18', textDecoration: 'underline' }}>pakiety SEO</Link>). Ocenę Profilu Firmy i stanu opinii oraz zakres działań ustalamy indywidualnie; integracje z CRM i automatyczną wysyłkę próśb o opinie wyceniamy osobno.</p>
                   
-                  <p>Jeśli chcesz wiedzieć, od czego zacząć w Twoim konkretnym przypadku, zacznij od bezpłatnej analizy strony; ocenę Profilu Firmy i opinii robimy w ramach pozycjonowania wizytówki Google. Albo sprawdź pełną ofertę <Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>lokalnego SEO dla firm</Link> i napisz do nas bezpośrednio.</p>
+                  <p>Jeśli chcesz wiedzieć, od czego zacząć w Twoim konkretnym przypadku, zacznij od bezpłatnej analizy strony; ocenę Profilu Firmy i opinii robimy w ramach pozycjonowania wizytówki Google. Albo sprawdź pełną ofertę <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>lokalnego SEO dla firm</Link> i napisz do nas bezpośrednio.</p>
                 </>
               )}
               
@@ -514,19 +515,19 @@ export default async function ArticleReviewsPage({ params }) {
               <div style={{ marginTop: '3rem', padding: '2rem', background: '#F9F9F9', borderRadius: '12px', border: '1px solid var(--w-linia)' }}>
                 <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', fontWeight: 600, color: 'var(--w-tusz)' }}>{locale === 'en' ? 'Useful sources & references' : 'Przydatne źródła i odniesienia'}</h3>
                 <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem', color: 'var(--color-text-main)' }}>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>{locale === 'en' ? 'Google: How to get reviews on Google' : 'Google: Jak pozyskiwać opinie w Google'}</a></li>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/4596773" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>Google: Manage your reviews and ratings (Best practices)</a></li>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>{locale === 'en' ? 'Google: Prohibited and restricted content' : 'Google: Treści zabronione i podlegające ograniczeniom'}</a></li>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://whitespark.ca/local-search-ranking-factors/" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>Whitespark: Local Search Ranking Factors (2026)</a></li>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>{locale === 'en' ? 'Google Business Profile Help: Get Google Reviews' : 'Pomoc Google Business Profile: Pozyskiwanie opinii w Google'}</a></li>
-                  <li style={{ marginBottom: '0.5rem' }}><a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener noreferrer" style={{ color: '#0066cc', textDecoration: 'underline' }}>BrightLocal: Local Consumer Review Survey</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>{locale === 'en' ? 'Google: How to get reviews on Google' : 'Google: Jak pozyskiwać opinie w Google'}</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/4596773" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>Google: Manage your reviews and ratings (Best practices)</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>{locale === 'en' ? 'Google: Prohibited and restricted content' : 'Google: Treści zabronione i podlegające ograniczeniom'}</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://whitespark.ca/local-search-ranking-factors/" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>Whitespark: Local Search Ranking Factors (2026)</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>{locale === 'en' ? 'Google Business Profile Help: Get Google Reviews' : 'Pomoc Google Business Profile: Pozyskiwanie opinii w Google'}</a></li>
+                  <li style={{ marginBottom: '0.5rem' }}><a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>BrightLocal: Local Consumer Review Survey</a></li>
                 </ul>
               </div>
 
               <BlogCTA 
   locale={locale} 
   currentSlug="/blog/jak-pozyskiwac-opinie-google-poradnik" 
-  customCtaTextPl={<>Chcesz wyprzedzić konkurencję w wynikach wyszukiwania? Zostaw nam wiadomość poniżej, a przygotujemy dedykowaną strategię, w tym <Link href={HREF_WIZYTOWKA} style={{ color: '#0066cc', textDecoration: 'underline' }}>wdrożenie procesu zbierania opinii</Link>.</>}
+  customCtaTextPl={<>Chcesz wyprzedzić konkurencję w wynikach wyszukiwania? Zostaw nam wiadomość poniżej, a przygotujemy dedykowaną strategię, w tym <Link href={HREF_WIZYTOWKA} style={{ color: '#B63A18', textDecoration: 'underline' }}>wdrożenie procesu zbierania opinii</Link>.</>}
 />
           </div>
         </div>

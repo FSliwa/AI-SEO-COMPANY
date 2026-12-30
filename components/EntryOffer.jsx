@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { readAttribution } from '@/lib/attribution';
 import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
 import { hash } from '@/lib/anchors';
+import './cennik/Cennik.css';
 
 // Oferta wejsciowa dla ruchu z reklam. Diagnoza z 26-28.09.2026: 58% klikniec
 // z PL-Search to zapytania "ile kosztuje pozycjonowanie", ktore laduja na
@@ -49,27 +50,27 @@ export default function EntryOffer() {
   };
 
   return (
-    <section className="entry-offer" aria-label={lang === 'pl' ? 'Oferta wejściowa' : 'Entry offer'} style={{ padding: '0 0 2.5rem 0' }}>
-      <div className="container" style={{ maxWidth: '850px' }}>
-        <div style={{ background: 'var(--w-tusz)', color: '#FFFFFF', borderRadius: '24px', padding: '1.75rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-          <p style={{ margin: 0, fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#94A3B8', fontWeight: 600 }}>
+    <section className="entry-offer cn-wejscie" aria-label={lang === 'pl' ? 'Oferta wejściowa' : 'Entry offer'}>
+      <div className="container">
+        <div className="cn-wejscie-pole">
+          <p className="cn-wejscie-etykieta">
             {lang === 'pl' ? 'Nie musisz zaczynać od abonamentu' : 'You do not have to start with a subscription'}
           </p>
-          <h2 style={{ margin: 0, fontSize: 'clamp(1.4rem, 3.4vw, 1.9rem)', lineHeight: 1.2, fontWeight: 700 }}>
+          <h2>
             {lang === 'pl'
-              ? <>Audyt SEO za <span style={{ color: '#38BDF8' }}>{price} zł netto</span> - kwota odliczana od pierwszej faktury</>
-              : <>SEO audit for <span style={{ color: '#38BDF8' }}>PLN {price} net</span> - deducted from your first invoice</>}
+              ? <>Audyt SEO za <span>{price} zł netto</span> - kwota odliczana od pierwszej faktury</>
+              : <>SEO audit for <span>PLN {price} net</span> - deducted from your first invoice</>}
           </h2>
-          <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.55, color: '#CBD5E1' }}>
+          <p className="cn-wejscie-opis">
             {lang === 'pl'
               ? 'Raport w 3-5 dni roboczych: co blokuje Twoją stronę, lista napraw według priorytetu i realna prognoza. Bez umowy, bez handlowca. Jeśli potem wejdziesz w pozycjonowanie, audyt masz za darmo.'
               : 'Report in 3-5 business days: what holds your site back, a prioritised fix list and a realistic forecast. No contract, no sales call. If you go on to a subscription, the audit is free.'}
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <a href={hash('kontakt', lang)} onClick={onClick} className="hero-btn-primary" data-cta="entry_offer_audyt" style={{ minHeight: '44px' }}>
+          <div className="cn-przyciski">
+            <a href={hash('kontakt', lang)} onClick={onClick} className="hero-btn-primary" data-cta="entry_offer_audyt">
               {lang === 'pl' ? `Zamów audyt za ${price} zł` : `Order the audit for PLN ${price}`}
             </a>
-            <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="entry_offer_tel" style={{ minHeight: '44px' }}>
+            <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="entry_offer_tel">
               {lang === 'pl' ? 'Wolisz zadzwonić? 518 815 055' : 'Prefer to call? +48 518 815 055'}
             </a>
           </div>

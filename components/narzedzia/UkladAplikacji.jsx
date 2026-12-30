@@ -10,18 +10,22 @@
 // - schema.featureList (tablica tekstów) i schema.screenshot ({ url, width, height }) do WebApplication.
 // <main> dostaje klasę modułu narzedzia.module.css (.strona): na telefonie (≤ 600 px) chowa znacznik
 // „✳ Darmowe narzędzie” nad H1. Okruszki zawsze przez hub (RODZIC_OKRUSZKOW, 3 poziomy).
+//
+// 25.12.2026 (runda 7): bez ozdoby obok H1 (karta z samych kresek wyglądała jak niezaładowany szkielet). Od 1340 px
+// H1 z wprowadzeniem stoją po lewej, a narzędzie i „Krótka odpowiedź” w prawej kolumnie 800 px, tej samej co rozdziały
+// niżej. Układ robi CSS z app/r7-narzedzia.css po kolejności dzieci kontenera (section-header, lead, .narz-app, #nw-tresc),
+// więc działa też na stronach narzędzi, które nie używają tego komponentu (PL, EN i DE). Nie wstawiać nic między lead a narzędzie.
 
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AnswerBox from '@/components/AnswerBox';
 import Zrodla from '@/components/Zrodla';
 import WebAppSchema from '@/components/WebAppSchema';
 import AppleFaq from '@/components/service/AppleFaq';
-import Ozdoba from './Ozdoba';
 import NawBok from './NawBok';
-import { ikonaNarzedzia } from './Ikony';
 import { BASE, RODZIC_OKRUSZKOW, stronaNarzedzia } from '@/lib/narzedzia';
 import { stronaNarzedziaL } from '@/lib/narzedzia.en';
 import { hrefWJezyku } from '@/lib/linkiEn';
@@ -33,6 +37,14 @@ export { default as PozostaleNarzedzia } from './PozostaleNarzedzia';
 export { default as Poradniki } from './Poradniki';
 export { default as CoDostajesz } from './CoDostajesz';
 export { default as ZrzutWyniku } from './ZrzutWyniku';
+
+// Zakres liczb w H1 („1-100”) nie łamie się po łączniku na „1-” i „100” (25.12.2026). Słowa i znaki H1 zostają bez zmian.
+function bezLamaniaZakresow(tekst) {
+  if (typeof tekst !== 'string') return tekst;
+  const czesci = tekst.split(/(\d+-\d+)/);
+  if (czesci.length === 1) return tekst;
+  return czesci.map((cz, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{cz}</span> : cz));
+}
 
 export function Uklad({ slug, tag, schema, lead, narzedzie, odpowiedz, children, faq, tytulFaq, locale = 'pl' }) {
   const en = locale === 'en';
@@ -52,14 +64,13 @@ export function Uklad({ slug, tag, schema, lead, narzedzie, odpowiedz, children,
         {...(en ? { language: 'en' } : {})}
       />
       <section className={st.hero} style={s.hero}>
-        <Ozdoba rodzaj={ikonaNarzedzia(slug)} />
         <div className="container" style={s.kontener}>
           {/* 18.11.2026 (anim-system): bez Reveal (framer, opacity 0 -> 1): H1 jest LCP, a wchodzi własnym translate z CSS (nw-wznies). */}
           <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {tag}
             </div>
-            <h1 style={s.h1}>{strona.h1}</h1>
+            <h1 style={s.h1}>{bezLamaniaZakresow(strona.h1)}</h1>
           </div>
           {lead ? <p className={st.lead} style={s.lead}>{lead}</p> : null}
           {narzedzie ? (
@@ -82,6 +93,7 @@ export function Uklad({ slug, tag, schema, lead, narzedzie, odpowiedz, children,
           </div>
         </section>
       )}
+      <Contact isMainContent />
       <Footer />
     </main>
   );

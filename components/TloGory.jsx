@@ -18,17 +18,21 @@ export default function TloGory() {
           sceny ma proporcje grafiki tla (1600x1194) i ta sama skale co tlo "cover", wiec
           czasza jest przyklejona do podstawy przy kazdej szerokosci. Pozycje w %. */}
       <div className="tlo-gory-scena">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <picture>
+          <source media="(max-width: 767.98px)" type="image/avif" srcSet="/images/li/tel/satelita-czasza.avif" />
+          <source type="image/avif" srcSet="/images/li/satelita-czasza.avif" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
           className="tlo-gory-czasza"
-          src="/images/wyglad/satelita-czasza.webp?v=4x"
+          src="/images/li/satelita-czasza.webp?v=4x"
           alt=""
           width="707"
           height="587"
           loading="lazy"
           decoding="async"
           fetchPriority="low"
-        />
+          />
+        </picture>
       </div>
       <div className="tlo-gory-mgla">
         <div className="tlo-gory-chmury">

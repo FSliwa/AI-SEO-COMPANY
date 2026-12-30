@@ -43,45 +43,92 @@ const LINKI = [
   ['/#kontakt', 'Kontakt'],
 ];
 
-const styl = {
-  main: { position: 'relative', zIndex: 1, minHeight: '100vh', display: 'flex', alignItems: 'center', padding: '64px 0' },
-  logo: { display: 'inline-block', marginBottom: '48px' },
-  h1: { fontSize: 'clamp(2.25rem, 0.9rem + 3vw, 3rem)', lineHeight: 1.12, letterSpacing: '-0.04em', color: 'var(--color-text-dark)', fontWeight: 500 },
-  podtytul: { marginTop: '8px', fontSize: '1.125rem', color: 'var(--color-text-muted)' },
-  lead: { marginTop: '24px', maxWidth: '560px', color: 'var(--color-text-main)' },
-  lista: { listStyle: 'none', marginTop: '24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px', maxWidth: '720px' },
-  link: { display: 'flex', alignItems: 'center', minHeight: '56px', padding: '14px 18px', borderRadius: 'var(--radius-sm)', background: 'var(--color-card-bg)', border: '1px solid var(--color-border)', color: 'var(--color-text-dark)', fontWeight: 600 },
-  en: { marginTop: '32px', color: 'var(--color-text-muted)' },
-  enLink: { color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'underline' },
-};
+// Style w pliku, bo ta strona ładuje tylko globals.css i wyglad.css.
+const CSS = `
+.n404 { position: relative; z-index: 1; min-height: 100vh; }
+.n404 .n404-gora { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; padding-bottom: 56px; }
+.n404-logo { display: inline-block; margin-bottom: 40px; }
+.n404 h1 { max-width: 14ch; margin: 0; font-size: var(--w-h1, clamp(2.25rem, 1.2rem + 4vw, 4.5rem)); font-weight: 500; line-height: 1.04; letter-spacing: -0.045em; color: var(--w-tusz); text-wrap: balance; }
+.n404-podtytul { margin-top: 8px; font-size: 1.125rem; color: var(--w-tusz-2); }
+.n404-lead { max-width: 52ch; margin-top: 24px; font-size: 1.125rem; color: var(--w-tusz); }
+.n404-akcja.btn { min-height: 52px; margin-top: 24px; }
+.n404-pole { display: grid; align-content: center; justify-items: center; gap: 8px; padding: 32px; border-radius: 32px; background: #E1532C; color: #111111; }
+.n404-numer { font-size: clamp(7rem, 4rem + 14vw, 15rem); font-weight: 500; line-height: 0.85; letter-spacing: -0.07em; }
+.n404-lupa { width: 100%; max-width: 280px; height: auto; overflow: visible; }
+.n404-szklo { transition: translate 280ms var(--r-ease); }
+.n404-pole:hover .n404-szklo { translate: -48px 24px; }
+.n404-dol { padding-bottom: 64px; }
+.n404-lista { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--w-tusz); }
+.n404-lista li { border-top: 1px solid var(--w-tusz); }
+.n404-wiersz { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; color: var(--w-tusz); font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.04em; text-decoration: none; }
+.n404-wiersz span:first-child { transition: translate 240ms var(--r-ease); }
+.n404-wiersz span:last-child { display: grid; flex: none; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #FBE6DD; font-size: 1.25rem; transition: rotate 240ms var(--r-ease), background-color 240ms var(--r-ease); }
+.n404-wiersz:hover span:first-child { translate: 12px 0; }
+.n404-wiersz:hover span:last-child { rotate: -45deg; background: #E1532C; }
+.n404 a:focus-visible { outline: 3px solid var(--w-pomarancz-tekst); outline-offset: 2px; }
+.n404-dopisek { margin-top: 16px; color: var(--w-tusz-2); }
+.n404-dopisek a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--w-pomarancz-tekst); text-decoration: underline; }
+@media (min-width: 900px) {
+  .n404 .n404-gora { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+  .n404-pole { min-height: 460px; }
+}
+@media (max-width: 640px) {
+  .n404-akcja.btn { display: flex; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .n404-wiersz span, .n404-szklo { transition: none; }
+}
+`;
 
 export default function GlobalNotFound() {
   return (
     <html lang="pl" className={`${geist.variable} ${dmMono.variable}`}>
       <body>
-        <main style={styl.main}>
-          <div className="container">
-            <Link href="/" prefetch={false} style={styl.logo} aria-label="AI SEO COMPANY - strona główna">
-              {/* eslint-disable-next-line @next/next/no-img-element -- statyczny SVG logotypu, bez optymalizacji */}
-              <img src="/ai-seo-company-logotyp.svg" alt="Logotyp AI SEO COMPANY" width={160} height={59} />
-            </Link>
-            <h1 style={styl.h1}>Nie ma takiej strony (404)</h1>
-            <p style={styl.podtytul} lang="en">Page not found</p>
-            <p style={styl.lead}>
-              Adres mógł się zmienić albo zawiera literówkę. Wybierz jedną z najczęściej odwiedzanych stron:
-            </p>
-            <ul style={styl.lista}>
+        <style>{CSS}</style>
+        <main className="n404">
+          <div className="container n404-gora">
+            <div>
+              <Link href="/" prefetch={false} className="n404-logo" aria-label="AI SEO COMPANY - strona główna">
+                {/* eslint-disable-next-line @next/next/no-img-element -- statyczny SVG logotypu, bez optymalizacji */}
+                <img src="/ai-seo-company-logotyp.svg" alt="Logotyp AI SEO COMPANY" width={160} height={59} />
+              </Link>
+              <h1>Nie ma takiej strony (404)</h1>
+              <p className="n404-podtytul" lang="en">Page not found</p>
+              <p className="n404-lead">
+                Adres mógł się zmienić albo zawiera literówkę. Wybierz jedną z najczęściej odwiedzanych stron:
+              </p>
+              <Link href="/" prefetch={false} className="btn btn-primary n404-akcja">Strona główna</Link>
+            </div>
+            <div className="n404-pole" aria-hidden="true">
+              <span className="n404-numer">404</span>
+              <svg className="n404-lupa" viewBox="0 0 320 240" focusable="false">
+                <rect x="24" y="34" width="176" height="30" rx="15" fill="#FFFFFF" />
+                <rect x="24" y="84" width="140" height="30" rx="15" fill="#F06A45" />
+                <rect x="24" y="134" width="156" height="30" rx="15" fill="#F06A45" />
+                <rect x="24" y="184" width="118" height="30" rx="15" fill="#F06A45" />
+                <g className="n404-szklo">
+                  <path d="m262 118 38 44" stroke="#111111" strokeWidth="22" strokeLinecap="round" />
+                  <circle cx="226" cy="76" r="48" fill="#FBE6DD" fillOpacity="0.85" stroke="#111111" strokeWidth="16" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div className="container n404-dol">
+            <ul className="n404-lista">
               {LINKI.map(([href, etykieta]) => (
                 <li key={href}>
-                  <Link href={href} prefetch={false} style={styl.link}>{etykieta}{'\u00A0'}→</Link>
+                  <Link href={href} prefetch={false} className="n404-wiersz"><span>{etykieta}</span><span aria-hidden="true">→</span></Link>
                 </li>
               ))}
             </ul>
-            <p style={styl.en} lang="en">
-              Looking for the English site? <Link href="/en" prefetch={false} hrefLang="en" style={styl.enLink}>Go to the English homepage</Link>
+            <p className="n404-dopisek">
+              Telefon: <a href="tel:+48518815055">+48 518 815 055</a>
             </p>
-            <p style={{ ...styl.en, marginTop: '10px' }} lang="de">
-              Auf Deutsch weiter? <Link href="/de" prefetch={false} hrefLang="de" style={styl.enLink}>Zur deutschen Startseite</Link>
+            <p className="n404-dopisek" lang="en">
+              Looking for the English site? <Link href="/en" prefetch={false} hrefLang="en">Go to the English homepage</Link>
+            </p>
+            <p className="n404-dopisek" lang="de">
+              Auf Deutsch weiter? <Link href="/de" prefetch={false} hrefLang="de">Zur deutschen Startseite</Link>
             </p>
           </div>
         </main>

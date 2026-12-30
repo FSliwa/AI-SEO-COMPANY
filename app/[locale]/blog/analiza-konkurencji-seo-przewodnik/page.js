@@ -78,12 +78,13 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
       {locale === 'en' ? (
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               SEO Analysis
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             SEO Competitor Analysis: A Step-by-Step Guide
           </h1>
           <Byline sciezka="/blog/analiza-konkurencji-seo-przewodnik" takzeEn />
@@ -149,7 +150,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
 
               <h2 id="narzedzia">4. Which tools to choose for SEO analysis on the Polish market</h2>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Tool</th>
@@ -217,7 +218,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
               </ul>
 
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Task</th>
@@ -273,7 +274,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
 
               <h2 id="wnioski">9. Key takeaways</h2>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Point</th>
@@ -323,14 +324,15 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
         </div>
       ) : (
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Analiza SEO
             </span>
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Analiza konkurencji SEO: przewodnik krok po kroku
           </h1>
           <Byline sciezka="/blog/analiza-konkurencji-seo-przewodnik" takzeEn />
@@ -395,7 +397,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
 
               <h2 id="narzedzia">4. Jakie narzędzia wybrać do analizy SEO na rynku polskim?</h2>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Narzędzie</th>
@@ -462,7 +464,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
               </ul>
 
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Zadanie</th>
@@ -511,7 +513,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
               <h2 id="przyklad-17-agencji">8. Przykład: 17 agencji SEO w liczbach (stan 11.2026)</h2>
               <p>Tak wygląda wynik analizy konkurencji, gdy obok ruchu i linków porównujesz ofertę. W październiku i listopadzie 2026 przejrzeliśmy strony ofertowe, cenniki, regulaminy i profile w katalogach 17 agencji SEO działających w Polsce. Nie podajemy nazw i nie oceniamy jakości usług: poniżej są wyłącznie liczby zbiorcze. Naszej firmy nie wliczamy do 17.</p>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <caption style={{ captionSide: 'top', textAlign: 'left', fontWeight: 600, padding: '0 0 0.75rem' }}>Oferta 17 agencji SEO w Polsce: liczby zbiorcze, bez nazw</caption>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
@@ -559,7 +561,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
                   </tbody>
                 </table>
               </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--w-tusz-2)' }}>Źródło: strony ofertowe, cenniki, regulaminy i profile w katalogach 17 agencji SEO; opracowanie AI SEO COMPANY, odczyty 25.10.2026 i 4.11.2026. Liczbę opinii w Google odczytaliśmy bez logowania; dla 3 agencji nie dało się jej potwierdzić.</p>
+              <p style={{ fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>Źródło: strony ofertowe, cenniki, regulaminy i profile w katalogach 17 agencji SEO; opracowanie AI SEO COMPANY, odczyty 25.10.2026 i 4.11.2026. Liczbę opinii w Google odczytaliśmy bez logowania; dla 3 agencji nie dało się jej potwierdzić.</p>
               <p>Trzy wnioski metodyczne, które przeniesiesz na każdą branżę:</p>
               <ul>
                 <li>Porównuj także ofertę, nie tylko widoczność. Narzędzia SEO pokażą ruch i linki, ale cenę, model rozliczenia i warunki umowy znajdziesz tylko na stronach konkurentów i w ich regulaminach.</li>
@@ -580,7 +582,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
 
               <h2 id="wnioski">10. Kluczowe wnioski</h2>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Punkt</th>

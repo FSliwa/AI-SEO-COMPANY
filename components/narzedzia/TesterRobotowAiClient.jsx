@@ -5,6 +5,7 @@
 // Obsługuje ?url= (wypełnienie pola i podmiana paska adresu po starcie) oraz tryb DEMO.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
@@ -20,32 +21,32 @@ import st from './narzedzia.module.css';
 
 const CSS_RAI = `
 .rai-siatka-ssr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.65rem; margin-top: 1rem; }
-.rai-kafel-ssr { padding: 0.85rem 0.95rem; border-radius: 14px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.1)); }
+.rai-kafel-ssr { padding: 0.85rem 0.95rem; border-radius: 14px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
 .rai-kafel-etykieta { margin: 0; font-size: 0.78rem; color: var(--w-tusz-2); line-height: 1.35; }
 .rai-kafel-wartosc { margin: 0.25rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--w-tusz); line-height: 1.25; overflow-wrap: anywhere; }
-.rai-pasek-tlo { height: 12px; border-radius: 999px; background: rgba(30, 30, 30, 0.08); overflow: hidden; margin-top: 0.55rem; }
-.rai-pasek-wypelnienie { height: 100%; border-radius: 999px; transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rai-pasek-tlo { height: 12px; border-radius: 999px; background: rgba(17, 17, 17, 0.08); overflow: hidden; margin-top: 0.55rem; }
+.rai-pasek-wypelnienie { height: 100%; border-radius: 999px; transition: clip-path var(--r-d-wej) var(--r-ease); }
 .rai-pigulka { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.68rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; line-height: 1.25; white-space: nowrap; max-width: 100%; }
 @media (max-width: 480px) { .rai-pigulka { white-space: normal; text-align: left; } }
 .rai-pigulka--ok { background: rgba(4, 120, 87, 0.12); color: #047857; }
 .rai-pigulka--konflikt { background: rgba(179, 38, 30, 0.13); color: #b3261e; border: 1px solid rgba(179, 38, 30, 0.3); }
 .rai-pigulka--uwaga { background: rgba(180, 83, 9, 0.12); color: #b45309; }
-.rai-pigulka--ip { background: rgba(30, 64, 175, 0.1); color: #1e40af; }
-.rai-pigulka--neutral { background: rgba(30, 30, 30, 0.08); color: var(--w-tusz-2); }
+.rai-pigulka--ip { background: rgba(225, 83, 44, 0.1); color: #B63A18; }
+.rai-pigulka--neutral { background: rgba(17, 17, 17, 0.08); color: var(--w-tusz-2); }
 .rai-alert-waf { padding: 1rem 1.15rem; border-radius: 16px; background: rgba(179, 38, 30, 0.07); border: 1px solid rgba(179, 38, 30, 0.28); color: var(--w-tusz); }
 .rai-alert-spa { padding: 1rem 1.15rem; border-radius: 16px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.3); color: var(--w-tusz); margin-top: 0.85rem; }
 .rai-grupa { margin-top: 1.25rem; min-width: 0; max-width: 100%; }
 .rai-grupa-h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 600; color: var(--w-tusz); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 .rai-wynik { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
 .rai-wynik > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
-.rai-kod-okno { margin: 0.75rem 0 0; padding: 1rem 1.15rem; border-radius: 16px; background: #141923; color: #f8fafc; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.84rem; line-height: 1.6; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; white-space: pre; border: 1px solid rgba(255,255,255,0.08); }
+.rai-kod-okno { margin: 0.75rem 0 0; padding: 1rem 1.15rem; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.84rem; line-height: 1.6; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; white-space: pre; border: 1px solid rgba(255,255,255,0.08); }
 .rai-akcje-kodu { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; min-width: 0; max-width: 100%; }
-.rai-odznaka-box { padding: 1.2rem 1.35rem; border-radius: 20px; background: var(--w-papier, #f6f4ef); border: 1px solid var(--w-linia, rgba(30,30,30,0.12)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
-.rai-bofu { padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 22px; background: linear-gradient(135deg, #101935 0%, #1d2b53 100%); color: #ffffff; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+.rai-odznaka-box { padding: 1.2rem 1.35rem; border-radius: 20px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+.rai-bofu { padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 22px; background: linear-gradient(135deg, #111111 0%, #111111 100%); color: #ffffff; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
 .rai-bofu h2 { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: #ffffff; line-height: 1.25; }
 .rai-bofu p { margin: 0; color: rgba(255, 255, 255, 0.86); line-height: 1.6; font-size: 0.96rem; }
 .rai-bofu-akcje { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 0.25rem; }
-.rai-bofu-link { color: #ffd7c2; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: 0.94rem; }
+.rai-bofu-link { color: #FBE6DD; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: 0.94rem; }
 `;
 
 async function skopiujTekst(tekst) {
@@ -301,10 +302,10 @@ function OdznakaPodgladSvg({ domena, wynik }) {
   const tekstPrawy = `AI Ready ${wynik}/100`;
   return (
     <svg width="248" height="32" viewBox="0 0 248 32" role="img" aria-label={`${domena} - ${tekstPrawy}`} style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: '8px' }}>
-      <rect width="248" height="32" rx="8" fill="#101935" />
-      <rect x="132" width="116" height="32" rx="8" fill="#d85a30" />
-      <rect x="132" width="8" height="32" fill="#d85a30" />
-      <circle cx="16" cy="16" r="5" fill="#34d399" />
+      <rect width="248" height="32" rx="8" fill="#111111" />
+      <rect x="132" width="116" height="32" rx="8" fill="#E1532C" />
+      <rect x="132" width="8" height="32" fill="#E1532C" />
+      <circle cx="16" cy="16" r="5" fill="#047857" />
       <text x="28" y="20" fill="#ffffff" fontFamily="var(--w-sans)" fontSize="11.5" fontWeight="600">
         AI SEO Verified
       </text>
@@ -514,7 +515,7 @@ export function TesterRobotowAiClient() {
     return (
       <tr key={b.nazwa} style={b.status === 'konflikt_waf' ? { background: 'rgba(179, 38, 30, 0.04)' } : undefined}>
         <th scope="row" style={{ textAlign: 'left' }}>
-          <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.9rem' }}>{b.nazwa}</span>
+          <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem' }}>{b.nazwa}</span>
           {b.opisRoli && <span className="narz-mikro">{b.opisRoli}</span>}
         </th>
         <td>
@@ -522,7 +523,7 @@ export function TesterRobotowAiClient() {
             {dozwolonyRobots ? (en ? 'Allow' : 'Dozwolony') : (en ? 'Disallow' : 'Zablokowany')}
           </span>
           {tekstLiniiBlokady && (
-            <code style={{ display: 'block', marginTop: '0.28rem', fontSize: '0.72rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz-2)', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
+            <code style={{ display: 'block', marginTop: '0.28rem', fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz-2)', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
               {tekstLiniiBlokady}
             </code>
           )}
@@ -537,7 +538,7 @@ export function TesterRobotowAiClient() {
             </>
           )}
           {b.xRobotsTag && (
-            <code style={{ display: 'inline-block', marginTop: '0.25rem', padding: '0.1rem 0.35rem', borderRadius: '5px', background: 'rgba(15,23,42,0.06)', fontSize: '0.7rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz)' }}>
+            <code style={{ display: 'inline-block', marginTop: '0.25rem', padding: '0.1rem 0.35rem', borderRadius: '5px', background: 'rgba(17, 17, 17, 0.06)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz)' }}>
               X-Robots-Tag: {b.xRobotsTag}
             </code>
           )}
@@ -552,7 +553,7 @@ export function TesterRobotowAiClient() {
     return (
       <div className="rai-grupa">
         <div className="rai-grupa-h3">
-          <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: 'var(--w-tusz)' }}>{tytul}</h3>
+          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--w-tusz)' }}>{tytul}</h3>
           <span className="narz-mikro" style={{ margin: 0 }}>{podtytul}</span>
         </div>
         <div className="narz-tabela-wrap" style={{ marginTop: '0.45rem' }}>
@@ -573,7 +574,7 @@ export function TesterRobotowAiClient() {
   }
 
   return (
-    <div className="narz-app" id="narzedzie" style={{ maxWidth: '1000px' }}>
+    <div className="narz-app" id="narzedzie" style={{ maxWidth: '820px' }}>
       <style>{CSS_RAI}</style>
       <PasekDemo />
 
@@ -598,12 +599,33 @@ export function TesterRobotowAiClient() {
               aria-invalid={stan.status === 'error' ? 'true' : undefined}
               aria-describedby={stan.status === 'error' ? 'rai-blad' : undefined}
             />
-            <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_roboty_ai_start">
+            <button type="submit" aria-describedby={stan.status === 'error' ? 'rai-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_roboty_ai_start">
               {stan.status === 'loading'
                 ? (en ? 'Testing 15 bots & SSR...' : 'Testuję 15 botów i SSR...')
                 : (en ? 'Run AI Crawler Check' : 'Sprawdź roboty AI i SSR')}
             </button>
           </div>
+          {stan.status === 'error' && (
+            <p id="rai-blad" role="alert" className="narz-blad">
+              {stan.blad}
+            </p>
+          )}
+          {stan.status === 'loading' && (
+            <Postep
+              kroki={en
+                ? [
+                    'Fetching robots.txt, /llms.txt and raw server HTML without JavaScript',
+                    'Probing HTTP response codes, X-Robots-Tag and TTFB across 15 crawlers',
+                    'Measuring SSR vs JS content parity and building your robots.txt policy',
+                  ]
+                : [
+                    'Pobieramy robots.txt, /llms.txt oraz surowy kod HTML bez JavaScriptu',
+                    'Sprawdzamy kody odpowiedzi HTTP, X-Robots-Tag i TTFB dla 15 robotów',
+                    'Liczymy parzystość treści SSR i budujemy polityki zapory robots.txt',
+                  ]}
+              co={1300}
+            />
+          )}
           <PrzykladAdresu
             adresy={['ai-seo-company.pl', 'staniax.pl']}
             onWybierz={(a) => {
@@ -619,28 +641,6 @@ export function TesterRobotowAiClient() {
             : 'Za darmo, bez rejestracji i bez e-maila: narzędzie jednocześnie sprawdza reguły robots.txt, realny kod HTTP zapory serwerowej dla 15 botów AI i wyszukiwarek, widoczność treści bez JavaScriptu (parzystość SSR) i generuje gotowy plik robots.txt.'}
         </p>
 
-        {stan.status === 'loading' && (
-          <Postep
-            kroki={en
-              ? [
-                  'Fetching robots.txt, /llms.txt and raw server HTML without JavaScript',
-                  'Probing HTTP response codes, X-Robots-Tag and TTFB across 15 crawlers',
-                  'Measuring SSR vs JS content parity and building your robots.txt policy',
-                ]
-              : [
-                  'Pobieramy robots.txt, /llms.txt oraz surowy kod HTML bez JavaScriptu',
-                  'Sprawdzamy kody odpowiedzi HTTP, X-Robots-Tag i TTFB dla 15 robotów',
-                  'Liczymy parzystość treści SSR i budujemy polityki zapory robots.txt',
-                ]}
-            co={1300}
-          />
-        )}
-
-        {stan.status === 'error' && (
-          <p id="rai-blad" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -691,6 +691,7 @@ export function TesterRobotowAiClient() {
                 )}
               </div>
             </div>
+            <WycenNaprawe narzedzie="roboty_ai" />
 
             {/* 2. Miernik Parzystosci Tresci SSR vs JS */}
             <div style={{ borderTop: '1px solid var(--w-linia)', paddingTop: '1.25rem' }}>
@@ -698,7 +699,7 @@ export function TesterRobotowAiClient() {
                 <h2 className="narz-h2" style={{ margin: 0 }}>
                   {en ? 'SSR vs JavaScript Content Parity' : 'Parzystość treści SSR (widoczność bez JavaScriptu)'}
                 </h2>
-                <span style={{ fontSize: '1.35rem', fontWeight: 700, color: kolorPaskaSsr, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: '1.25rem', fontWeight: 700, color: kolorPaskaSsr, fontVariantNumeric: 'tabular-nums' }}>
                   {procentSsr}%
                 </span>
               </div>
@@ -708,7 +709,7 @@ export function TesterRobotowAiClient() {
                   : 'OAI-SearchBot, PerplexityBot i ClaudeBot nie uruchamiają skryptów JS w przeglądarce jak Googlebot. Poniżej widzisz dokładnie to, co serwer zwraca im w czystym HTML.'}
               </p>
               <div className="rai-pasek-tlo" role="progressbar" aria-valuenow={procentSsr} aria-valuemin={0} aria-valuemax={100} aria-label={en ? 'SSR content parity percentage' : 'Procent parzystości treści SSR'}>
-                <div className="rai-pasek-wypelnienie" style={{ width: `${procentSsr}%`, background: kolorPaskaSsr }} />
+                <div className="rai-pasek-wypelnienie" style={{ clipPath: `inset(0 ${100 - procentSsr}% 0 0 round 999px)`, background: kolorPaskaSsr }} />
               </div>
 
               {ssr.wykrytySzkieletSpa && (
@@ -754,13 +755,13 @@ export function TesterRobotowAiClient() {
                 </p>
               )}
               {ssr.podgladTekst && (
-                <details style={{ marginTop: '0.65rem', padding: '0.7rem 0.9rem', borderRadius: '12px', background: 'var(--w-papier, #f6f4ef)', border: '1px solid var(--w-linia, rgba(30,30,30,0.1))' }}>
-                  <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.88rem', color: 'var(--w-tusz)' }}>
+                <details style={{ marginTop: '0.65rem', padding: '0.7rem 0.9rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid var(--w-linia, rgba(17, 17, 17, 0.1))' }}>
+                  <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.875rem', color: 'var(--w-tusz)' }}>
                     {en
                       ? 'First 400 characters of clean SSR text visible to AI bots'
                       : 'Pierwsze 400 znaków czystego tekstu SSR widocznego dla botów AI'}
                   </summary>
-                  <p style={{ margin: '0.55rem 0 0', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--w-tusz-2)', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowWrap: 'anywhere' }}>
+                  <p style={{ margin: '0.55rem 0 0', fontSize: '0.875rem', lineHeight: 1.55, color: 'var(--w-tusz-2)', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowWrap: 'anywhere' }}>
                     {ssr.podgladTekst}
                   </p>
                 </details>
@@ -873,7 +874,7 @@ export function TesterRobotowAiClient() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={async () => {
                     const ok = await skopiujTekst(tekstRobots);
                     if (ok) {
@@ -889,7 +890,7 @@ export function TesterRobotowAiClient() {
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={() => {
                     pobierzPlikRobots(tekstRobots);
                     setPobranoRobots(true);
@@ -932,7 +933,7 @@ export function TesterRobotowAiClient() {
                 <pre className={st.snippetKod} style={{ margin: 0 }}>
                   <code>{kodHtmlOdznaki}</code>
                 </pre>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.84rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={odznakaNofollow}

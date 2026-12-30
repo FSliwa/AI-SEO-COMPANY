@@ -4,6 +4,7 @@
 // API: POST ${PANEL_API}/graf-encji mit { url, lang: 'de' }.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
 import { CENY } from '@/lib/narzedziaLiczby';
@@ -18,14 +19,14 @@ import Zwin from '@/components/narzedzia/Zwin';
 import { CSS_SPRINT2, pobierzPlikTekstowy, skopiujTekst, wyczyscDomene } from '@/components/narzedzia/sprint2/wspolneSprint2';
 
 const KOLOR_TYPU = {
-  Organization: '#d85a30',
-  LocalBusiness: '#e07a3c',
-  ProfessionalService: '#e07a3c',
-  WebSite: '#38bdf8',
-  Person: '#34d399',
-  Service: '#fbbf24',
-  WebPage: '#94a3b8',
-  FAQPage: '#a3e635',
+  Organization: '#E1532C',
+  LocalBusiness: '#E1532C',
+  ProfessionalService: '#E1532C',
+  WebSite: '#E1532C',
+  Person: '#047857',
+  Service: '#FBE6DD',
+  WebPage: '#8B8B8B',
+  FAQPage: '#CAC6C3',
 };
 
 function domyslnySzablonJsonLdDe(domena) {
@@ -176,11 +177,11 @@ function SvgGrafWezlowDe({ wezly, krawedzie, aktywnyIndeks, onWybierz }) {
       <svg viewBox="0 0 760 390" role="img" aria-label="JSON-LD Entitäts-Graph Diagramm">
         <defs>
           <radialGradient id="sp2-glow-de" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="rgba(216, 90, 48, 0.24)" />
-            <stop offset="100%" stopColor="rgba(16, 25, 53, 0)" />
+            <stop offset="0%" stopColor="rgba(225, 83, 44, 0.24)" />
+            <stop offset="100%" stopColor="rgba(17, 17, 17, 0)" />
           </radialGradient>
         </defs>
-        <rect width="760" height="390" rx="14" fill="#101935" />
+        <rect width="760" height="390" rx="14" fill="#111111" />
         <ellipse cx={cx} cy={cy} rx="290" ry="165" fill="url(#sp2-glow-de)" />
         <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 6" />
 
@@ -198,13 +199,13 @@ function SvgGrafWezlowDe({ wezly, krawedzie, aktywnyIndeks, onWybierz }) {
                 y1={zrodlo.y}
                 x2={cel.x}
                 y2={cel.y}
-                stroke={aktywna ? '#ff9e7a' : 'rgba(255,255,255,0.32)'}
+                stroke={aktywna ? '#E1532C' : 'rgba(255,255,255,0.32)'}
                 strokeWidth={aktywna ? 2.4 : 1.5}
               />
               {kr.relacja && (
                 <g transform={`translate(${mx}, ${my})`}>
-                  <rect x="-46" y="-10" width="92" height="20" rx="6" fill="#182449" stroke="rgba(255,255,255,0.16)" />
-                  <text x="0" y="4" textAnchor="middle" fill="#ffd7c2" fontFamily="var(--w-sans)" fontSize="10.5" fontWeight="600">
+                  <rect x="-46" y="-10" width="92" height="20" rx="6" fill="#111111" stroke="rgba(255,255,255,0.16)" />
+                  <text x="0" y="4" textAnchor="middle" fill="#FBE6DD" fontFamily="var(--w-sans)" fontSize="10.5" fontWeight="600">
                     {String(kr.relacja).slice(0, 16)}
                   </text>
                 </g>
@@ -214,7 +215,7 @@ function SvgGrafWezlowDe({ wezly, krawedzie, aktywnyIndeks, onWybierz }) {
         })}
 
         {pozycje.map((p) => {
-          const kolor = KOLOR_TYPU[p.typ] || '#94a3b8';
+          const kolor = KOLOR_TYPU[p.typ] || '#8B8B8B';
           const wybrany = aktywnyIndeks === p.idx;
           const skrotNazwy = String(p.nazwa || p.typ || '').slice(0, 22);
           return (
@@ -230,11 +231,11 @@ function SvgGrafWezlowDe({ wezly, krawedzie, aktywnyIndeks, onWybierz }) {
                 width="164"
                 height="56"
                 rx="12"
-                fill={wybrany ? '#1e2f5d' : '#162142'}
-                stroke={wybrany ? '#ff9e7a' : kolor}
+                fill={wybrany ? '#111111' : '#111111'}
+                stroke={wybrany ? '#E1532C' : kolor}
                 strokeWidth={wybrany ? 2.5 : 1.6}
               />
-              <circle cx="-64" cy="-8" r="5" fill={p.maId ? '#34d399' : '#f59e0b'} />
+              <circle cx="-64" cy="-8" r="5" fill={p.maId ? '#047857' : '#B45309'} />
               <text x="-52" y="-4" fill="#ffffff" fontFamily="var(--w-sans)" fontSize="12" fontWeight="700">
                 {String(p.typ || 'Thing').slice(0, 18)}
               </text>
@@ -476,7 +477,7 @@ export function GrafEncjiClientDe() {
               onChange={(e) => setKodJson(e.target.value)}
               placeholder={'{\n  "@context": "https://schema.org",\n  "@graph": [\n    { "@type": "Organization", "@id": "https://ihre-firma.de/#organization", "name": "Ihre Firma GmbH" }\n  ]\n}'}
               className="narz-pole"
-              style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.84rem', lineHeight: 1.45, minHeight: '9rem', resize: 'vertical' }}
+              style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem', lineHeight: 1.45, minHeight: '9rem', resize: 'vertical' }}
               aria-invalid={stan.status === 'error' ? 'true' : undefined}
               aria-describedby={stan.status === 'error' ? 'ent-blad-de' : undefined}
             />
@@ -484,7 +485,7 @@ export function GrafEncjiClientDe() {
         )}
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_graf_encji_de_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'ent-blad-de' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_graf_encji_de_start">
             {stan.status === 'loading'
               ? 'Extrahiere @graph & sameAs...'
               : trybWejscia === 'kod'
@@ -495,6 +496,21 @@ export function GrafEncjiClientDe() {
             DEMO-Ergebnis laden
           </button>
         </div>
+        {stan.status === 'error' && (
+          <p id="ent-blad-de" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
+        {stan.status === 'loading' && (
+          <Postep
+            kroki={[
+              'Abruf von Startseite, Über-uns und Impressum zum Auslesen aller JSON-LD-Blöcke',
+              'Auflösung der @id-Verknüpfungen, Kanten und externen sameAs-Profile',
+              'Aufbau des interaktiven SVG-Graphen und der verbundenen @graph-Vorlage',
+            ]}
+            co={1200}
+          />
+        )}
 
         {trybWejscia === 'url' && (
           <PrzykladAdresu
@@ -510,22 +526,6 @@ export function GrafEncjiClientDe() {
           Kostenlos &amp; ohne E-Mail: liest Startseite, Über-uns und Impressum/Kontakt aus, zeichnet ein interaktives SVG-Diagramm Ihrer schema.org-@graph-Knoten, prüft sameAs sowie Registerkennungen (USt-IdNr., HRB) und erzeugt eine verbundene JSON-LD-Vorlage.
         </p>
 
-        {stan.status === 'loading' && (
-          <Postep
-            kroki={[
-              'Abruf von Startseite, Über-uns und Impressum zum Auslesen aller JSON-LD-Blöcke',
-              'Auflösung der @id-Verknüpfungen, Kanten und externen sameAs-Profile',
-              'Aufbau des interaktiven SVG-Graphen und der verbundenen @graph-Vorlage',
-            ]}
-            co={1200}
-          />
-        )}
-
-        {stan.status === 'error' && (
-          <p id="ent-blad-de" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -564,6 +564,7 @@ export function GrafEncjiClientDe() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="graf_encji" />
 
             {bledySkladni.length > 0 && (
               <div className="sp2-sekcja-wyniku">
@@ -571,7 +572,7 @@ export function GrafEncjiClientDe() {
                 <ul className="narz-problemy" style={{ marginTop: '0.65rem' }}>
                   {bledySkladni.map((b, idx) => (
                     <li key={idx} className="narz-problem narz-problem--blad">
-                      <p className="narz-problem-fix" style={{ margin: 0, fontFamily: 'var(--w-mono, monospace)', fontSize: '0.86rem' }}>
+                      <p className="narz-problem-fix" style={{ margin: 0, fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem' }}>
                         {b.strona ? `${b.strona} (#${b.blok ?? idx + 1}): ` : ''}{b.blad || String(b)}
                       </p>
                     </li>
@@ -758,7 +759,7 @@ export function GrafEncjiClientDe() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={async () => {
                     const ok = await skopiujTekst(gotowyKodDoKopiowania);
                     if (ok) {
@@ -772,7 +773,7 @@ export function GrafEncjiClientDe() {
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={() => pobierzPlikTekstowy(surowyJson, `schema-graph-${domena}.json`, 'application/ld+json;charset=utf-8')}
                 >
                   Als .json herunterladen

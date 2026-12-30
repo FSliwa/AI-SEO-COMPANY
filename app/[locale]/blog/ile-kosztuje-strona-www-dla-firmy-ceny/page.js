@@ -73,12 +73,13 @@ export default async function ArticleWebsitePricingPage({ params }) {
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
       {locale === 'en' ? (
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Web Design & Pricing
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             How Much Does a Website Cost? Business Website Pricing and What’s Included (2026)
           </h1>
           <Byline sciezka="/blog/ile-kosztuje-strona-www-dla-firmy-ceny" takzeEn />
@@ -115,7 +116,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>The table below shows approximate market costs for the most commonly ordered types of websites. Values are given as ranges because the final price depends on the provider, scope of work, and selected features.</p>
               
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Website Type</th>
@@ -216,7 +217,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>This is where many companies get surprised. Annual maintenance costs for a simple brochure website are moderate and include domain, hosting, and basic licenses. For more complex projects, costs are significantly higher.</p>
 
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Item</th>
@@ -330,7 +331,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <h2 id="freelancer-or-agency">Freelancer, Small Agency, or Full-Service: What Do You Get for the Price?</h2>
               
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Package Class</th>
@@ -389,7 +390,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>The cost of a website depends primarily on the scope of functionality and chosen technology, not just the number of pages.</p>
 
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Point</th>
@@ -463,14 +464,15 @@ export default async function ArticleWebsitePricingPage({ params }) {
 
       ) : (
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Projektowanie & Cenniki
             </span>
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Ile kosztuje strona internetowa dla firmy: ceny i co zawierają
           </h1>
           <Byline sciezka="/blog/ile-kosztuje-strona-www-dla-firmy-ceny" takzeEn />
@@ -508,7 +510,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>Poniższa tabela pokazuje orientacyjne koszty rynkowe dla najczęściej zamawianych typów stron w Polsce. Wartości są podane jako zakresy, bo ostateczna cena zależy od wykonawcy, zakresu prac i wybranych funkcji.</p>
               
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Typ strony</th>
@@ -609,7 +611,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>Tutaj wiele firm się zaskakuje. Roczne koszty utrzymania prostej strony wizytówkowej są umiarkowane i obejmują domenę, hosting i podstawowe licencje. W przypadku rozbudowanych projektów koszty są znacznie wyższe.</p>
 
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Pozycja</th>
@@ -723,7 +725,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <h2 id="freelancer-agencja">Freelancer, mała agencja czy full-service: co dostaniesz za tę cenę?</h2>
               
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Klasa pakietu</th>
@@ -782,7 +784,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               <p>Koszt strony internetowej w Polsce zależy przede wszystkim od zakresu funkcjonalności i wybranej technologii, a nie od samej liczby podstron.</p>
 
               <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--w-papier-2)', borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '1rem' }}>Punkt</th>

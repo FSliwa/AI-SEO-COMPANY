@@ -4,6 +4,9 @@ import { useTranslations, useLocale } from 'next-intl';
 import { postsForLocale } from '@/lib/blogPosts';
 import { Link } from '@/i18n/routing';
 import { Reveal } from './ScrollReveal';
+import Dwuton from './Dwuton';
+import Figura from './Figura';
+import { figuraWpisu } from '@/lib/figuraWpisu';
 
 /**
  * Indeks redakcyjny zamiast osi czasu.
@@ -62,7 +65,7 @@ export default function Blog() {
           <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
             <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t('tag')}
           </div>
-          <h2>{t('title')}</h2>
+          <h2><Dwuton tekst={t('title')} /></h2>
           <p>{t('subtitle')}</p>
           <nav className="blog-skroty" aria-label={lang === 'pl' ? 'Główne kategorie bazy wiedzy' : 'Main knowledge hub categories'}>
             <Link href="/blog/technical-seo-audit-checklist" className="blog-skrot">
@@ -86,19 +89,21 @@ export default function Blog() {
               key={post.slug}
               href={post.slug}
               className={`blog-index-row${idx === 0 ? ' blog-index-row--latest' : ''}`}
+              data-motyw={idx === 0 ? 'pomarancz' : undefined}
             >
+              <div className="karta-figura blog-figura"><Figura nazwa={figuraWpisu(post.slug)} /></div>
               {/* Tytul wpisu to <h3> pod <h2> sekcji - tak jak na produkcji.
                   Pierwsza wersja indeksu zamienila go na <span>, co zabralo
                   stronie glownej trzy naglowki (przeglad 05.10.2026). <a> moze
                   zawierac tresc blokowa, wiec caly wiersz zostaje jednym linkiem. */}
               <div className="blog-index-main">
                 <span className="blog-index-kicker">
-                  <span className="blog-kicker-typ">{lang === 'pl' ? 'PORADNIK' : 'GUIDE'}</span>
+                  <span className="blog-kicker-typ">{lang === 'pl' ? 'Poradnik' : 'Guide'}</span>
                   {post.czas ? (
                     <>
                       <span className="blog-kicker-ukosnik" aria-hidden="true">/</span>
                       <span className="blog-kicker-czas">
-                        {lang === 'pl' ? `CZAS CZYTANIA: ${post.czas} MIN` : `READ TIME: ${post.czas} MIN`}
+                        {lang === 'pl' ? `Czas czytania: ${post.czas} min` : `Read time: ${post.czas} min`}
                       </span>
                     </>
                   ) : null}

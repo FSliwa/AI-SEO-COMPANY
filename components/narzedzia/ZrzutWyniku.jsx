@@ -6,14 +6,21 @@
 // 18.11.2026 (anim-system): poniżej pierwszego ekranu figura wchodzi klasą .r-wej (app/ruch.css); z priorytet (kandydat na LCP) bez ruchu.
 // Ten sam obraz do schema: <Uklad schema={{ …, screenshot: { url: src, width, height } }} /> (WebAppSchema).
 import Image from 'next/image';
+import { useLocale } from 'next-intl';
 import st from './narzedzia.module.css';
 import * as s from './styl';
 
+const POWIEKSZ = { pl: 'Powiększ przykład', en: 'Enlarge the example', de: 'Beispiel vergrößern' };
+
 export default function ZrzutWyniku({ src, alt, width, height, podpis, priorytet = false, sizes = '(max-width: 900px) 100vw, 860px' }) {
+  const locale = useLocale();
   if (!src || !width || !height) return null;
   return (
     <figure className={`${st.zrzut}${priorytet ? '' : ' r-wej'}`}>
+      <a href={src} target="_blank" rel="noopener" className="zrzut-link">
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} loading={priorytet ? 'eager' : 'lazy'} {...(priorytet ? { fetchPriority: 'high' } : {})} />
+      <span className="zrzut-powieksz">{POWIEKSZ[locale] ?? POWIEKSZ.pl}</span>
+      </a>
       {podpis ? <figcaption style={s.podpis}>{podpis}</figcaption> : null}
     </figure>
   );

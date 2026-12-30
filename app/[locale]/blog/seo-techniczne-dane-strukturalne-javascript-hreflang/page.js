@@ -32,7 +32,7 @@ const H1 = 'SEO techniczne: dane strukturalne, JavaScript, hreflang i migracje';
 const DATA_PUBLIKACJI = blogPosts.find((p) => p.slug === SCIEZKA)?.date ?? '2026-12-23';
 const DATA_ZMIANY = LASTMOD[URL_STRONY] ?? DATA_PUBLIKACJI;
 
-const PODPIS_TABELI = { captionSide: 'bottom', textAlign: 'left', fontSize: '0.85rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' };
+const PODPIS_TABELI = { captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' };
 
 const W_SKROCIE = [
   ['Najpierw dostępność, potem treść', 'Strona musi być możliwa do pobrania, wyrenderowania i zaindeksowania, zanim jej jakość zacznie mieć znaczenie.'],
@@ -261,13 +261,14 @@ export default async function ArtykulSeoTechniczne({ params }) {
 
       <article style={{ paddingTop: 'clamp(108px, 11vw, 148px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Techniczne SEO
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
 

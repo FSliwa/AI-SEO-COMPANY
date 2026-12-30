@@ -10,16 +10,16 @@ import { WALID_DE } from '@/lib/walidacjaDe';
 import { track } from '@/lib/track';
 
 const CSS_JSONLD = `
-.jlk-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 22px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(243, 183, 156, 0.65); box-shadow: 0 18px 44px rgba(10, 19, 55, 0.07); display: grid; gap: 1rem; }
+.jlk-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 22px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(251, 230, 221, 0.65); box-shadow: 0 18px 44px rgba(17, 17, 17, 0.07); display: grid; gap: 1rem; }
 .jlk-glowa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
-.jlk-typy { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 16px; background: var(--w-papier, #f6f4ef); }
+.jlk-typy { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 16px; background: var(--w-papier-2, #FDF3EE); }
 .jlk-typy button { appearance: none; border: 0; background: transparent; padding: 0.42rem 0.8rem; border-radius: 999px; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--w-tusz-2); cursor: pointer; }
-.jlk-typy button[aria-pressed="true"] { background: #ffffff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(10, 19, 55, 0.12), 0 0 0 1px var(--w-pomarancz, #d85a30); }
+.jlk-typy button[aria-pressed="true"] { background: #ffffff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(17, 17, 17, 0.12), 0 0 0 1px var(--w-pomarancz, #E1532C); }
 .jlk-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.75rem; }
 .jlk-etykieta { display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text-dark); margin: 0 0 0.3rem; }
-.jlk-pole { width: 100%; min-height: 46px; padding: 0.6rem 0.85rem; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.16); background: var(--w-papier, #f6f4ef); color: var(--w-tusz); font: inherit; font-size: 0.94rem; }
-.jlk-pole:focus-visible { outline: 2px solid var(--w-pomarancz, #d85a30); outline-offset: 2px; background: #ffffff; }
-.jlk-kod { margin: 0; padding: 0.95rem 1.1rem; border-radius: 14px; background: #141923; color: #f8fafc; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.82rem; line-height: 1.55; overflow-x: auto; white-space: pre; border: 1px solid rgba(255, 255, 255, 0.08); }
+.jlk-pole { width: 100%; min-height: 52px; padding: 0.6rem 0.85rem; border-radius: 12px; border: 1px solid #8B8B8B; background: #FDF3EE; color: var(--w-tusz); font: inherit; font-size: 1rem; }
+.jlk-pole:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; border-color: #B63A18; }
+.jlk-kod { margin: 0; padding: 0.95rem 1.1rem; border-radius: 14px; background: #111111; color: #FFFFFF; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.82rem; line-height: 1.55; overflow-x: auto; white-space: pre; border: 1px solid rgba(255, 255, 255, 0.08); }
 .jlk-akcje { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
 `;
 
@@ -602,7 +602,7 @@ export default function JsonLdKreator({ locale = 'pl' }) {
         <button
           type="button"
           className="btn btn-primary"
-          style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+          style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
           onClick={obsluzKopiuj}
           data-cta="jsonld_kreator_kopiuj"
         >
@@ -613,7 +613,7 @@ export default function JsonLdKreator({ locale = 'pl' }) {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-secondary"
-          style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+          style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
           onClick={() => track('narzedzie_jsonld_rich_results_test', { lang: jezyk })}
           data-cta="jsonld_kreator_rich_results"
         >
@@ -622,12 +622,12 @@ export default function JsonLdKreator({ locale = 'pl' }) {
         <Link
           href="/narzedzia/walidator-grafu-encji-json-ld"
           className="btn btn-secondary"
-          style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+          style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
           data-cta="jsonld_kreator_graf_encji"
         >
           {T.walidujGraf}
         </Link>
-        <span role="status" aria-live="polite" style={{ fontSize: '0.88rem', fontWeight: 600, color: '#047857' }}>
+        <span role="status" aria-live="polite" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#047857' }}>
           {skopiowano ? '✓' : ''}
         </span>
       </div>

@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { useTranslations, useLocale } from 'next-intl';
 import { tr } from '@/lib/shellDe';
 import { Link } from '@/i18n/routing';
-import { motion, AnimatePresence } from 'framer-motion';
 import { track } from '@/lib/track';
 import './CookiesBanner.css';
 
@@ -66,6 +65,19 @@ const czytajZapisanaZgode = () => {
 
 const subskrypcjaPusta = () => () => {};
 
+// Zamykany element zostaje w DOM jeszcze na czas wygaszenia (--r-d-wyj, app/plynnosc.css), potem znika.
+// Musi zniknąć naprawdę: NewsletterPopupLoader czeka, aż w DOM nie będzie paska ani okna zgody.
+const useObecnosc = (otwarte) => {
+  const [obecne, setObecne] = useState(otwarte);
+  if (otwarte && !obecne) setObecne(true);
+  useEffect(() => {
+    if (otwarte || !obecne) return undefined;
+    const timer = setTimeout(() => setObecne(false), 200);
+    return () => clearTimeout(timer);
+  }, [otwarte, obecne]);
+  return otwarte || obecne;
+};
+
 export default function CookiesBanner() {
   const [isVisible, setIsVisible] = useState(false);
   const [showManageModal, setShowManageModal] = useState(false);
@@ -90,6 +102,8 @@ export default function CookiesBanner() {
   // strony i odsuwa przyklejony pasek przycisku kalkulatora.
   const bannerRef = useRef(null);
   const bannerShown = isVisible && !showManageModal;
+  const pasekWDom = useObecnosc(bannerShown);
+  const oknoWDom = useObecnosc(showManageModal);
   useEffect(() => {
     const root = document.documentElement;
     const clear = () => {
@@ -239,8 +253,8 @@ export default function CookiesBanner() {
       return;
     }
     // Efekt biegnie po commicie, wiec nowy przycisk jest juz w DOM i ref
-    // jest ustawiony (AnimatePresence dodaje wchodzace dziecko w tym samym
-    // renderze). Bez requestAnimationFrame - w karcie w tle rAF stoi.
+    // jest ustawiony (useObecnosc dodaje pasek w tym samym renderze).
+    // Bez requestAnimationFrame - w karcie w tle rAF stoi.
     (isVisible ? manageBtnRef : reopenBtnRef).current?.focus();
   }, [showManageModal, isVisible]);
 
@@ -275,7 +289,7 @@ export default function CookiesBanner() {
             position: 'fixed',
             bottom: '0.85rem',
             left: '0.85rem',
-            background: 'rgba(15, 23, 42, 0.88)',
+            background: 'rgba(17, 17, 17, 0.88)',
             backdropFilter: 'blur(12px)',
             color: '#FFF',
             border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -283,26 +297,26 @@ export default function CookiesBanner() {
             padding: '0.35rem 0.72rem',
             // Mial 90x37 px - ponizej 44 px celu dotykowego (05.10.2026).
             minHeight: '44px',
-            fontSize: '0.75rem',
+            fontSize: '0.8125rem',
             fontWeight: 600,
             cursor: 'pointer',
             zIndex: 9998,
-            boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
+            boxShadow: 'var(--w-cien-karta)',
             display: 'flex',
             alignItems: 'center',
             gap: '0.4rem',
-            transition: 'all 0.3s ease'
+            transition: 'color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease)'
           }}
           onMouseOver={(e) => {
             e.currentTarget.style.background = 'var(--w-noc)';
             e.currentTarget.style.transform = 'translateY(-2px)';
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.background = 'rgba(15, 23, 42, 0.88)';
+            e.currentTarget.style.background = 'rgba(17, 17, 17, 0.88)';
             e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <span aria-hidden="true">🍪</span> {fabText}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4.5-4.5A4 4 0 0 1 12 3z" /><path d="M9 11h.01M8.5 15.5h.01M13 13h.01M15 17h.01" /></svg> {fabText}
         </button>,
         document.body
       )}
@@ -311,21 +325,18 @@ export default function CookiesBanner() {
           wszystkie" to ta sama klasa - ten sam rozmiar, kolor i waga, w jednym
           rzedzie, Odrzuc pierwszy. Ustawienia (okno z kategoriami, domyslnie
           odznaczone) i polityka sa na pierwszej warstwie, w tekscie paska. */}
-      <AnimatePresence>
-        {isVisible && !showManageModal && (
+      {pasekWDom && (
           // Kontener nie mial role ani nazwy, wiec czytnik nie ogloszal, ze to
           // zgoda (05.10.2026). aria-label z istniejacego klucza "title" - tytulu
           // nie widac i to jedyna nazwa obszaru. Bez aria-live: czytnik
           // odczytywalby caly baner po kazdym wejsciu.
-          <motion.div
+          <div
             ref={bannerRef}
             className="cookie-banner"
             role="region"
             aria-label={t('title')}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            data-znika={bannerShown ? undefined : ''}
+            inert={!bannerShown}
           >
             <div className="cookie-banner__wnetrze">
               <p className="cookie-banner__tekst">
@@ -356,18 +367,19 @@ export default function CookiesBanner() {
                 </button>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
       {/* Granular Preference Management Modal */}
-      <AnimatePresence>
-        {showManageModal && (
+      {oknoWDom && (
           // Klik w tlo nie zamykal okna (pomiar 05.10.2026) - teraz zamyka.
           // Liczy sie tylko klik zaczety na tle: zaznaczanie tekstu w oknie
           // z puszczeniem myszy na tle tez daje click na nakladce, a nie
           // powinno zamykac okna w trakcie czytania.
           <div
+            className="zgoda-tlo"
+            data-znika={showManageModal ? undefined : ''}
+            inert={!showManageModal}
             onMouseDown={(e) => { backdropDownRef.current = e.target === e.currentTarget; }}
             onClick={(e) => {
               if (backdropDownRef.current && e.target === e.currentTarget) setShowManageModal(false);
@@ -375,7 +387,7 @@ export default function CookiesBanner() {
             style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: 'rgba(17, 17, 17, 0.75)',
             backdropFilter: 'blur(12px)',
             zIndex: 100001,
             display: 'flex',
@@ -386,15 +398,12 @@ export default function CookiesBanner() {
             {/* role="dialog" na bialym panelu, nie na pelnoekranowej nakladce -
                 granice dialogu = widoczne okno (05.10.2026). Wczesniej w drzewie
                 dostepnosci nie bylo zadnego wezla dialog. */}
-            <motion.div
+            <div
               ref={panelRef}
+              className="zgoda-panel"
               role="dialog"
               aria-modal="true"
               aria-labelledby="cookie-prefs-title"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
               style={{
                 background: '#FFFFFF',
                 color: 'var(--w-tusz)',
@@ -404,7 +413,7 @@ export default function CookiesBanner() {
                 width: '100%',
                 maxHeight: 'min(90dvh, 90vh)',
                 overflowY: 'auto',
-                boxShadow: '0 25px 60px rgba(0,0,0,0.3)',
+                boxShadow: 'var(--w-cien-okno)',
                 position: 'relative',
                 fontFamily: "var(--font-geist), sans-serif"
               }}
@@ -441,7 +450,7 @@ export default function CookiesBanner() {
                 </button>
               </div>
 
-              <p style={{ fontSize: '0.88rem', color: 'var(--color-text-main)', lineHeight: 1.5, marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--color-text-main)', lineHeight: 1.5, marginBottom: '1.5rem' }}>
                 {t('text')}
               </p>
 
@@ -456,22 +465,22 @@ export default function CookiesBanner() {
                   czytnik czytal dwa razy "pole wyboru" bez nazwy kategorii. */}
 
               {/* Category 1: Essential */}
-              <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal' }}>{t('essentialTitle')}</span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#059669', background: '#D1FAE5', padding: '0.2rem 0.6rem', borderRadius: '9999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  <span style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal' }}>{t('essentialTitle')}</span>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--w-pomarancz-tekst)', background: '#FBE6DD', padding: '0.2rem 0.6rem', borderRadius: '9999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {tr(lang, 'Wymagane', 'Always Active')}
                   </span>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('essentialDesc')}
                 </p>
               </div>
 
               {/* Category 2: Analytics */}
-              <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <label htmlFor="cookie-consent-analytics" style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('analyticsTitle')}</label>
+                  <label htmlFor="cookie-consent-analytics" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('analyticsTitle')}</label>
                   <input
                     id="cookie-consent-analytics"
                     type="checkbox"
@@ -481,15 +490,15 @@ export default function CookiesBanner() {
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--color-primary)' }}
                   />
                 </div>
-                <p id="cookie-consent-analytics-desc" style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p id="cookie-consent-analytics-desc" style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('analyticsDesc')}
                 </p>
               </div>
 
               {/* Category 3: Marketing */}
-              <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <label htmlFor="cookie-consent-marketing" style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('marketingTitle')}</label>
+                  <label htmlFor="cookie-consent-marketing" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('marketingTitle')}</label>
                   <input
                     id="cookie-consent-marketing"
                     type="checkbox"
@@ -499,7 +508,7 @@ export default function CookiesBanner() {
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--color-primary)' }}
                   />
                 </div>
-                <p id="cookie-consent-marketing-desc" style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p id="cookie-consent-marketing-desc" style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('marketingDesc')}
                 </p>
               </div>
@@ -515,7 +524,7 @@ export default function CookiesBanner() {
                 marginBottom: 'calc(-1 * clamp(1.15rem, 4vw, 2rem))',
                 padding: '0.75rem clamp(1.15rem, 4vw, 2rem) clamp(0.85rem, 3vw, 1.25rem)',
                 background: '#FFFFFF',
-                borderTop: '1px solid #E2E8F0',
+                borderTop: '1px solid #E2E2E2',
                 borderRadius: '0 0 24px 24px'
               }}>
                 <button
@@ -528,17 +537,16 @@ export default function CookiesBanner() {
                     padding: '0.75rem 1.5rem',
                     borderRadius: '12px',
                     fontWeight: 600,
-                    fontSize: '0.9rem',
+                    fontSize: '0.875rem',
                     cursor: 'pointer'
                   }}
                 >
                   {t('save')}
                 </button>
               </div>
-            </motion.div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+      )}
     </>
   );
 }

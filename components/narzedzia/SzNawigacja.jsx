@@ -5,6 +5,7 @@
 // spis czyta H2 z [data-sz-tresc] po zamontowaniu (SzablonRaport).
 import { useEffect, useRef, useState } from 'react';
 import { zachowaniePrzewijania } from '@/lib/ruch';
+import NawBok from './NawBok';
 
 export default function SzNawigacja({ items: poczatkowe = null, etykieta }) {
   const [items, setItems] = useState(poczatkowe || []);
@@ -93,6 +94,7 @@ export default function SzNawigacja({ items: poczatkowe = null, etykieta }) {
   }, [aktywna]);
 
   return (
+    <>
     <nav className="sz-nav" aria-label={etykieta}>
       <span className="sz-nav__postep" aria-hidden="true" />
       <ol className="sz-nav__lista" ref={lista}>
@@ -112,5 +114,8 @@ export default function SzNawigacja({ items: poczatkowe = null, etykieta }) {
         ))}
       </ol>
     </nav>
+    {/* Telefon: ta sama rozwijana belka co na stronach narzędzi zamiast przewijanego rzędu pigułek z uciętymi nazwami. */}
+    <div className="sz-nawbok"><NawBok korzen="[data-sz-tresc]" naglowki="h2[id]" etykieta={etykieta} /></div>
+    </>
   );
 }

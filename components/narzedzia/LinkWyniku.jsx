@@ -131,7 +131,7 @@ export function PrzykladAdresu({ onWybierz, adresy = ['ai-seo-company.pl'] }) {
       {adresy.map((a, i) => (
         <span key={a}>
           <span style={{ whiteSpace: 'nowrap' }}>
-            <button type="button" className={st.przyciskTekstowy} onClick={() => onWybierz?.(a)} aria-label={en ? `Fill in ${a}` : `Wpisz ${a}`}>{a}</button>
+            <button type="button" className={`${st.przyciskTekstowy} pole-dotyku`} onClick={() => onWybierz?.(a)} aria-label={en ? `Fill in ${a}` : `Wpisz ${a}`}>{a}</button>
             {i < adresy.length - 1 ? ',' : null}
           </span>
           {i < adresy.length - 1 ? ' ' : null}

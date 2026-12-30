@@ -11,19 +11,18 @@ import AppleFaq from '@/components/service/AppleFaq';
 import ServiceSchema from '@/components/ServiceSchema';
 import AnswerBox from '@/components/AnswerBox';
 import CompareTable from '@/components/CompareTable';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import { Reveal } from '@/components/ScrollReveal';
+import Proces from '@/components/service/Proces';
+import Rozmowa from '@/components/ai/Rozmowa';
+import '@/components/Wiersze.css';
+import '@/components/ai/ai.css';
 import { Link } from '@/i18n/routing';
 import { hrefDe, maWersjeDe, STRONY_DE } from '@/lib/stronyDe';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { KOPF, MESSUNG_KARTEN, ANGEBOT, MASSNAHMEN, FAQ, KARTEN, KARTEN_SCHEMA, MESSUNG, FUER_WEN, AGENTUR, TECHNIK, PLAN, STAND } from '@/lib/de/geo';
 
 const SCHLUESSEL = '/pozycjonowanie-w-ai';
-const card = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)' };
-const tekstStyl = { margin: 0, fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
-const h3Styl = { fontSize: '1.15rem', fontWeight: 600, margin: '0 0 0.5rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' };
 const linkStyl = { textDecoration: 'underline' };
-const fussStyl = { margin: '0.6rem 0 0', fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
-
 /** Link auf eine deutsche Seite (Schlüssel = polnischer Pfad) oder reiner Text, wenn es sie nicht gibt. */
 function Verweis({ schluessel, children }) {
   return maWersjeDe(schluessel) ? <Link href={schluessel} style={linkStyl}>{children}</Link> : <>{children}</>;
@@ -32,34 +31,35 @@ function Verweis({ schluessel, children }) {
 function Karte({ k }) {
   const hatLink = k.schluessel && maWersjeDe(k.schluessel);
   return (
-    <RevealItem id={k.id} style={{ ...card, padding: '1.5rem 1.6rem', display: 'flex', flexDirection: 'column', scrollMarginTop: '110px' }}>
-      <h3 lang="de" style={h3Styl}>{k.frage}</h3>
-      <p lang="de" style={{ ...tekstStyl, fontSize: '1rem' }}>{k.antwort}</p>
-      {k.quelle && (
-        <p lang="de" style={fussStyl}>
-          Quelle: {k.quelle.url ? <a href={k.quelle.url} rel="noopener" style={linkStyl}>{k.quelle.text}</a> : k.quelle.text}
-          {k.quelle.data ? `, ${k.quelle.data}.` : ''}
-        </p>
-      )}
-      {hatLink && (
-        <p style={{ margin: 'auto 0 0', paddingTop: '0.9rem', fontWeight: 600 }}>
-          {k.kotwica
-            ? <a href={`${hrefDe(k.schluessel)}${k.kotwica}`} style={linkStyl}>{k.ankertext} →</a>
-            : <Link href={k.schluessel} style={linkStyl}>{k.ankertext} →</Link>}
-        </p>
-      )}
-    </RevealItem>
+    <li id={k.id} className="wiersz" data-w-oknie="">
+      <h3 lang="de" className="wiersz-tytul">{k.frage}</h3>
+      <div className="wiersz-tresc">
+        <p lang="de">{k.antwort}</p>
+        {k.quelle && (
+          <p lang="de" className="ai-zrodlo">
+            Quelle: {k.quelle.url ? <a href={k.quelle.url} rel="noopener" style={linkStyl}>{k.quelle.text}</a> : k.quelle.text}
+            {k.quelle.data ? `, ${k.quelle.data}.` : ''}
+          </p>
+        )}
+        {hatLink && (
+          <p className="ai-wiecej">
+            {k.kotwica
+              ? <a href={`${hrefDe(k.schluessel)}${k.kotwica}`}>{k.ankertext} →</a>
+              : <Link href={k.schluessel}>{k.ankertext} →</Link>}
+          </p>
+        )}
+      </div>
+    </li>
   );
 }
 
-function TextAbschnitt({ id, titel, children }) {
+function Glowa({ tag, titel, children }) {
   return (
-    <section id={id} className="sekcja-kompakt">
-      <div className="container" style={{ maxWidth: '850px', margin: '0 auto' }}>
-        <Reveal className="section-header"><h2 lang="de">{titel}</h2></Reveal>
-        <Reveal style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1rem', marginTop: '1.5rem' }}>{children}</Reveal>
-      </div>
-    </section>
+    <div className="section-header ai-glowa">
+      {tag && <div className="section-tag">{tag}</div>}
+      <h2 lang="de" className="w-kropka">{titel}</h2>
+      {children}
+    </div>
   );
 }
 
@@ -71,65 +71,60 @@ export default function GeoSeiteDe() {
       <Breadcrumbs pl="Generative Engine Optimization" en="Generative Engine Optimization" de="Generative Engine Optimization" />
 
       <section className="sekcja-po-okruszkach">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <Reveal className="section-header" style={{ margin: '0 auto', maxWidth: '880px' }}>
-            <div className="section-tag" style={{ color: 'var(--color-primary)', justifyContent: 'center' }}>
-              <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {KOPF.tag}
-            </div>
-            <h1 lang="de" style={{ fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.25rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>{reg.h1}</h1>
-            <div className="hero-lead" style={{ maxWidth: '760px', margin: '0 auto' }}>
-              <AnswerBox etykieta="Kurz gesagt"><p lang="de" style={{ margin: 0 }}>{KOPF.antwort}</p></AnswerBox>
-            </div>
-            <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+        <div className="container">
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{KOPF.tag}</div>
+            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.25rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>{reg.h1}</h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               {maWersjeDe('/sprawdz-widocznosc-w-ai') && (
-                <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{KOPF.ctaPruefen}</Link>
+                <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{KOPF.ctaPruefen}{' '}<span aria-hidden="true">→</span></Link>
               )}
               <a href="#kontakt" className="hero-btn-secondary" data-cta="geo_hero_audit">{KOPF.ctaAudit}</a>
             </div>
-            <BylineDe stand={STAND} style={{ margin: '1.5rem auto 0', order: 6 }} />
+            <BylineDe stand={STAND} />
+            <div className="hero-bok">
+              <AnswerBox etykieta="Kurz gesagt"><p lang="de" style={{ margin: 0 }}>{KOPF.antwort}</p></AnswerBox>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="sekcja-kompakt">
-        <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <Reveal className="section-header"><h2 lang="de">{MESSUNG_KARTEN.titel}</h2></Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1rem', marginTop: '2rem' }}>
+      <Rozmowa lang="de" />
+
+      <section className="ai-sek" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Messwerte" titel={MESSUNG_KARTEN.titel} />
+          <ul className="wiersze">
             {MESSUNG_KARTEN.karten.map(([h, p]) => (
-              <RevealItem key={h} style={{ ...card, padding: '1.25rem 1.5rem' }}>
-                <h3 lang="de" style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--color-text-dark)' }}>{h}</h3>
-                <p lang="de" style={{ margin: 0, lineHeight: 1.6, color: 'var(--color-text-main)' }}>{p}</p>
-              </RevealItem>
+              <li key={h} className="wiersz" data-w-oknie="">
+                <h3 lang="de" className="wiersz-tytul">{h}</h3>
+                <div className="wiersz-tresc"><p lang="de">{p}</p></div>
+              </li>
             ))}
-          </RevealStagger>
+          </ul>
         </div>
       </section>
 
-      <section id="kosten" className="sekcja-kompakt">
-        <div className="container">
-          <Reveal className="section-header"><h2 lang="de">{ANGEBOT.titel}</h2></Reveal>
-          <Reveal style={{ maxWidth: '760px', margin: '1rem 0 0' }}>
-            <p lang="de" style={tekstStyl}>
+      <section id="kosten" className="ai-sek ai-sek--bez-gory">
+        <div className="ai-szer">
+          <Glowa tag="Preise" titel={ANGEBOT.titel}>
+            <p lang="de">
               {ANGEBOT.einleitung}{' '}
               <Verweis schluessel={ANGEBOT.einleitungLinkSchluessel}>{ANGEBOT.einleitungLinkText}</Verweis>.
             </p>
-          </Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', marginTop: '2rem' }}>
-            {ANGEBOT.karten.map((o) => (
-              <RevealItem key={o.name} style={{ ...card, padding: '1.75rem', border: o.hervorgehoben ? '1.5px solid var(--color-primary)' : '1px solid var(--w-linia)' }}>
-                <h3 lang="de" style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--color-text-dark)' }}>{o.name}</h3>
-                <p style={{ margin: '0.75rem 0 0', fontSize: 'clamp(1.6rem, 3.2vw, 2rem)', fontWeight: 600, color: 'var(--color-text-dark)' }}>{o.preis}</p>
-                <p lang="de" style={{ margin: 0, color: 'var(--color-text-muted)' }}>{o.einheit}</p>
-                <ul lang="de" style={{ margin: '1rem 0 0', paddingLeft: '1.1rem', display: 'grid', gap: '0.45rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
-                  {o.punkte.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-              </RevealItem>
+          </Glowa>
+          <div className="ai-ceny">
+            {ANGEBOT.karten.map((o, i) => (
+              <div key={o.name} className={`ai-cena ai-cena--${i}`}>
+                <h3 lang="de">{o.name}</h3>
+                <p className="ai-kwota">{o.preis}</p>
+                <p lang="de" className="ai-jedn">{o.einheit}</p>
+                <ul lang="de">{o.punkte.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
             ))}
-          </RevealStagger>
-          <Reveal style={{ textAlign: 'center', marginTop: '1rem' }}>
-            <p lang="de" style={fussStyl}>{ANGEBOT.hinweis}</p>
-          </Reveal>
-          <Reveal style={{ textAlign: 'center', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          </div>
+          <div className="ai-ceny-pod"><p lang="de">{ANGEBOT.hinweis}</p></div>
+          <div style={{ marginTop: '24px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {maWersjeDe('/pozycjonowanie-w-ai/audyt-widocznosci') ? (
               <Link href="/pozycjonowanie-w-ai/audyt-widocznosci" className="btn btn-primary" data-cta="geo_offer_audit">
                 KI-Sichtbarkeit Audit im Detail (235 € netto) →
@@ -142,101 +137,120 @@ export default function GeoSeiteDe() {
                 GEO Kosten & Preismodelle vergleichen →
               </Link>
             )}
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="sekcja-kompakt">
-        <div className="container">
-          <Reveal className="section-header"><h2 lang="de">Fragen zur KI-Sichtbarkeit, die wir beantworten</h2></Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', marginTop: '2rem' }}>
+      <section className="ai-sek" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Kundenfragen" titel="Fragen zur KI-Sichtbarkeit, die wir beantworten" />
+          <ul className="wiersze ai-pytania">
             {KARTEN.map((k) => <Karte key={k.id} k={k} />)}
-          </RevealStagger>
+          </ul>
         </div>
       </section>
 
-      <TextAbschnitt titel={MESSUNG.titel}>
-        <p lang="de" style={tekstStyl}>{MESSUNG.einleitung}</p>
-        <CompareTable caption={MESSUNG.caption} columns={MESSUNG.spalten} rows={MESSUNG.zeilen} przypis={MESSUNG.fussnote} />
-        <p lang="de" style={tekstStyl}>{MESSUNG.fazit}</p>
-      </TextAbschnitt>
-
-      <TextAbschnitt titel={FUER_WEN.titel}>
-        <p lang="de" style={tekstStyl}>{FUER_WEN.einleitung}</p>
-        <div style={{ display: 'grid', gap: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
-          <div style={{ ...card, padding: '1.5rem 1.6rem' }}>
-            <h3 lang="de" style={h3Styl}>{FUER_WEN.sinnvoll.titel}</h3>
-            <ul lang="de" style={{ ...tekstStyl, paddingLeft: '1.15rem', display: 'grid', gap: '0.6rem', fontSize: '1rem' }}>
-              {FUER_WEN.sinnvoll.punkte.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          </div>
-          <div style={{ ...card, padding: '1.5rem 1.6rem' }}>
-            <h3 lang="de" style={h3Styl}>{FUER_WEN.nochNicht.titel}</h3>
-            <ul lang="de" style={{ ...tekstStyl, paddingLeft: '1.15rem', display: 'grid', gap: '0.6rem', fontSize: '1rem' }}>
-              {FUER_WEN.nochNicht.punkte.map((p) => (
-                <li key={p.text}>
-                  {p.text}
-                  {p.link && <> <Verweis schluessel={p.link.schluessel}>{p.link.text}</Verweis>{p.nachLink}</>}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="ai-sek ai-papier" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Messung" titel={MESSUNG.titel}><p lang="de">{MESSUNG.einleitung}</p></Glowa>
+          <CompareTable caption={MESSUNG.caption} columns={MESSUNG.spalten} rows={MESSUNG.zeilen} przypis={MESSUNG.fussnote} />
+          <div className="ai-tekst"><p lang="de">{MESSUNG.fazit}</p></div>
         </div>
-      </TextAbschnitt>
+      </section>
 
-      <TextAbschnitt titel={AGENTUR.titel}>
-        <p lang="de" style={tekstStyl}>
-          {AGENTUR.intro} <Verweis schluessel={AGENTUR.introLink.schluessel}>{AGENTUR.introLink.text}</Verweis>.
-        </p>
-        <h3 lang="de" style={{ ...h3Styl, marginTop: '0.75rem' }}>{AGENTUR.monatTitel}</h3>
-        <p lang="de" style={tekstStyl}>{AGENTUR.monat}</p>
-        <h3 lang="de" style={{ ...h3Styl, marginTop: '0.75rem' }}>{AGENTUR.fragenTitel}</h3>
-        <ol lang="de" style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.4rem' }}>
-          {AGENTUR.fragen.map((f) => <li key={f}>{f}</li>)}
-        </ol>
-        <h3 lang="de" style={{ ...h3Styl, marginTop: '0.75rem' }}>{AGENTUR.messTitel}</h3>
-        <p lang="de" style={tekstStyl}>
-          {AGENTUR.mess}{' '}
-          {maWersjeDe(AGENTUR.messLink.schluessel) ? <Verweis schluessel={AGENTUR.messLink.schluessel}>{AGENTUR.messLink.text}</Verweis> : null}
-          {maWersjeDe(AGENTUR.messLink.schluessel) ? '.' : ''}
-        </p>
-      </TextAbschnitt>
-
-      <TextAbschnitt titel={TECHNIK.titel}>
-        <ul lang="de" style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' }}>
-          {TECHNIK.punkte.map((p) => (
-            <li key={p.text}>
-              {p.text}
-              {p.extern && <a href={p.extern.url} rel="noopener" style={linkStyl}>{p.extern.text}</a>}
-              {p.nach}
-            </li>
-          ))}
-        </ul>
-        <p lang="de" style={tekstStyl}>
-          {TECHNIK.nachweis} <a href="/de/llms.txt" style={linkStyl}>{TECHNIK.nachweisLinkText}</a> {TECHNIK.nachweisSchluss}
-        </p>
-      </TextAbschnitt>
-
-      <TextAbschnitt titel={PLAN.titel}>
-        <CompareTable caption={PLAN.caption} columns={PLAN.spalten} rows={PLAN.zeilen} przypis={PLAN.fussnote} />
-      </TextAbschnitt>
-
-      <section className="sekcja-kompakt">
-        <div className="container" style={{ maxWidth: '850px', margin: '0 auto', display: 'grid', gap: '2rem' }}>
-          <Reveal>
-            <div style={{ ...card, padding: 'clamp(1.75rem, 5vw, 3rem)' }}>
-              <h2 lang="de" style={{ fontSize: '1.6rem', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: '1.25rem', color: 'var(--color-text-dark)' }}>{MASSNAHMEN.titel}</h2>
-              <ul lang="de" style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.75rem', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--color-text-main)' }}>
-                {MASSNAHMEN.punkte.map((d) => <li key={d}>{d}</li>)}
+      <section className="ai-sek" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Für wen" titel={FUER_WEN.titel}><p lang="de">{FUER_WEN.einleitung}</p></Glowa>
+          <div className="ai-tak-nie">
+            <div>
+              <h3 lang="de">{FUER_WEN.sinnvoll.titel}</h3>
+              <ul lang="de">{FUER_WEN.sinnvoll.punkte.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+            <div>
+              <h3 lang="de">{FUER_WEN.nochNicht.titel}</h3>
+              <ul lang="de">
+                {FUER_WEN.nochNicht.punkte.map((p) => (
+                  <li key={p.text}>
+                    {p.text}
+                    {p.link && <> <Verweis schluessel={p.link.schluessel}>{p.link.text}</Verweis>{p.nachLink}</>}
+                  </li>
+                ))}
               </ul>
             </div>
-          </Reveal>
-          <Reveal>
-            <div style={{ ...card, padding: 'clamp(1.75rem, 5vw, 3rem)' }}>
-              <h2 lang="de" style={{ fontSize: '1.6rem', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: '1rem', color: 'var(--color-text-dark)' }}>{MASSNAHMEN.ehrlichTitel}</h2>
-              <p lang="de" style={tekstStyl}>{MASSNAHMEN.ehrlich}</p>
-            </div>
-          </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-sek ai-sek--bez-gory" lang="de">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag="Agentur" titel={AGENTUR.titel} />
+          <div className="ai-tekst">
+            <p lang="de">
+              {AGENTUR.intro} <Verweis schluessel={AGENTUR.introLink.schluessel}>{AGENTUR.introLink.text}</Verweis>.
+            </p>
+            <h3 lang="de">{AGENTUR.monatTitel}</h3>
+            <p lang="de">{AGENTUR.monat}</p>
+            <h3 lang="de">{AGENTUR.fragenTitel}</h3>
+            <ol lang="de">{AGENTUR.fragen.map((f) => <li key={f}>{f}</li>)}</ol>
+            <h3 lang="de">{AGENTUR.messTitel}</h3>
+            <p lang="de">
+              {AGENTUR.mess}{' '}
+              {maWersjeDe(AGENTUR.messLink.schluessel) ? <Verweis schluessel={AGENTUR.messLink.schluessel}>{AGENTUR.messLink.text}</Verweis> : null}
+              {maWersjeDe(AGENTUR.messLink.schluessel) ? '.' : ''}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-sek ai-noc w-ciemne" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Technik" titel={TECHNIK.titel} />
+          <ul lang="de" className="ai-technika">
+            {TECHNIK.punkte.map((p) => (
+              <li key={p.text}>
+                {p.text}
+                {p.extern && <a href={p.extern.url} rel="noopener" style={linkStyl}>{p.extern.text}</a>}
+                {p.nach}
+              </li>
+            ))}
+          </ul>
+          <p lang="de" className="ai-dopisek">
+            {TECHNIK.nachweis} <a href="/de/llms.txt" style={linkStyl}>{TECHNIK.nachweisLinkText}</a> {TECHNIK.nachweisSchluss}
+          </p>
+        </div>
+      </section>
+
+      <section className="ai-sek" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Zeitplan" titel={PLAN.titel} />
+          <p className="ai-podpis-tab">{PLAN.caption}</p>
+          <Proces
+            etykieta={PLAN.spalten[0].label}
+            Tytul="div"
+            kroki={PLAN.zeilen.map((z) => ({
+              tytul: z[PLAN.spalten[0].key],
+              tresc: (
+                <>
+                  {PLAN.spalten.slice(1).map((c) => <p key={c.key}><span className="ai-panel-etykieta">{c.label}</span> {z[c.key]}</p>)}
+                </>
+              ),
+            }))}
+          />
+          <p className="ai-przypis">{PLAN.fussnote}</p>
+        </div>
+      </section>
+
+      <section className="ai-sek ai-sek--bez-gory" lang="de">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag="Leistungen" titel={MASSNAHMEN.titel} />
+          <ul lang="de" className="ai-zdania">{MASSNAHMEN.punkte.map((d) => <li key={d}>{d}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="ai-sek ai-pomarancz" lang="de">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag="Grenzen" titel={MASSNAHMEN.ehrlichTitel} />
+          <p lang="de" className="ai-uczciwie">{MASSNAHMEN.ehrlich}</p>
         </div>
       </section>
 

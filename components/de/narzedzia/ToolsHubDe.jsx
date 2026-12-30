@@ -12,8 +12,10 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import AnswerBox from '@/components/AnswerBox';
 import { CollectionPageSchema } from '@/components/WebAppSchema';
 import AppleFaq from '@/components/service/AppleFaq';
-import Ikona from '@/components/narzedzia/Ikony';
+import { HubNarzedzie, HubSzablon } from '@/components/narzedzia/HubKarty';
+import h from '@/components/narzedzia/hub.module.css';
 import { Link } from '@/i18n/routing';
+import PodpisPortret from '@/components/PodpisPortret';
 import { maWersjeDe, urlDe, wpisDe } from '@/lib/stronyDe';
 import { obrazKarty } from '@/lib/narzedziaObrazy';
 import { AUDYT, AUTORYTET, CENY, GENERATOR, WIDOCZNOSC } from '@/lib/narzedziaLiczby';
@@ -283,77 +285,22 @@ const ZRODLA_HUB_DE = [
   { url: 'https://commoncrawl.org/web-graphs', nazwa: 'Common Crawl: Öffentliche Host- und Domain-Linkgraphen (Englisch)', data: '2026-11-18' },
 ];
 
-const malyTekst = { fontSize: '0.92rem', lineHeight: 1.55, color: 'var(--color-text-main)', margin: '0.45rem 0 0' };
-const etykietaPol = { fontWeight: 600, color: 'var(--w-tusz)' };
-const ROZMIARY_MINIATURY = '(max-width: 699px) calc(100vw - 80px), (max-width: 1199px) 42vw, 504px';
-const podpisMiniatury = { fontSize: '0.8rem', lineHeight: 1.4, color: 'var(--w-tusz-2)', margin: '0.4rem 0 0' };
-
-function KartaToolDe({ karta, i }) {
-  const obraz = obrazKarty(karta.id, 'de');
+function KartaToolDe({ karta, duze, ciemne }) {
   return (
-    <article className={st.kartaHuba} style={{ '--i': i % 6 }}>
-      {obraz ? (
-        <figure className={st.miniatura}>
-          <div className={st.miniaturaRamka}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pliki WebP w trzech szerokosciach (srcSet) bez powtornej kompresji */}
-            <img src={obraz.src} srcSet={obraz.srcSet} sizes={ROZMIARY_MINIATURY} alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
-          </div>
-          <figcaption style={podpisMiniatury}>{obraz.podpis}</figcaption>
-        </figure>
-      ) : null}
-      <div className={st.kartaNaglowek}>
-        <span className={st.kafelIkona} aria-hidden="true">
-          <Ikona nazwa={karta.ikona} />
-        </span>
-        <h3 style={{ ...s.h3, margin: 0 }}>
-          <NextLink href={karta.href} data-cta={`tools_de_${karta.id}`} className={st.kartaLink} style={{ color: 'inherit', textDecoration: 'none' }}>
-            {karta.nazwa}
-          </NextLink>
-        </h3>
-        <span aria-hidden="true" className={st.strzalka}>
-          <Ikona nazwa="strzalka" rozmiar={20} />
-        </span>
-      </div>
-      <p style={{ ...s.akapit, margin: 0, fontSize: '1rem' }}>{karta.opis}</p>
-      <div className={st.odRazuBlok}>
-        <p style={malyTekst}>
-          <span style={etykietaPol}>Sofort im Browser:</span> {karta.sofort}
-        </p>
-        <p style={malyTekst}>
-          {karta.email ? (
-            <>
-              <span style={etykietaPol}>Per E-Mail:</span> {karta.email}
-            </>
-          ) : (
-            <span style={etykietaPol}>Keine E-Mail nötig: Das gesamte Ergebnis ist sofort frei sichtbar.</span>
-          )}
-        </p>
-      </div>
-    </article>
-  );
-}
-
-function KartaVorlageDe({ karta, i }) {
-  return (
-    <article className={`${st.kartaHuba} ${st.kartaSzablonu}`} style={{ '--i': i % 6 }}>
-      <div className={st.miniKartka} aria-hidden="true" data-k={i % 3}>
-        <i /><b /><b /><b /><u />
-      </div>
-      <div className={st.kartaNaglowek}>
-        <span className={st.kafelIkona} aria-hidden="true">
-          <Ikona nazwa="checklista" />
-        </span>
-        <h3 style={{ ...s.h3, margin: 0 }}>
-          <NextLink href={karta.href} data-cta={`tools_de_${karta.id}`} className={st.kartaLink} style={{ color: 'inherit', textDecoration: 'none' }}>
-            {karta.nazwa}
-          </NextLink>
-        </h3>
-        <span aria-hidden="true" className={st.strzalka}>
-          <Ikona nazwa="strzalka" rozmiar={20} />
-        </span>
-      </div>
-      <p style={{ ...s.akapit, margin: 0, fontSize: '0.98rem' }}>{karta.opis}</p>
-    </article>
+    <HubNarzedzie duze={duze} ciemne={ciemne} Naglowek="h3" href={karta.href} cta={`tools_de_${karta.id}`} nazwa={karta.nazwa} opis={karta.opis} obraz={obrazKarty(karta.id, 'de')} etykieta="Das bekommen Sie">
+      <p>
+        <strong>Sofort im Browser:</strong> {karta.sofort}
+      </p>
+      <p>
+        {karta.email ? (
+          <>
+            <strong>Per E-Mail:</strong> {karta.email}
+          </>
+        ) : (
+          <strong>Keine E-Mail nötig: Das gesamte Ergebnis ist sofort frei sichtbar.</strong>
+        )}
+      </p>
+    </HubNarzedzie>
   );
 }
 
@@ -386,20 +333,20 @@ export function ToolsHubDe() {
         elementy={elementySchema}
       />
 
-      <section className={st.hero} style={s.hero}>
+      <section className={`${st.hero} ${h.hero}`} style={s.hero}>
         <div className="container" style={s.kontener}>
-          <div className="section-header" style={{ textAlign: 'center', margin: '0 auto 1rem' }}>
+          <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> Kostenlos &amp; ohne Registrierung
             </div>
             <h1 style={s.h1}>{h1}</h1>
           </div>
 
-          <p className={st.lead} style={{ ...s.lead, margin: '0 auto 1.1rem' }}>
-            Geben Sie oben Ihre Domain für den schnellen SEO-Audit nach {AUDYT.regul} Regeln ein oder wählen Sie unten eines unserer {INTERAKTIVE_TOOLS.length} interaktiven Analyse-Tools und {VORLAGEN_DE.length} praxiserprobten SEO-Vorlagen.
+          <p className={st.lead} style={{ ...s.lead, margin: '0 0 1.1rem' }}>
+            Geben Sie Ihre Domain für den schnellen SEO-Audit nach {AUDYT.regul} Regeln ein oder wählen Sie unten eines unserer {INTERAKTIVE_TOOLS.length} interaktiven Analyse-Tools und {VORLAGEN_DE.length} praxiserprobten SEO-Vorlagen.
           </p>
 
-          <nav aria-label="Schnellauswahl" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.45rem', margin: '0 auto 1.6rem' }}>
+          <nav aria-label="Schnellauswahl" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', margin: '0 0 1.6rem' }}>
             {[
               { href: '#interaktive-tools', label: `Online-Tools (${INTERAKTIVE_TOOLS.length})` },
               { href: '#vorlagen', label: `PDF-Vorlagen (${VORLAGEN_DE.length})` },
@@ -411,63 +358,66 @@ export function ToolsHubDe() {
             ))}
           </nav>
 
+          <div className={h.szukaj}>
           <AudytSeoClientDe />
-          <p style={{ ...s.przypis, textAlign: 'center', marginTop: '0.75rem' }}>
+          <p style={{ ...s.przypis, marginTop: '0.75rem' }}>
             Welche {AUDYT.regul} Prüfpunkte in die Bewertung einfließen, lesen Sie auf der Detailseite zum{' '}
             <NextLink href="/de/tools/kostenloser-seo-audit" style={s.podkreslenie}>
               kostenlosen SEO-Audit
             </NextLink>.
           </p>
+          </div>
 
-          <div style={s.poNarzedziu}>
+          <div className={h.podSzukaj}>
             <AnswerBox etykieta="Kurzantwort">
               Auf dieser Seite bündeln wir sämtliche kostenlosen Online-Werkzeuge und Arbeitsvorlagen von AI SEO COMPANY für den deutschsprachigen Mittelstand: vom technischen SEO-Audit über den KI-Sichtbarkeits- und KI-Crawler-Check bis zum Live-Vergleich der Core Web Vitals und dem SEO-ROI-Rechner in Euro. Alle Werkzeuge arbeiten mit echten Messdaten ohne Registrierung.
             </AnswerBox>
+
+          <p className="byline" style={{ margin: '1.25rem 0 0', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
+            <PodpisPortret>Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime="2026-11-21">{dataDlugaDe('2026-11-21')}</time></PodpisPortret>
+          </p>
           </div>
 
-          <p className="byline" style={{ margin: '1.25rem 0 0', textAlign: 'center', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
-            Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime="2026-11-21">{dataDlugaDe('2026-11-21')}</time>
-          </p>
-
           {/* Sektion 1: Interaktive SEO- & KI-Tools */}
-          <section aria-labelledby="interaktive-tools" data-header-box="" className={`${st.sekcja} ${st.sekcjaKatalogu}`} style={{ marginTop: '3rem' }}>
-            <h2 id="interaktive-tools" style={s.h2}>
+          <section aria-labelledby="interaktive-tools" data-header-box="" className={h.blok}>
+            <h2 id="interaktive-tools">
               Interaktive SEO- &amp; KI-Tools (kostenlose Online-Tools ohne Anmeldung)
             </h2>
             <p style={s.akapit}>
               Unsere Werkzeuge ergänzen Google Search Console und Analytics genau dort, wo Standardberichte im Alltag Lücken lassen: beim Live-Test von KI-Crawlern und Server-Firewalls, beim direkten Geschwindigkeits- und CMS-Vergleich mit Wettbewerbern sowie bei der kaufmännischen Berechnung des SEO-ROI in Euro.
             </p>
-            <div className={st.siatkaHub} style={{ marginTop: '1.5rem' }}>
-              {INTERAKTIVE_TOOLS.map((karta, idx) => (
-                <KartaToolDe key={karta.id} karta={karta} i={idx} />
-              ))}
+            <div style={{ marginTop: 32 }}>
+              <KartaToolDe karta={INTERAKTIVE_TOOLS[0]} duze ciemne />
+              <div className={h.wiersze}>
+                {INTERAKTIVE_TOOLS.slice(1).map((karta) => <KartaToolDe key={karta.id} karta={karta} />)}
+              </div>
             </div>
           </section>
 
           {/* Sektion 2: Praxisnahe SEO-Checklisten & Vorlagen */}
-          <section id="vorlagen" aria-labelledby="seo-vorlagen" data-header-box="" className={`${st.sekcja} ${st.sekcjaKatalogu}`} style={{ ...s.sekcja, scrollMarginTop: '110px' }}>
-            <h2 id="seo-vorlagen" style={s.h2}>
+          <section id="vorlagen" aria-labelledby="seo-vorlagen" data-header-box="" className={h.blok}>
+            <h2 id="seo-vorlagen">
               Praxisnahe SEO-Checklisten &amp; Vorlagen (PDF &amp; interaktive Checklisten)
             </h2>
             <p style={s.akapit}>
               Jede Vorlage enthält auf ihrer Seite eine vollständige Anleitung mit ausgefüllten Praxisbeispielen sowie ein druckfertiges PDF-Arbeitsblatt für Ihr Marketing-Team oder die Steuerung externer Dienstleister.
             </p>
-            <div className={st.siatkaSzablonow} style={{ marginTop: '1.5rem' }}>
-              {VORLAGEN_DE.map((karta, idx) => (
-                <KartaVorlageDe key={karta.id} karta={karta} i={idx} />
+            <div className={h.szablony}>
+              {VORLAGEN_DE.map((karta) => (
+                <HubSzablon key={karta.id} href={karta.href} cta={`tools_de_${karta.id}`} nazwa={karta.nazwa} opis={karta.opis} slug={String(karta.href ?? '').split('/').pop()} jezyk="de" />
               ))}
             </div>
           </section>
 
           {/* Empfohlene Reihenfolge & interne Leistungsverknuepfung */}
-          <section aria-labelledby="empfohlener-ablauf" className={st.sekcja} style={s.sekcja}>
-            <h2 id="empfohlener-ablauf" style={s.h2}>
+          <section aria-labelledby="empfohlener-ablauf" className={h.blok}>
+            <h2 id="empfohlener-ablauf">
               Empfohlener Ablauf: In 4 Schritten von der Diagnose zur Entscheidung
             </h2>
-            <p style={s.akapit}>
+            <p>
               Am meisten Erkenntnis gewinnen Sie, wenn Sie Technik, KI-Zugang, Ladezeit und Wirtschaftlichkeit nacheinander prüfen:
             </p>
-            <ol style={s.lista}>
+            <ol className={h.kroki}>
               <li>
                 <strong>Technik &amp; KI-Firewall klären:</strong> Starten Sie mit dem{' '}
                 <NextLink href="/de/tools/kostenloser-seo-audit" style={s.podkreslenie}>kostenlosen SEO-Audit</NextLink>{' '}
@@ -488,7 +438,7 @@ export function ToolsHubDe() {
                 <NextLink href="/de/tools/seo-verlustrechner" style={s.podkreslenie}>SEO- &amp; KI-Verlustrechner</NextLink>, um zu sehen, ab welchem Monat sich ein laufendes SEO-Paket trägt.
               </li>
             </ol>
-            <p style={s.akapit}>
+            <p className={h.po}>
               Wenn die Diagnose strukturelle Bremsen zeigt, unterstützen wir Sie bei der Umsetzung: vom tiefgehenden{' '}
               {seoAuditService ? <Link href={seoAuditService} style={s.podkreslenie}>technischen SEO-Audit</Link> : 'technischen SEO-Audit'} (ab {eur(CENY.audytSeo.eur, 'de')} netto) über laufendes{' '}
               {b2bSeo ? <Link href={b2bSeo} style={s.podkreslenie}>B2B SEO</Link> : 'B2B SEO'} und{' '}

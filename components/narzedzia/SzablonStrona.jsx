@@ -18,6 +18,7 @@
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Byline from '@/components/Byline';
 import AnswerBox from '@/components/AnswerBox';
@@ -121,10 +122,10 @@ export default function SzablonStrona({ dane, locale = 'pl' }) {
 
       <SzHero tag={d.tag} h1={d.h1} slug={dane.slug} locale={locale}>
         <Byline sciezka={sciezkaPl} takzeEn data={en ? dataZmiany : undefined} />
-        <AnswerBox etykieta={en ? 'Short answer' : undefined}>{d.lead}</AnswerBox>
         <p className="sz-cta">
           <a href="#pobierz" className="btn btn-primary" data-cta={`szablon_${dane.plik}_skok`}>{d.formularz.przycisk}</a>
         </p>
+        <AnswerBox etykieta={en ? 'Short answer' : undefined}>{d.lead}</AnswerBox>
       </SzHero>
 
       <div className="sz-uklad">
@@ -194,14 +195,18 @@ export default function SzablonStrona({ dane, locale = 'pl' }) {
             </div>
           )}
 
-          <div className="sz-faq">
-            {d.faq && d.faq.length > 0 && (
-              <AppleFaq faqData={d.faq.map((f) => (en ? { ...f, questionEn: f.question, answerEn: f.answer } : f))} title={en ? 'Frequently asked questions' : 'Najczęstsze pytania'} sectionId="faq" />
-            )}
-            <Zrodla zrodla={d.zrodla} en={en} />
-          </div>
         </div>
       </div>
+      {/* Pytania i źródła jak na stronach narzędzi: tytuł po lewej, pytania po prawej, od krawędzi strony. */}
+      {d.faq && d.faq.length > 0 && (
+        <AppleFaq faqData={d.faq.map((f) => (en ? { ...f, questionEn: f.question, answerEn: f.answer } : f))} title={en ? 'Frequently asked questions' : 'Najczęstsze pytania'} sectionId="faq" />
+      )}
+      <section style={{ paddingBottom: '4rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
+          <Zrodla zrodla={d.zrodla} en={en} />
+        </div>
+      </section>
+      <Contact isMainContent />
       <Footer />
     </main>
   );

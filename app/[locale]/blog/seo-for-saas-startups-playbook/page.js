@@ -55,12 +55,13 @@ export default async function ArticleSaaSSEOPlaybook({ params }) {
       
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               SaaS SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             SEO for SaaS Startups: Product-Led Playbook 2026
           </h1>
           <Byline sciezka="/blog/seo-for-saas-startups-playbook" takzeEn />
@@ -91,7 +92,7 @@ export default async function ArticleSaaSSEOPlaybook({ params }) {
               </ul>
 
               {/* ===== KEY TAKEAWAYS ===== */}
-              <h2 style={{ fontSize: '1.6rem', fontWeight: 500, marginBottom: '1rem' }}>Key Takeaways</h2>
+              <h2 style={{ fontSize: 'var(--w-h2-tekst)', fontWeight: 500, marginBottom: '1rem' }}>Key Takeaways</h2>
               <p>SaaS SEO strategies compound fastest when you sequence product-shaped BOFU pages before broad educational content, build a clean technical foundation first, and measure the channel on qualified pipeline - sign-ups and sales-qualified leads from organic - rather than on rankings.</p>
 
               <div className="table-container">

@@ -12,6 +12,8 @@ import { CHECKLIST_COUNT } from '@/lib/agencySwitch';
 import { hrefWJezyku } from '@/lib/linkiEn';
 import { hubDla, porownaniaDla, akapitMetodyHubaDla, dataEn } from '@/lib/porownania.en';
 import kosm from '@/components/KosmetykaSekcji.module.css';
+import Naprzeciw from './Naprzeciw';
+import Rzedy from './Rzedy';
 import styles from './porownania.module.css';
 
 // Hub /porownania (5.11.2026; PLAN-v2 6.1, brief-hub-porownania.md, CB-09).
@@ -64,8 +66,6 @@ function SchemaHuba({ lista, HUB, locale }) {
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />;
 }
-
-const h2Styl = { fontSize: 'clamp(1.5rem, 3.2vw, 2.05rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' };
 
 const T = {
   pl: {
@@ -137,27 +137,44 @@ export default function PorownaniaHub({ locale = 'pl' }) {
       };
     })
     .filter(Boolean);
-  const sumaStr = String(lista.length).padStart(2, '0');
+  const pozycja = (p) => ({
+    klucz: p.slug,
+    id: `porownanie-${p.slug}`,
+    tytul: <Link href={`/porownania/${p.slug}`}>{p.nazwaKarty}</Link>,
+    opis: p.teaser,
+    znak: p.kryteria,
+    meta: <>{p.kryteria} · <span className={styles.bezLamania}>{t.aktualizacja}<time data-lastmod="pomin" dateTime={p.updated}>{en ? dataEn(p.updated) : dataSlownie(p.updated)}</time></span></>,
+  });
+  // Pierwsze porównanie stoi duże, z rozwiązaniami naprzeciw siebie; reszta w grupach tych samych co skróty wyżej.
+  const [pierwsze, ...dalsze] = lista;
+  const grupy = GRUPY_SKROTOW
+    .map((g) => ({ klucz: g.klucz, etykieta: en ? g.en : g.pl, lista: dalsze.filter((p) => g.slugi.includes(p.slug)) }))
+    .filter((g) => g.lista.length);
+  const wGrupach = new Set(grupy.flatMap((g) => g.lista.map((p) => p.slug)));
+  const reszta = dalsze.filter((p) => !wGrupach.has(p.slug));
+  if (reszta.length) grupy.push({ klucz: 'pozostale', etykieta: null, lista: reszta });
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="porown-strona hub-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs pl="Porównania" en="Comparisons" />
       <SchemaHuba lista={lista} HUB={HUB} locale={locale} />
 
-      <div className="container" style={{ maxWidth: '960px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '2rem' }}>
-        <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-          <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {t.tag}
-        </div>
-        <h1 style={{ fontSize: 'clamp(2.15rem, 5vw, 3.35rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
+      <div className="container hub-glowa hub-hero">
+        <div>
+          <div className="section-tag">{t.tag}</div>
+          <h1>
           {HUB.h1}
-        </h1>
-        <Byline sciezka={HUB.sciezka} data={HUB.updated} takzeEn style={{ margin: '0 0 1rem' }} />
-        <p style={{ margin: 0, fontSize: '1.15rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', maxWidth: '760px' }}>{HUB.lead}</p>
-        <nav className={kosm.pasekSkrotow} aria-label={en ? 'Jump to comparison group or section' : 'Przejdź do grupy porównań lub sekcji'}>
+          </h1>
+        </div>
+        <div className="hub-hero-bok">
+          <Byline sciezka={HUB.sciezka} data={HUB.updated} takzeEn style={{ margin: '0 0 1rem' }} />
+          <p className="hub-lead">{HUB.lead}</p>
+        </div>
+        <nav className={`${kosm.pasekSkrotow} hub-skroty`} aria-label={en ? 'Jump to comparison group or section' : 'Przejdź do grupy porównań lub sekcji'}>
           {skrotyGrup.map((g) => (
             <a key={g.klucz} href={g.href} className={kosm.pigulkaSkrotu}>
               <span>{g.etykieta}</span>
-              <span className={kosm.pigulkaKod} aria-hidden="true">{String(g.liczba).padStart(2, '0')}</span>
+              <span className={kosm.pigulkaKod} aria-hidden="true">{g.liczba}</span>
             </a>
           ))}
           <a href="#przed-jaka-decyzja" className={kosm.pigulkaSkrotu}>
@@ -171,30 +188,25 @@ export default function PorownaniaHub({ locale = 'pl' }) {
         </nav>
       </div>
 
-      <div className="container" style={{ maxWidth: '960px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem', paddingBottom: '3rem' }}>
-        <div id="lista-porownan" role="region" aria-labelledby="lista-porownan-naglowek" style={{ scrollMarginTop: '110px' }}>
-          <h2 id="lista-porownan-naglowek" style={h2Styl}>{t.h2Lista}</h2>
-          <div className={styles.siatkaKart}>
-            {lista.map((p, idx) => (
-              <div key={p.slug} id={`porownanie-${p.slug}`} className={styles.kartaPorownania} style={{ scrollMarginTop: '110px' }}>
-                <div className={kosm.kartaPorownaniaKicker} aria-hidden="true">
-                  <span className={kosm.kartaPorownaniaNr}>{String(idx + 1).padStart(2, '0')} / {sumaStr}</span>
-                  <span>{p.kryteria}</span>
-                </div>
-                <h3 className={styles.kartaTytul}>
-                  <Link href={`/porownania/${p.slug}`}>{p.nazwaKarty}</Link> <span aria-hidden="true">→</span>
-                </h3>
-                <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.6, color: 'var(--color-text-main)' }}>{p.teaser}</p>
-                <p className={styles.kartaMeta}>
-                  {p.kryteria} · {t.aktualizacja}<time data-lastmod="pomin" dateTime={p.updated}>{en ? dataEn(p.updated) : dataSlownie(p.updated)}</time>
-                </p>
-              </div>
-            ))}
+      <div id="lista-porownan" className="container hub-porownan" role="region" aria-labelledby="lista-porownan-naglowek">
+        <h2 id="lista-porownan-naglowek" className="hub-h2">{t.h2Lista}</h2>
+        {pierwsze && (
+          <div id={`porownanie-${pierwsze.slug}`} className="hub-pierwsze">
+            <Naprzeciw porownanie={pierwsze} bezWiersza />
+            <Rzedy pozycje={[{ ...pozycja(pierwsze), id: undefined }]} />
           </div>
-        </div>
+        )}
+        {grupy.map((g) => (
+          <div key={g.klucz} className="hub-grupa">
+            {g.etykieta && <p className="hub-grupa-nazwa">{g.etykieta}</p>}
+            <Rzedy pozycje={g.lista.map(pozycja)} />
+          </div>
+        ))}
+      </div>
 
-        <div id="przed-jaka-decyzja" className={styles.karta} role="region" aria-labelledby="przed-jaka-decyzja-naglowek">
-          <h2 id="przed-jaka-decyzja-naglowek" style={h2Styl}>{t.h2Decyzja}</h2>
+      <div id="przed-jaka-decyzja" className="hub-pas" role="region" aria-labelledby="przed-jaka-decyzja-naglowek">
+        <div className="container">
+          <h2 id="przed-jaka-decyzja-naglowek" className="hub-h2">{t.h2Decyzja}</h2>
           <CompareTable
             id="tabela-decyzji"
             caption={t.caption}
@@ -211,14 +223,16 @@ export default function PorownaniaHub({ locale = 'pl' }) {
             }))}
           />
         </div>
+      </div>
 
-        <div id="metoda" className={styles.karta} role="region" aria-labelledby="metoda-naglowek">
-          <h2 id="metoda-naglowek" style={h2Styl}>{t.h2Metoda}</h2>
+      <div className="container hub-dol kolumny-tekstu">
+        <div id="metoda" role="region" aria-labelledby="metoda-naglowek">
+          <h2 id="metoda-naglowek" className="hub-h2">{t.h2Metoda}</h2>
           <p className={styles.tresc} style={{ margin: 0 }}>{akapitMetodyHubaDla(locale)}</p>
         </div>
 
-        <div id="zanim-wybierzesz" className={styles.karta} role="region" aria-labelledby="zanim-wybierzesz-naglowek">
-          <h2 id="zanim-wybierzesz-naglowek" style={h2Styl}>{t.h2Zanim}</h2>
+        <div id="zanim-wybierzesz" role="region" aria-labelledby="zanim-wybierzesz-naglowek">
+          <h2 id="zanim-wybierzesz-naglowek" className="hub-h2">{t.h2Zanim}</h2>
           {en ? (
             <ul className={styles.tresc} style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.75rem' }}>
               <li>

@@ -8,6 +8,7 @@
 // tylko wypełnia pole, bez startu (Z-06; limit 2/IP i koszt makiety), link do wyniku przy wyniku.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/track';
 import { DEMO, PANEL_API, wywolajNarzedzie } from '@/lib/narzedziaApi';
@@ -22,7 +23,7 @@ import './ruch-c.css';
 const KROKI_EN = ['Fetching your website and its content', 'Capturing a screenshot of the current design', 'Designing a new section layout', 'Matching colors, typography and the mobile version', 'Assembling the mockup'];
 const KROKI = ['Pobieramy Twoją stronę i jej treści', 'Robimy zrzut obecnego wyglądu', 'Projektujemy nowy układ sekcji', 'Dopasowujemy kolory, typografię i wersję na telefon', 'Składamy makietę'];
 
-const MAKIETA_DEMO_CSS = '*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#1e1e1e;overflow-x:hidden}header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,40px);background:#fff;border-bottom:1px solid rgba(15,23,42,0.08)}nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{margin:0;color:#1e1e1e;text-decoration:none;font-size:14px}.hero{padding:clamp(36px,8vw,84px) clamp(16px,5vw,40px);background:linear-gradient(135deg,#0a1337,#1b2470);color:#fff}.hero h1{font-size:clamp(22px,6vw,44px);line-height:1.14;max-width:680px;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto}.hero p{font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:600px;margin:0 0 24px;opacity:0.9}.btn{display:inline-block;background:#d85a30;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}section.blok{padding:clamp(32px,6vw,56px) clamp(16px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.k{background:#f6f4ef;border-radius:18px;padding:20px}footer{padding:24px clamp(16px,5vw,40px);background:#0f172a;color:#cbd5e1;font-size:14px}';
+const MAKIETA_DEMO_CSS = '*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#111111;overflow-x:hidden}header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,40px);background:#fff;border-bottom:1px solid rgba(17, 17, 17, 0.08)}nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{margin:0;color:#111111;text-decoration:none;font-size:14px}.hero{padding:clamp(36px,8vw,84px) clamp(16px,5vw,40px);background:linear-gradient(135deg,#111111,#111111);color:#fff}.hero h1{font-size:clamp(22px,6vw,44px);line-height:1.14;max-width:680px;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto}.hero p{font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:600px;margin:0 0 24px;opacity:0.9}.btn{display:inline-block;background:#E1532C;color:#111111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}section.blok{padding:clamp(32px,6vw,56px) clamp(16px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.k{background:#FDF3EE;border-radius:18px;padding:20px}footer{padding:24px clamp(16px,5vw,40px);background:#111111;color:#CAC6C3;font-size:14px}';
 
 function wyczyscDomeneDemo(surowy, en) {
   const zapas = en ? 'acme-industrial.com' : 'twojafirma.pl';
@@ -209,22 +210,22 @@ export default function MakietaClient() {
       {stan.status !== 'done' && (
         <form className="narz-formularz" onSubmit={start}>
           <label htmlFor="mak-url" className="narz-etykieta">{en ? 'Current website address' : 'Adres obecnej strony'}</label>
-          <input ref={poleRef} id="mak-url" name="url" required maxLength={300} placeholder={en ? 'e.g. yourcompany.com' : 'np. twojafirma.pl'} className="narz-pole" inputMode="url" autoComplete="url" />
+          <input ref={poleRef} id="mak-url" name="url" required maxLength={300} placeholder={en ? 'e.g. yourcompany.com' : 'np. twojafirma.pl'} className="narz-pole" aria-describedby={stan.status === 'error' ? 'makieta-0-blad' : undefined} inputMode="url" autoComplete="url" />
           <PrzykladAdresu onWybierz={(a) => { setAdres(a); if (poleRef.current) { poleRef.current.value = a; poleRef.current.focus(); } }} />
           <label htmlFor="mak-cel" className="narz-etykieta">{en ? 'What should improve? (optional)' : 'Co ma się poprawić? (opcjonalnie)'}</label>
           <input id="mak-cel" name="cel" maxLength={300} placeholder={en ? 'e.g. more calls and enquiries' : 'np. więcej telefonów i zapytań'} className="narz-pole" />
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <div className="narz-kalk-akcja" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
-            <button type="submit" className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="narzedzie_makieta_start">
+            <button type="submit" aria-describedby={stan.status === 'error' ? 'makieta-0-blad' : undefined} className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="narzedzie_makieta_start">
               {stan.status === 'loading' ? (en ? 'Designing…' : 'Projektuję…') : (en ? 'Design a new website' : 'Zaprojektuj nową stronę')}
             </button>
             <button type="button" className="btn btn-secondary" disabled={stan.status === 'loading'} onClick={zaladujDemo} data-cta="narzedzie_makieta_demo">
               {en ? 'Load DEMO preview' : 'Załaduj podgląd DEMO'}
             </button>
           </div>
-          <p className="narz-mikro">{en ? `No signup. The mockup takes ${MAKIETA.minut.replace('-', ' to ')} minutes. Up to ${MAKIETA.limitIp} mockups per day from one IP address.` : `Bez rejestracji. Makieta powstaje ${MAKIETA.minut.replace('-', ' do ')} minut. Do ${MAKIETA.limitIp} makiet dziennie z jednego adresu IP.`}</p>
+          {stan.status === 'error' && <p id="makieta-0-blad" role="alert" className="narz-blad">{stan.blad}</p>}
           {stan.status === 'loading' && <Postep kroki={en ? KROKI_EN : KROKI} co={25000} />}
-          {stan.status === 'error' && <p role="alert" className="narz-blad">{stan.blad}</p>}
+          <p className="narz-mikro">{en ? `No signup. The mockup takes ${MAKIETA.minut.replace('-', ' to ')} minutes. Up to ${MAKIETA.limitIp} mockups per day from one IP address.` : `Bez rejestracji. Makieta powstaje ${MAKIETA.minut.replace('-', ' do ')} minut. Do ${MAKIETA.limitIp} makiet dziennie z jednego adresu IP.`}</p>
         </form>
       )}
 
@@ -236,7 +237,7 @@ export default function MakietaClient() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                style={{ padding: '0.45rem 0.95rem', fontSize: '0.86rem' }}
+                style={{ padding: '0.45rem 0.95rem', fontSize: '0.8125rem' }}
                 onClick={() => setStan({ status: 'idle', blad: null, id: null, podglad: null, pelny: null, trybDemo: false })}
               >
                 {en ? 'Enter your own website' : 'Wpisz własną stronę'}
@@ -279,7 +280,7 @@ export default function MakietaClient() {
             </>
           ) : (
             <>
-              <Odblokowano key="odblokowano" newsletter={stan.newsletter} mailOk={stan.mailOk} />
+              <Odblokowano key="odblokowano" newsletter={stan.newsletter} mailOk={stan.mailOk} demo={stan.trybDemo} />
               <div key="filtry" className="narz-filtry" role="group" aria-label={en ? 'Mockup view' : 'Widok makiety'}>
                 {(en ? [['komputer', 'Desktop'], ['telefon', 'Mobile']] : [['komputer', 'Komputer'], ['telefon', 'Telefon']]).map(([k, t]) => (
                   <button key={k} type="button" aria-pressed={widok === k} onClick={() => setWidok(k)}>{t}</button>
@@ -300,6 +301,7 @@ export default function MakietaClient() {
             />
           ) : null}
           <p className="narz-mikro">{en ? 'The mockup is a design proposal built from your website’s content, not a finished website. Before launch we adapt it to your brand, photos and SEO.' : 'Makieta to propozycja wyglądu z treści Twojej strony, a nie gotowa strona. Przed wdrożeniem dopasowujemy ją do marki, zdjęć i SEO.'}</p>
+          <WycenNaprawe narzedzie="makieta" />
         </div>
       )}
     </div>

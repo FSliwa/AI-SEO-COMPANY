@@ -1,0 +1,34 @@
+/* Grafika „mapa kropek” (components/MapaKropek.jsx). */
+.mapa-kropek {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  align-items: stretch;
+  margin: 2rem 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 24px;
+  background: #E1532C;
+  color: #111111;
+}
+
+.mapa-kropek-tekst { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+
+.mapa-kropek-haslo {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.mapa-kropek-haslo strong { font-weight: 700; }
+.mapa-kropek figcaption { max-width: 34ch; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.mapa-kropek svg { display: block; width: 100%; height: auto; }
+.mapa-kropek text { font-family: var(--font-geist), system-ui, sans-serif; }
+
+@media (max-width: 699.98px) {
+  .mapa-kropek { grid-template-columns: minmax(0, 1fr); }
+  .mapa-kropek-tekst { display: contents; }
+  .mapa-kropek figcaption { order: 3; max-width: none; }
+}

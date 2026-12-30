@@ -5,6 +5,7 @@
 // Obsluguje ?url=, ?vs= oraz ?wynik=<uuid> (GET ${PANEL_API}/wynik/<id>) i przycisk 1-klik DEMO.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
@@ -368,7 +369,7 @@ export function CytowalnoscGeoClient() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cytowalnosc_geo_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'geo-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cytowalnosc_geo_start">
             {stan.status === 'loading'
               ? (en ? 'Splitting HTML into RAG chunks...' : 'Dzielę treść na bloki RAG...')
               : (en ? 'Check GEO Citability Score' : 'Sprawdź cytowalność strony w AI')}
@@ -377,21 +378,11 @@ export function CytowalnoscGeoClient() {
             {en ? 'See instant DEMO' : 'Zobacz wynik DEMO'}
           </button>
         </div>
-
-        <PrzykladAdresu
-          adresy={['ai-seo-company.pl/cennik-pozycjonowania', 'ai-seo-company.pl']}
-          onWybierz={(a) => {
-            setAdres(a);
-            poleRef.current?.focus();
-          }}
-        />
-
-        <p className="narz-mikro" style={{ margin: 0 }}>
-          {en
-            ? '100% deterministic & free (no email required): splits your page by H2/H3 headings into RAG passages, scores 6 AI citation criteria and simulates how Google AI Overviews and ChatGPT extract your answer.'
-            : '100% deterministycznie i za darmo (bez e-maila): narzędzie dzieli podstronę po nagłówkach H2/H3 na bloki RAG, ocenia 6 kryteriów cytowalności i symuluje wycinek w AI Overview oraz ChatGPT.'}
-        </p>
-
+        {stan.status === 'error' && (
+          <p id="geo-blad" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
         {stan.status === 'loading' && (
           <Postep
             kroki={en
@@ -409,11 +400,20 @@ export function CytowalnoscGeoClient() {
           />
         )}
 
-        {stan.status === 'error' && (
-          <p id="geo-blad" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
+        <PrzykladAdresu
+          adresy={['ai-seo-company.pl/cennik-pozycjonowania', 'ai-seo-company.pl']}
+          onWybierz={(a) => {
+            setAdres(a);
+            poleRef.current?.focus();
+          }}
+        />
+
+        <p className="narz-mikro" style={{ margin: 0 }}>
+          {en
+            ? '100% deterministic & free (no email required): splits your page by H2/H3 headings into RAG passages, scores 6 AI citation criteria and simulates how Google AI Overviews and ChatGPT extract your answer.'
+            : '100% deterministycznie i za darmo (bez e-maila): narzędzie dzieli podstronę po nagłówkach H2/H3 na bloki RAG, ocenia 6 kryteriów cytowalności i symuluje wycinek w AI Overview oraz ChatGPT.'}
+        </p>
+
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -464,6 +464,7 @@ export function CytowalnoscGeoClient() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="cytowalnosc_geo" />
 
             {/* 2. Symulacja wycinka w AI Overview / ChatGPT */}
             {sym && (
@@ -520,13 +521,13 @@ export function CytowalnoscGeoClient() {
                   return (
                     <div key={k.klucz} className="sp2-kryterium">
                       <div className="sp2-kryterium-gora">
-                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: '0.95rem' }}>{k.nazwa}</h3>
+                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: '1rem' }}>{k.nazwa}</h3>
                         <span style={{ fontWeight: 700, color: kolor, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {pkt}/100
                         </span>
                       </div>
                       <div className="sp2-pasek-tlo" role="progressbar" aria-valuenow={pkt} aria-valuemin={0} aria-valuemax={100} aria-label={k.nazwa}>
-                        <div className="sp2-pasek-wypelnienie" style={{ width: `${pkt}%`, background: kolor }} />
+                        <div className="sp2-pasek-wypelnienie" style={{ clipPath: `inset(0 ${100 - pkt}% 0 0 round 999px)`, background: kolor }} />
                       </div>
                       <p className="narz-mikro" style={{ marginTop: '0.45rem' }}>{k.opis}</p>
                       {pktKonk !== null && (

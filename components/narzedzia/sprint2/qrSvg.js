@@ -324,7 +324,7 @@ export function sciezkaSvgQr(macierz, margines = 4) {
 /**
  * Zwraca kompletny dokument XML SVG gotowy do pobrania i druku (300 DPI / wektor).
  */
-export function zbudujPlikSvgQr(tekst, { kolor = '#101935', tlo = '#ffffff', margines = 4, rozmiarPx = 1024 } = {}) {
+export function zbudujPlikSvgQr(tekst, { kolor = '#111111', tlo = '#ffffff', margines = 4, rozmiarPx = 1024 } = {}) {
   const wynik = zakodujQr(tekst);
   if (!wynik.ok) return null;
   const { d, viewBoxRozmiar } = sciezkaSvgQr(wynik.macierz, margines);

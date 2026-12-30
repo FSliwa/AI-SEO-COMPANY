@@ -138,12 +138,13 @@ export default async function ArticleCanonicalPage({ params }) {
       {locale === 'en' ? (
         <>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Technical SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             SEO Canonical Tag - what is it, how it works and how to implement it in 2026
           </h1>
           <Byline sciezka={KLUCZ_CANONICAL} takzeEn />
@@ -192,7 +193,7 @@ export default async function ArticleCanonicalPage({ params }) {
               <p>Understanding the difference between these three mechanisms is crucial knowledge.</p>
               
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Mechanism</th>
@@ -273,7 +274,7 @@ export default async function ArticleCanonicalPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CANONICAL} title="Frequently asked questions" sectionId="pytania-canonical" />
+        <AppleFaq waska faqData={FAQ_CANONICAL} title="Frequently asked questions" sectionId="pytania-canonical" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">
@@ -285,14 +286,15 @@ export default async function ArticleCanonicalPage({ params }) {
       ) : (
         <>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Techniczne SEO
             </span>
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Tag kanoniczny SEO - czym jest, jak działa i jak go wdrożyć w 2026
           </h1>
           <Byline sciezka={KLUCZ_CANONICAL} takzeEn />
@@ -354,7 +356,7 @@ export default async function ArticleCanonicalPage({ params }) {
               <p>Różnica między tymi trzema mechanizmami to kluczowa wiedza.</p>
 
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Mechanizm</th>
@@ -471,7 +473,7 @@ export default async function ArticleCanonicalPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CANONICAL} title="Najczęstsze pytania" sectionId="pytania-canonical" />
+        <AppleFaq waska faqData={FAQ_CANONICAL} title="Najczęstsze pytania" sectionId="pytania-canonical" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">

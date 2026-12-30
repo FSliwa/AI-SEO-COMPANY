@@ -16,21 +16,21 @@
 export default function GlobalError({ error, reset }) {
   return (
     <html lang="pl">
-      <body style={{ margin: 0, backgroundColor: '#0B1220', color: '#FFFFFF', fontFamily: 'var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif' }}>
+      <body style={{ margin: 0, backgroundColor: '#111111', color: '#FFFFFF', fontFamily: 'var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif' }}>
         <title>Wystąpił błąd</title>
         <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem', gap: '1rem' }}>
-          <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', fontWeight: 500, letterSpacing: '-0.03em', margin: 0 }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, letterSpacing: '-0.03em', margin: 0 }}>
             Coś poszło nie tak
           </h1>
           <p style={{ margin: 0, maxWidth: '32rem', lineHeight: 1.6, color: 'rgba(255, 255, 255, 0.78)' }}>
             Strona nie wczytała się poprawnie. Spróbuj ponownie - jeśli problem wróci, napisz na
             {' '}
-            <a href="mailto:kontakt@ai-seo-company.pl" style={{ color: '#FF8A65' }}>kontakt@ai-seo-company.pl</a>.
+            <a href="mailto:kontakt@ai-seo-company.pl" style={{ color: 'var(--w-pomarancz-tekst)' }}>kontakt@ai-seo-company.pl</a>.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.5rem' }}>
             <button
               onClick={() => reset()}
-              style={{ padding: '0.75rem 1.5rem', borderRadius: '999px', border: 'none', background: '#FFFFFF', color: '#0B1220', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
+              style={{ padding: '0.75rem 1.5rem', borderRadius: '999px', border: 'none', background: '#FFFFFF', color: '#111111', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
             >
               Spróbuj ponownie
             </button>

@@ -108,7 +108,7 @@ const FLAGI = [
   ['Dane tylko w PDF', 'Raport nie zastąpi dostępu do Search Console i Analytics na Twoim koncie. Bez niego po zakończeniu umowy zostajesz bez historii danych.'],
 ];
 
-const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '20px', boxShadow: '0 24px 60px rgba(15, 23, 42, 0.14)' };
+const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '20px', boxShadow: 'var(--w-cien-okno)' };
 
 export default function SzablonRaport({ locale = 'pl' }) {
   if (locale === 'en') return <RaportEn />;
@@ -369,7 +369,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
         </div>
       </div>
 
-      <AppleFaq faqData={faqRaportu()} title="Pytania o raport SEO" sectionId="pytania" />
+      <AppleFaq waska faqData={faqRaportu()} title="Pytania o raport SEO" sectionId="pytania" />
       <div style={{ paddingBottom: '2rem' }}>
         <div className="container" style={s.kontener}>
           <Zrodla zrodla={strona.sources} />
@@ -681,7 +681,7 @@ function RaportEn() {
         </div>
       </div>
 
-      <AppleFaq faqData={faqRaportuEnPelne()} title="Questions about the SEO report" sectionId="pytania" />
+      <AppleFaq waska faqData={faqRaportuEnPelne()} title="Questions about the SEO report" sectionId="pytania" />
       <div style={{ paddingBottom: '2rem' }}>
         <div className="container" style={s.kontener}>
           <Zrodla zrodla={meta.sources} en />

@@ -15,13 +15,26 @@ import { sectionId, hash } from '@/lib/anchors';
 import { celLinku, spelniony } from './segmenty';
 
 const S = {
-  h2: { fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.035em', color: 'var(--w-tusz)', margin: '0.5rem 0 1.15rem', scrollMarginTop: '110px' },
-  h3: { fontSize: 'clamp(1.2rem, 2.4vw, 1.45rem)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '110px' },
-  p: { fontSize: '1.08rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' },
-  lista: { margin: '0 0 1.25rem', paddingLeft: '1.4rem', display: 'grid', gap: '0.5rem', fontSize: '1.08rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' },
+  h2: { fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.04em', color: 'var(--w-tusz)', margin: '0.5rem 0 1.15rem', scrollMarginTop: '110px' },
+  h3: { fontSize: 'clamp(1.25rem, 2.4vw, 1.5rem)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '110px' },
+  p: { fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' },
+  lista: { margin: '0 0 1.25rem', paddingLeft: '1.4rem', display: 'grid', gap: '0.5rem', fontSize: '1.125rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' },
   link: { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', textUnderlineOffset: '3px' },
-  podpis: { margin: '0.75rem 0 0', fontSize: '0.88rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' },
-  karta: { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '20px', padding: 'clamp(1.1rem, 3vw, 1.5rem)', boxShadow: 'none', margin: '1.5rem 0 2rem' },
+  podpis: { margin: '0.75rem 0 0', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' },
+};
+
+// Krótkie etykiety nad H2 (jak na stronie głównej), klucz = kotwica albo id sekcji z lib/pytaniaAi(.en).js.
+const ETYKIETY = {
+  zrodla: ['Źródła', 'Sources'],
+  'mapy-katalogi-bing': ['Mapy i katalogi'], 'maps-directories-bing': [null, 'Maps and directories'],
+  kroki: ['Krok po kroku'], steps: [null, 'Step by step'],
+  'czy-warto-placic': ['Opłacalność'], 'worth-paying': [null, 'Value'],
+  'jak-mierzyc': ['Pomiar'], 'how-to-measure': [null, 'Measurement'],
+  'czego-nie-obiecujemy': ['Granice'], 'what-you-cant-buy': [null, 'Limits'],
+  'co-sprawdzamy': ['Zakres'], 'what-we-check': [null, 'Scope'],
+  przyklad: ['Przykład'], example: [null, 'Example'],
+  monitoring: ['Po audycie', 'After the audit'],
+  'audyt-a-sprawdzarka': ['Porównanie'], 'audit-vs-checker': [null, 'Comparison'],
 };
 
 /** id sekcji H2: kotwica z lib/anchors.js (np. 'zrodla') albo pole id wpisu. */
@@ -54,19 +67,22 @@ export function Segmenty({ segs = [], locale = 'pl' }) {
  * pricing_plan_click i ustawia pakiet w formularzu Contact). Przycisk z celem przed publikacją
  * nie renderuje się wcale.
  */
-export function Przyciski({ przyciski = [], style, locale = 'pl' }) {
+export function Przyciski({ przyciski = [], style, locale = 'pl', hero = false }) {
   return (
-    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', ...style }}>
+    <div className={hero ? 'hero-cta-row' : undefined} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', ...style }}>
       {przyciski.map((b) => {
-        const klasa = b.glowny ? 'btn btn-primary' : 'btn btn-secondary';
+        const klasa = hero
+          ? (b.glowny ? 'hero-btn-primary' : 'hero-btn-secondary')
+          : (b.glowny ? 'btn btn-primary' : 'btn btn-secondary');
+        const tresc = hero && b.glowny ? <>{b.tekst}{' '}<span aria-hidden="true">→</span></> : b.tekst;
         if (b.kontakt) {
-          return <a key={b.tekst} href={hash('kontakt', locale === 'en' ? 'en' : 'pl')} className={klasa} data-plan={b.plan} data-cta={b.cta}>{b.tekst}</a>;
+          return <a key={b.tekst} href={hash('kontakt', locale === 'en' ? 'en' : 'pl')} className={klasa} data-plan={b.plan} data-cta={b.cta}>{tresc}</a>;
         }
         const cel = celLinku(b, locale);
         if (!cel) return null;
         return cel.startsWith('/')
-          ? <Link key={b.tekst} href={hrefDlaLink(cel, locale)} className={klasa} data-cta={b.cta}>{b.tekst}</Link>
-          : <a key={b.tekst} href={cel} className={klasa} data-cta={b.cta}>{b.tekst}</a>;
+          ? <Link key={b.tekst} href={hrefDlaLink(cel, locale)} className={klasa} data-cta={b.cta}>{tresc}</Link>
+          : <a key={b.tekst} href={cel} className={klasa} data-cta={b.cta}>{tresc}</a>;
       })}
     </div>
   );
@@ -76,33 +92,29 @@ export function Przyciski({ przyciski = [], style, locale = 'pl' }) {
 // pasek proporcji ukryty dla czytników. Liczby wyłącznie z danych wpisu.
 function Wykres({ tytul, slupki = [], podpis, locale = 'pl' }) {
   return (
-    <figure style={S.karta}>
-      <figcaption style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', margin: '0 0 1rem' }}>{tytul}</figcaption>
-      <div style={{ display: 'grid', gap: '1rem' }}>
-        {slupki.map((s) => {
-          const proc = s.z ? Math.round((s.wartosc / s.z) * 100) : 0;
-          return (
-            <div key={s.etykieta}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', fontSize: '0.95rem', lineHeight: 1.4, color: 'var(--w-tusz-2)', marginBottom: '0.4rem' }}>
-                <span>{s.etykieta}</span>
-                <span style={{ fontWeight: 600, color: 'var(--w-tusz)', whiteSpace: 'nowrap' }}>{locale === 'en' ? <>{s.wartosc} of {s.z} links</> : <>{s.wartosc} z {s.z} linków</>}</span>
-              </div>
-              <div aria-hidden="true" style={{ height: '12px', background: 'var(--w-linia)', borderRadius: '999px', overflow: 'hidden' }}>
-                <div style={{ width: `${proc}%`, height: '100%', background: 'var(--w-pomarancz)', borderRadius: '999px' }} />
-              </div>
+    <figure className="spoke-wykres w-ciemne" data-w-oknie="">
+      <figcaption>{tytul}</figcaption>
+      {slupki.map((s) => {
+        const proc = s.z ? Math.round((s.wartosc / s.z) * 100) : 0;
+        return (
+          <div key={s.etykieta} className="spoke-slupek">
+            <div className="spoke-slupek-opis">
+              <span>{s.etykieta}</span>
+              <span className="spoke-slupek-liczba">{locale === 'en' ? <>{s.wartosc} of {s.z} links</> : <>{s.wartosc} z {s.z} linków</>}</span>
             </div>
-          );
-        })}
-      </div>
-      {podpis && <p style={S.podpis}>{podpis}</p>}
+            <div aria-hidden="true" className="spoke-slupek-tor"><div style={{ width: `${proc}%` }} /></div>
+          </div>
+        );
+      })}
+      {podpis && <p>{podpis}</p>}
     </figure>
   );
 }
 
 function Obraz({ src, alt, width, height, podpis }) {
   return (
-    <figure style={{ margin: '1.5rem 0 2rem' }}>
-      <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 820px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
+    <figure className="spoke-obraz">
+      <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 820px" />
       {podpis && <figcaption style={S.podpis}>{podpis}</figcaption>}
     </figure>
   );
@@ -149,12 +161,16 @@ export default function SpokeAiTresc({ sections = [], locale = 'pl' }) {
     <>
       {sections.map((s) => {
         const id = idSekcji(s, locale);
+        const etykieta = ETYKIETY[s.kotwica || s.id]?.[locale === 'en' ? 1 : 0];
         return (
-          <section key={id} className="spoke-sekcja" aria-labelledby={id}>
-            <h2 id={id} style={S.h2}>{s.h2}</h2>
+          <section key={id} className="spoke-sekcja" data-sekcja={s.kotwica || s.id} aria-labelledby={id}>
+            <div className="kolumna-tytul">
+              {etykieta && <div className="section-tag">{etykieta}</div>}
+              <h2 id={id} className={/[?!.]$/.test(s.h2) ? undefined : 'w-kropka'} style={S.h2}>{s.h2}</h2>
+            </div>
             {(s.bloki || []).map((b, i) => <Blok key={i} blok={b} locale={locale} />)}
             {(s.podsekcje || []).map((ps, i) => (
-              <div key={ps.id ?? i}>
+              <div key={ps.id ?? i} className="spoke-pod" data-w-oknie="">
                 <h3 id={ps.id} style={S.h3}>{ps.h3}</h3>
                 {(ps.bloki || []).map((b, j) => <Blok key={j} blok={b} locale={locale} />)}
                 <ZrodloPodsekcji zrodlo={ps.zrodlo} locale={locale} />

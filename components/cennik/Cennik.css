@@ -1,0 +1,182 @@
+/* Cennik (runda 9): PL/EN /cennik-pozycjonowania, DE /de/seo-kosten i /de/ki-suchoptimierung/kosten.
+   Układy: kwoty na liniach w hero, wybór z przesuwanym zaznaczeniem, tabela bez ramek, tekst w dwóch kolumnach,
+   wiersze z figurami, pomarańczowe pole celu TOP 3. */
+
+.cn-sekcja { padding: var(--w-odstep) 0; scroll-margin-top: 96px; }
+.cn-sekcja .section-header { margin: 0 0 48px; text-align: left; }
+
+/* ---------- Hero: duże kwoty na liniach ---------- */
+.cn-hero .section-tag.section-tag { color: #B63A18 !important; }
+.cn-hero h1 > span { color: var(--w-tusz-2); }
+ul.cn-ceny.cn-ceny.cn-ceny { display: block; width: 100%; max-width: 100%; margin: 32px 0 0; padding: 0; list-style: none; border-radius: 0; background: none; border-bottom: 2px solid #111111; color: #111111; }
+ul.cn-ceny.cn-ceny.cn-ceny li.cena-hero-poz { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 16px; max-width: none; margin: 0; padding: 20px 0 16px; border: 0; border-top: 2px solid #111111; text-align: left; }
+ul.cn-ceny.cn-ceny.cn-ceny .cena-hero-nazwa { grid-row: 1 / span 2; align-self: center; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
+ul.cn-ceny.cn-ceny.cn-ceny .cena-hero-kwota { grid-column: 2; justify-self: end; font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+ul.cn-ceny.cn-ceny.cn-ceny .cena-hero-kwota small { margin-right: 0.3em; font-size: 1rem; letter-spacing: 0; }
+ul.cn-ceny.cn-ceny.cn-ceny .cena-hero-netto { grid-column: 2; justify-self: end; flex: none; font-size: 0.875rem; color: #5B5B5B; text-align: right; }
+ul.cn-ceny.cn-ceny.cn-ceny--jedna { display: inline-block; width: auto; min-width: min(100%, 320px); }
+ul.cn-ceny.cn-ceny.cn-ceny--jedna li.cena-hero-poz { grid-template-columns: minmax(0, 1fr); }
+ul.cn-ceny.cn-ceny.cn-ceny--jedna :is(.cena-hero-nazwa, .cena-hero-kwota, .cena-hero-netto) { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+ul.cn-ceny.cn-ceny.cn-ceny--jedna .cena-hero-kwota { font-size: clamp(4rem, 2rem + 5vw, 6rem); margin: 8px 0 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cn-ceny .cena-hero-kwota { transition: translate var(--r-d-std) var(--r-ease); }
+  .cn-ceny li:hover .cena-hero-kwota { translate: -8px 0; }
+}
+
+/* ---------- Oferta wejściowa (tylko ruch z reklam) ---------- */
+.cn-wejscie { padding: 0 0 48px; }
+.cn-wejscie-pole { display: grid; gap: 16px; padding: clamp(24px, 4vw, 48px); border-radius: 32px; background: #111111; color: #FFFFFF; }
+.cn-wejscie-pole > p { margin: 0; max-width: 62ch; }
+.cn-wejscie-etykieta { color: #CAC6C3; }
+.cn-wejscie-pole h2 { margin: 0; max-width: 24ch; color: #FFFFFF; font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; }
+.cn-wejscie-pole h2 span { color: #E1532C; }
+.cn-wejscie-opis { color: #CAC6C3; font-size: 1.125rem; line-height: 1.6; }
+.cn-przyciski { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Wybór z przesuwanym zaznaczeniem ---------- */
+.cn-dobor { background: #FBE6DD; }
+.cn-pytania { display: grid; gap: 24px; align-items: start; }
+.cn-grupa { min-width: 0; }
+.cn-grupa-nazwa { max-width: none; margin: 0 0 12px; font-size: 1rem; line-height: 1.4; font-weight: 600; color: #111111; }
+.cn-opcje { --wiersz: 56px; position: relative; display: grid; grid-auto-rows: var(--wiersz); padding: 6px; border-radius: 24px; background: #FFFFFF; }
+.cn-znacznik { position: absolute; top: 6px; left: 6px; right: 6px; height: var(--wiersz); border-radius: 18px; background: #111111; translate: 0 calc(var(--n) * 100%); }
+.cn-opcja { position: relative; display: flex; align-items: center; min-width: 0; min-height: 44px; padding: 4px 18px; border: 0; border-radius: 18px; background: transparent; color: #111111; font: 500 1rem/1.25 var(--w-sans); text-align: left; cursor: pointer; }
+.cn-opcja[aria-pressed='true'] { color: #FFFFFF; }
+.cn-opcja:focus-visible { outline: 3px solid #B63A18; outline-offset: -1px; }
+@media (hover: hover) { .cn-opcja[aria-pressed='false']:hover { background: #FDF3EE; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cn-znacznik { transition: translate 420ms var(--r-ease); }
+  .cn-opcja { transition: color 280ms var(--r-ease), background-color 160ms ease, scale 160ms var(--w-ease-przyc); }
+  .cn-opcja:active { scale: 0.97; }
+}
+
+/* ---------- Wynik konfiguratora ---------- */
+.cn-wynik { display: grid; gap: 32px; margin-top: 24px; padding: clamp(24px, 4vw, 56px); border-radius: 32px; background: #111111; color: #FFFFFF; scroll-margin-top: 96px; }
+.cn-wynik > div { min-width: 0; }
+.cn-wynik p { max-width: none; margin: 0; }
+.cn-wynik-etykieta { color: #CAC6C3; font-size: 1rem; }
+.cn-wynik p.cn-wynik-nazwa { margin: 8px 0 16px; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; }
+.cn-kwota-wiersz { display: flex !important; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.cn-liczba { font-size: clamp(4rem, 2rem + 5.4vw, 7rem); line-height: 1; font-weight: 500; letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cn-wynik .cn-liczba { color: #E1532C; }
+.cn-od { font-size: 1.5rem; }
+.cn-okres { font-size: 1.125rem; white-space: nowrap; }
+.cn-wynik p.cn-dopisek { max-width: 46ch; margin-top: 16px; color: #CAC6C3; font-size: 1rem; line-height: 1.55; }
+.cn-wynik-zakres { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.cn-wynik-zakres ul { margin: 0; padding: 0; list-style: none; }
+.cn-wynik-zakres li { max-width: none; margin: 0; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.24); font-size: 1.125rem; line-height: 1.45; }
+.cn-wynik .cn-wynik-przycisk { justify-content: center; width: 100%; min-height: 56px; text-align: center; white-space: normal; }
+.cn-wynik .cn-wynik-link { display: flex; align-items: center; justify-content: center; min-height: 44px; color: #FFFFFF; font-size: 1rem; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+/* Nowa treść przenika się w miejscu starej: bez liczenia od zera. */
+.cn-przenika { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .cn-przenika { transition: opacity 420ms var(--r-ease), translate 420ms var(--r-ease), filter 420ms var(--r-ease); }
+  @starting-style { .cn-przenika { opacity: 0; translate: 0 12px; filter: blur(6px); } }
+}
+
+@media (min-width: 900px) {
+  .cn-pytania { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .cn-wynik { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
+}
+
+/* ---------- Porównanie pakietów (DE) ---------- */
+.cn-wybor { display: grid; gap: 24px; margin: 0 0 56px; padding: clamp(16px, 3vw, 40px); border-radius: 32px; background: #FBE6DD; }
+.cn-wybor > * { min-width: 0; }
+.cn-wybor .cn-opcje { --wiersz: 64px; }
+.cn-scena { display: grid; align-items: center; }
+.cn-panel { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; }
+.cn-panel[data-aktywny] { opacity: 1; visibility: visible; }
+.cn-panel p { max-width: 56ch; margin: 0; hyphens: auto; }
+.cn-panel p.cn-panel-nazwa { font-size: 1.5rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em; }
+.cn-panel p.cn-kwota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 12px 0; }
+.cn-panel p.cn-dopisek { margin-bottom: 8px; font-weight: 600; }
+.cn-panel p.cn-panel-opis { font-size: 1.125rem; line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .cn-panel { translate: 0 12px; filter: blur(6px); transition: opacity 280ms var(--r-ease), translate 420ms var(--r-ease), filter 280ms var(--r-ease), visibility 0s linear 280ms; }
+  .cn-panel[data-aktywny] { translate: 0 0; filter: none; transition: opacity 420ms var(--r-ease), translate 420ms var(--r-ease), filter 420ms var(--r-ease), visibility 0s; }
+}
+@media (min-width: 900px) { .cn-wybor { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; align-items: center; } }
+
+/* ---------- Tabele stawek: linie zamiast ramek ---------- */
+.cn-stawki { border: 0; border-radius: 0; }
+.cn-stawki.cn-stawki table { width: 100%; border-collapse: collapse; background: none; text-align: left; font-size: 1rem; line-height: 1.55; }
+.cn-stawki.cn-stawki :is(th, td) { padding: 24px 24px 24px 0; border: 0; text-align: left; vertical-align: top; background: none !important; }
+.cn-stawki.cn-stawki thead th { padding-block: 0 12px; border-bottom: 2px solid #111111; font-size: 0.875rem; font-weight: 500; color: #5B5B5B; }
+.cn-stawki.cn-stawki tbody tr { border-bottom: 1px solid #111111; background: none; }
+.cn-stawki.cn-stawki tbody th { width: 27%; font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
+.cn-stawki.cn-stawki .tabela-cennik-pakiet { width: 15%; font-weight: 500; }
+.cn-stawki.cn-stawki .tabela-cennik-cena { width: 26%; font-size: clamp(1.5rem, 0.8rem + 1.2vw, 2rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.04em; }
+.cn-stawki.cn-stawki .tabela-cennik-zakres { padding-right: 0; color: #5B5B5B; }
+@media (min-width: 641px) and (max-width: 999.98px) {
+  .cn-stawki.cn-stawki table { min-width: 640px; }
+  .cn-stawki.cn-stawki :is(th, td) { padding-right: 16px; }
+  .cn-stawki.cn-stawki tbody th { font-size: 1.0625rem; }
+  .cn-stawki.cn-stawki .tabela-cennik-cena { font-size: 1.25rem; }
+}
+@media (max-width: 640px) {
+  .cn-stawki.cn-stawki tbody tr { padding: 24px 0; }
+  .cn-stawki.cn-stawki tbody :is(th, td) { width: auto; }
+  .cn-stawki.cn-stawki .tabela-cennik-cena { font-size: 2rem !important; }
+  .cn-stawki.cn-stawki tbody td.tabela-cennik-pakiet, .cn-stawki.cn-stawki tbody td.tabela-cennik-zakres { font-size: 1rem !important; line-height: 1.55; }
+}
+
+/* ---------- Zakres: nagłówek z figurą po lewej, tekst po prawej ---------- */
+.cn-zakres-uklad, .cn-top3-uklad { display: grid; gap: 40px; align-items: start; }
+.cn-zakres-uklad > *, .cn-top3-uklad > * { min-width: 0; }
+.cn-zakres .section-header { margin-bottom: 32px; }
+.cn-zakres-bok > .figura { max-width: 280px; }
+.cn-tekst > :is(p, ul, ol) { max-width: 66ch; margin: 0 0 24px; font-size: 1.125rem; line-height: 1.65; color: var(--w-tusz-2); }
+.cn-tekst > h3 { margin: 40px 0 16px; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; }
+.cn-tekst :is(p, li) a, .cn-budzet p a, .cn-dopisek-umowa a { color: #B63A18; text-decoration: underline; text-underline-offset: 2px; }
+.cn-tekst > .btn { margin-top: 8px; }
+@media (min-width: 900px) {
+  .cn-zakres-uklad { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 80px; }
+  .cn-zakres-bok { position: sticky; top: 112px; }
+}
+
+/* ---------- Budżet: duży akapit i kolumny ---------- */
+.cn-budzet { background: #FDF3EE; }
+.cn-budzet-wstep { margin-bottom: 48px; }
+.cn-budzet-wstep p { max-width: 62ch; margin: 0; font-size: clamp(1.25rem, 0.9rem + 0.9vw, 1.625rem); line-height: 1.5; letter-spacing: -0.015em; }
+.cn-budzet .kolumny-tekstu.cn-jedna { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Zasady umowy i cel TOP 3 ---------- */
+.cn-umowa .wiersze--figury .wiersz-tytul { font-size: clamp(1.375rem, 0.9rem + 1vw, 1.875rem); line-height: 1.22; letter-spacing: -0.03em; max-width: none; margin: 0; }
+.cn-umowa .wiersz-tresc p { font-size: 1.125rem; }
+.cn-umowa .wiersz-figura { max-width: 160px; }
+.cn-dopisek-umowa { max-width: 70ch; margin: 24px 0 0; font-size: 1.125rem; line-height: 1.6; }
+.cn-dopisek-umowa a { font-weight: 600; }
+.cn-top3 { background: #E1532C; color: #111111; }
+.cn-top3 .section-tag.section-tag { color: #111111 !important; }
+.cn-top3 h2 { margin: 0 0 32px; color: #111111; font-size: var(--w-h2); line-height: 1.06; font-weight: 500; letter-spacing: -0.045em; }
+.cn-top3-bok > .figura { max-width: 360px; }
+.cn-top3-lista { margin: 0; padding: 0; list-style: none; }
+.cn-top3-lista li { max-width: 62ch; margin: 0; padding: 20px 0 22px; border-top: 2px solid #111111; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; color: #111111; }
+.cn-top3-lista li::marker { content: none; }
+@media (min-width: 900px) {
+  .cn-top3-uklad { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 80px; }
+  .cn-top3-bok { position: sticky; top: 112px; }
+}
+
+@media (max-width: 767.98px) {
+  .cn-sekcja .section-header { margin-bottom: 32px; }
+  .cn-umowa .wiersz-figura { width: 112px; }
+}
+
+/* ---------- DE: tabela w układzie cennika (UslugiBausteine.Tabelle) ---------- */
+.cn-de-tabele { display: grid; gap: 56px; min-width: 0; }
+.cn-de-tabele > div { margin: 0 !important; }
+.cn-de-tabele table :is(th, td) { padding: 18px 20px 18px 0 !important; border-bottom: 1px solid #111111 !important; font-size: 1.0625rem; }
+.cn-de-tabele table thead th { border-bottom-width: 2px !important; font-size: 0.875rem !important; font-weight: 500; }
+.cn-de-tabele table caption { padding-bottom: 16px !important; font-size: 1.5rem; font-weight: 500 !important; line-height: 1.2; letter-spacing: -0.03em; }
+.cn-de-tabele table td:last-child { padding-right: 0 !important; font-weight: 500; }
+.cn-de-tabele h3 { margin: 0 0 -32px; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; }
+.cn-de-tabele > p { max-width: 70ch; margin: 0 !important; }
+.cn-faktory .wiersze { margin-bottom: 48px; }
+.cn-faktory .wiersz-tytul { margin: 0; max-width: none; }
+.cn-faktory .wiersz-tresc p { max-width: 62ch; }
+.cn-zrodla { padding-bottom: 56px; }
+.cn-hero h1.cn-h1-dlugi.cn-h1-dlugi { font-size: var(--w-h1-art) !important; hyphens: manual; overflow-wrap: break-word; }
+.cn-sekcja .porown-tabela + .cn-tekst { margin-top: 32px; }
+@media (max-width: 479.98px) { .cn-sekcja .section-header h2[lang='de'] { font-size: 1.75rem !important; hyphens: auto; } }
+.cn-stawki-netto { display: block; margin-top: 4px; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--w-tusz-2); }

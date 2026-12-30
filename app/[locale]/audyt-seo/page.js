@@ -119,46 +119,46 @@ const faqAudyt = [
 
 const auditCarouselItems = [
   {
-    number: '01 / PRĘDKOŚĆ',
-    numberEn: '01 / SPEED',
+    figura: 'predkosc',
     metric: 'LCP · INP · CLS',
+    number: 'Prędkość',
+    numberEn: 'Speed',
     title: 'PageSpeed & Core Web Vitals',
     titleEn: 'PageSpeed & Core Web Vitals',
-    description: 'Wskazujemy i priorytetyzujemy render-blocking JavaScript oraz zdjęcia do kompresji w formatach Next-Gen (WebP/AVIF); wdrożenie możesz zlecić w pozycjonowaniu. Google uznaje za dobre: LCP do 2,5 s, INP do 200 ms, CLS do 0,1 (75. percentyl danych polowych, osobno mobile i desktop).',
-    descriptionEn: 'We identify and prioritise render-blocking JavaScript and images to compress to WebP/AVIF; you can order the implementation within SEO services. Google treats as good: LCP up to 2.5 s, INP up to 200 ms, CLS up to 0.1 (75th percentile of field data, mobile and desktop separately).',
-    width: 'min(85vw, 460px)'
+    description: 'Wskazujemy i priorytetyzujemy render-blocking JavaScript oraz zdjęcia do kompresji w formatach Next-Gen (WebP/AVIF); wdrożenie możesz zlecić w pozycjonowaniu. Google uznaje za dobre: LCP do 2,5\u00a0s, INP do 200\u00a0ms, CLS do 0,1 (75. percentyl danych polowych, osobno mobile i desktop).',
+    descriptionEn: 'We identify and prioritise render-blocking JavaScript and images to compress to WebP/AVIF; you can order the implementation within SEO services. Google treats as good: LCP up to 2.5 s, INP up to 200 ms, CLS up to 0.1 (75th percentile of field data, mobile and desktop separately).'
   },
   {
-    number: '02 / INDEKSACJA',
-    numberEn: '02 / INDEXING',
+    figura: 'lupa',
     metric: 'Od ok. 10 tys. adresów',
     metricEn: 'From about 10,000 URLs',
+    number: 'Indeksacja',
+    numberEn: 'Indexing',
     title: 'Optymalizacja Crawl Budget',
     titleEn: 'Crawl Budget Optimization',
     description: 'Wskazujemy i priorytetyzujemy pętle przekierowań, zduplikowane tagi canonical oraz podstrony ze statusem 404; wdrożenie możesz zlecić w pozycjonowaniu. Crawl budget ma znaczenie głównie dla serwisów od ok. 10 tys. adresów zmienianych codziennie.',
-    descriptionEn: 'We identify and prioritise redirect loops, duplicated canonical tags, and 404 status pages; you can order the fixes within SEO services. Crawl budget matters mainly for sites with about 10,000 or more URLs changing daily.',
-    width: 'min(75vw, 370px)'
+    descriptionEn: 'We identify and prioritise redirect loops, duplicated canonical tags, and 404 status pages; you can order the fixes within SEO services. Crawl budget matters mainly for sites with about 10,000 or more URLs changing daily.'
   },
   {
-    number: '03 / SEMANTYKA',
-    numberEn: '03 / SEMANTICS',
+    figura: 'tekst',
     metric: 'HTML5',
+    number: 'Semantyka',
+    numberEn: 'Semantics',
     title: 'Hierarchia Nagłówków & Schema',
     titleEn: 'Heading Hierarchy & Schema',
     description: 'Wskazujemy poprawną strukturę H1-H3 oraz brakujące lub błędne mikrodane Schema.org; wdrożenie możesz zlecić w pozycjonowaniu.',
-    descriptionEn: 'We specify the correct H1-H3 hierarchy and flag missing or invalid Schema.org microdata; you can order the implementation within SEO services.',
-    width: 'min(80vw, 410px)'
+    descriptionEn: 'We specify the correct H1-H3 hierarchy and flag missing or invalid Schema.org microdata; you can order the implementation within SEO services.'
   },
   {
-    number: '04 / WYDAJNOŚĆ',
-    numberEn: '04 / PERFORMANCE',
+    figura: 'okno',
     metric: '≤ 0,8 s',
     metricEn: '≤ 0.8 s',
+    number: 'Wydajność',
+    numberEn: 'Performance',
     title: 'Czas Odpowiedzi Serwera (TTFB)',
     titleEn: 'Server Response Time (TTFB)',
     description: 'Wskazujemy rekomendacje serwerowe i wdrażamy szybki bufor Caching/CDN. Dobry TTFB to według web.dev 0,8 s lub mniej (to nie jest wskaźnik Core Web Vitals).',
-    descriptionEn: 'We provide server recommendations and implement fast Caching/CDN buffers. A good TTFB is 0.8 s or less according to web.dev (it is not a Core Web Vitals metric).',
-    width: 'min(75vw, 360px)'
+    descriptionEn: 'We provide server recommendations and implement fast Caching/CDN buffers. A good TTFB is 0.8 s or less according to web.dev (it is not a Core Web Vitals metric).'
   }
 ];
 
@@ -168,8 +168,8 @@ const auditCarouselItems = [
 // Keyword Checkera; alty EN (imgAltEn) też bez zmian.
 const auditPortfolioCases = [
   {
-    tag: 'PROBLEM 01 / INDEKSACJA',
-    tagEn: 'PROBLEM 01 / INDEXING',
+    tag: 'Indeksacja',
+    tagEn: 'Indexing',
     title: 'Wyciek Crawl Budget i Błędy 404',
     titleEn: 'Crawl Budget Leak and 404 Errors',
     description: 'Przykład problemu: zduplikowane adresy URL i pętle przekierowań zużywają zasoby indeksowania. Crawl budget dotyczy głównie dużych serwisów (Google: od ok. 10 tys. adresów zmienianych codziennie), mniejszym wystarczy aktualna mapa witryny.',
@@ -177,7 +177,7 @@ const auditPortfolioCases = [
     image: '/images/audyt-seo-optymalizacja.jpg',
     imgAlt: 'Profesjonalny audyt SEO',
     imgTitle: 'Profesjonalny audyt SEO',
-    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #1E1B4B 50%, #312E81 100%)',
+    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #111111 50%, #E1532C 100%)',
     metric: 'Cel',
     metricEn: 'Goal',
     metricLabel: 'Mniej zduplikowanych adresów i pętli przekierowań',
@@ -188,16 +188,16 @@ const auditPortfolioCases = [
     metric2LabelEn: 'Checked in the Page indexing report'
   },
   {
-    tag: 'PROBLEM 02 / SPEED & CWV',
-    tagEn: 'PROBLEM 02 / SPEED & CWV',
+    tag: 'Speed & CWV',
+    tagEn: 'Speed & CWV',
     title: 'Wolne ładowanie (LCP)',
     titleEn: 'Slow Loading (LCP)',
-    description: 'Przykład problemu: zablokowany wątek główny przez niezoptymalizowany JavaScript i brak kompresji obrazów Next-Gen opóźniają największy element strony. Za dobry wynik Google uznaje LCP do 2,5 s.',
+    description: 'Przykład problemu: zablokowany wątek główny przez niezoptymalizowany JavaScript i brak kompresji obrazów Next-Gen opóźniają największy element strony. Za dobry wynik Google uznaje LCP do 2,5\u00a0s.',
     descriptionEn: 'Example problem: a main thread blocked by unoptimized JavaScript and missing Next-Gen image compression delays the largest element on the page. Google treats an LCP of up to 2.5 s as good.',
     image: '/images/skuteczna-optymalizacja-seo.jpg',
     imgAlt: 'Skuteczna optymalizacja SEO',
     imgTitle: 'Optymalizacja SEO',
-    gradient: 'linear-gradient(135deg, #064E3B 0%, #047857 50%, #059669 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
     metric: '≤ 2,5 s',
     metricEn: '≤ 2.5 s',
     metricLabel: 'Próg dobrego LCP (Google)',
@@ -208,8 +208,8 @@ const auditPortfolioCases = [
     metric2LabelEn: 'Good CLS threshold (Google)'
   },
   {
-    tag: 'PROBLEM 03 / DANE STRUKTURALNE',
-    tagEn: 'PROBLEM 03 / STRUCTURED DATA',
+    tag: 'Dane strukturalne',
+    tagEn: 'Structured data',
     title: 'Brak Mikrodanych Schema.org',
     titleEn: 'Missing Schema.org Microdata',
     description: 'Brak lub błędne dane strukturalne obniżają szanse na wyniki rozszerzone (oceny, ceny, dostępność); do funkcji AI w Google nie są wymagane.',
@@ -219,7 +219,7 @@ const auditPortfolioCases = [
     imageEn: '/images/search-engine-optimization-consultants.jpg',
     imgAltEn: 'expert search engine optimization consultants',
     imgTitleEn: 'search engine optimization consultants data analysis',
-    gradient: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #7C3AED 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
     metric: 'JSON-LD',
     metricEn: 'JSON-LD',
     metricLabel: 'Dane strukturalne zgodne z wytycznymi',
@@ -230,8 +230,8 @@ const auditPortfolioCases = [
     metric2LabelEn: 'Rich Results Test'
   },
   {
-    tag: 'PROBLEM 04 / TOKSYCZNE LINKI',
-    tagEn: 'PROBLEM 04 / TOXIC LINKS',
+    tag: 'Toksyczne linki',
+    tagEn: 'Toxic links',
     title: 'Ryzyko Filtrów Algorytmicznych',
     titleEn: 'Algorithmic Filter Risk',
     description: 'Wykrycie masowych przyrostów spamu i toksycznych domen odsyłających z filtrem depozycjonującym. Disavow Tool rozważamy tylko przy masowym spamie i ręcznej akcji.',
@@ -241,7 +241,7 @@ const auditPortfolioCases = [
     imageEn: '/images/search-engine-optimisation-consultancy.jpg',
     imgAltEn: 'search engine optimisation consultancy and optimization',
     imgTitleEn: 'expert search engine optimisation consultancy and optimization',
-    gradient: 'linear-gradient(135deg, #7C2D12 0%, #C2410C 50%, #EA580C 100%)',
+    gradient: 'linear-gradient(135deg, #5B5B5B 0%, #B63A18 50%, #E1532C 100%)',
     metric: 'Linki',
     metricEn: 'Links',
     metricLabel: 'Przegląd zgodny z zasadami spamu Google',
@@ -252,15 +252,15 @@ const auditPortfolioCases = [
     metric2LabelEn: 'Only for massive spam and manual actions'
   },
   {
-    tag: 'PROBLEM 05 / KANIBALIZACJA',
-    tagEn: 'PROBLEM 05 / CANNIBALIZATION',
+    tag: 'Kanibalizacja',
+    tagEn: 'Cannibalization',
     title: 'Duplikacja i Wewnętrzne Rywalizacje',
     titleEn: 'Duplication and Internal Competition',
     description: 'Przykład problemu: wiele podstron rywalizuje o te same frazy kluczowe, brakuje tagów kanonicznych (rel="canonical") albo parametry filtrowania są błędne.',
     descriptionEn: 'Example problem: multiple subpages compete for the same keywords, canonical tags (rel="canonical") are missing or filtering parameters are incorrect.',
     image: '/images/unsplash-1608501821300-4f99e58bba77.jpg',
     decorative: true,
-    gradient: 'linear-gradient(135deg, #1E293B 0%, #334155 50%, var(--w-tusz) 100%)',
+    gradient: 'linear-gradient(135deg, #111111 0%, #333333 50%, var(--w-tusz) 100%)',
     metric: 'Canonical',
     metricEn: 'Canonical',
     metricLabel: 'Jedna wersja adresu na treść',
@@ -271,15 +271,15 @@ const auditPortfolioCases = [
     metric2LabelEn: 'One page per main query'
   },
   {
-    tag: 'PROBLEM 06 / SEMANTYKA HTML',
-    tagEn: 'PROBLEM 06 / HTML SEMANTICS',
+    tag: 'Semantyka HTML',
+    tagEn: 'HTML semantics',
     title: 'Błędna Hierarchia Nagłówków H1-H3',
     titleEn: 'Incorrect H1-H3 Heading Hierarchy',
     description: 'Niewłaściwa struktura semantyczna HTML, brak opisów alternatywnych ALT w obrazach i puste tagi meta title uniemożliwiające zrozumienie intencji zapytania.',
     descriptionEn: 'Improper HTML semantic structure, missing ALT text in images, and empty meta title tags preventing the understanding of query intent.',
     image: '/images/unsplash-1694852860772-ec8598c72c15.jpg',
     decorative: true,
-    gradient: 'linear-gradient(135deg, #311B92 0%, #4A148C 50%, #880E4F 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #111111 100%)',
     metric: 'H1-H3',
     metricEn: 'H1-H3',
     metricLabel: 'Jeden H1, bez przeskoków poziomów',

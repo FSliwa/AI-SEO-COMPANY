@@ -1,9 +1,12 @@
 'use client';
 
-import { useState, useEffect, useSyncExternalStore } from 'react';
+import Image from 'next/image';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
+import { zachowaniePrzewijania } from '@/lib/ruch';
 import { useTranslations, useLocale } from 'next-intl';
 import { tr } from '@/lib/shellDe';
 import { Reveal, RevealStagger, RevealItem } from './ScrollReveal';
+import Dwuton from './Dwuton';
 import { Link } from '@/i18n/routing';
 import { sectionId } from '@/lib/anchors';
 import { GODZINY_TEKST } from '@/lib/godziny';
@@ -11,7 +14,6 @@ import { BIURO, SIEDZIBA, ETYKIETY, adresLinia } from '@/lib/firma';
 import { track, pageType, PRESELECT_PLAN_EVENT } from '@/lib/track';
 import { ENTRY_OFFER, ENTRY_OFFER_PRICE_PLN } from '@/components/EntryOffer';
 import { readAttribution, consentMarketing, SKAD_O_NAS_WIESZ } from '@/lib/attribution';
-import kosm from './KosmetykaSekcji.module.css';
 
 // Wartość zdarzenia generate_lead w GA4: miesięczna wartość pakietu netto
 // w PLN, tak jak w cenniku PL. Wcześniej szły tu kwoty w USD przeliczone
@@ -30,12 +32,12 @@ const LEAD_VALUE_PLN = {
 };
 const DEFAULT_LEAD_VALUE_PLN = 1900;
 
-// Tekst bledu pod polem (05.10.2026): kolor #B42318 ma kontrast 6,57:1 na
-// bialym tle .contact-box i 6,30:1 na tle pola #FAFAFA (prog 4,5:1). Ramka
+// Tekst bledu pod polem (05.10.2026; 25.12.2026 kolor z palety: #B3261E zamiast #B42318): kontrast 6,5:1 na
+// bialym tle karty formularza i ok. 6:1 na tle pola #FDF3EE (prog 4,5:1). Ramka
 // w tym samym kolorze jest inline, bo regula .form-input:focus (globals.css)
 // ma te sama specyficznosc co selektor [aria-invalid] i zostawialaby skupione
 // bledne pole w kolorze rgb(24, 95, 165) zamiast koloru bledu.
-const KOLOR_BLEDU = '#B42318';
+const KOLOR_BLEDU = '#B3261E';
 const STYL_POLA_Z_BLEDEM = { borderColor: KOLOR_BLEDU };
 const STYL_TEKSTU_BLEDU = { color: KOLOR_BLEDU, fontSize: '0.875rem', lineHeight: 1.4, margin: '0.375rem 0 0' };
 
@@ -45,11 +47,19 @@ const STYL_TEKSTU_BLEDU = { color: KOLOR_BLEDU, fontSize: '0.875rem', lineHeight
 // false w SSR i podczas hydratacji, true po niej - bez setState w efekcie.
 const noopSubscribe = () => () => {};
 
+// Dopisek przy etykiecie pola nieobowiązkowego: placeholder znika po wpisaniu pierwszego znaku, etykieta zostaje.
+const OPCJONALNIE = { pl: '(opcjonalnie)', en: '(optional)', de: '(optional)' };
+
+// Kod pocztowy, numer lokalu i zakres godzin nie łamią się na łączniku („00-” / „132”). Tekst bez zmian, dochodzi tylko <span>.
+const bezLamania = (tekst) => String(tekst).split(/(\S+-\S+)/).map((cz, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{cz}</span> : cz));
+
 export default function Contact({ isMainContent = false }) {
   const [selectedBudget, setSelectedBudget] = useState('Booster Pack');
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  // „Wysłane ✓” na przycisku znika, gdy ktoś zaczyna pisać od nowa; komunikat nad polami zostaje do następnej wysyłki.
+  const [przyciskWyslane, setPrzyciskWyslane] = useState(false);
   const [service, setService] = useState('');
   // 19.11.2026 (analiza konwersji: 19 wejść do kontaktu -> 2 starty formularza): pola opcjonalne
   // (pakiet, „Skąd o nas wiesz?”) zwinięte w <details>. Zostają w DOM i w wysyłce; otwierają się same,
@@ -71,6 +81,18 @@ export default function Contact({ isMainContent = false }) {
   const t = useTranslations('contact');
   // Nowe krótkie teksty w trzech językach (tr() dla DE bierze tłumaczenie z angielskiego słownika).
   const t3 = (pl, en, de) => (lang === 'de' ? de : lang === 'pl' ? pl : en);
+
+  // Komunikat po wysłaniu stoi nad polami, a przycisk pod nimi: na telefonie 390×844 lądował
+  // ok. 500 px nad ekranem i wyglądało to na brak reakcji. Przewijamy do niego.
+  const komunikatRef = useRef(null);
+  const sukcesRef = useRef(null);
+  useEffect(() => {
+    // Fokus na potwierdzeniu: przycisk był zablokowany na czas wysyłki, więc fokus zostałby na <body>.
+    if (formSubmitted) sukcesRef.current?.focus({ preventScroll: true });
+    if (formSubmitted || errorMessage) {
+      komunikatRef.current?.scrollIntoView({ block: 'center', behavior: zachowaniePrzewijania() });
+    }
+  }, [formSubmitted, errorMessage]);
 
   // Przyciski „Wybierz" w cenniku prowadzą kotwicą do formularza; wcześniej
   // wybrany pakiet ginął po drodze i użytkownik musiał wskazać go drugi raz.
@@ -95,13 +117,17 @@ export default function Contact({ isMainContent = false }) {
 
   const handleInvalid = (e) => {
     const el = e.target;
+    // Bez dymka przeglądarki: zasłaniał ten sam tekst pod polem (24.12.2026). Fokus na pierwsze błędne pole ustawiamy sami.
+    e.preventDefault();
+    if (el === el.form?.querySelector(':invalid')) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center', behavior: zachowaniePrzewijania() });
+    }
     if (el.validity.typeMismatch) el.setCustomValidity(validationMessages.email);
     else if (el.tagName === 'SELECT') el.setCustomValidity(validationMessages.select);
     else el.setCustomValidity(validationMessages.required);
     // Zdarzenie invalid odpala sie dla KAZDEGO blednego pola naraz (zmierzone:
     // name i email przy pustym formularzu), wiec tekst trafia pod kazde z nich.
-    // Bez scrollIntoView i bez recznego focus: przegladarka sama skupia pierwsze
-    // bledne pole i ustawia je na srodku ekranu (396/844 px, naglowek do 79 px).
     const idPola = el.id;
     if (idPola) {
       const komunikat = el.validationMessage;
@@ -128,6 +154,19 @@ export default function Contact({ isMainContent = false }) {
     });
   };
 
+  // Klawiatura telefonu: klawisz „Dalej” (Enter) przenosi do następnego pola, zamiast wysyłać niepełny formularz
+  // i pokazywać błędy pól, do których użytkownik jeszcze nie doszedł. Na komputerze Enter wysyła formularz jak dotąd,
+  // chyba że następne pole wymagane jest jeszcze puste albo błędne: wtedy kursor przechodzi do niego.
+  const enterDalej = (e, nazwaNastepnego) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent?.isComposing) return;
+    const nastepne = e.currentTarget.form?.elements?.namedItem(nazwaNastepnego);
+    if (!nastepne || typeof nastepne.focus !== 'function') return;
+    const dotyk = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    if (!dotyk && nastepne.validity?.valid) return;
+    e.preventDefault();
+    nastepne.focus();
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     // Submit odpala sie tylko dla poprawnego formularza - stare bledy pol nie
@@ -136,6 +175,7 @@ export default function Contact({ isMainContent = false }) {
     setIsSubmitting(true);
     setErrorMessage('');
     setFormSubmitted(false);
+    setPrzyciskWyslane(false);
 
     try {
       const formData = new FormData(e.target);
@@ -195,6 +235,7 @@ export default function Contact({ isMainContent = false }) {
       }
 
       setFormSubmitted(true);
+      setPrzyciskWyslane(true);
 
       // Zgłoszenie odrzucone po cichu (honeypot / za szybkie): bot widzi
       // „sukces”, ale konwersji w Google Ads nie ma - inaczej pierwszy bot
@@ -203,7 +244,6 @@ export default function Contact({ isMainContent = false }) {
         track('form_rejected', { reason: result.reason || 'spam' });
         e.target.reset();
         setService('');
-        setTimeout(() => setFormSubmitted(false), 8000);
         return;
       }
 
@@ -251,9 +291,12 @@ export default function Contact({ isMainContent = false }) {
 
       e.target.reset(); // Clear the form
       setService('');
-      setTimeout(() => setFormSubmitted(false), 8000);
     } catch (err) {
-      setErrorMessage(err.message);
+      // Zerwane połączenie: przeglądarka daje komunikat po angielsku („Failed to fetch”), a klient ma wiedzieć, co dalej.
+      const brakPolaczenia = err instanceof TypeError || err instanceof SyntaxError;
+      setErrorMessage(brakPolaczenia
+        ? tr(lang, 'Nie udało się połączyć z serwerem. Spróbuj ponownie albo zadzwoń: 518 815 055.', 'Could not reach the server. Try again or call +48 518 815 055.')
+        : `${tr(lang, 'Wystąpił błąd: ', 'An error occurred: ')} ${err.message}`);
       // Pomiar rozszerzony GA4 liczy form_submit przed odpowiedzią API, więc bez
       // tego zdarzenia awaria wysyłki wygląda w raportach jak porzucenie formularza.
       track('form_error', {
@@ -273,19 +316,19 @@ export default function Contact({ isMainContent = false }) {
             <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t('tag')}
             </div>
-            <h2>{t('title')}</h2>
+            <h2><Dwuton tekst={t('title')} /></h2>
             <p>{t('subtitle')}</p>
 
             <div className="contact-dostajesz">
               <p className="contact-dostajesz-tytul">
-                {t3('CO DOSTAJESZ PO WYSŁANIU', 'WHAT YOU GET AFTER SENDING', 'WAS SIE NACH DEM ABSENDEN ERHALTEN')}
+                {t3('Co dostajesz po wysłaniu', 'What you get after sending', 'Was Sie nach dem Absenden erhalten')}
               </p>
               <ul className="contact-dostajesz-lista">
                 <li>
                   {t3(
-                    'Konkretną wycenę i plan priorytetów w ≤ 24 h w dni robocze',
-                    'Clear quote and priority roadmap within ≤ 24 h on business days',
-                    'Konkretes Angebot und Prioritätenplan in ≤ 24 Std. an Werktagen'
+                    'Konkretną wycenę i plan priorytetów w ≤\u00A024\u00A0h w dni robocze',
+                    'Clear quote and priority roadmap within ≤\u00A024\u00A0h on business days',
+                    'Konkretes Angebot und Prioritätenplan in ≤\u00A024\u00A0Std. an Werktagen'
                   )}
                 </li>
                 <li>
@@ -306,57 +349,51 @@ export default function Contact({ isMainContent = false }) {
             </div>
             
             <ul className="company-details">
-              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{ETYKIETY.biuro[lang]}:</span> {adresLinia(BIURO, lang)}</li>
-              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{tr(lang, 'Telefon:', 'Phone:')}</span> <a href="tel:+48518815055" data-cta="contact" style={{ color: 'inherit', textDecoration: 'underline' }}>518 815 055</a></li>
+              {/* 25.12.2026: wartość w osobnym <span>, żeby lista była siatką „etykieta | wartość” na każdej szerokości.
+                  Wiersz „Telefon” usunięty: ten sam numer stoi w kaflu pod listą i w stopce. */}
+              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{ETYKIETY.biuro[lang]}:</span> <span>{bezLamania(adresLinia(BIURO, lang))}</span></li>
               <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>E-mail:</span> <a href="mailto:kontakt@ai-seo-company.pl" data-cta="contact" style={{ color: 'inherit', textDecoration: 'underline' }}>kontakt@ai-seo-company.pl</a></li>
-              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')}</span> {GODZINY_TEKST[lang]}</li>
-              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>NIP:</span> 5253090237</li>
-              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{tr(lang, 'Czas odpowiedzi:', 'Response Time:')}</span> {tr(lang, 'Do 24 h w dni robocze, zwykle szybciej', 'Within 24 h on business days, usually sooner')}</li>
+              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')}</span> <span>{bezLamania(GODZINY_TEKST[lang])}</span></li>
+              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>NIP:</span> <span>5253090237</span></li>
+              <li><span style={{ fontWeight: 500, color: 'var(--w-noc-tekst)' }}>{tr(lang, 'Czas odpowiedzi:', 'Response Time:')}</span> <span>{tr(lang, 'Do 24 h w dni robocze, zwykle szybciej', 'Within 24 h on business days, usually sooner')}</span></li>
             </ul>
 
             {/* Duży przycisk telefonu: część osób woli zadzwonić niż wypełniać formularz (phone_click w GA4). */}
             <a href="tel:+48518815055" className="contact-tel-btn" data-cta="contact_phone_big">
-              <span className="contact-tel-ikona" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
-              </span>
+              {/* Pod tym numerem odbiera Filip (telefon z jego podpisu, ten sam co na /o-nas). */}
+              <Image unoptimized className="contact-tel-portret" src="/images/filip/filip-sliwa-male.webp" alt="" width={72} height={72} />
               <span className="contact-tel-tekst">
                 <span className="contact-tel-etykieta">{t3('Wolisz porozmawiać? Zadzwoń', 'Prefer to talk? Call us', 'Lieber telefonieren? Rufen Sie an')}</span>
-                <span className="contact-tel-numer">518 815 055</span>
+                <span className="contact-tel-numer">{lang === 'pl' ? '518 815 055' : '+48 518 815 055'}</span>
+                <span className="contact-tel-osoba">Filip Śliwa</span>
+              </span>
+              <span className="contact-tel-ikona" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
               </span>
             </a>
           </RevealItem>
 
           <RevealItem>
-            <form className="contact-form" method="post" onSubmit={handleSubmit}>
-            <div className={kosm.kontaktStatusNagl} aria-hidden="true">
-              <span className={kosm.kontaktStatusLewa}>
-                <span className={kosm.kontaktStatusKropka} />
-                <span>
-                  {t3(
-                    'ODPOWIEDŹ W 24H · BEZ ZOBOWIĄZAŃ',
-                    'REPLY WITHIN 24H · NO OBLIGATION',
-                    'ANTWORT IN 24 STD. · UNVERBINDLICH'
-                  )}
-                </span>
-              </span>
-              <span className={kosm.kontaktStatusSla}>SLA ≤ 24H</span>
-            </div>
-            {/* Obietnica nad polami (ta sama, którą dają reklamy i zdanie pod przyciskiem). */}
+            <form className="contact-form" method="post" onSubmit={handleSubmit} onInput={() => setPrzyciskWyslane(false)}>
+            {/* Obietnica nad polami (ta sama, którą dają reklamy i zdanie pod przyciskiem). 25.12.2026: pasek statusu
+                „ODPOWIEDŹ W 24H / SLA ≤ 24H” nad nią usunięty, bo powtarzał to samo trzeci raz i na telefonie
+                zabierał ok. 60 px przed pierwszym polem. */}
             <p className="contact-obietnica">
               <span className="contact-obietnica-kropka" aria-hidden="true" />
               {t3(
-                'Bez handlowca - odpowiada specjalista SEO w ≤ 24 h · bezpłatna wycena',
-                'No sales rep - an SEO specialist replies in ≤ 24 h · free quote',
-                'Ohne Vertrieb - ein SEO-Spezialist antwortet in ≤ 24 Std. · kostenloses Angebot'
+                'Bez handlowca - odpowiada specjalista SEO w ≤\u00A024\u00A0h · bezpłatna wycena',
+                'No sales rep - an SEO specialist replies in ≤\u00A024\u00A0h · free quote',
+                'Ohne Vertrieb - ein SEO-Spezialist antwortet in ≤\u00A024\u00A0Std. · kostenloses Angebot'
               )}
             </p>
             {/* 05.10.2026: komunikaty wysylki byly zwyklymi divami bez role, wiec
                 czytnik ekranu nie oglaszal ani sukcesu, ani bledu. Kontenery
                 z role sa w DOM stale (puste nie zajmuja miejsca) - region live
                 wstawiony razem z trescia bywa nieogloszony. */}
+            <div ref={komunikatRef} style={{ scrollMarginTop: '110px' }}>
             <div role="status" aria-live="polite">
               {formSubmitted && (
-                <div style={{ background: '#EFF8E6', color: '#639922', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontWeight: '600' }}>
+                <div ref={sukcesRef} tabIndex={-1} style={{ background: '#FBE6DD', color: 'var(--w-pomarancz-tekst)', padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontWeight: '600' }}>
                   {tr(lang, '✓ Dziękujemy! Twoje zapytanie zostało wysłane. Odpowiemy w ciągu 24 h w dni robocze, zwykle szybciej.', '✓ Thank you! Your request has been received. We reply within 24 h on business days, usually sooner.')}
                 </div>
               )}
@@ -364,10 +401,11 @@ export default function Contact({ isMainContent = false }) {
 
             <div role="alert">
               {errorMessage && (
-                <div style={{ background: '#FEE2E2', color: '#DC2626', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontWeight: '600' }}>
-                  {tr(lang, 'Wystąpił błąd: ', 'An error occurred: ')} {errorMessage}
+                <div style={{ background: '#FDF3EE', color: '#B3261E', border: '1px solid #B3261E', padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontWeight: '600' }}>
+                  {errorMessage}
                 </div>
               )}
+            </div>
             </div>
 
             {/* Pola wymagane (05.10.2026): autoComplete name/email, bo brakowalo go
@@ -383,6 +421,10 @@ export default function Contact({ isMainContent = false }) {
                 id="name"
                 name="name"
                 autoComplete="name"
+                autoCapitalize="words"
+                spellCheck={false}
+                enterKeyHint="next"
+                onKeyDown={(e) => enterDalej(e, 'email')}
                 className="form-input"
                 placeholder={tr(lang, 'Jan Kowalski', 'John Smith')}
                 required
@@ -404,6 +446,12 @@ export default function Contact({ isMainContent = false }) {
                 id="email"
                 name="email"
                 autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="next"
+                onKeyDown={(e) => enterDalej(e, 'message')}
                 className="form-input"
                 placeholder={tr(lang, 'jan@firma.pl', 'john@company.com')}
                 required
@@ -419,7 +467,7 @@ export default function Contact({ isMainContent = false }) {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="message">{t('msgLabel')}</label>
+              <label className="form-label" htmlFor="message">{t('msgLabel')} <span className="form-label-opcja">{OPCJONALNIE[lang] || OPCJONALNIE.en}</span></label>
               <textarea 
                 id="message" 
                 name="message" 
@@ -483,10 +531,10 @@ export default function Contact({ isMainContent = false }) {
             {/* Art. 13 GDPR information duty: the form collects personal data,
                 so the notice has to appear where the data is entered, not only
                 in a policy the user may never open. */}
-            <p style={{ fontSize: '0.8rem', lineHeight: 1.5, color: 'var(--w-tusz-2)', margin: '0 0 1rem 0' }}>
+            <p style={{ fontSize: '0.8125rem', lineHeight: 1.5, color: 'var(--w-tusz-2)', margin: '0 0 1rem 0' }}>
               {lang === 'pl' ? (
                 <>
-                  Administratorem Twoich danych jest AI SIGNALS COMPANY Prosta Spółka Akcyjna (marka AI SEO COMPANY), {adresLinia(SIEDZIBA, 'pl')}.
+                  Administratorem Twoich danych jest AI SIGNALS COMPANY Prosta Spółka Akcyjna (marka AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'pl'))}.
                   Dane z formularza przetwarzamy, żeby odpowiedzieć na zapytanie i przygotować ofertę. Wysyłamy je e-mailem do naszego zespołu (dostawca poczty: Resend) i zapisujemy w arkuszu Google.
                   Po wysłaniu formularza przeglądarka przekazuje Google zdarzenie zapytania z zahaszowanym adresem e-mail, żeby mierzyć skuteczność reklam.
                   Przysługuje Ci dostęp do danych, ich sprostowanie, usunięcie oraz sprzeciw wobec przetwarzania.
@@ -494,7 +542,7 @@ export default function Contact({ isMainContent = false }) {
                 </>
               ) : lang === 'de' ? (
                 <>
-                  Verantwortlich für Ihre Daten ist AI SIGNALS COMPANY Prosta Spółka Akcyjna (Marke: AI SEO COMPANY), {adresLinia(SIEDZIBA, 'de')}, Polen.
+                  Verantwortlich für Ihre Daten ist AI SIGNALS COMPANY Prosta Spółka Akcyjna (Marke: AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'de'))}, Polen.
                   Wir verarbeiten die Formulardaten, um Ihre Anfrage zu beantworten und ein Angebot vorzubereiten. Wir senden sie per E-Mail an unser Team (E-Mail-Dienstleister: Resend) und speichern sie in einer Google-Tabelle.
                   Nur wenn Sie im Cookie-Banner der Marketing-Einwilligung zugestimmt haben, übermittelt Ihr Browser nach dem Absenden an Google ein Anfrage-Ereignis mit gehashter E-Mail-Adresse, um die Wirkung von Werbung zu messen.
                   Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten sowie auf Widerspruch gegen die Verarbeitung.
@@ -502,7 +550,7 @@ export default function Contact({ isMainContent = false }) {
                 </>
               ) : (
                 <>
-                  The controller of your data is AI SIGNALS COMPANY Prosta Spółka Akcyjna (brand: AI SEO COMPANY), {SIEDZIBA.ulica}, {SIEDZIBA.kod} Warsaw, Poland.
+                  The controller of your data is AI SIGNALS COMPANY Prosta Spółka Akcyjna (brand: AI SEO COMPANY), {bezLamania(SIEDZIBA.ulica)}, {bezLamania(SIEDZIBA.kod)} Warsaw, Poland.
                   We process the form data to answer your enquiry and prepare an offer. We send it by e-mail to our team (e-mail provider: Resend) and store it in a Google spreadsheet.
                   After you submit the form, your browser passes Google an enquiry event with your hashed e-mail address, to measure ad performance.
                   You have the right to access, rectify and erase your data, and to object to processing.
@@ -512,11 +560,11 @@ export default function Contact({ isMainContent = false }) {
             </p>
 
             <button type="submit" className="btn btn-primary" style={{ width: '100%', opacity: (isSubmitting || !hydrated) ? 0.7 : 1, cursor: (isSubmitting || !hydrated) ? 'not-allowed' : 'pointer' }} disabled={isSubmitting || !hydrated}>
-              {isSubmitting ? (tr(lang, 'Wysyłanie...', 'Sending...')) : t('btnSend')}
+              {isSubmitting ? t3('Wysyłam…', 'Sending…', 'Wird gesendet…') : przyciskWyslane ? t3('Wysłane ✓', 'Sent ✓', 'Gesendet ✓') : t('btnSend')}
             </button>
             {/* „Co dalej” pod przyciskiem - to samo zdanie, które obiecują
                 nagłówki reklam („Bezpłatna wycena w 24 h”, „bez handlowca”). */}
-            <p style={{ fontSize: '0.8rem', lineHeight: 1.5, color: 'var(--w-tusz-2)', margin: '0.75rem 0 0 0', textAlign: 'center' }}>
+            <p style={{ fontSize: '0.8125rem', lineHeight: 1.5, color: 'var(--w-tusz-2)', margin: '0.75rem 0 0 0', textAlign: 'center' }}>
               {tr(lang, 'Odpowiadamy w 24 h w dni robocze. Bez handlowca - odpisuje osoba, która robi SEO.', 'We reply within 24 h on business days. No sales rep - you hear from the person doing the SEO.')}
             </p>
             </form>

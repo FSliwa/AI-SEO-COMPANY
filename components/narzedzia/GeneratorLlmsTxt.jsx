@@ -17,6 +17,7 @@
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Byline from '@/components/Byline';
 import AnswerBox from '@/components/AnswerBox';
@@ -38,7 +39,6 @@ import Poradniki from './Poradniki';
 import CoDostajesz from './CoDostajesz';
 import ZrzutWyniku from './ZrzutWyniku';
 import Sekcja from './Sekcja';
-import Ozdoba from './Ozdoba';
 import NawBok from './NawBok';
 import st from './narzedzia.module.css';
 import * as s from './styl';
@@ -158,7 +158,7 @@ const CO_DOSTAJESZ_EN = [
 // WebP bezstratny, 62 KB.
 const ZRZUTY = {
   pl: { src: '/narzedzia/generator-llms-txt-wynik.webp', width: 1137, height: 1580 },
-  en: { src: '/images/narzedzia/przyklady/llms-txt-generator-result.webp', width: 1137, height: 1605 },
+  en: { src: '/images/narzedzia/przyklady-li/llms-txt-generator-result.webp', width: 1137, height: 1605 },
 };
 
 // Z-05: te same fakty co na stronie.
@@ -209,7 +209,6 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
       )}
 
       <section className={st.hero} style={s.hero}>
-        <Ozdoba rodzaj="llms" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>
@@ -238,7 +237,7 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
             tytulOdRazu={en ? 'Right away, no email and no sign-up' : 'Od razu, bez e-maila i rejestracji'}
             przypis={en ? 'There is nothing to unlock with an email: the whole result is on the page. We do not store the address or the result.' : 'Nie ma tu nic do odblokowania e-mailem: cały wynik jest na stronie. Nie zapisujemy adresu ani wyniku.'}
           >
-            <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+            <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
               <ZrzutWyniku
                 {...ZRZUT}
                 sizes="(max-width: 700px) 100vw, 640px"
@@ -541,6 +540,7 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
           <Zrodla zrodla={en ? metaEn.sources : strona.sources} en={en} />
         </div>
       </section>
+      <Contact isMainContent />
       <Footer />
     </main>
   );

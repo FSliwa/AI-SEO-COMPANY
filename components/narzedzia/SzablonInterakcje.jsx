@@ -15,9 +15,9 @@ const CSS = `
   margin: 0 0 1.25rem;
   padding: 2.55rem 1.15rem 1rem;
   border-radius: 14px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #141923;
-  color: #f8fafc;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: #111111;
+  color: #FFFFFF;
   overflow-x: auto;
   font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.86rem;
@@ -49,27 +49,27 @@ const CSS = `
   gap: 0.35rem;
   padding: 0.28rem 0.68rem;
   border-radius: 8px;
-  border: 1px solid rgba(248, 250, 252, 0.22);
-  background: rgba(30, 41, 59, 0.92);
-  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(17, 17, 17, 0.92);
+  color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.3;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color var(--r-d-mikro) var(--r-ease), border-color var(--r-d-mikro) var(--r-ease);
 }
 .sz-kopiuj-kod:hover {
-  background: rgba(51, 65, 85, 0.98);
-  border-color: rgba(248, 250, 252, 0.42);
+  background: rgba(51, 51, 51, 0.98);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 .sz-kopiuj-kod[data-ok="1"] {
   background: #047857;
-  border-color: #10b981;
+  border-color: #047857;
   color: #ffffff;
 }
 .sz-kopiuj-kod:focus-visible {
-  outline: 2px solid var(--w-pomarancz, #d85a30);
+  outline: 2px solid var(--w-pomarancz, #E1532C);
   outline-offset: 2px;
 }
 .sz-chk-pasek {
@@ -79,11 +79,11 @@ const CSS = `
   margin: 0 0 0.9rem;
   padding: 0.65rem 0.95rem;
   border-radius: 14px;
-  border: 1px solid var(--w-linia, rgba(15, 23, 42, 0.12));
+  border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12));
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(10, 19, 55, 0.07);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.07);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -100,7 +100,7 @@ const CSS = `
 .sz-chk-pasek__tekst {
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--color-text-dark, #0f172a);
+  color: var(--color-text-dark, #111111);
   white-space: nowrap;
 }
 .sz-chk-pasek__tor {
@@ -108,14 +108,15 @@ const CSS = `
   max-width: 180px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.1);
+  background: rgba(17, 17, 17, 0.1);
   overflow: hidden;
 }
 .sz-chk-pasek__wyp {
   height: 100%;
   border-radius: 999px;
-  background: var(--w-pomarancz, #d85a30);
-  transition: width 180ms ease;
+  background: var(--w-pomarancz, #E1532C);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path var(--r-d-std) var(--r-ease);
 }
 .sz-chk-akcje {
   display: inline-flex;
@@ -126,17 +127,18 @@ const CSS = `
 .sz-chk-reset {
   padding: 0.25rem 0.65rem;
   border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(17, 17, 17, 0.16);
   background: #ffffff;
-  color: var(--w-tusz-2, #475569);
+  color: var(--w-tusz-2, #5B5B5B);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
+  min-height: 44px;
 }
 .sz-chk-reset:hover:not(:disabled) {
-  border-color: var(--w-pomarancz, #d85a30);
-  color: var(--color-text-dark, #0f172a);
+  border-color: var(--w-pomarancz, #E1532C);
+  color: var(--color-text-dark, #111111);
 }
 .sz-chk-reset:disabled {
   opacity: 0.45;
@@ -158,7 +160,7 @@ const CSS = `
   height: 1.05rem;
   margin: 0 0.5rem 0 0;
   vertical-align: -0.16em;
-  accent-color: var(--w-pomarancz, #d85a30);
+  accent-color: var(--w-pomarancz, #E1532C);
   cursor: pointer;
 }
 .sz-chk-etykieta {
@@ -172,19 +174,25 @@ const CSS = `
 .sz-chk-etykieta .sz-chk-box {
   margin: 0;
 }
+label.sz-chk-wiersz.sz-chk-wiersz {
+  display: block;
+  cursor: pointer;
+}
 .sz-chk-punkt {
   font-weight: 700;
 }
 li.sz-chk-zrobione {
   opacity: 0.68;
 }
+li.sz-chk-zrobione > .sz-chk-wiersz > strong:first-of-type,
+li.sz-chk-zrobione > .sz-chk-wiersz > .sz-chk-punkt,
 li.sz-chk-zrobione > strong:first-of-type,
 li.sz-chk-zrobione > .sz-chk-punkt {
   text-decoration: line-through;
 }
 tr.sz-chk-zrobione td {
   background: rgba(16, 185, 129, 0.06);
-  color: var(--w-tusz-2, #475569);
+  color: var(--w-tusz-2, #5B5B5B);
 }
 `;
 
@@ -370,7 +378,12 @@ export default function SzablonInterakcje({ slug = '', locale = 'pl' }) {
           const opisPelny = (li.textContent || '').replace(/\s+/g, ' ').trim();
           const opisAria = (li.querySelector('strong')?.textContent || opisPelny).replace(/\s+/g, ' ').trim().slice(0, 100);
           if (opisAria) box.setAttribute('aria-label', opisAria);
-          li.insertBefore(box, li.firstChild);
+          // Pole i treść punktu w jednej etykiecie: dotknięcie tekstu też zaznacza. Lista zagnieżdżona zostaje poza nią.
+          const wiersz = document.createElement('label');
+          wiersz.className = 'sz-chk-wiersz';
+          while (li.firstChild && !/^(UL|OL)$/.test(li.firstChild.nodeName)) wiersz.appendChild(li.firstChild);
+          wiersz.insertBefore(box, wiersz.firstChild);
+          li.insertBefore(wiersz, li.firstChild);
           pozycje.push({
             el: li,
             box,
@@ -378,6 +391,7 @@ export default function SzablonInterakcje({ slug = '', locale = 'pl' }) {
             opisEksportu: opisPelny.slice(0, 180),
             przywroc: () => {
               box.remove();
+              wiersz.replaceWith(...wiersz.childNodes);
               li.classList.remove('sz-chk-zrobione');
               if (pierwszy && oryginalnyTekst !== null) pierwszy.nodeValue = oryginalnyTekst;
             },
@@ -512,7 +526,7 @@ export default function SzablonInterakcje({ slug = '', locale = 'pl' }) {
           const cokolwiekZaznaczone = pozycje.some((p) => p.box.checked);
           const proc = lacznieJednostek > 0 ? Math.round((zrobioneJednostki / lacznieJednostek) * 100) : 0;
           licznikTekst.textContent = tekstPostepu(zrobioneJednostki, lacznieJednostek, locale);
-          wyp.style.width = `${proc}%`;
+          wyp.style.clipPath = `inset(0 ${100 - proc}% 0 0 round 999px)`;
           resetBtn.disabled = !cokolwiekZaznaczone;
         };
 

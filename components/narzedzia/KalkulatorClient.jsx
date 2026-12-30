@@ -20,10 +20,11 @@
 // utraconą sprzedaż i zamówienia (policzStraty z tryb: 'sklep'). Koszt i zwrot działają w obu trybach.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
-import { PRZYKLADY, ZALOZENIA, ZWROT, bladDanych, policzStraty, policzZwrot } from '@/lib/kalkulatorStrat';
+import { kluczBledu, PRZYKLADY, ZALOZENIA, ZWROT, bladDanych, policzStraty, policzZwrot } from '@/lib/kalkulatorStrat';
 import { CENY } from '@/lib/narzedziaLiczby';
 import { useParametrUrl, zapiszParametry } from '@/lib/narzedzia/parametrUrl';
 import { SPRAWDZARKA_DZIALA } from '@/lib/publikacja';
@@ -31,9 +32,12 @@ import { zachowaniePrzewijania } from '@/lib/ruch';
 import BramkaEmail from './BramkaEmail';
 import LinkWyniku from './LinkWyniku';
 import { PasekDemo } from './Wspolne';
+import Rozwin from './Rozwin';
 import Zwin from './Zwin';
 import './ruch-b.css';
-import { czasTokenu } from './wyjscie';
+
+// Wiersz, który na telefonie rozwija długie objaśnienie suwaka (25.12.2026, runda 7). Na komputerze objaśnienie stoi jak dotąd.
+const SKAD_WARTOSC = { pl: 'Skąd ta wartość', en: 'Where this value comes from', de: 'Woher dieser Wert kommt' };
 
 const zl = (n) => `${Math.round(n).toLocaleString('pl-PL')} zł`;
 const formatujWaluteEn = (n, waluta = 'USD') => {
@@ -175,45 +179,45 @@ const CSS = `
 body:has(.kalk-akcja), main:has(.kalk-akcja) { overflow-x: clip !important; }
 .kalk-tryb { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; min-width: 0; }
 .kalk-tryb legend { padding: 0; margin-bottom: 0.45rem; }
-.kalk-tryb-opcje { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--w-papier, #f6f4ef); }
+.kalk-tryb-opcje { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--w-papier-2, #FDF3EE); }
 .kalk-tryb-opcje label { position: relative; display: block; cursor: pointer; }
 .kalk-tryb-opcje input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .kalk-tryb-opcje span { display: block; height: 100%; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; color: var(--w-tusz-2); line-height: 1.3; text-align: center; }
-.kalk-tryb-opcje input:checked + span { background: #fff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(10, 19, 55, 0.12), 0 0 0 1px var(--w-pomarancz, #d85a30); }
-.kalk-tryb-opcje input:focus-visible + span { outline: 2px solid var(--w-pomarancz, #d85a30); outline-offset: 2px; }
+.kalk-tryb-opcje input:checked + span { background: #fff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(17, 17, 17, 0.12), 0 0 0 1px var(--w-pomarancz, #E1532C); }
+.kalk-tryb-opcje input:focus-visible + span { outline: 2px solid var(--w-pomarancz, #E1532C); outline-offset: 2px; }
 .kalk-tryb-wiersz { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; align-items: flex-end; justify-content: space-between; }
 .kalk-tryb-wiersz .kalk-tryb { grid-column: auto; }
-.kalk-waluta-opcje { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: var(--w-papier, #f6f4ef); }
+.kalk-waluta-opcje { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: var(--w-papier-2, #FDF3EE); }
 .kalk-waluta-opcje label { position: relative; display: block; cursor: pointer; }
 .kalk-waluta-opcje input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .kalk-waluta-opcje span { display: block; padding: 0.45rem 0.75rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; color: var(--w-tusz-2); line-height: 1.3; text-align: center; }
-.kalk-waluta-opcje input:checked + span { background: #fff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(10, 19, 55, 0.12), 0 0 0 1px var(--w-pomarancz, #d85a30); }
-.kalk-waluta-opcje input:focus-visible + span { outline: 2px solid var(--w-pomarancz, #d85a30); outline-offset: 2px; }
+.kalk-waluta-opcje input:checked + span { background: #fff; color: var(--w-tusz); box-shadow: 0 1px 3px rgba(17, 17, 17, 0.12), 0 0 0 1px var(--w-pomarancz, #E1532C); }
+.kalk-waluta-opcje input:focus-visible + span { outline: 2px solid var(--w-pomarancz, #E1532C); outline-offset: 2px; }
 .kalk-start { grid-column: 1 / -1; margin: 0; display: grid; gap: 0.45rem; }
 .kalk-beispiele { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-.kalk-chip { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(10, 19, 55, 0.14); background: #fff; font: inherit; font-size: 0.84rem; font-weight: 500; color: var(--w-tusz); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
-.kalk-chip:hover { border-color: var(--w-pomarancz, #d85a30); background: var(--w-papier, #f6f4ef); }
-.kalk-chip--aktywny { border-color: var(--w-pomarancz, #d85a30); box-shadow: 0 0 0 1px var(--w-pomarancz, #d85a30); font-weight: 600; }
-.kalk-tekstowy { padding: 0; border: 0; background: none; font: inherit; color: var(--w-pomarancz-tekst, #b4471f); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.kalk-akcja { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.25rem)); padding: 0.75rem clamp(1.25rem, 4vw, 2.25rem); background: #fff; border-top: 1px solid rgba(10, 19, 55, 0.08); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+.kalk-chip { min-height: 44px; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(17, 17, 17, 0.14); background: #fff; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--w-tusz); cursor: pointer; transition: border-color var(--r-d-mikro) var(--r-ease), background-color var(--r-d-mikro) var(--r-ease); }
+.kalk-chip:hover { border-color: var(--w-pomarancz, #E1532C); background: var(--w-papier-2, #FDF3EE); }
+.kalk-chip--aktywny { border-color: var(--w-pomarancz, #E1532C); box-shadow: 0 0 0 1px var(--w-pomarancz, #E1532C); font-weight: 600; }
+.kalk-tekstowy { padding: 0; border: 0; background: none; font: inherit; color: var(--w-pomarancz-tekst, #B63A18); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kalk-akcja { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.25rem)); padding: 0.75rem clamp(1.25rem, 4vw, 2.25rem); background: #fff; border-top: 1px solid rgba(17, 17, 17, 0.08); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
 .kalk-akcja .btn { flex: 0 0 auto; }
 .kalk-biezacy { margin: 0; font-size: 0.95rem; line-height: 1.4; color: var(--w-tusz-2); }
 .kalk-biezacy strong { color: var(--w-tusz); font-size: 1.05rem; }
 .kalk-pod-akcja { grid-column: 1 / -1; margin: 0; }
 .kalk-wynik-tytul { margin: 0; font-size: 1rem; font-weight: 600; color: var(--w-tusz-2); }
 .kalk-wynik-tytul:focus { outline: none; }
-.kalk-zwrot { margin-top: 0.5rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 20px; background: var(--w-papier, #f6f4ef); text-align: left; display: grid; gap: 0.9rem; }
+.kalk-zwrot { margin-top: 0.5rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 20px; background: var(--w-papier-2, #FDF3EE); text-align: left; display: grid; gap: 0.9rem; }
 .kalk-zwrot h3 { margin: 0; font-size: 1.15rem; color: var(--w-tusz); }
 .kalk-zwrot fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .kalk-pakiety { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 0.5rem; }
-.kalk-pakiety label { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.65rem 0.8rem; border-radius: 14px; background: #fff; border: 1px solid rgba(10, 19, 55, 0.1); cursor: pointer; line-height: 1.35; }
-.kalk-pakiety label:has(input:checked) { border-color: var(--w-pomarancz, #d85a30); box-shadow: 0 0 0 1px var(--w-pomarancz, #d85a30); }
-.kalk-pakiety input { accent-color: var(--w-pomarancz, #d85a30); margin-top: 0.2rem; }
+.kalk-pakiety label { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.65rem 0.8rem; border-radius: 14px; background: #fff; border: 1px solid rgba(17, 17, 17, 0.1); cursor: pointer; line-height: 1.35; }
+.kalk-pakiety label:has(input:checked) { border-color: var(--w-pomarancz, #E1532C); box-shadow: 0 0 0 1px var(--w-pomarancz, #E1532C); }
+.kalk-pakiety input { accent-color: var(--w-pomarancz, #E1532C); margin-top: 0.2rem; }
 .kalk-pakiety small { display: block; color: var(--w-tusz-2); font-size: 0.8rem; }
 .kalk-zwrot-liczby { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0.6rem; font-variant-numeric: tabular-nums; }
 .kalk-zwrot-liczby > div { padding: 0.8rem; border-radius: 14px; background: #fff; }
 .kalk-zwrot-liczby .narz-rozbicie-kwota { font-size: 1.1rem; }
-.kalk-jcurve { margin-top: 0.75rem; padding: 0.9rem 1rem; border-radius: 16px; background: #fff; border: 1px solid rgba(10, 19, 55, 0.08); font-variant-numeric: tabular-nums; }
+.kalk-jcurve { margin-top: 0.75rem; padding: 0.9rem 1rem; border-radius: 16px; background: #fff; border: 1px solid rgba(17, 17, 17, 0.08); font-variant-numeric: tabular-nums; }
 .kalk-jcurve-nagl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.45rem 1rem; margin-bottom: 0.55rem; font-size: 0.84rem; color: var(--w-tusz-2); }
 .kalk-jcurve-legenda { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.78rem; }
 .kalk-jcurve-legenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -232,34 +236,10 @@ body:has(.kalk-akcja), main:has(.kalk-akcja) { overflow-x: clip !important; }
 }
 `;
 
-const nie_ruchu = () => typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Kwota straty. Po kliknięciu „Policz” (zmiana `tick`) liczby dochodzą raz do wartości końcowej (480 ms, od 70%, żeby
- *  liczba cyfr i szerokość linii się nie zmieniały). Przy wpisywaniu (zmiana wartości) kwota reaguje natychmiast,
- *  pod prefers-reduced-motion: reduce zawsze. Tekst w DOM to zawsze bieżąca wartość. */
+/** Kwota straty: od razu wartość końcowa. Po „Policz” (zmiana `tick`) akapit wchodzi raz samym przenikaniem. */
 function Kwota({ min, max, fmt, slowo, tick }) {
-  const [p, setP] = useState(1);
-  const [widziany, setWidziany] = useState(tick);
-  // Zmiana tick: p ustawiamy na 0,7 jeszcze w tym samym renderze (wzorzec "state from props"), więc pierwsza klatka
-  // nie pokazuje wartości końcowej i nie ma mignięcia 100% -> 70% -> 100%. Pod reduce zostaje 1 (bez animacji).
-  if (tick !== widziany) {
-    setWidziany(tick);
-    if (!nie_ruchu()) setP(0.7);
-  }
-  useEffect(() => {
-    if (p !== 0.7) return undefined;
-    const czas = czasTokenu('--r-d-wynik', 480);
-    const t0 = performance.now();
-    let id = 0;
-    const krok = (t) => {
-      const x = Math.min(1, (t - t0) / czas);
-      setP(0.7 + 0.3 * (1 - (1 - x) ** 4));
-      if (x < 1) id = requestAnimationFrame(krok);
-    };
-    id = requestAnimationFrame(krok);
-    return () => cancelAnimationFrame(id);
-  }, [widziany]); // eslint-disable-line react-hooks/exhaustive-deps -- start tylko po zmianie tick
-  return <p className="narz-kwota">{fmt(min * p)} {slowo} {fmt(max * p)}</p>;
+  return <p key={tick} className={`narz-kwota${tick ? ' narz-kwota--wej' : ''}`}>{fmt(min)} {slowo} {fmt(max)}</p>;
 }
 
 function skrotKwoty(v, waluta, en) {
@@ -330,7 +310,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
   return (
     <div className="kalk-jcurve">
       <div className="kalk-jcurve-nagl">
-        <strong style={{ color: 'var(--w-tusz)', fontSize: '0.88rem' }}>
+        <strong style={{ color: 'var(--w-tusz)', fontSize: '0.875rem' }}>
           {en ? 'ROI J-Curve (1-24 months, midpoint variant)' : 'Krzywa zwrotu inwestycji J-Curve (1-24 mies., wariant środkowy)'}
         </strong>
         <div className="kalk-jcurve-legenda">
@@ -339,7 +319,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
             {en ? 'Cumulative recovered profit' : 'Skumulowany odzyskany zysk'}
           </span>
           <span>
-            <i style={{ width: 12, height: 2, borderTop: '2px dashed #64748b', display: 'inline-block' }} aria-hidden="true" />
+            <i style={{ width: 12, height: 2, borderTop: '2px dashed #5B5B5B', display: 'inline-block' }} aria-hidden="true" />
             {en ? 'Cumulative SEO cost' : 'Skumulowany koszt SEO'}
           </span>
         </div>
@@ -357,8 +337,8 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
           const pozY = y(wart);
           return (
             <g key={u}>
-              <line x1={padL} y1={pozY} x2={640 - padR} y2={pozY} stroke="rgba(15,23,42,0.08)" strokeWidth="1" />
-              <text x={padL - 8} y={pozY + 4} textAnchor="end" fontSize="11.5" fill="#64748b">
+              <line x1={padL} y1={pozY} x2={640 - padR} y2={pozY} stroke="rgba(17, 17, 17, 0.08)" strokeWidth="1" />
+              <text x={padL - 8} y={pozY + 4} textAnchor="end" fontSize="11.5" fill="#5B5B5B">
                 {skrotKwoty(wart, waluta, en)}
               </text>
             </g>
@@ -367,15 +347,15 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
 
         {[1, 6, 12, 18, 24].map((m) => (
           <g key={m}>
-            <line x1={x(m)} y1={padT + wys} x2={x(m)} y2={padT + wys + 4} stroke="rgba(15,23,42,0.2)" strokeWidth="1" />
-            <text x={x(m)} y={wysSvg - 10} textAnchor="middle" fontSize="11.5" fill="#64748b">
+            <line x1={x(m)} y1={padT + wys} x2={x(m)} y2={padT + wys + 4} stroke="rgba(17, 17, 17, 0.2)" strokeWidth="1" />
+            <text x={x(m)} y={wysSvg - 10} textAnchor="middle" fontSize="11.5" fill="#5B5B5B">
               {en ? `M${m}` : `${m} m.`}
             </text>
           </g>
         ))}
 
         <path d={obszarZysku} fill="rgba(4, 120, 87, 0.09)" />
-        <path d={sciezkaKosztu} fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5 4" />
+        <path d={sciezkaKosztu} fill="none" stroke="#5B5B5B" strokeWidth="2" strokeDasharray="5 4" />
         <path d={sciezkaZysku} fill="none" stroke="#047857" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
 
         {przeciecie && (
@@ -385,7 +365,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
               y1={padT + 2}
               x2={cxPrzeciecia}
               y2={padT + wys}
-              stroke="#d85a30"
+              stroke="#E1532C"
               strokeWidth="1.4"
               strokeDasharray="3 3"
             />
@@ -393,7 +373,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
               cx={cxPrzeciecia}
               cy={y(przeciecie.kwota)}
               r="5.5"
-              fill="#d85a30"
+              fill="#E1532C"
               stroke="#ffffff"
               strokeWidth="2"
             />
@@ -404,7 +384,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
               height={20}
               rx="6"
               fill="rgba(255,255,255,0.95)"
-              stroke="rgba(216,90,48,0.45)"
+              stroke="rgba(225, 83, 44, 0.45)"
               strokeWidth="1"
             />
             <text
@@ -413,7 +393,7 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
               textAnchor="middle"
               fontSize="11.5"
               fontWeight="700"
-              fill="#b4471f"
+              fill="#B63A18"
             >
               {etykietaPrzeciecia}
             </text>
@@ -425,7 +405,9 @@ function WykresJCurve({ zyskMin, zyskMax, koszt, miesiaceDoEfektu, waluta, en, f
 }
 
 export default function KalkulatorClient() {
-  const en = useLocale() === 'en';
+  const jezyk = useLocale();
+  const en = jezyk === 'en';
+  const skadWartosc = SKAD_WARTOSC[jezyk] ?? SKAD_WARTOSC.pl;
   const lang = en ? 'en' : 'pl';
   const [dane, setDane] = useState(() => ({ ...POCZATEK, pakiet: 'seoStandard' }));
   const [walutaEn, setWalutaEn] = useState('USD');
@@ -451,13 +433,14 @@ export default function KalkulatorClient() {
   const poleSklepPowroty = (en ? POLA_SKLEP_EN : POLA_SKLEP).find((x) => x.k === 'powroty');
   const listaPrzykladow = en ? PRZYKLADY_BRANZ_EN : PRZYKLADY_BRANZ_PL;
   // Jedno pole formularza; `key` z licznikiem wypełnień wstawia klasę rozjaśnienia od nowa przy każdym „Wstaw przykład”.
-  const poleFormularza = (p) => (
+  const poleFormularza = (p, bladPola = null) => (
     <div key={p.k} className="narz-kalk-pole">
       <label htmlFor={`k-${p.k}`} className="narz-etykieta">{p.etykieta}</label>
       <div className="narz-z-jednostka">
-        <input key={blysk} id={`k-${p.k}`} name={p.k} value={dane[p.k]} onChange={zmien(p.k)} inputMode="decimal" autoComplete="off" placeholder={`${en ? 'e.g.' : 'np.'} ${p.przyklad}`} className={`narz-pole${blysk ? ' kalk-wypelnione' : ''}`} aria-describedby={`k-${p.k}-pomoc`} />
+        <input key={blysk} id={`k-${p.k}`} name={p.k} value={dane[p.k]} onChange={zmien(p.k)} inputMode="decimal" autoComplete="off" placeholder={`${en ? 'e.g.' : 'np.'} ${p.przyklad}`} className={`narz-pole${blysk ? ' kalk-wypelnione' : ''}`} aria-invalid={bladPola ? 'true' : undefined} aria-describedby={bladPola ? `k-${p.k}-blad k-${p.k}-pomoc` : `k-${p.k}-pomoc`} />
         {p.jednostka && <span aria-hidden="true">{p.jednostka}</span>}
       </div>
+      {bladPola && <p id={`k-${p.k}-blad`} className="narz-blad">{bladPola}</p>}
       <p id={`k-${p.k}-pomoc`} className="narz-mikro">{p.pomoc}</p>
     </div>
   );
@@ -516,6 +499,8 @@ export default function KalkulatorClient() {
   }, [wejscieSurowe, czySkalujeCloseRate, closeRateNum]);
   const wynik = useMemo(() => (blad ? null : policzStraty(wejscie)), [blad, wejscie]);
   const wynikZapytan = useMemo(() => (blad ? null : policzStraty(wejscieSurowe)), [blad, wejscieSurowe]);
+  const kluczPola = useMemo(() => kluczBledu(wejscieSurowe), [wejscieSurowe]);
+  const zlePole = probowal ? kluczPola : null;
   // Ostatni poprawny wynik: potrzebny, gdy wynik się zwija po wpisaniu błędnej wartości (Zwin trzyma treść 200 ms).
   const [ostWynik, setOstWynik] = useState(null);
   if (wynik && wynik !== ostWynik) setOstWynik(wynik);
@@ -596,7 +581,13 @@ export default function KalkulatorClient() {
   function licz(e) {
     e.preventDefault();
     setProbowal(true);
-    if (blad) return;
+    if (blad) {
+      // Komunikat pod przyciskiem był ponad 1,5 ekranu telefonu od pola, którego dotyczy.
+      const pole = document.getElementById(`k-${kluczPola}`);
+      pole?.focus({ preventScroll: true });
+      pole?.scrollIntoView({ behavior: zachowaniePrzewijania(), block: 'center' });
+      return;
+    }
     if (!zgloszonyStart.current) {
       zgloszonyStart.current = true;
       track('narzedzie_start', { narzedzie: 'kalkulator', waluta });
@@ -698,21 +689,23 @@ export default function KalkulatorClient() {
               ? (en ? 'Five numbers and one optional, the result updates as you type. Or pick an industry preset:' : 'Pięć liczb i jedna opcjonalna, wynik liczy się na bieżąco. Możesz też wczytać przykład branży:')
               : (en ? 'Five numbers, the result updates as you type. Or pick an industry preset:' : 'Pięć liczb, wynik liczy się na bieżąco. Możesz też wczytać przykład branży:')}
           </p>
-          <div className="kalk-beispiele" role="group" aria-label={en ? 'Load an industry preset' : 'Wczytaj przykład branży'}>
-            {listaPrzykladow.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                className={`kalk-chip${aktywnyPrzyklad === b.id ? ' kalk-chip--aktywny' : ''}`}
-                data-cta={`narzedzie_kalkulator_chip_${b.id}`}
-                onClick={() => wybierzPrzyklad(b)}
-              >
-                {b.etykieta}
-              </button>
-            ))}
-          </div>
+          <Rozwin wariant="telefon" etykieta={en ? 'Industry presets' : 'Przykłady branż'}>
+            <div className="kalk-beispiele" role="group" aria-label={en ? 'Load an industry preset' : 'Wczytaj przykład branży'}>
+              {listaPrzykladow.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  className={`kalk-chip${aktywnyPrzyklad === b.id ? ' kalk-chip--aktywny' : ''}`}
+                  data-cta={`narzedzie_kalkulator_chip_${b.id}`}
+                  onClick={() => wybierzPrzyklad(b)}
+                >
+                  {b.etykieta}
+                </button>
+              ))}
+            </div>
+          </Rozwin>
         </div>
-        {pola.filter((p) => p.k !== 'powroty').map(poleFormularza)}
+        {pola.filter((p) => p.k !== 'powroty').map((p) => poleFormularza(p, zlePole === p.k ? blad : null))}
         <Zwin otwarte={!sklep}>
           <div className="narz-kalk-pole" style={{ fontVariantNumeric: 'tabular-nums' }}>
             <label htmlFor="k-closeRate" className="narz-etykieta">
@@ -730,24 +723,33 @@ export default function KalkulatorClient() {
               onChange={zmien('closeRate')}
               className="narz-suwak"
             />
-            <p className="narz-mikro">
-              {czySkalujeCloseRate && wynik && wynikZapytan
-                ? (en
+            {/* Wynik suwaka zostaje widoczny; samo objaśnienie wartości domyślnej zwija się na telefonie. */}
+            {czySkalujeCloseRate && wynik && wynikZapytan ? (
+              <p className="narz-mikro">
+                {en
                   ? `At ${closeRateNum}% close rate: ${num(wynikZapytan.min.klienci)}-${num(wynikZapytan.max.klienci)} enquiries/mo turn into ${num(wynik.min.klienci)}-${num(wynik.max.klienci)} signed deals/mo (effective visit-to-deal conversion: ${podp(Number(wejscie.konwersja.toFixed(2)), true)}%).`
-                  : `Przy Close Rate ${closeRateNum}%: z ${num(wynikZapytan.min.klienci)}-${num(wynikZapytan.max.klienci)} zapytań miesięcznie domykasz ${num(wynik.min.klienci)}-${num(wynik.max.klienci)} umów (efektywna konwersja do umowy: ${podp(Number(wejscie.konwersja.toFixed(2)), false)}%).`)
-                : (en
-                  ? 'Default 100%: the conversion rate entered above already counts signed customers. If you entered lead/form conversion instead, lower this slider (e.g. 25%) to separate enquiries from closed contracts.'
-                  : 'Domyślnie 100%: wpisana wyżej konwersja oznacza już domkniętych klientów. Jeśli wyżej podajesz konwersję na samo zapytanie ofertowe, obniż suwak (np. 25%), aby przeliczyć zapytania na podpisane umowy.')}
-            </p>
+                  : `Przy Close Rate ${closeRateNum}%: z ${num(wynikZapytan.min.klienci)}-${num(wynikZapytan.max.klienci)} zapytań miesięcznie domykasz ${num(wynik.min.klienci)}-${num(wynik.max.klienci)} umów (efektywna konwersja do umowy: ${podp(Number(wejscie.konwersja.toFixed(2)), false)}%).`}
+              </p>
+            ) : (
+              <Rozwin wariant="telefon" className="narz-rozwin--pomoc" etykieta={skadWartosc}>
+                <p className="narz-mikro">
+                  {en
+                    ? 'Default 100%: the conversion rate entered above already counts signed customers. If you entered lead/form conversion instead, lower this slider (e.g. 25%) to separate enquiries from closed contracts.'
+                    : 'Domyślnie 100%: wpisana wyżej konwersja oznacza już domkniętych klientów. Jeśli wyżej podajesz konwersję na samo zapytanie ofertowe, obniż suwak (np. 25%), aby przeliczyć zapytania na podpisane umowy.'}
+                </p>
+              </Rozwin>
+            )}
           </div>
         </Zwin>
-        <Zwin otwarte={sklep}>{poleFormularza(poleSklepPowroty)}</Zwin>
+        <Zwin otwarte={sklep}>{poleFormularza(poleSklepPowroty, zlePole === 'powroty' ? blad : null)}</Zwin>
         <div className="narz-kalk-pole">
           <label htmlFor="k-udzialAi" className="narz-etykieta">{en ? 'What share of customers ask AI instead of Google?' : 'Jaka część klientów pyta AI zamiast Google?'} <strong>{dane.udzialAi}%</strong></label>
           <input id="k-udzialAi" type="range" min="0" max="60" step="5" value={dane.udzialAi} onChange={zmien('udzialAi')} className="narz-suwak" />
-          <p className="narz-mikro">{en
-            ? `Default ${ZALOZENIA.udzialAiDomyslny}%: our cautious assumption (in 2024 Gartner forecast a 25% fall in traditional search volume by 2026, which we have not verified). Set your own value. In the AI channel we include both direct citation clicks and zero-click brand searches with higher purchase intent (${ZALOZENIA.ai.mnoznikKonwersji}x conversion lift).`
-            : `Domyślnie ${ZALOZENIA.udzialAiDomyslny}%: nasze ostrożne założenie (Gartner w 2024 r. prognozował spadek wolumenu wyszukiwań w klasycznych wyszukiwarkach o 25% do 2026 r., czego nie sprawdziliśmy). Ustaw swoją wartość. W kanale AI uwzględniamy zarówno bezpośrednie kliknięcia w cytowane źródła, jak i wyszukiwania nazwy firmy po poleceniu w AI z wyższą intencją zakupu (${String(ZALOZENIA.ai.mnoznikKonwersji).replace('.', ',')}x wyższa konwersja).`}</p>
+          <Rozwin wariant="telefon" className="narz-rozwin--pomoc" etykieta={skadWartosc}>
+            <p className="narz-mikro">{en
+              ? `Default ${ZALOZENIA.udzialAiDomyslny}%: our cautious assumption (in 2024 Gartner forecast a 25% fall in traditional search volume by 2026, which we have not verified). Set your own value. In the AI channel we include both direct citation clicks and zero-click brand searches with higher purchase intent (${ZALOZENIA.ai.mnoznikKonwersji}x conversion lift).`
+              : `Domyślnie ${ZALOZENIA.udzialAiDomyslny}%: nasze ostrożne założenie (Gartner w 2024 r. prognozował spadek wolumenu wyszukiwań w klasycznych wyszukiwarkach o 25% do 2026 r., czego nie sprawdziliśmy). Ustaw swoją wartość. W kanale AI uwzględniamy zarówno bezpośrednie kliknięcia w cytowane źródła, jak i wyszukiwania nazwy firmy po poleceniu w AI z wyższą intencją zakupu (${String(ZALOZENIA.ai.mnoznikKonwersji).replace('.', ',')}x wyższa konwersja).`}</p>
+          </Rozwin>
         </div>
         <fieldset className="narz-kalk-pole">
           <legend className="narz-etykieta">{sklep
@@ -765,10 +767,10 @@ export default function KalkulatorClient() {
               ? <>{en ? 'Loss: ' : 'Strata: '}<strong>{fmt(wynik.min.zysk)} {en ? 'to' : 'do'} {fmt(wynik.max.zysk)}</strong>{en ? ' a month' : ' miesięcznie'}</>
               : (en ? 'Fill in the fields and the result appears right away.' : 'Wypełnij pola, a wynik pojawi się od razu.')}
           </p>
-          <button type="submit" className="btn btn-primary" data-cta="narzedzie_kalkulator_licz">{en ? 'Calculate my loss' : 'Policz, ile tracę'}</button>
+          <button type="submit" className="btn btn-primary" data-cta="narzedzie_kalkulator_licz" aria-describedby={(probowal || wypelnione) && blad ? 'kalk-blad' : undefined}>{en ? 'Calculate my loss' : 'Policz, ile tracę'}</button>
         </div>
         <div className="kalk-pod-akcja">
-          <Zwin otwarte={Boolean((probowal || wypelnione) && blad)}><p role="alert" className="narz-blad">{blad || ostBlad}</p></Zwin>
+          <Zwin otwarte={Boolean((probowal || wypelnione) && blad)}><p id="kalk-blad" role="alert" className="narz-blad">{blad || ostBlad}</p></Zwin>
           <p className="narz-mikro">{en ? 'Calculated in your browser, no sign-up. The assumptions and sources are further down the page.' : 'Liczymy w przeglądarce, bez rejestracji. Założenia i źródła są niżej na stronie.'}</p>
         </div>
       </form>
@@ -927,6 +929,7 @@ export default function KalkulatorClient() {
               : ['Rozbicie straty na Google i AI', dane.tryb === 'sklep' ? 'Utracone zamówienia i sprzedaż miesięcznie' : 'Liczba klientów miesięcznie', zwrot ? 'Koszt SEO i miesiąc zwrotu' : 'Krótki plan działań', 'Założenia i źródła w jednym miejscu']}
             przycisk={en ? 'Send the summary' : 'Wyślij zestawienie'}
           />
+          <WycenNaprawe narzedzie="kalkulator" />
         </div>
       )}
       </Zwin>

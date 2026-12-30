@@ -8,8 +8,8 @@
   min-width: 0;
 }
 .naglowek { margin: 0 0 1rem; }
-.nazwa { font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.35rem; color: var(--w-tusz); }
-.meta { font-size: 0.95rem; line-height: 1.55; color: var(--w-tusz-2); margin: 0 0 0.25rem; }
+.nazwa { font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.35rem; color: var(--w-tusz); }
+.meta { font-size: 1rem; line-height: 1.55; color: var(--w-tusz-2); margin: 0 0 0.25rem; }
 .meta a { color: var(--w-tusz); text-decoration: underline; text-underline-offset: 3px; }
 .meta a:hover { color: var(--w-pomarancz-hover); }
 .meta a:focus-visible { outline: 2px solid var(--w-pomarancz); outline-offset: 3px; border-radius: 4px; }
@@ -22,7 +22,7 @@
   min-height: 44px; padding: 0 1.25rem; margin: 0 0.5rem 1rem 0;
   border-radius: 999px; border: 1px solid var(--w-linia);
   background: var(--w-papier); color: var(--w-tusz);
-  font-size: 0.95rem; font-weight: 500; cursor: pointer;
+  font-size: 1rem; font-weight: 500; cursor: pointer;
   transition: background-color var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease);
 }
 .przelacznik:hover { border-color: var(--w-pomarancz); }
@@ -42,10 +42,7 @@
   .grupa:not(:has(.radio:checked)) .radioK + .przelacznik { background: var(--w-papier); border-color: var(--w-linia); color: var(--w-tusz); }
   .grupa:not(:has(.radio:checked)) .radioT + .przelacznik { background: var(--w-pomarancz-hover); border-color: var(--w-pomarancz-hover); color: var(--w-na-pomaranczu); }
 }
-.obrazKomputer, .obrazTelefon { display: block; width: 100%; height: auto; margin: 0 auto; border-radius: clamp(14px, 3vw, 24px); }
-.obrazKomputer { max-width: 860px; }
-.obrazTelefon { max-width: 760px; }
-.podpis { display: grid; gap: 0.5rem; margin: 0.9rem auto 0; max-width: 860px; font-size: 0.95rem; line-height: 1.6; color: var(--w-tusz-2); }
+.podpis { display: grid; gap: 0.5rem; margin: 0.9rem auto 0; max-width: 860px; font-size: 1rem; line-height: 1.6; color: var(--w-tusz-2); }
 .podpis strong { color: var(--w-tusz); }
 
 @media (prefers-reduced-motion: reduce) { .przelacznik { transition: none; } }

@@ -48,6 +48,19 @@ function liveKarte(r, m) {
   };
 }
 
+// „425 Klicks“ -> ['425', 'Klicks'], „19,6 Tsd. Impressionen“ -> ['19,6', 'Tsd. Impressionen'].
+function teileZahl(zahl) {
+  const m = /^([\d.,]+)\s+(.+)$/.exec(zahl || '');
+  return m ? [m[1], m[2]] : [zahl, ''];
+}
+
+// Die große Zahl steht schon über dem Satz; beginnt der Satz mit derselben Angabe, entfällt die Wiederholung
+// samt Bindewort („425 Klicks und …“, „233 Klicks, …“). Alle übrigen Wörter bleiben unverändert.
+function ohneZahl(text, zahl) {
+  if (!text || !zahl || !text.startsWith(zahl)) return text;
+  return text.slice(zahl.length).replace(/^(?:[\s,]+|und\s+)+/, '');
+}
+
 export default function ReferenzenLiveDe({ liste }) {
   const [metryki, setMetryki] = useState(null);
   const [liveAktiv, setLiveAktiv] = useState(false);
@@ -67,23 +80,27 @@ export default function ReferenzenLiveDe({ liste }) {
     };
   }, []);
 
+  // Flache Karten (weiß, Rahmen, ohne Glas und Schatten); Layout in app/r7-de.css, .de-ref-*.
   return (
-    <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '1.25rem' }}>
+    <RevealStagger className={`de-ref-grid${liste.length === 4 ? ' de-ref-grid--4' : ''}`}>
       {liste.map((basis) => {
         const r = metryki && basis.gscKey ? liveKarte(basis, metryki[basis.gscKey]) : basis;
+        const [wert, einheit] = teileZahl(r.zahl);
         return (
-          <RevealItem key={r.id} className="w-tafla-szklo" style={{ borderRadius: 'var(--w-promien-karta)', padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', minHeight: '36px' }}>
+          <RevealItem key={r.id} className="de-ref-karte">
+            <div className="de-ref-kopf">
               <Image unoptimized src={r.logo} alt={r.name} width={r.logoW} height={r.logoH} style={{ height: 'auto', width: 'auto', maxHeight: '34px', maxWidth: '160px', objectFit: 'contain' }} />
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.72rem', fontFamily: 'var(--w-mono)', fontWeight: 500, color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' }}>
-                <span style={{ width: '7px', height: '7px', borderRadius: '999px', background: liveAktiv ? '#16a34a' : '#64748b', display: 'inline-block' }} aria-hidden="true" />
+              <span className="de-ref-quelle">
+                <span className="de-ref-punkt" data-live={liveAktiv ? '' : undefined} aria-hidden="true" />
                 GSC API
               </span>
             </div>
-            <div style={{ fontSize: '0.85rem', color: 'var(--w-tusz-2)' }}>{r.art}</div>
-            <div style={{ fontSize: '1.7rem', fontWeight: 600, color: 'var(--color-text-dark)', letterSpacing: '-0.02em' }}>{r.zahl}</div>
-            <p lang="de" style={{ margin: 0, fontSize: '1rem', lineHeight: 1.55, color: 'var(--color-text-main)', flexGrow: 1 }}>{r.text}</p>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--w-tusz-2)' }}>Zeitraum: {r.zeitraum}. Quelle: {r.quelle}</p>
+            <div className="de-ref-art">{r.art}</div>
+            <div className="de-ref-zahl">
+              <span className="de-ref-wert">{wert}</span>{einheit && <> <span className="de-ref-einheit">{einheit}</span></>}
+            </div>
+            <p lang="de" className="de-ref-text">{ohneZahl(r.text, r.zahl)}</p>
+            <p className="de-ref-fuss">Zeitraum: {r.zeitraum}. Quelle: {r.quelle}</p>
           </RevealItem>
         );
       })}

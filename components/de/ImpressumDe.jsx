@@ -1,16 +1,14 @@
 import RechtstextDe, { Bloecke, inline, stilH2, stilLink } from './RechtstextDe';
 import { IMPRESSUM } from '@/lib/de/impressum';
 
-const zelle = { padding: '0.6rem 1rem 0.6rem 0', verticalAlign: 'top', borderBottom: '1px solid rgba(0,0,0,0.08)' };
-
 function Tabelle({ zeilen }) {
   return (
-    <table className="impressum-tabela" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1.05rem' }}>
+    <table className="impressum-tabela">
       <tbody>
         {zeilen.map(([k, v, href]) => (
           <tr key={k}>
-            <th scope="row" style={{ ...zelle, textAlign: 'left', width: '38%', color: 'var(--w-tusz)', fontWeight: 600 }}>{k}</th>
-            <td style={{ ...zelle, overflowWrap: 'anywhere' }}>{href ? <a href={href} style={stilLink}>{v}</a> : v}</td>
+            <th scope="row">{k}</th>
+            <td>{href ? <a href={href} style={stilLink}>{v}</a> : v}</td>
           </tr>
         ))}
       </tbody>

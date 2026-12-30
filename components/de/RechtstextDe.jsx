@@ -7,9 +7,10 @@ import { STAND_ANZEIGE, STAND_ISO } from '@/lib/de/rechtsstand';
 
 // Gemeinsame Hülle für Impressum, Datenschutzerklärung und AGB (DE). Gleiche Optik wie die polnischen
 // Rechtsseiten (RegulaminContent.jsx): Kopf, Brotkrumen, schmale Textspalte, Footer.
-export const stilH2 = { marginTop: '2.5rem', marginBottom: '1rem', color: 'var(--w-tusz)', fontSize: '1.4rem', overflowWrap: 'break-word', hyphens: 'auto' };
-export const stilH3 = { marginTop: '1.75rem', marginBottom: '0.5rem', color: 'var(--w-tusz)', fontSize: '1.15rem', overflowWrap: 'break-word', hyphens: 'auto' };
-export const stilUl = { paddingLeft: '1.25rem', lineHeight: 1.7 };
+// Rozmiary i odstępy nagłówków: .prawo-tekst w app/r7-tresc.css. Tu zostaje tylko łamanie długich słów.
+export const stilH2 = { overflowWrap: 'break-word', hyphens: 'auto' };
+export const stilH3 = { overflowWrap: 'break-word', hyphens: 'auto' };
+export const stilUl = { paddingLeft: '1.25rem' };
 export const stilLink = { color: 'var(--color-primary)', textDecoration: 'underline', overflowWrap: 'anywhere' };
 
 // Mini-Auszeichnung: **fett**, `code`, [Text](/schluessel | https://… | mailto:… | tel:…)
@@ -62,12 +63,12 @@ export default function RechtstextDe({ schluessel, brotkrumen, daten, children }
       <Breadcrumbs pl={brotkrumen} en={brotkrumen} de={brotkrumen} />
       <main className="subpage-main prawo-main" style={{ paddingTop: '96px', minHeight: '80vh', background: 'var(--w-papier)' }}>
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
-        <div className="container" style={{ maxWidth: '800px', padding: '1.5rem 1.5rem 4.5rem' }}>
-          <h1 style={{ fontSize: 'clamp(1.9rem, 6vw, 3rem)', color: 'var(--w-tusz)', marginBottom: '0.75rem', letterSpacing: '-0.03em', overflowWrap: 'break-word', hyphens: 'auto' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
+          <h1 className="prawo-h1">
             {w ? w.h1 : brotkrumen}
           </h1>
-          <p style={{ margin: '0 0 2rem', color: 'var(--w-tusz-2)', fontSize: '0.95rem' }}>Stand: {daten?.stand || STAND_ANZEIGE}</p>
-          <div style={{ color: '#334155', fontSize: '1.1rem', lineHeight: 1.8 }}>{children}</div>
+          <p className="prawo-stand">Stand: {daten?.stand || STAND_ANZEIGE}</p>
+          <div className="prawo-tekst">{children}</div>
         </div>
       </main>
       <Footer />

@@ -17,6 +17,7 @@ import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
+import { Pas, Glowa, Warstwy } from '@/components/lokalne/Klocki';
 import { AUDYT, CENY, ROBOTY_AI } from '@/lib/narzedziaLiczby';
 
 const SCIEZKA = '/pozycjonowanie-wordpress';
@@ -41,22 +42,22 @@ const ZRODLA_EN = [
 
 const FILARY_PL = [
   {
-    nr: '01 / WYDAJNOŚĆ (LCP & INP)',
+    nr: 'Wydajność (LCP & INP)',
     tytul: 'Odchudzanie wtyczek i kreatorów (Elementor, Divi, WPBakery)',
     opis: 'Przeciętna firmowa instalacja WordPressa ładuje na każdej podstronie style i skrypty z 20-35 wtyczek (suwaki, formularze, pop-upy, czaty), co blokuje główny wątek telefonu i wybija wskaźnik INP powyżej 200 ms. Usuwamy zbędne rozszerzenia, odpinamy nieużywane zasoby CSS/JS per szablon (wp_dequeue_script), wdrażamy lokalne fonty WOFF2 i obrazy WebP/AVIF oraz spinamy serwerowy page cache z pamięcią obiektową Redis.',
   },
   {
-    nr: '02 / INDEKSACJA & CRAWL BUDGET',
+    nr: 'Indeksacja & crawl budget',
     tytul: 'Porządek w tagach, archiwach autorów, załącznikach i ?s=',
     opis: 'Domyślny WordPress potrafi wygenerować pięć razy więcej cienkich stron archiwalnych niż realnych podstron oferty: puste archiwa tagów, pojedynczego autora, dat publikacji, strony załączników obrazków (attachment pages) oraz otwarte wyniki wyszukiwarki wewnętrznej (?s=). Czyścimy mapy XML (wp-sitemap.xml / Rank Math / Yoast), ustawiamy celowe dyrektywy noindex i kierujemy całą moc linkowania wewnętrznego na strony usług i cennika.',
   },
   {
-    nr: '03 / DANE STRUKTURALNE JSON-LD',
+    nr: 'Dane strukturalne JSON-LD',
     tytul: 'Jeden spójny graf @graph bez konfliktów między wtyczkami',
     opis: 'Częsty błąd na WordPressie to jednoczesne wstrzykiwanie sprzecznych znaczników Organization, LocalBusiness i FAQPage przez motyw, wtyczkę SEO oraz dodatki do gwiazdek opinii. Porządkujemy wyjście danych strukturalnych do jednego walidowanego grafu JSON-LD z jednoznacznymi identyfikatorami @id, zgodnego z treścią widoczną dla użytkownika.',
   },
   {
-    nr: '04 / WYSZUKIWARKI AI (GEO)',
+    nr: 'Wyszukiwarki AI (GEO)',
     tytul: 'Odblokowanie botów ChatGPT i Perplexity w WAF + /llms.txt',
     opis: 'Wtyczki bezpieczeństwa (Wordfence, Solid Security) oraz reguły Bot Fight Mode na serwerze potrafią po cichu blokować roboty OAI-SearchBot i PerplexityBot kodem HTTP 403, mimo że plik robots.txt je wpuszcza. Weryfikujemy odpowiedzi HTTP dla 12 botów AI, wdrażamy protokół IndexNow pod Bing i publikujemy w katalogu głównym przejrzysty plik /llms.txt.',
   },
@@ -64,22 +65,22 @@ const FILARY_PL = [
 
 const FILARY_EN = [
   {
-    nr: '01 / SPEED (LCP & INP)',
+    nr: 'Speed (LCP & INP)',
     tytul: 'Plugin bloat cleanup & visual builder tuning (Elementor, Divi)',
     opis: 'Typical business WordPress builds enqueue CSS and JavaScript from 20-35 plugins on every URL (sliders, form builders, pop-ups, trackers), blocking the mobile main thread and pushing INP past 200 ms. We audit every active plugin, dequeue unused assets per template, self-host fonts, convert media to WebP/AVIF, and configure server page caching plus Redis object cache.',
   },
   {
-    nr: '02 / INDEXING HYGIENE',
+    nr: 'Indexing hygiene',
     tytul: 'Taxonomy, tag, author, attachment & internal search (?s=) cleanup',
     opis: 'Left on defaults, WordPress often indexes five times more thin archive URLs than commercial service pages: 1-post tags, single-author archives, date archives, media attachment pages and internal search queries (?s=). We prune XML sitemaps in Rank Math or Yoast, apply surgical noindex rules and consolidate internal link equity onto revenue pages.',
   },
   {
-    nr: '03 / CONFLICT-FREE JSON-LD',
+    nr: 'Conflict-free JSON-LD',
     tytul: 'Single validated @graph without overlapping plugin schema',
     opis: 'Themes, SEO plugins and review widgets frequently emit competing Organization, LocalBusiness and FAQPage blocks on the same page. We strip duplicate outputs and build one clean, interconnected JSON-LD @graph matching the visible copy on screen.',
   },
   {
-    nr: '04 / AI SEARCH (GEO)',
+    nr: 'AI search (GEO)',
     tytul: 'WAF allowlisting for OAI-SearchBot & PerplexityBot + /llms.txt',
     opis: 'WordPress security plugins (Wordfence, Solid Security) and CDN bot filters regularly serve HTTP 403 errors to OAI-SearchBot and PerplexityBot even when robots.txt allows them. We verify live HTTP responses across 12 AI crawlers, enable IndexNow for Bing, and publish a clean root /llms.txt index.',
   },
@@ -257,12 +258,8 @@ const FAQ_EN = [
   },
 ];
 
-const kontener = { maxWidth: '880px', margin: '0 auto' };
-const h2Styl = { fontSize: 'clamp(1.6rem, 3.3vw, 2.2rem)', fontWeight: 500, lineHeight: 1.12, letterSpacing: '-0.03em', color: 'var(--w-tusz)', margin: '0 0 1.15rem', scrollMarginTop: '110px' };
-const h3Styl = { fontSize: 'clamp(1.18rem, 2.2vw, 1.38rem)', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '0 0 0.65rem' };
-const akapit = { fontSize: '1.06rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
-const link = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
-const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)' };
+const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
+const FIGURY = ['predkosc', 'klaster', 'tekst', 'rozmowa'];
 
 export default function WordpressSeoClient() {
   const lang = useLocale();
@@ -280,78 +277,62 @@ export default function WordpressSeoClient() {
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
 
   return (
-    <main className="subpage-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {en ? 'WordPress Technical SEO & GEO' : 'Techniczne SEO na WordPressie · GEO'}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.15rem, 4.8vw, 3.4rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1.35rem', color: 'var(--w-tusz)' }}>
+          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{en ? 'WordPress Technical SEO & GEO' : 'Techniczne SEO na WordPressie · GEO'}</div>
+            <h1>
               {en
                 ? 'WordPress SEO services: plugin cleanup, Core Web Vitals and AI search readiness'
                 : 'Pozycjonowanie WordPress: techniczne SEO, odchudzanie wtyczek i gotowość na AI'}
             </h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
+              <a href={kontakt} className="hero-btn-primary" data-cta="wp_seo_hero" data-plan="standard">
+                {en ? 'Request a WordPress SEO quote in 24h' : 'Zamów wycenę pozycjonowania WordPress w 24 h'}{' '}<span aria-hidden="true">→</span>
+              </a>
+              <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wp_seo_cennik">
+                {en ? 'See transparent WordPress SEO pricing' : 'Zobacz cennik i warianty współpracy'}
+              </a>
+            </div>
+            <Byline sciezka={SCIEZKA} takzeEn />
+            <div className="hero-bok">
+              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+                {en
+                  ? `WordPress sites rarely struggle in Google because of PHP itself - they lose rankings to visual builder bloat (Elementor, Divi) hurting mobile INP and LCP, thousands of thin tag and attachment archives, conflicting JSON-LD from overlapping plugins, and WAF rules blocking AI search bots. We optimize existing WordPress sites on rolling monthly contracts from €${fmtEn(CENY.seoStandard.eur)} net/mo, or migrate outgrown builds to custom Next.js for €0 upfront inside our Booster Pack (€${fmtEn(CENY.boosterPack.eur)} net/mo).`
+                  : `Strony na WordPressie rzadko przegrywają w Google przez sam silnik PHP - tracą pozycje przez nadmiar wtyczek i ciężkie kreatory (Elementor, Divi) psujące mobilne LCP i INP, tysiące pustych archiwów tagów i załączników w indeksie, zduplikowane dane JSON-LD oraz zapory WAF wycinające boty AI. Pozycjonujemy i odchudzamy istniejące serwisy WordPress w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies., a przestarzałe instalacje przenosimy za 0 zł opłaty startowej na szybki Next.js w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies.).`}
+              </AnswerBox>
+            </div>
           </Reveal>
-
-          <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-            {en
-              ? `WordPress sites rarely struggle in Google because of PHP itself - they lose rankings to visual builder bloat (Elementor, Divi) hurting mobile INP and LCP, thousands of thin tag and attachment archives, conflicting JSON-LD from overlapping plugins, and WAF rules blocking AI search bots. We optimize existing WordPress sites on rolling monthly contracts from €${fmtEn(CENY.seoStandard.eur)} net/mo, or migrate outgrown builds to custom Next.js for €0 upfront inside our Booster Pack (€${fmtEn(CENY.boosterPack.eur)} net/mo).`
-              : `Strony na WordPressie rzadko przegrywają w Google przez sam silnik PHP - tracą pozycje przez nadmiar wtyczek i ciężkie kreatory (Elementor, Divi) psujące mobilne LCP i INP, tysiące pustych archiwów tagów i załączników w indeksie, zduplikowane dane JSON-LD oraz zapory WAF wycinające boty AI. Pozycjonujemy i odchudzamy istniejące serwisy WordPress w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies., a przestarzałe instalacje przenosimy za 0 zł opłaty startowej na szybki Next.js w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies.).`}
-          </AnswerBox>
-
-          <Byline sciezka={SCIEZKA} takzeEn />
-
-          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-            <a href={kontakt} className="hero-btn-primary" data-cta="wp_seo_hero" data-plan="standard">
-              {en ? 'Request a WordPress SEO quote in 24h' : 'Zamów wycenę pozycjonowania WordPress w 24 h'}
-            </a>
-            <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wp_seo_cennik">
-              {en ? 'See transparent WordPress SEO pricing' : 'Zobacz cennik i warianty współpracy'}
-            </a>
-          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id={en ? 'technical-scope' : 'zakres-techniczny'}>
-        <div className="container" style={kontener}>
-          <h2 style={h2Styl}>
-            {en
-              ? 'What we fix inside your WordPress installation in month one'
-              : 'Co naprawiamy w silniku WordPressa już w pierwszym miesiącu współpracy'}
-          </h2>
-          <p style={akapit}>
-            {en
-              ? 'Installing another SEO plugin will not fix crawl bloat or mobile main-thread lag. Our audit and implementation focus on four architectural layers that move organic rankings, conversion rates and AI citations:'
-              : 'Zainstalowanie kolejnej wtyczki nie naprawi przeładowanego kodu ani rozdmuchanego indeksu w Google Search Console. Naszą pracę na WordPressie zaczynamy od czterech warstw technicznych, od których zależy widoczność w wyszukiwarce i modelach AI:'}
-          </p>
-          <div style={{ display: 'grid', gap: '1.15rem', marginTop: '1.25rem' }}>
-            {FILARY.map((f) => (
-              <div key={f.nr} style={karta}>
-                <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.45rem' }}>
-                  {f.nr}
-                </div>
-                <h3 style={h3Styl}>{f.tytul}</h3>
-                <p style={{ ...akapit, margin: 0 }}>{f.opis}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="de-abschnitt" id={en ? 'wordpress-or-nextjs' : 'wordpress-czy-nextjs'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>
+      <Pas id={en ? 'technical-scope' : 'zakres-techniczny'}>
+        <Glowa tag={en ? 'Scope' : 'Zakres'} tytul={en
+                  ? 'What we fix inside your WordPress installation in month one'
+                  : 'Co naprawiamy w silniku WordPressa już w pierwszym miesiącu współpracy'}>
+          <p>
               {en
-                ? 'When to optimize your current WordPress vs when to migrate to Next.js'
-                : 'Kiedy opłaca się optymalizować WordPressa, a kiedy przejść na Next.js w Booster Packu?'}
-            </h2>
-            <p style={akapit}>
+                ? 'Installing another SEO plugin will not fix crawl bloat or mobile main-thread lag. Our audit and implementation focus on four architectural layers that move organic rankings, conversion rates and AI citations:'
+                : 'Zainstalowanie kolejnej wtyczki nie naprawi przeładowanego kodu ani rozdmuchanego indeksu w Google Search Console. Naszą pracę na WordPressie zaczynamy od czterech warstw technicznych, od których zależy widoczność w wyszukiwarce i modelach AI:'}
+          </p>
+        </Glowa>
+        <Warstwy
+          pozycje={FILARY.map((f, i) => ({ figura: FIGURY[i], etykieta: f.nr, tytul: f.tytul, tresc: <p>{f.opis}</p> }))}
+        />
+      </Pas>
+
+      <Pas ton="brzoskwinia" id={en ? 'wordpress-or-nextjs' : 'wordpress-czy-nextjs'}>
+        <Glowa tag={en ? 'Decision' : 'Decyzja'} tytul={en
+                  ? 'When to optimize your current WordPress vs when to migrate to Next.js'
+                  : 'Kiedy opłaca się optymalizować WordPressa, a kiedy przejść na Next.js w Booster Packu?'}>
+          <p>
               {en
                 ? 'Because we run ongoing WordPress SEO retainers and engineer custom Next.js websites in-house, we have zero incentive to push an unnecessary rebuild - or keep billing hours on a broken theme. Here is how we advise clients before signing:'
                 : 'Prowadzimy stałe kampanie SEO na WordPressie i jednocześnie budujemy autorskie strony w Next.js, dlatego nie musimy na siłę sprzedawać przebudowy strony ani łatać motywu, który nie rokuje. Przed startem oceniamy Twój serwis według czterech kryteriów:'}
-            </p>
+          </p>
+        </Glowa>
             <CompareTable
               id="tabela-decyzja-wp-nextjs"
               caption={en ? 'Optimize existing WordPress or migrate to Next.js: 4 typical B2B scenarios' : 'Optymalizacja obecnego WordPressa czy migracja na Next.js: 4 scenariusze decyzyjne'}
@@ -371,38 +352,37 @@ export default function WordpressSeoClient() {
                 ? 'All prices net excluding VAT. Booster Pack includes custom Next.js build + hosting + full SEO with a 3-month minimum contract.'
                 : 'Wszystkie kwoty netto. Pakiet Booster Pack obejmuje budowę strony w Next.js za 0 zł na starcie, serwer, SSL i pełne SEO przy umowie na min. 3 miesiące.'}
             />
-            <p style={{ ...akapit, marginTop: '1.1rem', marginBottom: 0 }}>
+            <p className="lb-tekst">
               {en ? (
                 <>
                   Want to inspect your WordPress site right now before talking to us?{' '}
-                  {hrefAudytNarz && <>Run a scan of up to {AUDYT.stron} URLs across {AUDYT.regul} rules in our <Link href="/narzedzia/audyt-seo" style={link}>free SEO audit tool</Link></>}
-                  {hrefBotyNarz && <>, check whether Wordfence or Cloudflare blocks AI crawlers in our <Link href="/narzedzia/tester-robotow-ai-robots-txt" style={link}>AI crawler &amp; robots.txt tester ({ROBOTY_AI.botow} bots)</Link></>}
-                  {hrefPorownanieNextWp && <>, or read our full architectural breakdown: <Link href="/porownania/nextjs-vs-wordpress-seo" style={link}>Next.js vs WordPress for SEO &amp; AI</Link></>}.
+                  {hrefAudytNarz && <>Run a scan of up to {AUDYT.stron} URLs across {AUDYT.regul} rules in our <Link href="/narzedzia/audyt-seo">free SEO audit tool</Link></>}
+                  {hrefBotyNarz && <>, check whether Wordfence or Cloudflare blocks AI crawlers in our <Link href="/narzedzia/tester-robotow-ai-robots-txt">AI crawler &amp; robots.txt tester ({ROBOTY_AI.botow} bots)</Link></>}
+                  {hrefPorownanieNextWp && <>, or read our full architectural breakdown: <Link href="/porownania/nextjs-vs-wordpress-seo">Next.js vs WordPress for SEO &amp; AI</Link></>}.
                 </>
               ) : (
                 <>
                   Chcesz sprawdzić kondycję swojego WordPressa jeszcze przed rozmową?{' '}
-                  {hrefAudytNarz && <>Przeskanuj do {AUDYT.stron} podstron w {AUDYT.regul} regułach w naszym <Link href="/narzedzia/audyt-seo" style={link}>darmowym audycie SEO online</Link></>}
-                  {hrefBotyNarz && <>, przetestuj zaporę WAF i plik <code>robots.txt</code> dla {ROBOTY_AI.botow} botów w <Link href="/narzedzia/tester-robotow-ai-robots-txt" style={link}>testerze robotów AI</Link></>}
-                  {hrefPorownanieNextWp && <> albo przeczytaj szczegółowe zestawienie <Link href="/porownania/nextjs-vs-wordpress-seo" style={link}>Next.js vs WordPress pod SEO i AI</Link></>}.
+                  {hrefAudytNarz && <>Przeskanuj do {AUDYT.stron} podstron w {AUDYT.regul} regułach w naszym <Link href="/narzedzia/audyt-seo">darmowym audycie SEO online</Link></>}
+                  {hrefBotyNarz && <>, przetestuj zaporę WAF i plik <code>robots.txt</code> dla {ROBOTY_AI.botow} botów w <Link href="/narzedzia/tester-robotow-ai-robots-txt">testerze robotów AI</Link></>}
+                  {hrefPorownanieNextWp && <> albo przeczytaj szczegółowe zestawienie <Link href="/porownania/nextjs-vs-wordpress-seo">Next.js vs WordPress pod SEO i AI</Link></>}.
                 </>
               )}
             </p>
-          </div>
-        </div>
-      </section>
+      </Pas>
 
-      <section className="de-abschnitt" id={en ? 'pricing' : 'cennik'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>
-              {en ? 'Transparent WordPress SEO pricing (2026)' : 'Ile kosztuje pozycjonowanie WordPress: jawny cennik 2026'}
-            </h2>
-            <p style={akapit}>
+      <Pas id={en ? 'pricing' : 'cennik'}>
+        <div className="lb-bok">
+          <div className="lb-bok-glowa">
+            <div className="section-tag">{en ? 'Rates' : 'Stawki'}</div>
+            <h2 className="w-kropka">{en ? 'Transparent WordPress SEO pricing (2026)' : 'Ile kosztuje pozycjonowanie WordPress: jawny cennik 2026'}</h2>
+            <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>
               {en
                 ? 'No 12- or 24-month lock-ins on our SEO Standard and SEO Premium retainers, and 100% of your Google Search Console, GA4 and Business Profile accounts stay registered under your company email:'
                 : 'W pakietach SEO Standard i SEO Premium pracujemy w uczciwej umowie miesięcznej bez wiązania na 12-24 miesiące, a pełna własność kont Search Console, GA4, wizytówki Google oraz napisanych treści zostaje po Twojej stronie:'}
             </p>
+          </div>
+          <div>
             <CompareTable
               id="tabela-cennik-wordpress-seo"
               caption={en ? 'WordPress SEO audit, monthly retainers and Booster Pack migration rates (EUR net)' : 'Cennik audytu, pakietów pozycjonowania WordPress i migracji w Booster Packu (PLN netto)'}
@@ -425,17 +405,17 @@ export default function WordpressSeoClient() {
                 : 'Źródło: publiczny cennik AI SEO COMPANY (lib/narzedziaLiczby.js, stan: listopad 2026). Do kwot należy doliczyć 23% VAT.'}
             />
             {hrefCennik && (
-              <p style={{ ...akapit, marginTop: '1rem', marginBottom: 0 }}>
+              <p className="lb-tekst">
                 {en ? (
-                  <>Full side-by-side deliverables of every plan are listed on our <Link href="/cennik-pozycjonowania" style={link}>SEO pricing page</Link>.</>
+                  <>Full side-by-side deliverables of every plan are listed on our <Link href="/cennik-pozycjonowania">SEO pricing page</Link>.</>
                 ) : (
-                  <>Pełne zestawienie zakresu wszystkich pakietów znajdziesz na stronie <Link href="/cennik-pozycjonowania" style={link}>cennik pozycjonowania</Link>.</>
+                  <>Pełne zestawienie zakresu wszystkich pakietów znajdziesz na stronie <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link>.</>
                 )}
               </p>
             )}
           </div>
         </div>
-      </section>
+      </Pas>
 
       <AppleFaq
         faqData={FAQ}

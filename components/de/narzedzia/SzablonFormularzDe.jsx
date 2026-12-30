@@ -11,7 +11,7 @@ import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { SIEDZIBA } from '@/lib/firma';
 
-const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '14px', border: '1px solid rgba(15,23,42,0.15)', fontSize: '1rem', background: '#FFFFFF', color: 'var(--w-tusz)' };
+const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '14px', border: '1px solid rgba(17, 17, 17, 0.15)', fontSize: '1rem', background: '#FFFFFF', color: 'var(--w-tusz)' };
 
 export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, idPrefiks, etykieta, przycisk, komunikatOk, przedmiot, cta, kategoria = 'Template' }) {
   const [state, setState] = useState({ status: 'idle', error: null });
@@ -55,7 +55,7 @@ export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, id
       <label htmlFor={`${idPrefiks}-email`} style={{ fontWeight: 600, color: 'var(--color-text-dark)' }}>{etykieta}</label>
       <input id={`${idPrefiks}-email`} name="email" type="email" required {...WALID_DE} maxLength={200} placeholder="sie@firma.de" style={field} />
       <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-      <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
+      <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
         <input type="checkbox" name="consent" required {...WALID_DE} style={{ marginTop: '0.25rem', width: 18, height: 18, flexShrink: 0 }} />
         <span>
           Ich willige ein, dass AI SIGNALS COMPANY P.S.A. ({SIEDZIBA.ulica}, Warschau, Polen) meine E-Mail-Adresse verarbeitet, um mir {przedmiot} zu senden und meine Fragen zu beantworten. Ich werde nicht in einen Mailverteiler eingetragen. Details in der <Link href="/cookies" style={{ textDecoration: 'underline' }}>Datenschutzerklärung</Link>.
@@ -70,7 +70,7 @@ export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, id
             href={plikPdfDe}
             download
             onClick={() => track('file_download', { file_name: plikPdfDe, event_category: kategoria })}
-            style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--color-text-dark)', textDecoration: 'underline' }}
+            style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-dark)', textDecoration: 'underline' }}
             data-cta={`${cta}_direkt`}
           >
             Oder PDF direkt herunterladen

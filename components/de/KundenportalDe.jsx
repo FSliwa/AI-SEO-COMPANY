@@ -1,6 +1,13 @@
 // Deutsche Leistungs- & Produktseite /de/kundenportal (24.11.2026; Schluessel PL: /panel-klienta).
 import Image from 'next/image';
-import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Liste, Tabelle, Karten, CtaZeile, Faq, LINK } from './UslugiBausteine';
+import { Seite, Hero, Abschnitt, Absatz, Tabelle, CtaZeile, Faq, LINK } from './UslugiBausteine';
+import Przeglad from '@/components/Przeglad';
+import Wiersze from '@/components/Wiersze';
+import KadrPrzegladu from '@/components/panel/KadrPrzegladu';
+import PanelPodglad from '@/components/panel/PanelPodglad';
+import Rozlozony from '@/components/panel/Rozlozony';
+import Pytania from '@/components/panel/Pytania';
+import '@/components/panel/panel.css';
 import AnswerBox from '@/components/AnswerBox';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
@@ -18,6 +25,10 @@ import {
 } from '@/lib/de/kundenportalDe';
 
 const KLUCZ = '/panel-klienta';
+
+// Zrzuty w kolejności PORTAL_ALLE_FUNKTIONEN.
+const ZRZUTY = ['przeglad', 'pozycje', 'dzialania', 'zmiany', 'akceptacje', 'raporty', 'ai', 'mapy', 'linki', 'wiadomosci', 'faktury', 'dane'];
+const FIGURY = ['wzrost', 'lista', 'mapa', 'okno'];
 
 export default function KundenportalDe() {
   const w = wpisDe(KLUCZ);
@@ -74,7 +85,19 @@ export default function KundenportalDe() {
           lead="Statt einmal im Monat auf eine PDF-Datei zu warten, sehen Sie im Kundenportal jeden Tag Ihre Google-Anfragen, wöchentliche Keyword-Verläufe, jede erledigte Arbeitsstunde und alle aufgebauten Backlinks. Die Live-Demo öffnen Sie sofort ohne Login (Oberfläche auf Englisch und Polnisch)."
           beweis="✓ In jedem SEO-Paket ab Tag 1 inklusive · ✓ Öffentliche Demo ohne Registrierung · ✓ EU-Hosting in Frankfurt"
           cta="Projekt & Portal-Zugang anfragen"
+          bok={<PanelPodglad lang="de" />}
         />
+
+        <div className="container panel-zrzut" style={{ marginTop: 0, marginBottom: 'var(--w-odstep)' }}>
+          <Image
+            src="/images/panel/en/przeglad.webp"
+            alt="Übersichtsansicht im Kundenportal mit Beispieldaten"
+            width={1600}
+            height={1025}
+            sizes="(max-width: 1360px) 100vw, 1312px"
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '24px', border: '1px solid #E2E2E2' }}
+          />
+        </div>
 
         <Abschnitt titel="Kurzantwort: Was zeigt das 24/7-Kundenportal und wie funktioniert die Demo?" id="kurzantwort">
           <AnswerBox etykieta="Kurzantwort">
@@ -90,58 +113,80 @@ export default function KundenportalDe() {
             >
               Live-Demo ohne Login öffnen (EN / PL)
             </a>
-            <span lang="de" style={{ fontSize: '0.92rem', color: 'var(--w-tusz-2)' }}>
+            <span lang="de" style={{ fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
               Direktzugriff auf <code>panel.ai-seo-company.pl/demo</code> mit Beispieldaten, ohne Konto oder E-Mail-Angabe.
             </span>
           </div>
-          <div style={{ marginTop: '1.75rem' }}>
-            <Image
-              src="/images/panel/en/przeglad.webp"
-              alt="Übersichtsansicht im Kundenportal mit Beispieldaten"
-              width={1600}
-              height={1025}
-              sizes="(max-width: 920px) 100vw, 800px"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                borderRadius: '16px',
-                border: '1px solid var(--w-linia)',
-              }}
+        </Abschnitt>
+
+        <Rozlozony lang="de" />
+
+        <section id="kernbereiche" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+          <div className="container">
+            <div className="section-tag">Kundenportal</div>
+            <h2 lang="de">Vier Kernbereiche gegen die typische Agentur-Blackbox</h2>
+            <p lang="de">Alle Daten stammen unmittelbar aus Ihren eigenen Google-Konten, unserer Code-Historie und dokumentierten Arbeitsstunden.</p>
+            <Wiersze
+              pozycje={PORTAL_MODULE.map((m, i) => ({
+                figura: FIGURY[i],
+                tytul: m.titel,
+                tresc: (
+                  <div lang="de">
+                    <p className="wiersz-kicker">{m.kicker}</p>
+                    <p>{m.text}</p>
+                    <ul>{m.lieferung.map((l) => <li key={l}>{l}</li>)}</ul>
+                  </div>
+                ),
+              }))}
             />
           </div>
-        </Abschnitt>
+        </section>
 
-        <Karten
-          id="kernbereiche"
-          szklo
-          titel="Vier Kernbereiche gegen die typische Agentur-Blackbox"
-          untertitel="Alle Daten stammen unmittelbar aus Ihren eigenen Google-Konten, unserer Code-Historie und dokumentierten Arbeitsstunden."
-          items={PORTAL_MODULE}
-        />
-
-        <Abschnitt titel="Alle 12 Live-Module im Überblick (inklusive Smartphone-Ansicht)" id="alle-module">
-          <Absatz>
-            Das Portal läuft direkt im Browser auf Desktop und Smartphone ohne separate App-Installation. Hinweis zur Sprache: Die Benutzeroberfläche des Live-Portals ist auf <strong>Englisch und Polnisch</strong> gehalten; deutschsprachige Inhalte zur Freigabe, Ihre DACH-Keywords und der persönliche Austausch mit unserem Team erfolgen gewohnt auf Deutsch. Diese zwölf Bereiche stehen heute produktiv bereit:
-          </Absatz>
-          <Liste punkte={PORTAL_ALLE_FUNKTIONEN} />
-          <Absatz style={{ marginBottom: 0 }}>
-            {maWersjeDe('/pozycjonowanie-w-ai') && (
-              <>Wie die wöchentliche Auswertung von 30 Käuferfragen technisch aufgebaut ist, erläutern wir unter <Link href="/pozycjonowanie-w-ai" style={LINK}>Generative Engine Optimization (GEO)</Link>. </>
-            )}
-            {maWersjeDe('/pozycjonowanie-wizytowki-google') && (
-              <>Details zur 14-tägigen 7x7-Kartenmessung finden Sie unter <Link href="/pozycjonowanie-wizytowki-google" style={LINK}>Google Unternehmensprofil optimieren</Link>.</>
-            )}
-          </Absatz>
-        </Abschnitt>
+        <section id="alle-module" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+          <div className="container">
+            <div className="section-tag">Funktionen</div>
+            <h2 lang="de">Alle 12 Live-Module im Überblick (inklusive Smartphone-Ansicht)</h2>
+            <Absatz>
+              Das Portal läuft direkt im Browser auf Desktop und Smartphone ohne separate App-Installation. Hinweis zur Sprache: Die Benutzeroberfläche des Live-Portals ist auf <strong>Englisch und Polnisch</strong> gehalten; deutschsprachige Inhalte zur Freigabe, Ihre DACH-Keywords und der persönliche Austausch mit unserem Team erfolgen gewohnt auf Deutsch. Diese zwölf Bereiche stehen heute produktiv bereit:
+            </Absatz>
+            <div className="panel-przeglad" lang="de">
+              <Przeglad
+                Tytul="div"
+                nazwa="Module des Kundenportals"
+                pozycje={PORTAL_ALLE_FUNKTIONEN.map((f, i) => {
+                  const k = f.indexOf(':');
+                  const tytul = f.slice(0, k);
+                  return {
+                    id: ZRZUTY[i],
+                    tytul,
+                    tresc: f.slice(k + 1).trim(),
+                    kadr: <KadrPrzegladu img={`/images/panel/en/${ZRZUTY[i]}.webp`} alt={`${tytul} (Beispieldaten)`} />,
+                  };
+                })}
+              />
+            </div>
+            <Absatz style={{ marginBottom: 0, marginTop: '2rem' }}>
+              {maWersjeDe('/pozycjonowanie-w-ai') && (
+                <>Wie die wöchentliche Auswertung von 30 Käuferfragen technisch aufgebaut ist, erläutern wir unter <Link href="/pozycjonowanie-w-ai" style={LINK}>Generative Engine Optimization (GEO)</Link>. </>
+              )}
+              {maWersjeDe('/pozycjonowanie-wizytowki-google') && (
+                <>Details zur 14-tägigen 7x7-Kartenmessung finden Sie unter <Link href="/pozycjonowanie-wizytowki-google" style={LINK}>Google Unternehmensprofil optimieren</Link>.</>
+              )}
+            </Absatz>
+          </div>
+        </section>
 
         <CtaZeile text="Angebot inkl. 24/7-Kundenportal in 24 Std." />
 
-        <Abschnitt szklo titel="Was ein reiner PDF-Monatsbericht verschweigt: Marktvergleich" id="vergleich">
+        <section id="vergleich" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+          <div className="container">
+            <div className="section-tag">Transparenz</div>
+            <h2 lang="de">Was ein reiner PDF-Monatsbericht verschweigt: Marktvergleich</h2>
           <Absatz>
             Im Oktober 2026 haben wir die Leistungsbeschreibungen und Preislisten von 17 SEO-Agenturen ausgewertet (Stand: 25.10.2026). Die folgende Gegenüberstellung zeigt den Unterschied zwischen einem klassischen PDF-Bericht einmal im Monat, einem reinen Positions-Tracker und unserem offenen Kundenportal:
           </Absatz>
           <Tabelle
+            vergleich
             beschriftung="Reporting-Vergleich: Monatliches PDF vs. reines Ranking-Portal vs. AI SEO COMPANY Portal"
             spalten={['Was Sie als Auftraggeber sehen', 'PDF-Bericht 1x / Monat', 'Typisches Ranking-Portal', 'AI SEO COMPANY Portal']}
             zeilen={PORTAL_VERGLEICH_ZEILEN}
@@ -158,7 +203,7 @@ export default function KundenportalDe() {
               Alle Ansichten jetzt in der Live-Demo prüfen
             </a>
           </div>
-          <Unterueberschrift>Vorlagen & Paketpreise zum Nachprüfen</Unterueberschrift>
+          <h3 lang="de" style={{ fontSize: '1.5rem', fontWeight: 500, letterSpacing: '-0.03em', margin: '2.5rem 0 0.75rem' }}>Vorlagen & Paketpreise zum Nachprüfen</h3>
           <Absatz style={{ marginBottom: 0 }}>
             {maWersjeDe('/narzedzia/raport-seo') && (
               <>Welche Kennzahlen zusätzlich in jeden sauberen Monatsbericht gehören, zeigt unsere kostenlose <Link href="/narzedzia/raport-seo" style={LINK}>SEO Report Vorlage als PDF</Link>. </>
@@ -167,33 +212,37 @@ export default function KundenportalDe() {
               <>Die genauen Paketpreise ab 450 € netto pro Monat vergleichen Sie unter <Link href="/cennik-pozycjonowania" style={LINK}>SEO Kosten</Link>.</>
             )}
           </Absatz>
-        </Abschnitt>
+          </div>
+        </section>
 
-        <Abschnitt titel="6 Prüffragen an jedes Agentur-Portal vor der Vertragsunterschrift" id="prueffragen">
-          <Absatz>
-            Bitten Sie jede Agentur vor Vertragsabschluss um Einblick in ein echtes Demo-Konto mit Beispieldaten und gehen Sie diese sechs Fragen Punkt für Punkt durch:
-          </Absatz>
-          <Liste
-            nummeriert
-            punkte={PORTAL_PRUEFFRAGEN.map(([frage, antwort]) => (
-              <span key={frage}>
-                <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>{frage}</strong>{' '}
-                {antwort}
-              </span>
-            ))}
-          />
-          <Unterueberschrift>Sechs faire Vertragsgrundsätze rund um Ihre Daten</Unterueberschrift>
-          <Liste punkte={FAIRE_REGELN} />
-          <Absatz style={{ marginBottom: 0 }}>
-            {maWersjeDe('/porownania/jak-wybrac-agencje-seo') && (
-              <>Weitere Entscheidungskriterien vor der Beauftragung finden Sie im Leitfaden <Link href="/porownania/jak-wybrac-agencje-seo" style={LINK}>SEO Agentur finden &amp; auswählen: 12 Fragen vor Vertrag</Link>.</>
-            )}
-          </Absatz>
-        </Abschnitt>
+        <section id="prueffragen" className="panel-pytania" style={{ marginBottom: 'var(--w-odstep)', scrollMarginTop: '110px' }}>
+          <div className="container">
+            <div className="section-tag">Auswahl</div>
+            <h2 lang="de">6 Prüffragen an jedes Agentur-Portal vor der Vertragsunterschrift</h2>
+            <p lang="de" className="panel-wstep">
+              Bitten Sie jede Agentur vor Vertragsabschluss um Einblick in ein echtes Demo-Konto mit Beispieldaten und gehen Sie diese sechs Fragen Punkt für Punkt durch:
+            </p>
+            <div lang="de"><Pytania pytania={PORTAL_PRUEFFRAGEN} /></div>
+          </div>
+        </section>
+
+        <section className="panel-de-sekcja">
+          <div className="container">
+            <div className="panel-zasady" style={{ marginTop: 0 }} lang="de">
+              <h3>Sechs faire Vertragsgrundsätze rund um Ihre Daten</h3>
+              <ul>{FAIRE_REGELN.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </div>
+            <Absatz style={{ marginBottom: 0, marginTop: '2rem' }}>
+              {maWersjeDe('/porownania/jak-wybrac-agencje-seo') && (
+                <>Weitere Entscheidungskriterien vor der Beauftragung finden Sie im Leitfaden <Link href="/porownania/jak-wybrac-agencje-seo" style={LINK}>SEO Agentur finden &amp; auswählen: 12 Fragen vor Vertrag</Link>.</>
+              )}
+            </Absatz>
+          </div>
+        </section>
 
         <Faq eintraege={PORTAL_FAQ} titel="Häufige Fragen zum 24/7-Kundenportal" id="faq" />
 
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingBottom: '3.5rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingBottom: '3.5rem' }}>
           <ZrodlaDe zrodla={PORTAL_QUELLEN} />
         </div>
       </Seite>

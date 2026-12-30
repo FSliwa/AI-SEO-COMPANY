@@ -85,10 +85,13 @@ export default function PowiazaneUslugi({ locale = 'pl', bez, items = [], tytul 
   return (
     <section aria-labelledby={id} className="powiazane">
       <div className="container powiazane-kontener">
+        <p className="section-tag powiazane-etykieta">
+          <span className="asterisk" aria-hidden="true">✳</span> {en ? 'See also' : 'Zobacz też'}
+        </p>
         <h2 id={id} className="powiazane-h2">
           {tytul ?? (en ? 'Related services' : 'Powiązane usługi')}
         </h2>
-        <ul className="powiazane-lista" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${linki.length === 1 ? 420 : 260}px), 1fr))` }}>
+        <ul className={linki.length === 3 ? 'powiazane-lista powiazane-lista--3' : 'powiazane-lista'} style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${linki.length === 1 ? 420 : 260}px), 1fr))` }}>
           {linki.map((l) => (
             <li key={l.href}>
               <Link href={l.cel} className="powiazane-karta">

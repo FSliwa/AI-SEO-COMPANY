@@ -114,11 +114,12 @@ export default function BramkaEmail({ narzedzie, id = null, naglowek, opis, korz
       {dodatkowePola}
       <div className="narz-bramka-wiersz">
         <label htmlFor={`email-${narzedzie}`} className="sr-only">{en ? 'Email address' : 'Adres e-mail'}</label>
-        <input id={`email-${narzedzie}`} name="email" type="email" required maxLength={200} disabled={zostaje} autoComplete="email" inputMode="email" placeholder={en ? 'you@example.com' : 'twoj@email.pl'} className="narz-pole" />
-        <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading' || zostaje} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta={`narzedzie_${narzedzie}_odblokuj`}>
+        <input id={`email-${narzedzie}`} name="email" type="email" aria-describedby={stan.status === 'error' ? `bramka-${narzedzie}-blad` : undefined} required maxLength={200} disabled={zostaje} autoComplete="email" inputMode="email" placeholder={en ? 'you@example.com' : 'twoj@email.pl'} className="narz-pole" />
+        <button type="submit" aria-describedby={stan.status === 'error' ? `bramka-${narzedzie}-blad` : undefined} className="btn btn-primary" disabled={stan.status === 'loading' || zostaje} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta={`narzedzie_${narzedzie}_odblokuj`}>
           {stan.status === 'loading' ? (en ? 'Sending…' : 'Wysyłam…') : zostaje ? (en ? 'Sent' : 'Wysłano') : przycisk}
         </button>
       </div>
+      <Zwin otwarte={stan.status === 'error' || (tylkoRaport && gotowe && !potw.wyslano)}><p id={`bramka-${narzedzie}-blad`} role="alert" className="narz-blad">{stan.status === 'error' ? stan.blad : tytulPotw}</p></Zwin>
       {/* Pole-pułapka dla botów: ukryte dla ludzi i czytników ekranu. */}
       <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
       <label className="narz-zgoda">
@@ -138,7 +139,6 @@ export default function BramkaEmail({ narzedzie, id = null, naglowek, opis, korz
         <span>{(en ? ZGODA_NEWSLETTER_EN : ZGODA_NEWSLETTER).tekst}</span>
       </label>
       <p className="narz-bramka-mikro">{tylkoRaport ? (en ? 'The report reaches your inbox within a minute.' : 'Raport przychodzi na skrzynkę w ciągu minuty.') : (en ? 'The report reaches your inbox within a minute. You will also see the full result right here.' : 'Raport przychodzi na skrzynkę w ciągu minuty. Pełny wynik zobaczysz też od razu tutaj.')}</p>
-      <Zwin otwarte={stan.status === 'error' || (tylkoRaport && gotowe && !potw.wyslano)}><p role="alert" className="narz-blad">{stan.status === 'error' ? stan.blad : tytulPotw}</p></Zwin>
     </form>
     </Zwin>
     {gotowe && !tylkoRaport && potwierdzenie}

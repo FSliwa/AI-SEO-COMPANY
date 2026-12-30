@@ -18,14 +18,14 @@
 //   cta        - data-cta przycisku (domyślnie 'checklist_submit'; S1: 'wzor_raportu_submit')
 // Podmianę lokalnej funkcji w AgencySwitchClient.jsx na ten import robi grupa eeat (ZA1).
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { SIEDZIBA } from '@/lib/firma';
+import './uslugi-male/formularz.css';
 
 const API = `${process.env.NEXT_PUBLIC_PANEL_URL || 'https://panel.ai-seo-company.pl'}/api/checklista`;
-const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '14px', border: '1px solid rgba(15,23,42,0.15)', fontSize: '1rem', background: '#FFFFFF', color: 'var(--w-tusz)' };
 const OK = 'Wysłane. Sprawdź skrzynkę (także folder Oferty albo Spam): link do PDF przyjdzie w ciągu minuty.';
 
 // EN: domyślne teksty, gdy wywołujący nie poda własnych propsów (PorownanieLayout i SzablonRaport
@@ -86,8 +86,17 @@ export default function ChecklistForm({
   const komunikatOk = komunikatOkProp ?? (en ? EN.komunikatOk : OK);
   const przedmiot = przedmiotProp ?? (en ? EN.przedmiot : 'checklistę');
   const [state, setState] = useState({ status: 'idle', error: null });
+  // Szerokość przycisku z chwili wysłania: krótszy napis „Wysyłam…” nie przesuwa linku obok.
+  const [szerokosc, setSzerokosc] = useState(null);
+  // Region role=status stoi w DOM od początku (wstawiony razem z treścią bywa nieogłoszony) i przejmuje fokus po sukcesie.
+  const statusRef = useRef(null);
+  const gotowe = state.status === 'done' || (state.status === 'direct' && Boolean(bezposredniPdf));
+  useEffect(() => {
+    if (gotowe) statusRef.current?.focus();
+  }, [gotowe]);
   async function onSubmit(e) {
     e.preventDefault();
+    setSzerokosc(e.currentTarget.querySelector('button[type="submit"]')?.offsetWidth ?? null);
     const fd = new FormData(e.currentTarget);
     setState({ status: 'loading', error: null });
     try {
@@ -110,50 +119,53 @@ export default function ChecklistForm({
       setState({ status: 'error', error: en ? EN.brakPolaczenia : 'Brak połączenia. Sprawdź internet i spróbuj ponownie.' });
     }
   }
-  if (state.status === 'done')
-    return <p role="status" style={{ margin: 0, fontWeight: 600, color: '#047857' }}>{komunikatOk}</p>;
-  if (state.status === 'direct' && bezposredniPdf) {
-    return (
-      <div role="status" style={{ display: 'grid', gap: '0.75rem' }}>
-        <p style={{ margin: 0, fontWeight: 600, color: '#047857' }}>
-          {en ? 'Your PDF template is ready for direct download:' : 'Twój szablon PDF jest gotowy do bezpośredniego pobrania:'}
-        </p>
-        <div>
-          <a href={bezposredniPdf} download className="btn btn-primary" data-cta={`${cta}_pdf`}>
-            {en ? 'Download PDF now' : 'Pobierz PDF teraz'}
-          </a>
-        </div>
-      </div>
-    );
-  }
   return (
-    <form onSubmit={onSubmit} style={{ display: 'grid', gap: '0.9rem' }}>
-      <label htmlFor={`${idPrefiks}-email`} style={{ fontWeight: 600, color: 'var(--color-text-dark)' }}>{etykieta}</label>
-      <input id={`${idPrefiks}-email`} name="email" type="email" required maxLength={200} placeholder={en ? EN.placeholder : 'ty@firma.pl'} style={field} />
-      <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-      <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
-        <input type="checkbox" name="consent" required style={{ marginTop: '0.25rem', width: 18, height: 18, flexShrink: 0 }} />
-        <span>
-          {en ? EN.zgoda(przedmiot) : `Zgadzam się na przetwarzanie adresu e-mail przez AI SIGNALS COMPANY P.S.A. (${SIEDZIBA.ulica}, Warszawa), żeby wysłać ${przedmiot} i odpowiedzieć na moje pytania. Nie zapisujemy Cię na listę mailingową. Szczegóły w `}<Link href="/cookies" style={{ textDecoration: 'underline' }}>{en ? EN.polityka : 'polityce prywatności'}</Link>.
-        </span>
-      </label>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-        <button type="submit" className="btn btn-primary" disabled={state.status === 'loading'} data-cta={cta}>
-          {state.status === 'loading' ? (en ? EN.loading : 'Wysyłam…') : przycisk}
-        </button>
-        {bezposredniPdf && (
-          <a
-            href={bezposredniPdf}
-            download
-            onClick={() => track('file_download', { file_name: bezposredniPdf, event_category: kategoria })}
-            style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--color-text-dark)', textDecoration: 'underline' }}
-            data-cta={`${cta}_direkt`}
-          >
-            {en ? 'Or download PDF directly' : 'Lub pobierz PDF bezpośrednio'}
-          </a>
+    <div>
+      <div ref={statusRef} role="status" tabIndex={-1}>
+        {state.status === 'done' && <p style={{ margin: 0, fontWeight: 600, color: 'var(--w-pomarancz-tekst)' }}>{komunikatOk}</p>}
+        {state.status === 'direct' && bezposredniPdf && (
+          <div style={{ display: 'grid', gap: '0.75rem' }}>
+            <p style={{ margin: 0, fontWeight: 600, color: 'var(--w-pomarancz-tekst)' }}>
+              {en ? 'Your PDF template is ready for direct download:' : 'Twój szablon PDF jest gotowy do bezpośredniego pobrania:'}
+            </p>
+            <div>
+              <a href={bezposredniPdf} download className="btn btn-primary" data-cta={`${cta}_pdf`}>
+                {en ? 'Download PDF now' : 'Pobierz PDF teraz'}
+              </a>
+            </div>
+          </div>
         )}
-        {state.status === 'error' && <p role="alert" style={{ margin: 0, color: '#b3261e' }}>{state.error}</p>}
       </div>
-    </form>
+      {!gotowe && (
+        <form onSubmit={onSubmit} className="um-form">
+          <label htmlFor={`${idPrefiks}-email`} className="um-form-etykieta">{etykieta}</label>
+          <input id={`${idPrefiks}-email`} name="email" type="email" required maxLength={200} placeholder={en ? EN.placeholder : 'ty@firma.pl'} className="um-form-pole" />
+          <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+          <label className="um-form-zgoda">
+            <input type="checkbox" name="consent" required />
+            <span>
+              {en ? EN.zgoda(przedmiot) : `Zgadzam się na przetwarzanie adresu e-mail przez AI SIGNALS COMPANY P.S.A. (${SIEDZIBA.ulica}, Warszawa), żeby wysłać ${przedmiot} i odpowiedzieć na moje pytania. Nie zapisujemy Cię na listę mailingową. Szczegóły w `}<Link href="/cookies">{en ? EN.polityka : 'polityce prywatności'}</Link>.
+            </span>
+          </label>
+          <div className="um-form-dol">
+            <button type="submit" className="btn btn-primary" disabled={state.status === 'loading'} style={szerokosc ? { minWidth: szerokosc, justifyContent: 'center' } : undefined} data-cta={cta}>
+              {state.status === 'loading' ? (en ? EN.loading : 'Wysyłam…') : przycisk}
+            </button>
+            {bezposredniPdf && (
+              <a
+                href={bezposredniPdf}
+                download
+                onClick={() => track('file_download', { file_name: bezposredniPdf, event_category: kategoria })}
+                className="um-form-link"
+                data-cta={`${cta}_direkt`}
+              >
+                {en ? 'Or download PDF directly' : 'Lub pobierz PDF bezpośrednio'}
+              </a>
+            )}
+            {state.status === 'error' && <p role="alert" style={{ margin: 0, color: '#b3261e' }}>{state.error}</p>}
+          </div>
+        </form>
+      )}
+    </div>
   );
 }

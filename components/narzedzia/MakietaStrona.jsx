@@ -150,7 +150,7 @@ const ZRODLA = [
   { url: 'https://www.w3.org/TR/WCAG22/#contrast-minimum', nazwa: 'W3C: WCAG 2.2, kryterium 1.4.3 Contrast (Minimum), próg 4,5:1', nazwaEn: 'W3C: WCAG 2.2, success criterion 1.4.3 Contrast (Minimum), the 4.5:1 threshold', data: '2026-11-12' },
 ];
 
-const cta = { marginTop: '1.25rem', textAlign: 'center' };
+const cta = { marginTop: '1.25rem' };
 // --- Makieta redesignu ------------------------------------------------------------------------
 
 const FAQ_MAKIETY = [

@@ -1,37 +1,67 @@
 'use client';
 
-import { useState, useEffect, useId } from 'react';
+import { useState, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
 import { zachowaniePrzewijania } from '@/lib/ruch';
+
+// Na telefonie rozwinięty spis miał 809 px, czyli cały ekran samych linków przed treścią.
+// Do 640 px startuje zwinięty; dopóki użytkownik nie kliknie, stan trzyma CSS (data-wybor w
+// app/wyglad.css), więc nic nie skacze przed hydratacją. Linki zostają w HTML.
+const TELEFON = '(max-width: 640px)';
+const sluchaj = (cb) => { const m = window.matchMedia(TELEFON); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
 
 export default function ArticleTOC({ items = [] }) {
   // Derived here rather than passed in: every call site rendered <ArticleTOC items={...} />
   // with no locale, which pinned the heading to Polish on English articles.
   const lang = useLocale();
   const [activeId, setActiveId] = useState('');
-  const [isOpen, setIsOpen] = useState(true);
+  const [wybor, setWybor] = useState(null);
+  const telefon = useSyncExternalStore(sluchaj, () => window.matchMedia(TELEFON).matches, () => false);
+  const isOpen = wybor ?? !telefon;
   // id z useId, nie stala: dwa spisy na jednej stronie nie zderza sie w aria-controls.
   const listaId = useId();
 
+  // Bieżący rozdział (runda 9): ostatni nagłówek, który minął jedną trzecią okna. Liczone z położenia,
+  // a nie z przecięć, więc zaznaczenie nie gubi się przy szybkim przewijaniu i w długich rozdziałach.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px', threshold: 0.1 }
-    );
-
-    items.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    let ramka = 0;
+    const policz = () => {
+      ramka = 0;
+      const prog = window.innerHeight * 0.33;
+      let biezacy = '';
+      for (const { id } of items) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= prog) biezacy = id;
+      }
+      setActiveId(biezacy);
+    };
+    const zlec = () => { if (!ramka) ramka = requestAnimationFrame(policz); };
+    zlec();
+    window.addEventListener('scroll', zlec, { passive: true });
+    window.addEventListener('resize', zlec);
+    return () => { cancelAnimationFrame(ramka); window.removeEventListener('scroll', zlec); window.removeEventListener('resize', zlec); };
   }, [items]);
+
+  // Zaznaczenie przesuwa się pod bieżącą pozycję (jeden element, translate + wysokość).
+  const listaRef = useRef(null);
+  const znacznikRef = useRef(null);
+  useEffect(() => {
+    const lista = listaRef.current;
+    const znacznik = znacznikRef.current;
+    if (!lista || !znacznik) return;
+    const link = lista.querySelector('.toc-link[aria-current]');
+    if (!link || !isOpen) { znacznik.style.opacity = '0'; return; }
+    znacznik.style.opacity = '1';
+    znacznik.style.height = `${link.offsetHeight}px`;
+    znacznik.style.translate = `0 ${link.offsetTop}px`;
+    // W przyklejonym spisie (szeroki ekran) długa lista przewija się sama, tak żeby bieżąca pozycja była widać.
+    const nav = lista.closest('.toc');
+    if (nav && nav.scrollHeight > nav.clientHeight) {
+      const r = link.getBoundingClientRect();
+      const n = nav.getBoundingClientRect();
+      if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - n.height / 2;
+    }
+  }, [activeId, isOpen]);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -49,45 +79,20 @@ export default function ArticleTOC({ items = [] }) {
   // przycisku ogloszony, a zwinieta lista dostaje inert (nizej).
   const tocLabel = lang === 'de' ? 'Inhaltsverzeichnis' : lang === 'en' ? 'Table of contents' : 'Spis treści';
   return (
-    <nav
-      aria-label={tocLabel}
-      style={{
-        background: 'var(--w-papier-2)',
-        borderRadius: '16px',
-        padding: '1.5rem 2rem',
-        marginBottom: '2.5rem',
-      }}
-    >
+    <nav aria-label={tocLabel} className="toc">
       <button
         type="button"
+        className="toc-przycisk"
         aria-expanded={isOpen}
         aria-controls={listaId}
-        onClick={() => setIsOpen(!isOpen)}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          width: '100%',
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          padding: 0,
-        }}
+        onClick={() => setWybor(!isOpen)}
       >
-        <span style={{
-          fontSize: '0.85rem',
-          fontWeight: 700,
-          color: 'var(--w-tusz)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-        }}>
-          {tocLabel}
-        </span>
+        <span className="toc-etykieta">{tocLabel}</span>
         <svg
+          className="toc-strzalka"
           aria-hidden="true"
           width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="#86868B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }}
+          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
@@ -103,26 +108,21 @@ export default function ArticleTOC({ items = [] }) {
           inert="" tylko dla true, wiec rozwiniety spis (stan z SSR) go nie ma. */}
       <div
         id={listaId}
+        className="toc-lista"
+        data-wybor={wybor === null ? 'brak' : undefined}
         inert={!isOpen}
         style={{
           display: 'grid',
           gridTemplateRows: isOpen ? '1fr' : '0fr',
-          transition: 'grid-template-rows 0.4s ease, opacity 0.3s ease',
+          transition: 'grid-template-rows var(--r-d-wej) var(--r-ease), opacity var(--r-d-std) var(--r-ease)',
           opacity: isOpen ? 1 : 0,
         }}
       >
         <div style={{ overflow: 'hidden', minHeight: 0 }}>
-        <ol style={{
-          listStyle: 'none',
-          padding: 0,
-          margin: '1rem 0 0 0',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.35rem',
-          counterReset: 'toc',
-        }}>
+        <ol className="toc-pozycje" ref={listaRef}>
+          <li ref={znacznikRef} className="toc-znacznik" aria-hidden="true" role="presentation" />
           {items.map(({ id, title, label }) => (
-            <li key={id} style={{ counterIncrement: 'toc' }}>
+            <li key={id}>
               {/* Prawdziwa kotwica, nie <button>: bez href crawler nie widzial
                   powiazania pozycji spisu z sekcja, a bez JavaScriptu spis byl
                   martwy. Plynne przewijanie zostaje w onClick; adres w pasku
@@ -130,22 +130,8 @@ export default function ArticleTOC({ items = [] }) {
               <a
                 href={`#${id}`}
                 onClick={(e) => { e.preventDefault(); scrollTo(id); history.replaceState(null, '', `#${id}`); }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  textDecoration: 'none',
-                  textAlign: 'left',
-                  padding: '0.4rem 0.75rem',
-                  borderRadius: '8px',
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  fontSize: '0.9rem',
-                  fontWeight: activeId === id ? 600 : 400,
-                  color: activeId === id ? 'var(--w-tusz)' : 'var(--w-tusz-2)',
-                  backgroundColor: activeId === id ? 'rgba(29,29,31,0.06)' : 'transparent',
-                  transition: 'all 0.2s ease',
-                  lineHeight: 1.4,
-                }}
+                className="toc-link"
+                aria-current={activeId === id ? 'location' : undefined}
               >
                 {title || label}
               </a>

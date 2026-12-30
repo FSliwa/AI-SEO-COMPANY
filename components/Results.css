@@ -1,13 +1,8 @@
 /* ==========================================================================
-   WYNIKI + PRZEJŚCIE KOPUŁOWE Z GLOBEM 3D W STYLU ASE-BOT.LIVE
-   components/Results.jsx
-   --------------------------------------------------------------------------
-   - Odwzorowuje architekturę i skalę sekcji „Built for professional analysts”
-     z ase-bot.live (szerokość --gw: min(1360px, calc(100vw - 2rem)),
-     4 kolumny z wiązkami 1.5 px spadającymi wprost z kolumn na wieże 3D,
-     głęboki kobalt z orbitami oraz eliptyczna kopuła 50% 17rem, spod której
-     dolny łuk globu 3D wchodzi bezpośrednio na ciepły papier #FDF9F4 sekcji
-     6 darmowych narzędzi).
+   WYNIKI: karta CTA na tle gór, przejście w pomarańcz i tarcza diagnostyki
+   components/Results.jsx + components/TarczaDiagnostyki.jsx
+   24.12.2026: tarcza zastąpiła mapę 3D (kobalt, żółty i czerwony spoza palety,
+   a kształty mapy nie pokazywały żadnej z liczb z kolumn).
    ========================================================================== */
 
 .results.results--kopula {
@@ -18,97 +13,33 @@
   background-color: var(--w-papier) !important;
   background-image: none !important;
   padding-top: clamp(200px, 24.5vw, 560px) !important;
-  padding-bottom: clamp(12px, 1.8vw, 24px) !important;
+  padding-bottom: 0 !important;
   margin-bottom: -1px !important;
 }
 
-/* Tło kopuły w dwóch warstwach, bez poziomego szwu:
-   1) baza: szczyty gór (gory-noc, 1600x748 = 46,75vw wysokości, dół dokładnie #0A1437)
-      i pod nimi jednolity nocny granat #0A1337 - styk grafiki z tłem jest niewidoczny;
-   2) ::before: świetlisty królewski kobalt (#16308A -> #1B2FA6 -> #1F3BD0, jak ase-bot.live)
-      zaczyna się NAD dolną krawędzią grafiki i wchodzi maską od 0 do 100%, więc granat
-      płynnie przechodzi w jasny kobalt stapiający krawędź globu z tłem. */
+/* Tło nad pomarańczem, bez poziomego szwu: szczyty gór (gory-noc, 1600x748 = 46,75vw wysokości, dół dokładnie #111111)
+      i pod nimi jednolita czerń #111111 - styk grafiki z tłem jest niewidoczny;
+   Pomarańcz zaczyna się niżej, w .results-analityka::before i ::after. */
 .results-noc-kopula {
   --kopula-gory: 46.75vw;
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  /* Dolny wierzchołek kopuły z ase-bot.live: ((1 - 0.619) * (1196/1315) - 0.112) = 0.2345 */
-  bottom: calc(var(--gw) * 0.2345 + clamp(12px, 1.8vw, 24px));
+  bottom: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background-color: #0A1337;
+  background-color: #111111;
   background-image:
-    url('/images/wyglad/gory-noc.webp?v=4x'),
-    linear-gradient(180deg, var(--w-papier) 0, var(--w-papier) 12vw, #0A1337 12vw, #0A1337 100%);
+    url('/images/li/gory-noc.webp?v=4x'),
+    linear-gradient(180deg, var(--w-papier) 0, var(--w-papier) 12vw, #111111 12vw, #111111 100%);
   background-image:
-    image-set(url('/images/wyglad/gory-noc-v2.avif?v=4x') type('image/avif'), url('/images/wyglad/gory-noc.webp?v=4x') type('image/webp')),
-    linear-gradient(180deg, var(--w-papier) 0, var(--w-papier) 12vw, #0A1337 12vw, #0A1337 100%);
+    image-set(url('/images/li/gory-noc-v2.avif?v=4x') type('image/avif'), url('/images/li/gory-noc.webp?v=4x') type('image/webp')),
+    linear-gradient(180deg, var(--w-papier) 0, var(--w-papier) 12vw, #111111 12vw, #111111 100%);
   background-repeat: no-repeat;
   background-size: 100% auto, 100% 100%;
   background-position: top center, center center;
-  border-bottom-left-radius: 50% 4rem;
-  border-bottom-right-radius: 50% 4rem;
-}
-
-@media (min-width: 640px) {
-  .results-noc-kopula {
-    border-bottom-left-radius: 50% 8rem;
-    border-bottom-right-radius: 50% 8rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .results-noc-kopula {
-    border-bottom-left-radius: 50% 17rem;
-    border-bottom-right-radius: 50% 17rem;
-  }
-}
-
-/* Formuła szerokiego ekranu z ase-bot.live: utrzymuje styk łuku z równikiem dysku i unosi krzywiznę ponad górną krawędź tarczy */
-@media (min-width: 1440px) {
-  .results-noc-kopula {
-    border-bottom-left-radius: 50% min(calc(17rem + (100vw - 1440px) * 0.75), 34rem);
-    border-bottom-right-radius: 50% min(calc(17rem + (100vw - 1440px) * 0.75), 34rem);
-  }
-}
-
-.results-noc-kopula::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--kopula-gory) - clamp(120px, 12vw, 220px));
-  bottom: 0;
-  background:
-    radial-gradient(110% 52% at 70% 24%, rgba(62, 114, 255, 0.48), transparent 62%),
-    radial-gradient(88% 48% at 14% 88%, rgba(44, 92, 242, 0.36), transparent 62%),
-    radial-gradient(96% 52% at 50% 78%, rgba(46, 86, 232, 0.56), transparent 70%),
-    linear-gradient(180deg, #0A1337 0%, #152D8A 20%, #1B34B0 48%, #1F3ED2 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 clamp(320px, 32vw, 480px));
-  mask-image: linear-gradient(180deg, transparent 0, #000 clamp(320px, 32vw, 480px));
-}
-
-/* Subtelne łuki orbitalne i pył sygnałowy (jak blue-field.webp w ase-bot.live) */
-.results-orbity {
-  position: absolute;
-  inset: 14% -12% 0 -12%;
-  opacity: 0.42;
-  background:
-    repeating-radial-gradient(
-      circle at 50% 98%,
-      transparent 0 128px,
-      rgba(253, 249, 244, 0.085) 128px 129.5px
-    ),
-    radial-gradient(1.6px 1.6px at 16% 32%, rgba(253, 249, 244, 0.78), transparent),
-    radial-gradient(1.6px 1.6px at 84% 28%, rgba(255, 198, 130, 0.85), transparent),
-    radial-gradient(1.6px 1.6px at 66% 42%, rgba(253, 249, 244, 0.6), transparent),
-    radial-gradient(1.6px 1.6px at 28% 54%, rgba(255, 198, 130, 0.72), transparent),
-    radial-gradient(1.6px 1.6px at 90% 48%, rgba(253, 249, 244, 0.55), transparent);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 84%, transparent 100%);
 }
 
 /* ---------- Karta CTA w czystej, ciemnej powierzchni 24 px ---------- */
@@ -116,10 +47,10 @@
   position: relative;
   padding: clamp(26px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px) !important;
   border-radius: var(--karta-promien, 24px) !important;
-  background: rgba(17, 24, 62, 0.76) !important;
-  border: 1px solid rgba(243, 183, 156, 0.20) !important;
-  backdrop-filter: blur(10px);
+  background: #111111 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   overflow: hidden;
 }
 
@@ -132,19 +63,170 @@
   gap: 0.7rem;
 }
 
+.results-pasek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(560px, 100%);
+  padding: 8px;
+  border-radius: 999px;
+  background: #FFFFFF;
+}
+
+.results-pasek:focus-within {
+  outline: 3px solid #E1532C;
+  outline-offset: 3px;
+}
+
+.results-pasek-pole {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-left: 18px;
+}
+
+.results-pasek-pole svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #5B5B5B;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.results-pasek-pole input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  caret-color: #E1532C;
+  font: 600 clamp(1.05rem, 1.45vw, 1.3rem)/1.2 var(--font-geist), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.results-pasek-pole input:-webkit-autofill,
+.results-pasek-pole input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px #FFFFFF inset;
+  -webkit-text-fill-color: #111111;
+}
+
+.results-pasek-pole input::placeholder {
+  color: #5B5B5B;
+  opacity: 1;
+}
+
+.results-pasek-przycisk {
+  flex: none;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #E1532C;
+  color: #111111;
+  font: 600 1rem/1.2 var(--font-geist), system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--r-d-std) var(--r-ease);
+}
+
+.results-pasek-przycisk:hover {
+  background: #F06A45;
+}
+
+.results-pasek-przycisk:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: -6px;
+}
+
+@media (min-width: 1200px) {
+  .results--kopula .results-cta-karta {
+    flex-wrap: nowrap !important;
+    gap: clamp(28px, 4vw, 64px) !important;
+  }
+
+  .results--kopula .results-cta-karta .results-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .results-cta-akcje {
+    flex: none;
+    width: min(560px, 48%);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .results-cta-akcje {
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .results-cta-akcje {
+    align-items: center;
+  }
+
+  .results-pasek-pole input {
+    font-size: 1.25rem;
+  }
+
+  .results-pasek {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .results-pasek:focus-within {
+    outline: none;
+  }
+
+  .results-pasek-pole {
+    border-radius: 999px;
+    background: #FFFFFF;
+  }
+
+  .results-pasek-pole:focus-within {
+    outline: 3px solid #E1532C;
+    outline-offset: 3px;
+  }
+
+  .results-pasek-pole input {
+    height: 56px;
+    padding-right: 18px;
+  }
+
+  .results-pasek-przycisk {
+    min-height: 56px;
+  }
+
+  .results-pasek-przycisk:focus-visible {
+    outline-color: #FFFFFF;
+    outline-offset: 3px;
+  }
+}
+
 .results-cta-ceny {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
   padding: 0 0.5rem;
-  color: rgba(253, 249, 244, 0.86) !important;
-  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(243, 183, 156, 0.5);
+  text-decoration-color: rgba(251, 230, 221, 0.5);
   text-underline-offset: 4px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  transition: color var(--r-d-std) var(--r-ease), text-decoration-color var(--r-d-std) var(--r-ease);
 }
 
 .results-cta-ceny:hover {
@@ -154,10 +236,35 @@
 
 /* ---------- Blok analityczny w proporcjach „Built for professional analysts” ---------- */
 .results-analityka {
+  --krzywa: clamp(48px, 7vw, 120px);
   position: relative;
   width: var(--gw);
-  margin: clamp(96px, 11vw, 160px) auto 0;
-  color: #FDF9F4;
+  margin: calc(var(--krzywa) + clamp(72px, 8vw, 120px)) auto 0;
+  color: #111111;
+}
+
+/* Pomarańcz na całą szerokość okna, od góry ostra krzywa jak na banerze i kafelkach na LinkedIn. */
+.results-analityka::before,
+.results-analityka::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.results-analityka::before {
+  top: calc(-1 * clamp(40px, 4vw, 60px));
+  bottom: 0;
+  background: #E1532C;
+}
+
+.results-analityka::after {
+  bottom: calc(100% + clamp(40px, 4vw, 60px) - 1px);
+  height: var(--krzywa);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 104C420 100 960 74 1440 0V120H0Z' fill='%23E1532C'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .results-analityka-nagl {
@@ -175,7 +282,7 @@
   line-height: 0.98 !important;
   letter-spacing: -0.055em !important;
   font-weight: 500 !important;
-  color: #FDF9F4 !important;
+  color: #FFFFFF !important;
   text-align: center !important;
   text-wrap: balance;
 }
@@ -183,14 +290,14 @@
 .results-h3-jasny {
   display: block;
   font-weight: 500;
-  color: #FDF9F4;
+  color: #111111;
 }
 
 .results-h3-akcent {
   display: block;
   margin-top: 0.06em;
   font-weight: 600;
-  color: #FFB078;
+  color: #FFFFFF;
 }
 
 .results-slowo {
@@ -203,7 +310,7 @@
   margin: 1.75rem auto 0 !important;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.58;
-  color: rgba(253, 249, 244, 0.8) !important;
+  color: #111111 !important;
 }
 
 /* Scena łącząca 4 kolumny, wiązki laserowe i glob 3D w jednej osi --gw */
@@ -232,20 +339,11 @@
   overflow: visible;
 }
 
-/* Zróżnicowana wysokość startowa 4 kolumn na desktopie (>= 1200 px),
-   dopasowana do topografii 4 wież na globie 3D poniżej (dynamiczny rytm falowy): */
+/* Kolumny skrajne niżej: rząd idzie po łuku tarczy, która stoi pod nim (>= 1200 px). */
 @media (min-width: 1200px) {
-  .results-filar:nth-child(1) {
-    padding-top: clamp(44px, 4vw, 62px);
-  }
-  .results-filar:nth-child(2) {
-    padding-top: 0;
-  }
-  .results-filar:nth-child(3) {
-    padding-top: clamp(72px, 6.2vw, 96px);
-  }
+  .results-filar:nth-child(1),
   .results-filar:nth-child(4) {
-    padding-top: clamp(24px, 2.4vw, 36px);
+    padding-top: clamp(72px, 6.4vw, 96px);
   }
 }
 
@@ -257,14 +355,12 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--w-mono);
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  color: #FDF9F4;
+  font-size: 1rem;
+  color: #111111;
 }
 
 .results-nr-cyfra {
-  opacity: 0.65;
+  opacity: 1;
 }
 
 .results-nr-ukosnik {
@@ -274,18 +370,14 @@
 .results-filar-ikona {
   display: inline-grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  color: #FFB87A;
-}
-
-.results-filar--ryzyko .results-filar-ikona {
-  color: #FF6242;
+  width: 26px;
+  height: 26px;
+  color: #111111;
 }
 
 .results-filar-ikona svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.85;
@@ -296,92 +388,63 @@
 .results-filar-tytul {
   margin: 14px 0 0;
   font-family: var(--font-geist), system-ui, sans-serif !important;
-  font-size: clamp(1.22rem, 1.55vw, 1.55rem) !important;
+  font-size: clamp(1.25rem, 1.55vw, 1.5rem) !important;
   font-weight: 600 !important;
   line-height: 1.06 !important;
   letter-spacing: -0.035em !important;
-  color: #FDF9F4 !important;
+  color: #111111 !important;
   text-wrap: balance;
 }
 
 .results-filar-opis {
   margin: 12px 0 0 !important;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
-  color: rgba(253, 249, 244, 0.76) !important;
+  color: #111111 !important;
 }
 
-/* Pionowa wiązka 1.5 px wychodząca wprost spod tekstu kolumny aż do wieży 3D na globie */
-.results-filar-linia {
-  position: relative;
-  margin-top: 24px;
-  min-height: 32px;
-  flex: 1 1 auto;
-  pointer-events: none;
+/* ---------- Tarcza (components/TarczaDiagnostyki.jsx) ---------- */
+.tarcza-figura {
+  margin: clamp(28px, 4vw, 48px) 0 0;
 }
 
-.results-pin {
-  --kol-pin: #FFC27A;
-  --kol-blask: rgba(255, 194, 122, 0.42);
-  position: absolute;
-  top: 0;
-  width: 1.5px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(255, 194, 122, 0.35) 0%, var(--kol-pin) 18%, var(--kol-pin) 100%);
-  box-shadow: 0 0 8px var(--kol-blask);
-}
-
-.results-pin--ryzyko {
-  --kol-pin: #FF6242;
-  --kol-blask: rgba(255, 98, 66, 0.5);
-}
-
-.results-pin-kropka {
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: var(--kol-pin);
-  box-shadow:
-    0 0 0 4px var(--kol-blask),
-    0 0 16px 4px var(--kol-blask);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes results-pin-puls {
-    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.95; }
-    50% { transform: translateX(-50%) scale(1.26); opacity: 1; }
-  }
-  .results-pin-kropka {
-    animation: results-pin-puls 2.8s ease-in-out infinite;
-  }
-}
-
-/* ---------- Monumentalny glob 3D (w = --gw, proporcje i marginesy identyczne z ase-bot.live) ---------- */
-.results-glob-wrap {
-  position: relative;
-  z-index: 0;
-  width: var(--gw);
-  margin-top: calc(var(--gw) * -0.04);
-  margin-bottom: calc(var(--gw) * -0.112);
-  margin-left: auto;
-  margin-right: auto;
-  pointer-events: none;
-}
-
-@media (min-width: 1200px) {
-  .results-glob-wrap {
-    margin-top: calc(var(--gw) * -0.12);
-  }
-}
-
-.results-glob-img {
+.tarcza {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
+}
+
+.tarcza text {
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+.tarcza--maly {
+  display: none;
+}
+
+/* Legenda na czarnym pasie, z którego wyrasta telefon: pas ma pełną szerokość okna. */
+.tarcza-legenda {
+  position: relative;
+  margin: 0 calc(50% - 50vw);
+  padding: 20px max(24px, calc(50vw - 440px)) 22px;
+  background: #111111;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 1200px) {
+  .tarcza-figura {
+    margin-top: calc(var(--gw) * -0.03);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .tarcza--duzy { display: none; }
+  .tarcza--maly { display: block; }
 }
 
 /* ---------- Tablety i telefony (< 1200 px) ---------- */
@@ -396,7 +459,7 @@
     align-items: start;
   }
   .results-filar {
-    border-top: 1px solid rgba(253, 249, 244, 0.14);
+    border-top: 1px solid rgba(17, 17, 17, 0.35);
     padding-top: 20px;
   }
   .results-filar:nth-child(even) {
@@ -405,20 +468,11 @@
   .results-filar-tresc {
     padding-right: 0;
   }
-  .results-filar-linia {
-    display: none;
-  }
-  .results-glob-wrap {
-    margin-top: clamp(-8px, -1vw, 8px);
-  }
 }
 
 @media (max-width: 900px) {
   .results.results--kopula {
     padding-top: 52vw !important;
-  }
-  .results-noc-kopula {
-    bottom: calc(var(--gw) * 0.17 + 14px);
   }
 }
 
@@ -438,8 +492,5 @@
   }
   .results-filar:nth-child(even) {
     margin-top: 0;
-  }
-  .results-glob-wrap {
-    margin-top: 16px;
   }
 }

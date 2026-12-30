@@ -74,14 +74,15 @@ export default async function ArticleGTM({ params }) {
       
       <article style={{ paddingTop: 'clamp(20px, 3vw, 36px)', paddingBottom: 'clamp(64px, 8vw, 110px)' }}>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Analytics & GTM
             </span>
           </div>
 
           <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
+            fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
             marginBottom: '1.5rem', 
@@ -359,7 +360,7 @@ export function pageType(pathname = '') {
                   <h2 id="ai-seo-company-wdrozenie-gtm-i-konfiguracja-zdarzen-dla-twojej-firmy">AI SEO COMPANY: wdrożenie GTM i konfiguracja zdarzeń dla Twojej firmy</h2>
                   <p>Zamiast spędzać tygodnie na konfiguracji i debugowaniu, możesz zlecić całość specjalistom, którzy robią to na co dzień.</p>
 
-                  <p><Link href="/" style={{ color: '#0066cc', textDecoration: 'underline' }}>AI SEO COMPANY</Link> ustala zakres pomiaru (GA4, zdarzenia, konwersje) w ramach <Link href="/audyt-seo" style={{ color: '#0066cc', textDecoration: 'underline' }}>audytu SEO</Link> i pakietów pozycjonowania; samodzielne wdrożenie GTM wyceniamy indywidualnie. Przed startem ustalamy, które zdarzenia zostaną skonfigurowane, kto jest odpowiedzialny (developer, analityk, PM) i kiedy projekt zostanie zamknięty. Skontaktuj się z nami przez formularz poniżej, by omówić zakres.</p>
+                  <p><Link href="/" style={{ color: '#B63A18', textDecoration: 'underline' }}>AI SEO COMPANY</Link> ustala zakres pomiaru (GA4, zdarzenia, konwersje) w ramach <Link href="/audyt-seo" style={{ color: '#B63A18', textDecoration: 'underline' }}>audytu SEO</Link> i pakietów pozycjonowania; samodzielne wdrożenie GTM wyceniamy indywidualnie. Przed startem ustalamy, które zdarzenia zostaną skonfigurowane, kto jest odpowiedzialny (developer, analityk, PM) i kiedy projekt zostanie zamknięty. Skontaktuj się z nami przez formularz poniżej, by omówić zakres.</p>
 
                   <h2 id="zrodla">Źródła</h2>
                   <p>Poniższe zasoby warto mieć otwarte podczas implementacji:</p>

@@ -7,6 +7,7 @@
 // Das Mockup wird ausschließlich in <iframe sandbox=""> ohne Skripte gerendert.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { DEMO, PANEL_API, odblokuj, wywolajNarzedzie } from '@/lib/narzedziaApi';
@@ -30,7 +31,7 @@ const KROKI_DE = [
 
 const ODBIORCY_MAKIETA_DE = 'E-Mail-Dienstleister (Resend), Anbieter des KI-Modells (Anthropic) und Screenshot-Dienst (Microlink)';
 
-const MAKIETA_DEMO_CSS_DE = '*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#1e1e1e;overflow-x:hidden}header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,40px);background:#fff;border-bottom:1px solid rgba(15,23,42,0.08)}nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{margin:0;color:#1e1e1e;text-decoration:none;font-size:14px}.hero{padding:clamp(36px,8vw,84px) clamp(16px,5vw,40px);background:linear-gradient(135deg,#0a1337,#1b2470);color:#fff}.hero h1{font-size:clamp(22px,6vw,44px);line-height:1.14;max-width:680px;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto}.hero p{font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:600px;margin:0 0 24px;opacity:0.9}.btn{display:inline-block;background:#d85a30;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}section.blok{padding:clamp(32px,6vw,56px) clamp(16px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.k{background:#f6f4ef;border-radius:18px;padding:20px}footer{padding:24px clamp(16px,5vw,40px);background:#0f172a;color:#cbd5e1;font-size:14px}';
+const MAKIETA_DEMO_CSS_DE = '*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#111111;overflow-x:hidden}header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,40px);background:#fff;border-bottom:1px solid rgba(17, 17, 17, 0.08)}nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{margin:0;color:#111111;text-decoration:none;font-size:14px}.hero{padding:clamp(36px,8vw,84px) clamp(16px,5vw,40px);background:linear-gradient(135deg,#111111,#111111);color:#fff}.hero h1{font-size:clamp(22px,6vw,44px);line-height:1.14;max-width:680px;margin:0 0 14px;overflow-wrap:break-word;hyphens:auto}.hero p{font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:600px;margin:0 0 24px;opacity:0.9}.btn{display:inline-block;background:#E1532C;color:#111111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}section.blok{padding:clamp(32px,6vw,56px) clamp(16px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.k{background:#FDF3EE;border-radius:18px;padding:20px}footer{padding:24px clamp(16px,5vw,40px);background:#111111;color:#CAC6C3;font-size:14px}';
 
 const MAKIETA_DEMO_PODGLAD_DE = `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>${MAKIETA_DEMO_CSS_DE}</style></head><body>
 <section data-sekcja="1"><header><strong>Beispiel GmbH</strong><nav><a href="#">Leistungen</a><a href="#">Referenzen</a><a href="#">Kontakt</a></nav></header><div class="hero"><h1>Maßgefertigte Lösungen für Industrie und Mittelstand</h1><p>Vorschau des ersten Bildschirms im Demo-Modus auf Basis Ihrer bestehenden Inhalte.</p><a class="btn" href="#">Angebot anfordern</a></div></section></body></html>`;
@@ -194,7 +195,7 @@ function BramkaEmailMakietaDe({ id, domena, sekcji, onOdblokowano }) {
             <input
               id="email-makieta-de"
               name="email"
-              type="email"
+              type="email" aria-describedby={stan.status === 'error' ? 'bramka-makieta-de-blad' : undefined}
               required
               {...WALID_DE}
               maxLength={200}
@@ -204,7 +205,7 @@ function BramkaEmailMakietaDe({ id, domena, sekcji, onOdblokowano }) {
               className="narz-pole"
             />
             <button
-              type="submit"
+              type="submit" aria-describedby={stan.status === 'error' ? 'bramka-makieta-de-blad' : undefined}
               className="btn btn-primary"
               disabled={stan.status === 'loading'}
               aria-busy={stan.status === 'loading' ? 'true' : undefined}
@@ -213,6 +214,9 @@ function BramkaEmailMakietaDe({ id, domena, sekcji, onOdblokowano }) {
               {stan.status === 'loading' ? 'Wird gesendet…' : 'Gesamtes Mockup anzeigen'}
             </button>
           </div>
+          <Zwin otwarte={stan.status === 'error'}>
+            <p id={'bramka-makieta-de-blad'} role="alert" className="narz-blad">{stan.blad || potw.tytul}</p>
+          </Zwin>
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <label className="narz-zgoda">
             <input type="checkbox" name="zgodaWynik" required {...WALID_DE} />
@@ -223,9 +227,6 @@ function BramkaEmailMakietaDe({ id, domena, sekcji, onOdblokowano }) {
           <p className="narz-bramka-mikro">
             Der Link erreicht Ihr Postfach innerhalb einer Minute. Das vollständige Mockup sehen Sie außerdem sofort hier.
           </p>
-          <Zwin otwarte={stan.status === 'error'}>
-            <p role="alert" className="narz-blad">{stan.blad || potw.tytul}</p>
-          </Zwin>
         </form>
       </Zwin>
       {gotowe && <Odblokowano tylkoRaport={false} potwRef={potwRef} mailOk={stan.mailOk} />}
@@ -385,7 +386,7 @@ export default function MakietaClientDe() {
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <div className="narz-kalk-akcja" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
             <button
-              type="submit"
+              type="submit" aria-describedby={stan.status === 'error' ? 'makietade-0-blad' : undefined}
               className="btn btn-primary c-zajety"
               disabled={stan.status === 'loading'}
               aria-busy={stan.status === 'loading' ? 'true' : undefined}
@@ -403,11 +404,11 @@ export default function MakietaClientDe() {
               DEMO-Vorschau laden
             </button>
           </div>
+          {stan.status === 'error' && <p id="makietade-0-blad" role="alert" className="narz-blad">{stan.blad}</p>}
+          {stan.status === 'loading' && <Postep kroki={KROKI_DE} co={25000} />}
           <p className="narz-mikro">
             {`Ohne Anmeldung. Der Entwurf dauert ${minuty} Minuten. Bis zu ${MAKIETA.limitIp} Mockups pro Tag und IP-Adresse.`}
           </p>
-          {stan.status === 'loading' && <Postep kroki={KROKI_DE} co={25000} />}
-          {stan.status === 'error' && <p role="alert" className="narz-blad">{stan.blad}</p>}
         </form>
       )}
 
@@ -424,7 +425,7 @@ export default function MakietaClientDe() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                style={{ padding: '0.45rem 0.95rem', fontSize: '0.86rem' }}
+                style={{ padding: '0.45rem 0.95rem', fontSize: '0.8125rem' }}
                 onClick={() => setStan({ status: 'idle', blad: null, id: null, podglad: null, pelny: null, trybDemo: false })}
               >
                 Eigene Website eingeben
@@ -464,7 +465,7 @@ export default function MakietaClientDe() {
             </>
           ) : (
             <>
-              <Odblokowano key="odblokowano" mailOk={stan.mailOk} />
+              <Odblokowano key="odblokowano" mailOk={stan.mailOk} demo={stan.trybDemo} />
               <div key="filtry" className="narz-filtry" role="group" aria-label="Mockup-Ansicht">
                 {[['komputer', 'Computer'], ['telefon', 'Smartphone']].map(([k, t]) => (
                   <button key={k} type="button" aria-pressed={widok === k} onClick={() => setWidok(k)}>{t}</button>
@@ -495,6 +496,7 @@ export default function MakietaClientDe() {
           <p className="narz-mikro">
             Das Mockup ist ein Gestaltungsvorschlag aus den Inhalten Ihrer bestehenden Website und noch keine fertige Website. Vor dem Livegang stimmen wir Design, Bilder und technisches SEO individuell ab.
           </p>
+          <WycenNaprawe narzedzie="makieta" />
         </div>
       )}
     </div>

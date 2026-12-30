@@ -4,6 +4,7 @@
 // API: POST ${PANEL_API}/cytowalnosc-geo mit { url, konkurentUrl, lang: 'de' }.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
 import { CENY } from '@/lib/narzedziaLiczby';
@@ -300,13 +301,28 @@ export function CytowalnoscGeoClientDe() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cytowalnosc_geo_de_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'geo-blad-de' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_cytowalnosc_geo_de_start">
             {stan.status === 'loading' ? 'Zerlege HTML in RAG-Blöcke...' : 'GEO-Zitierbarkeit prüfen'}
           </button>
           <button type="button" className="sp2-btn-demo" onClick={zaladujDemo} disabled={stan.status === 'loading'}>
             DEMO-Ergebnis laden
           </button>
         </div>
+        {stan.status === 'error' && (
+          <p id="geo-blad-de" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
+        {stan.status === 'loading' && (
+          <Postep
+            kroki={[
+              'Server-HTML abrufen und Navigation sowie Boilerplate entfernen',
+              'H2- und H3-Abschnitte in RAG-Antwortblöcke segmentieren',
+              '6 GEO-Kriterien bewerten, KI-Snippet simulieren und Wettbewerber vergleichen',
+            ]}
+            co={1100}
+          />
+        )}
 
         <PrzykladAdresu
           adresy={['ai-seo-company.pl/de/seo-preise', 'ai-seo-company.pl/de']}
@@ -320,22 +336,6 @@ export function CytowalnoscGeoClientDe() {
           100 % deterministisch &amp; kostenlos (ohne E-Mail): zerlegt Ihre Unterseite entlang der H2/H3-Überschriften in RAG-Abschnitte, bewertet 6 Zitierkriterien und simuliert den Auszug für Google AI Overviews und ChatGPT.
         </p>
 
-        {stan.status === 'loading' && (
-          <Postep
-            kroki={[
-              'Server-HTML abrufen und Navigation sowie Boilerplate entfernen',
-              'H2- und H3-Abschnitte in RAG-Antwortblöcke segmentieren',
-              '6 GEO-Kriterien bewerten, KI-Snippet simulieren und Wettbewerber vergleichen',
-            ]}
-            co={1100}
-          />
-        )}
-
-        {stan.status === 'error' && (
-          <p id="geo-blad-de" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -373,6 +373,7 @@ export function CytowalnoscGeoClientDe() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="cytowalnosc_geo" />
 
             {sym && (
               <div className="sp2-sekcja-wyniku">
@@ -415,13 +416,13 @@ export function CytowalnoscGeoClientDe() {
                   return (
                     <div key={k.klucz} className="sp2-kryterium">
                       <div className="sp2-kryterium-gora">
-                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: '0.95rem' }}>{k.nazwa}</h3>
+                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: '1rem' }}>{k.nazwa}</h3>
                         <span style={{ fontWeight: 700, color: kolor, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {pkt}/100
                         </span>
                       </div>
                       <div className="sp2-pasek-tlo" role="progressbar" aria-valuenow={pkt} aria-valuemin={0} aria-valuemax={100} aria-label={k.nazwa}>
-                        <div className="sp2-pasek-wypelnienie" style={{ width: `${pkt}%`, background: kolor }} />
+                        <div className="sp2-pasek-wypelnienie" style={{ clipPath: `inset(0 ${100 - pkt}% 0 0 round 999px)`, background: kolor }} />
                       </div>
                       <p className="narz-mikro" style={{ marginTop: '0.45rem' }}>{k.opis}</p>
                       {pktKonk !== null && (

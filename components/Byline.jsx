@@ -13,6 +13,9 @@
 
 import { useLocale } from 'next-intl';
 import { Link, getPathname } from '@/i18n/routing';
+import PodpisPortret from './PodpisPortret';
+import Figura from './Figura';
+import { figuraWpisu } from '@/lib/figuraWpisu';
 import { LASTMOD } from '@/lib/lastmod';
 
 const BASE = 'https://www.ai-seo-company.pl';
@@ -49,7 +52,7 @@ function kluczLastmod(sciezka, lang) {
   }
 }
 
-const styl = { margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
+const styl = { margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
 
 export default function Byline({ sciezka, data, takzeEn = false, style }) {
   const lang = useLocale();
@@ -60,8 +63,14 @@ export default function Byline({ sciezka, data, takzeEn = false, style }) {
   const iso = data ?? LASTMOD[kluczLastmod(sciezka, lang)];
   const tekstDaty = formatujDate(iso, lang);
 
+  // Artykuł dostaje figurę z tematem na marginesie obok tytułu (tylko szerokie ekrany, .byline-figura).
+  const figura = sciezka?.startsWith('/blog/') ? figuraWpisu(sciezka) : null;
+
   return (
+    <>
+    {figura && <Figura nazwa={figura} className="byline-figura" />}
     <p className="byline" lang={de ? 'de' : undefined} style={style ? { ...styl, ...style } : styl}>
+      <PodpisPortret>
       {de ? 'Verfasst von: ' : en ? 'Prepared by: ' : 'Opracował: '}
       <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>
       {de ? ', SEO-Spezialist' : en ? ', SEO specialist' : ', specjalista SEO'}
@@ -71,6 +80,8 @@ export default function Byline({ sciezka, data, takzeEn = false, style }) {
           <time dateTime={iso.slice(0, 10)}>{tekstDaty}</time>
         </>
       )}
+      </PodpisPortret>
     </p>
+    </>
   );
 }

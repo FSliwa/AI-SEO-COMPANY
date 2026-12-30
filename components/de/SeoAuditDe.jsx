@@ -1,5 +1,6 @@
 import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Tabelle, Karten, CtaZeile, Faq } from './UslugiBausteine';
 import ServiceSchema from '@/components/ServiceSchema';
+import Proces from '@/components/service/Proces';
 import { Link } from '@/i18n/routing';
 import { AUDIT_BEREICHE, AUDIT_PRUEFFELDER, AUDIT_BEFUNDE, AUDIT_VARIANTEN, AUDIT_FAQ } from '@/lib/de/seoAudit';
 import { wpisDe, maWersjeDe } from '@/lib/stronyDe';
@@ -18,22 +19,23 @@ export default function SeoAuditDe() {
           lead={`Ein SEO Audit zeigt, warum Ihre Website in Google nicht sichtbar genug ist: technisches Audit Ihrer Website oder Ihres Shops in 3 bis 5 Werktagen, mehr als 50 Prüfpunkte, jeder Fehler mit Priorität und Anleitung zur Behebung für Ihren Entwickler. Kein PDF mit 90 Seiten, sondern eine Maßnahmenliste, die jemand liest. Angebot innerhalb von 24 Stunden, ohne Vertriebsgespräch.`}
           cta="SEO Audit anfragen"
         />
-        <Karten titel="Prüfbereiche des SEO Audits" untertitel="Technische, strukturelle und semantische Prüfung Ihrer Website in drei Bereichen." items={AUDIT_BEREICHE} />
-        <Karten titel="Was wir im SEO Audit im Einzelnen prüfen" untertitel="Die wichtigsten Kennzahlen und Fehlerbilder, die wir bei jedem Audit untersuchen." items={AUDIT_PRUEFFELDER} spalten={260} />
+        <Karten uklad="filary" figury={['predkosc', 'lupa', 'tekst', 'okno']} tag="Kennzahlen" titel="Was wir im SEO Audit im Einzelnen prüfen" untertitel="Die wichtigsten Kennzahlen und Fehlerbilder, die wir bei jedem Audit untersuchen." items={AUDIT_PRUEFFELDER} />
+        <Karten ciemne figury={['lista', 'klaster', 'linki']} tag="Prüfumfang" titel="Prüfbereiche des SEO Audits" untertitel="Technische, strukturelle und semantische Prüfung Ihrer Website in drei Bereichen." items={AUDIT_BEREICHE} />
         <CtaZeile />
 
-        <Abschnitt titel="SEO Audit: Ablauf in vier Schritten" id="ablauf">
-          <Liste_ />
+        <Abschnitt voll tag="Prozess" titel="SEO Audit: Ablauf in vier Schritten" id="ablauf">
+          <Schritte />
         </Abschnitt>
 
-        <Karten titel="Was ein SEO Audit typischerweise aufdeckt" untertitel="Häufige technische Fehler aus Audits und wie wir sie beseitigen. Die Befunde sind typische Szenarien, keine Ergebnisse einzelner Kunden." items={AUDIT_BEFUNDE} />
+        <Karten uklad="obok" szklo tag="Typische Befunde" titel="Was ein SEO Audit typischerweise aufdeckt" untertitel="Häufige technische Fehler aus Audits und wie wir sie beseitigen. Die Befunde sind typische Szenarien, keine Ergebnisse einzelner Kunden." items={AUDIT_BEFUNDE} />
 
-        <Abschnitt titel="SEO Audit: Preis und Varianten" id="preise">
+        <Abschnitt tag="Investition" titel="SEO Audit: Preis und Varianten" id="preise">
           <Absatz>Der Preis hängt davon ab, ob Sie nur die Diagnose oder die Diagnose samt Umsetzung brauchen. Die drei Varianten, in denen wir ein Audit durchführen, finden Sie in der Tabelle. Vor dem Angebot beurteilen wir Ihre Website und den Umfang kostenlos; das vollständige Audit mit Bericht ist kostenpflichtig, wie in der Tabelle angegeben.</Absatz>
           <Tabelle
             beschriftung="Varianten des Audits: Preis netto, Dauer und Umfang"
             spalten={['Variante', 'Preis (netto)', 'Dauer', 'Das erhalten Sie']}
             zeilen={AUDIT_VARIANTEN}
+            preisSpalte={1}
             fussnote="Preise in Euro, netto zuzüglich gesetzlicher Umsatzsteuer. Stand: November 2026."
           />
           <Unterueberschrift>Website-Audit und SEO Audit</Unterueberschrift>
@@ -46,7 +48,7 @@ export default function SeoAuditDe() {
   );
 }
 
-function Liste_() {
+function Schritte() {
   const schritte = [
     ['Zugänge und Ziel', 'Sie geben uns Zugriff auf Google Search Console und Analytics (und, wenn vorhanden, auf CMS und Hosting-Angaben). Wir klären, welche Seiten und Keywords geschäftlich zählen.'],
     ['Analyse', 'Wir prüfen mehr als 50 Punkte in drei Bereichen: Technik und Core Web Vitals, Inhalte und Semantik, Linkprofil. Die Ergebnisse stellen wir den Daten aus Ihrer Search Console gegenüber.'],
@@ -54,8 +56,8 @@ function Liste_() {
     ['Besprechung', 'Wir gehen den Bericht gemeinsam durch und legen die Reihenfolge der Umsetzung fest. Auf Wunsch setzen wir die Korrekturen im Rahmen der Betreuung um.'],
   ];
   return (
-    <ol lang="de" style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.9rem', fontSize: '1.05rem', lineHeight: 1.6 }}>
-      {schritte.map(([t, x]) => <li key={t}><strong>{t}:</strong> {x}</li>)}
-    </ol>
+    <div className="ub-proces" lang="de">
+      <Proces etykieta="Schritt" Tytul="p" kroki={schritte.map(([t, x]) => ({ tytul: t, tresc: <p>{x}</p> }))} />
+    </div>
   );
 }

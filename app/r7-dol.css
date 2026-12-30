@@ -1,0 +1,214 @@
+/* Runda 7 (25.12.2026): blog, pytania, kontakt, stopka, nagłówek. Poprawki po przeglądzie sekcji; zasady w DESIGN.md. */
+
+/* ==========================================================================
+   1. BLOG na stronie głównej (components/Blog.jsx)
+   ========================================================================== */
+
+/* Karta wpisu: promień jak inne karty, wyróżnienie najnowszego pełnym obrysem (jak karta wyróżniona w cenniku).
+   Sam lewy pasek 3 px przy zaokrągleniu rysował łuk, który wyglądał na błąd. */
+.glowna .blog-index .blog-index-row { border-radius: 28px !important; }
+.glowna .blog-index .blog-index-row--latest,
+.glowna .blog-index .blog-index-row--latest:hover { border: 1.5px solid #E1532C !important; }
+.glowna .blog-index .blog-index-row:focus-visible { outline: 3px solid #B63A18; outline-offset: 3px; }
+.glowna .blog-skroty { margin-top: 24px !important; }
+.glowna .blog-index-footer { margin-top: var(--g-pod-glowa); }
+.glowna .blog-index-standfirst { font-size: 1rem; line-height: 1.6; }
+.glowna .blog-index-meta { font-size: 0.875rem; }
+.glowna .blog-index-kicker { font-size: 0.8125rem; letter-spacing: 0.08em; }
+.glowna .blog-index-strzalka { width: 44px; height: 44px; border-radius: 50%; }
+
+@media (max-width: 767.98px) {
+  .glowna .blog-index .blog-index-row { padding: 20px !important; gap: 16px !important; border-radius: 24px !important; }
+  .glowna .blog-index-main { gap: 8px; }
+}
+
+/* Od 1000 px: trzy karty obok siebie zamiast trzech wierszy z 400 px pustki między tekstem a datą. */
+@media (min-width: 1000px) {
+  .glowna .blog-index.blog-index { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--g-przerwa) !important; align-items: stretch; }
+  .glowna .blog-index .blog-index-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 1fr auto;
+    align-items: end !important;
+    gap: 24px 16px !important;
+    padding: 28px !important;
+  }
+  .glowna .blog-index-main { grid-column: 1 / -1; align-self: start; gap: 12px; }
+  .glowna .blog-index .blog-index-title { font-size: clamp(1.25rem, 0.9rem + 0.55vw, 1.5rem) !important; line-height: 1.2 !important; text-wrap: balance; }
+  .glowna .blog-index-standfirst { max-width: none; }
+  .glowna .blog-index-meta { grid-column: 1; align-self: center; flex-direction: row; align-items: center; gap: 12px; }
+  .glowna .blog-index-strzalka { grid-column: 2; }
+}
+
+/* ==========================================================================
+   2. PYTANIA (components/service/AppleFaq.jsx, oba warianty: strona główna i podstrony)
+   ========================================================================== */
+
+/* „Masz inne pytanie?” jako zwykłe zdanie pod tytułem: bez pionowej linii i wcięcia (druga lewa krawędź). */
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-kontakt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--w-lead, 1rem);
+  line-height: 1.6;
+}
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-kontakt span { font-family: inherit; font-size: inherit; letter-spacing: 0; text-transform: none; color: #5B5B5B; }
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-kontakt a { display: inline-flex; align-items: center; min-height: 44px; color: #111111; font-weight: 500; }
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-kontakt a:hover { color: #B63A18; }
+
+/* Numer pytania: najmniejszy tekst na stronie ma 13 px. */
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-pytanie > span:first-child::before { font-size: 0.8125rem; }
+
+/* Pierwsze pytanie zaczyna się na wysokości tytułu, bez 28 px pustki nad sobą. */
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-uklad > :nth-child(2) > :first-child .faq-apple-pytanie { padding-top: 0 !important; }
+
+/* Pytanie w 2-3 wierszach dzieli się równo, bez jednego słowa w ostatnim wierszu. */
+:is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-pytanie > span:first-child > span:last-child { text-wrap: balance; }
+
+/* Link do porównań: promień 24 px daje pełną pigułkę przy jednym wierszu i zwykły zaokrąglony prostokąt, gdy tekst się złamie. */
+.faq-apple--panel .faq-hub-link { max-width: 100%; border-radius: 24px; }
+
+/* Od dwóch kolumn: link do porównań stoi na krawędzi pytań, nie na środku kontenera. */
+@media (min-width: 901px) {
+  .faq-apple--panel .faq-apple-stopka {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(32px, 5vw, 96px);
+    margin-top: 32px;
+  }
+  .faq-apple--panel .faq-apple-stopka > a { grid-column: 2; justify-self: start; }
+}
+
+/* Jedna kolumna: tytuł → pytania → „Masz inne pytanie?” → link do porównań. */
+@media (max-width: 900px) {
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-uklad { display: flex; flex-direction: column; align-items: stretch; gap: 0 !important; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-uklad > :first-child { display: contents; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-tytul { order: 1; margin-bottom: var(--g-pod-glowa, 32px) !important; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-uklad > :nth-child(2) { order: 2; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-kontakt { order: 3; margin-top: 32px; }
+  .faq-apple--panel .faq-apple-stopka { margin-top: 16px; justify-content: flex-start; }
+}
+
+@media (max-width: 639.98px) {
+  /* Numer, pytanie i odpowiedź: jedna kolumna numeru 28 px, tekst pytania i odpowiedzi na tej samej krawędzi. */
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-pytanie > span:first-child { grid-template-columns: 28px minmax(0, 1fr); padding-right: 16px !important; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-odp { padding-left: 28px; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-pytanie { padding-block: 24px !important; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-pytanie > span:first-child > span:last-child { font-size: 1.125rem !important; line-height: 1.3; }
+  :is(.faq-apple--panel, .faq-apple--2kol) .faq-apple-odp p { font-size: 1rem !important; }
+  /* Link do porównań: 2-3 wiersze w pełnej pigułce wyglądały jak rozciągnięty owal. */
+  .faq-apple--panel .faq-hub-link { width: 100%; justify-content: space-between; border-radius: 16px; padding: 12px 16px; line-height: 1.4; text-align: left; }
+}
+
+/* ==========================================================================
+   3. KONTAKT (components/Contact.jsx, wszystkie strony z formularzem)
+   ========================================================================== */
+
+/* Nagłówek: pytanie w jednym wierszu, wezwanie w drugim (granica dwóch tonów = granica wiersza). */
+.contact .contact-info h2 .ton-2 { display: block; }
+.contact .contact-info h2 { margin: 0 0 16px !important; text-wrap: balance; }
+.contact .contact-info > p { max-width: 54ch; margin: 0 0 32px !important; font-size: var(--w-lead, 1rem) !important; line-height: 1.6; }
+.contact .contact-info .section-tag { margin: 0 0 16px !important; }
+
+/* Odstępy sekcji: góra jak inne sekcje strony głównej, dół liczony od szczytów pasma gór (56-64 px nad nimi).
+   Grafika ma 5760 × 512 px, górne 25% jest puste, więc szczyty sięgają 6,67% szerokości okna. */
+.glowna .w-noc-panele + :is(#kontakt, #contact).contact { padding-top: var(--g-odstep) !important; }
+@media (min-width: 992.02px) {
+  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: calc(56px + 6.67vw) !important; }
+}
+@media (max-width: 992px) {
+  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: 112px !important; }
+}
+
+/* Lewa kolumna: bloki mają jedną szerokość. */
+.contact .contact-tel-btn { display: flex; width: 100%; box-sizing: border-box; margin-top: 24px; border-radius: 20px; }
+.contact .contact-dostajesz { margin: 0 0 24px; padding: 20px 24px; border-radius: 20px; }
+.contact .contact-dostajesz-tytul { margin: 0 0 12px !important; font-size: 0.8125rem !important; letter-spacing: 0.1em; }
+.contact .contact-dostajesz-lista { gap: 8px; }
+.contact .contact-dostajesz-lista li { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.contact .contact-dostajesz-lista li::before { top: 0.55em; }
+
+/* Dane firmy: etykiety w jednej kolumnie, wartości w drugiej, na każdej szerokości. */
+.contact .contact-info .company-details { gap: 0 !important; padding-top: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.16) !important; text-align: left !important; align-items: stretch !important; }
+.contact .contact-info .company-details li {
+  display: grid !important;
+  grid-template-columns: 152px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left !important;
+}
+/* Link ma 44 px pola dotyku, ale nie podnosi wiersza (ujemny margines mieści go w 48 px). */
+.contact .contact-info .company-details li a { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; margin-block: -6px; overflow-wrap: anywhere; }
+@media (max-width: 479.98px) {
+  .contact .contact-info .company-details li { grid-template-columns: 128px minmax(0, 1fr); column-gap: 12px; font-size: 1rem; }
+}
+/* 320-359 px: etykieta nad wartością, bo w 140 px adres e-mail łamał się w połowie. */
+@media (max-width: 359.98px) {
+  .contact .contact-info .company-details li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; align-items: start; }
+  .contact .contact-info .company-details li > span:first-child { font-size: 0.8125rem; }
+  .contact .contact-info .company-details li a { margin-block: -10px; }
+}
+
+/* Formularz: obietnica jest pierwszym elementem karty, bez paska statusu nad nią. */
+.contact .contact-obietnica { margin: 0 0 24px !important; padding: 12px 16px; gap: 12px; border-radius: 12px; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+.contact .contact-form .form-label { font-size: 1rem; }
+.contact .form-label-opcja { font-weight: 400; color: #5B5B5B; }
+
+/* Telefon i tablet (jedna kolumna): formularz, kafel telefonu, lista korzyści i dane firmy mają tę samą szerokość. */
+@media (max-width: 992px) {
+  .contact .contact-box { align-items: stretch !important; }
+  .contact .contact-info > .contact-tel-btn,
+  .contact .contact-info > .contact-dostajesz,
+  .contact .contact-info > .company-details { width: 100%; box-sizing: border-box; }
+  .contact .contact-info > .contact-tel-btn { margin-top: 24px; }
+  .contact .contact-info > .contact-dostajesz { margin: 16px 0 0; }
+  .contact .contact-info > .company-details { margin-top: 24px; }
+}
+@media (max-width: 639.98px) {
+  .contact .contact-obietnica { margin-bottom: 16px !important; padding: 12px; gap: 10px; font-size: 0.875rem; }
+  .contact .contact-dostajesz { padding: 16px 20px; }
+}
+
+/* ==========================================================================
+   4. STOPKA (components/Footer.jsx)
+   ========================================================================== */
+
+/* Marka mocniejsza od nagłówków kolumn; nagłówki kolumn jak etykiety sekcji (13 px mono). */
+.footer a.logo { align-items: flex-start; margin-bottom: 0 !important; font-size: 1.25rem !important; line-height: 1.2; }
+.footer .footer-col .footer-heading { font-size: 0.8125rem !important; }
+
+@media (min-width: 1200px) {
+  .footer .footer-grid { grid-template-columns: 1.6fr 1fr 1.15fr 1.25fr; column-gap: 32px; }
+}
+/* 641-1199 px: marka i dane spółki w jednym wierszu na siatce trzech kolumn linków
+   (wąska kolumna łamała dane rejestrowe na kilkanaście wierszy). */
+@media (min-width: 641px) and (max-width: 1199.98px) {
+  .footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 24px !important; row-gap: 48px; }
+  .footer .footer-grid > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr); column-gap: 24px; align-content: start; }
+  .footer .footer-grid > :first-child > :is(a, p) { grid-column: 1; }
+  .footer .footer-grid > :first-child > div { grid-column: 2; grid-row: 1 / span 2; margin-top: 0 !important; }
+  .footer .footer-grid > .footer-col { border-left: 0; padding-left: 0; }
+}
+
+/* ==========================================================================
+   5. NAGŁÓWEK STRONY na telefonie (components/Header.jsx)
+   ========================================================================== */
+
+/* Logo i przycisk menu stoją na marginesie treści (20 px), także po przewinięciu, gdy pasek staje się pigułką. */
+@media (max-width: 420px) {
+  .header .nav-container { padding-left: 19px !important; padding-right: 19px !important; }
+  .header.scrolled .nav-container { padding-left: 11px !important; padding-right: 11px !important; }
+}
+@media (max-width: 359.98px) {
+  .header { --logo-h: 14px; }
+}

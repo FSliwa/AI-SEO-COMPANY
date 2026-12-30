@@ -293,12 +293,13 @@ export default async function ArticleChatGptAdsPage({ params }) {
         {en ? (
           <>
             <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-              <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+              <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+                <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+                  <span className="asterisk" aria-hidden="true">✳</span>{' '}
                   AI Search & GEO
                 </span>
               </div>
-              <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+              <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
                 {H1_EN}
               </h1>
               <Byline sciezka={SCIEZKA} takzeEn />
@@ -343,7 +344,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
 
                   <div className="table-container">
                     <table>
-                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.85rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
+                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
                         Source: OpenAI advertising principles (16.01.2026), OpenAI crawler documentation, and Google Ads help documentation (accessed 22.11.2026).
                       </caption>
                       <thead>
@@ -423,7 +424,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
               </div>
             </div>
 
-            <AppleFaq faqData={FAQ} title="Frequently asked questions about ChatGPT Ads" sectionId="faq" />
+            <AppleFaq waska faqData={FAQ} title="Frequently asked questions about ChatGPT Ads" sectionId="faq" />
 
             <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
               <div className="article-content">
@@ -435,12 +436,13 @@ export default async function ArticleChatGptAdsPage({ params }) {
         ) : (
           <>
             <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-              <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+              <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+                <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+                  <span className="asterisk" aria-hidden="true">✳</span>{' '}
                   Pozycjonowanie w AI
                 </span>
               </div>
-              <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+              <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
                 {H1_PL}
               </h1>
               <Byline sciezka={SCIEZKA} takzeEn />
@@ -485,7 +487,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
 
                   <div className="table-container">
                     <table>
-                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.85rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
+                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
                         Źródło: zasady reklamowe OpenAI (16.01.2026), dokumentacja robotów OpenAI oraz dokumentacja Google Ads (odczyt: 22.11.2026).
                       </caption>
                       <thead>
@@ -565,7 +567,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
               </div>
             </div>
 
-            <AppleFaq faqData={FAQ} title="Najczęstsze pytania o reklamy w ChatGPT" sectionId="faq" />
+            <AppleFaq waska faqData={FAQ} title="Najczęstsze pytania o reklamy w ChatGPT" sectionId="faq" />
 
             <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
               <div className="article-content">

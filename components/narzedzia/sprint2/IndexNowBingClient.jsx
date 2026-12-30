@@ -5,6 +5,7 @@
 // Obsluguje ?url= oraz ?wynik=<uuid> (GET ${PANEL_API}/wynik/<id>) i przycisk 1-klik DEMO.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
@@ -408,7 +409,7 @@ export function IndexNowBingClient() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_indexnow_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'inow-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_indexnow_start">
             {stan.status === 'loading'
               ? (en ? 'Checking Bing, sitemap & IndexNow...' : 'Sprawdzam Bing, sitemapę i IndexNow...')
               : (en ? 'Test Bing, lastmod & IndexNow' : 'Sprawdź Bing, lastmod i wygeneruj IndexNow')}
@@ -417,21 +418,11 @@ export function IndexNowBingClient() {
             {en ? 'See instant DEMO' : 'Zobacz wynik DEMO'}
           </button>
         </div>
-
-        <PrzykladAdresu
-          adresy={['ai-seo-company.pl', 'staniax.pl']}
-          onWybierz={(a) => {
-            setAdres(a);
-            poleRef.current?.focus();
-          }}
-        />
-
-        <p className="narz-mikro" style={{ margin: 0 }}>
-          {en
-            ? 'Free & instant: verifies Bingbot + OAI-SearchBot access for ChatGPT Search & Copilot, audits <lastmod> date entropy in sitemap.xml, and generates a downloadable IndexNow key file + curl & GitHub Actions workflow.'
-            : 'Za darmo i od ręki: weryfikuje dostęp Bingbot oraz OAI-SearchBot (zaplecze ChatGPT Search i Microsoft Copilot), bada entropię dat <lastmod> w sitemap.xml oraz generuje klucz IndexNow do pobrania razem z komendą curl i GitHub Actions.'}
-        </p>
-
+        {stan.status === 'error' && (
+          <p id="inow-blad" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
         {stan.status === 'loading' && (
           <Postep
             kroki={en
@@ -449,11 +440,20 @@ export function IndexNowBingClient() {
           />
         )}
 
-        {stan.status === 'error' && (
-          <p id="inow-blad" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
+        <PrzykladAdresu
+          adresy={['ai-seo-company.pl', 'staniax.pl']}
+          onWybierz={(a) => {
+            setAdres(a);
+            poleRef.current?.focus();
+          }}
+        />
+
+        <p className="narz-mikro" style={{ margin: 0 }}>
+          {en
+            ? 'Free & instant: verifies Bingbot + OAI-SearchBot access for ChatGPT Search & Copilot, audits <lastmod> date entropy in sitemap.xml, and generates a downloadable IndexNow key file + curl & GitHub Actions workflow.'
+            : 'Za darmo i od ręki: weryfikuje dostęp Bingbot oraz OAI-SearchBot (zaplecze ChatGPT Search i Microsoft Copilot), bada entropię dat <lastmod> w sitemap.xml oraz generuje klucz IndexNow do pobrania razem z komendą curl i GitHub Actions.'}
+        </p>
+
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -500,6 +500,7 @@ export function IndexNowBingClient() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="indexnow_bing" />
 
             {/* 2. Karty dostepu Bingbot + OAI-SearchBot */}
             <div className="sp2-sekcja-wyniku">
@@ -597,7 +598,7 @@ export function IndexNowBingClient() {
                         return (
                           <tr key={`${u}-${idx}`}>
                             <td className="narz-mikro" style={{ textAlign: 'left', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz)', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>{u}</td>
-                            <td style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.84rem', fontVariantNumeric: 'tabular-nums' }}>{lm || '-'}</td>
+                            <td style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem', fontVariantNumeric: 'tabular-nums' }}>{lm || '-'}</td>
                           </tr>
                         );
                       })}
@@ -621,19 +622,19 @@ export function IndexNowBingClient() {
               <div className="sp2-kafel" style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
                 <div style={{ minWidth: 0, maxWidth: '100%' }}>
                   <p className="sp2-kafel-etykieta">{en ? 'Generated 128-bit IndexNow Key' : 'Twój 32-znakowy klucz IndexNow'}</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.98rem' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '1rem' }}>
                     {kluczBazowy}
                   </p>
                   <p className="narz-mikro" style={{ margin: '0.3rem 0 0', overflowWrap: 'anywhere' }}>
                     {en ? 'File:' : 'Plik:'}{' '}
-                    <code style={{ fontSize: '0.78rem', display: 'inline-block', maxWidth: '100%', overflowX: 'auto', whiteSpace: 'nowrap', verticalAlign: 'bottom' }}>{nazwaPlikuKlucza}</code>
+                    <code style={{ fontSize: '0.8125rem', display: 'inline-block', maxWidth: '100%', overflowX: 'auto', whiteSpace: 'nowrap', verticalAlign: 'bottom' }}>{nazwaPlikuKlucza}</code>
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', minWidth: 0, maxWidth: '100%' }}>
                   <button
                     type="button"
                     className="btn btn-primary"
-                    style={{ padding: '0.58rem 1.05rem', fontSize: '0.9rem' }}
+                    style={{ padding: '0.58rem 1.05rem', fontSize: '0.875rem' }}
                     onClick={() => {
                       pobierzPlikTekstowy(zawartoscPlikuKlucza, nazwaPlikuKlucza);
                       track('narzedzie_pobierz_indexnow_txt', { domena });
@@ -644,7 +645,7 @@ export function IndexNowBingClient() {
                   <button
                     type="button"
                     className="btn btn-secondary"
-                    style={{ padding: '0.58rem 1rem', fontSize: '0.88rem' }}
+                    style={{ padding: '0.58rem 1rem', fontSize: '0.875rem' }}
                     onClick={() => setWlasnyKlucz(wygenerujKluczHex())}
                   >
                     {en ? 'New random key' : 'Losuj nowy klucz'}
@@ -683,7 +684,7 @@ export function IndexNowBingClient() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={async () => {
                     const tekst = aktywnaZakladka === 'curl' ? curlKod : yamlKod;
                     const ok = await skopiujTekst(tekst);
@@ -703,7 +704,7 @@ export function IndexNowBingClient() {
                   <button
                     type="button"
                     className="btn btn-secondary"
-                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                     onClick={() => pobierzPlikTekstowy(yamlKod, 'indexnow.yml', 'text/yaml;charset=utf-8')}
                   >
                     {en ? 'Download indexnow.yml' : 'Pobierz indexnow.yml'}

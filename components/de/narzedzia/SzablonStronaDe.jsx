@@ -6,6 +6,7 @@
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AnswerBox from '@/components/AnswerBox';
 import CompareTable from '@/components/CompareTable';
@@ -20,6 +21,7 @@ import ChecklistaAutoScan from '@/components/narzedzia/ChecklistaAutoScan';
 import JsonLdKreator from '@/components/narzedzia/JsonLdKreator';
 import '@/components/narzedzia/szablony.css';
 import { Link } from '@/i18n/routing';
+import PodpisPortret from '@/components/PodpisPortret';
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów
 import { maWersjeDe, urlDe, wpisDe } from '@/lib/stronyDe';
 import { dataTresci, pierwszaPublikacja } from '@/lib/lastmod';
@@ -104,13 +106,13 @@ export default function SzablonStronaDe({ dane }) {
       )}
 
       <SzHero tag={d.tag} h1={wpis?.h1 ?? d.h1} slug={dane.slug} locale="de">
-        <p className="byline" style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
-          Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime={data}>{dataDlugaDe(data)}</time>
+        <p className="byline" style={{ margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
+          <PodpisPortret>Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime={data}>{dataDlugaDe(data)}</time></PodpisPortret>
         </p>
-        <AnswerBox etykieta="Kurzantwort">{d.lead}</AnswerBox>
         <p className="sz-cta">
           <a href="#pobierz" className="btn btn-primary" data-cta={`szablon_${dane.plik}_skok`}>{d.formularz.przycisk}</a>
         </p>
+        <AnswerBox etykieta="Kurzantwort">{d.lead}</AnswerBox>
       </SzHero>
 
       <div className="sz-uklad">
@@ -180,14 +182,18 @@ export default function SzablonStronaDe({ dane }) {
             </div>
           )}
 
-          <div className="sz-faq">
-            {d.faq && d.faq.length > 0 && (
-              <AppleFaq faqData={d.faq.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Häufige Fragen" sectionId="faq" />
-            )}
-            <ZrodlaDe zrodla={d.zrodla} />
-          </div>
         </div>
       </div>
+      {/* Pytania i źródła jak na stronach narzędzi: tytuł po lewej, pytania po prawej, od krawędzi strony. */}
+      {d.faq && d.faq.length > 0 && (
+        <AppleFaq faqData={d.faq.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Häufige Fragen" sectionId="faq" />
+      )}
+      <section style={{ paddingBottom: '4rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
+          <ZrodlaDe zrodla={d.zrodla} />
+        </div>
+      </section>
+      <Contact isMainContent />
       <Footer />
     </main>
   );

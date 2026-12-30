@@ -48,8 +48,8 @@ const zewn = { ...s.podkreslenie };
 // a podpis mówi to wprost. Po wdrożeniu panelu można podmienić na prawdziwy przebieg dla ai-seo-company.pl
 // (zmiany.md Z-07): nowy plik, wymiary i podpis z datą przebiegu.
 const ZRZUT = {
-  pl: { src: '/images/narzedzia/przyklady/darmowy-audyt-seo-przykladowy-wynik-2026-11-19.webp', width: 1200, height: 1569 },
-  en: { src: '/images/narzedzia/przyklady/free-seo-audit-example-result-2026-11-19.webp', width: 1200, height: 1507 },
+  pl: { src: '/images/narzedzia/przyklady-li/darmowy-audyt-seo-przykladowy-wynik-2026-11-19.webp', width: 1200, height: 1569 },
+  en: { src: '/images/narzedzia/przyklady-li/free-seo-audit-example-result-2026-11-19.webp', width: 1200, height: 1507 },
 };
 const schemaZrzutu = (z) => ({ url: z.src, width: z.width, height: z.height });
 
@@ -109,7 +109,7 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Co z tym zrobić:</strong> zacznij od błędów, potem popraw ostrzeżenia. Uwagi naprawiaj przy okazji innych zmian. Po poprawkach uruchom audyt jeszcze raz i porównaj ocenę.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.pl}
             sizes="(max-width: 700px) 100vw, 640px"
@@ -245,7 +245,7 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
             { id: 'konto', co: 'Konto', darmowy: 'niepotrzebne; e-mail tylko po pełną listę', pelny: '-' },
           ]}
         />
-        <p style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+        <p style={{ marginTop: '1.25rem' }}>
           <Link href={audyt} className="btn btn-secondary" data-cta="audyt_darmowy_pelny">Zobacz zakres audytu SEO</Link>
         </p>
       </Sekcja>
@@ -317,7 +317,7 @@ function AudytSeoEn() {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>What to do with it:</strong> start with the errors, then fix the warnings. Deal with the notices alongside other changes. Once you have made the fixes, run the audit again and compare the score.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.en}
             sizes="(max-width: 700px) 100vw, 640px"
@@ -453,7 +453,7 @@ function AudytSeoEn() {
             { id: 'konto', co: 'Account', darmowy: 'not needed; email only for the full list', pelny: '-' },
           ]}
         />
-        <p style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+        <p style={{ marginTop: '1.25rem' }}>
           <Link href={audyt} className="btn btn-secondary" data-cta="audyt_darmowy_pelny">See what the SEO audit covers</Link>
         </p>
       </Sekcja>

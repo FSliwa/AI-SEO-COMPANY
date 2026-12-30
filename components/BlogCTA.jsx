@@ -4,6 +4,8 @@ import { Link } from '@/i18n/routing';
 import { blogPosts, postsForLocale } from '@/lib/blogPosts';
 import { hash } from '@/lib/anchors';
 import { ctaDlaWpisu } from '@/lib/blogCta';
+import Figura from './Figura';
+import { figuraWpisu } from '@/lib/figuraWpisu';
 
 export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl, customCtaTitleEn, customCtaTextPl, customCtaTextEn }) {
   // Fall back to the active locale: several call sites render <BlogCTA /> with no
@@ -25,79 +27,73 @@ export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl
   // z lib/blogCta.js zastępują customCta* (te mówią o formularzu „poniżej”). Bez klastra:
   // dotychczasowy przycisk do #kontakt, tylko data-cta="blog_cta_kontakt" zamiast "blog_cta".
   const cta = ctaDlaWpisu(klaster ?? current?.cta, currentSlug, lang);
-  const przyciskStyl = { display: 'inline-block', background: 'var(--w-tusz)', color: '#FFFFFF', padding: '1rem 2rem', borderRadius: '999px', fontSize: '1.05rem', fontWeight: 600, textDecoration: 'none' };
 
   return (
     <>
       {/* Named byline: matches the Person author in the BlogPosting schema.
           TODO: extend with years of experience and specialisation - left out
           deliberately rather than invented. */}
-      <div style={{ marginTop: '3rem', padding: '1.5rem 1.75rem', border: '1px solid var(--w-linia)', borderRadius: '16px', background: 'var(--w-papier-2)' }}>
-        <p style={{ fontFamily: 'var(--w-mono)', fontSize: '0.75rem', fontWeight: 500, color: 'var(--w-pomarancz-tekst)', textTransform: 'uppercase', letterSpacing: '0.12em', margin: '0 0 0.45rem 0' }}>
-          {lang === 'en' ? 'Author' : 'Autor'}
-        </p>
-        <p style={{ fontSize: '1rem', color: 'var(--w-tusz)', fontWeight: 600, margin: '0 0 0.35rem 0' }}>
-          Filip Śliwa
-        </p>
-        <p style={{ fontSize: '0.95rem', color: 'var(--w-tusz-2)', margin: 0, lineHeight: 1.55 }}>
+      <div className="blog-autor">
+        <p className="blog-autor-etykieta">{lang === 'en' ? 'Author' : 'Autor'}</p>
+        <p className="blog-autor-nazwa">Filip Śliwa</p>
+        <p className="blog-autor-opis">
           {lang === 'en'
             ? 'SEO specialist at AI SEO COMPANY. Works on technical optimisation and search visibility strategy for B2B companies.'
             : 'Specjalista SEO w AI SEO COMPANY. Zajmuje się optymalizacją techniczną i strategią widoczności w wyszukiwarce dla firm B2B.'}
         </p>
-        <p style={{ fontSize: '0.9rem', margin: '0.6rem 0 0 0' }}>
-          <Link href={{ pathname: '/o-nas', hash: lang === 'en' ? 'how-our-content-is-made' : 'jak-powstaja-tresci' }} style={{ color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline' }}>
+        <p className="blog-autor-link">
+          <Link href={{ pathname: '/o-nas', hash: lang === 'en' ? 'how-our-content-is-made' : 'jak-powstaja-tresci' }}>
             {lang === 'en' ? 'How our content is made' : 'Jak powstają nasze treści'}
           </Link>
         </p>
       </div>
 
-      <div style={{ marginTop: '3rem' }}>
-        <h3 style={{ fontSize: '1.45rem', marginBottom: '1.5rem', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)' }}>
+      <div className="blog-powiazane">
+        <h3 className="blog-powiazane-naglowek">
           {lang === 'en' ? 'Related Articles' : 'Powiązane artykuły'}
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
-          {/* The card stays fully clickable, but only the title sits inside the
+        <ul className="blog-powiazane-lista">
+          {/* The row stays fully clickable, but only the title sits inside the
               anchor - wrapping the description too made the anchor text ~150
               characters, which the crawl flagged. .stretched-link covers the
-              card via ::after, so the look and the click target are unchanged. */}
+              row via ::after. */}
           {relatedPosts.map(post => (
-            <div key={post.slug} className="w-karta w-karta--link" style={{ position: 'relative', padding: '1.5rem', border: '1px solid var(--w-linia)', borderRadius: '20px', height: '100%', background: 'var(--w-karta)' }}>
-              <h4 style={{ fontSize: '1.1rem', color: 'var(--w-tusz)', marginBottom: '0.5rem', fontWeight: 600, letterSpacing: '-0.015em', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <Link href={post.slug} className="stretched-link" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <li key={post.slug} className="blog-powiazane-wiersz">
+              <h4>
+                <Link href={post.slug} className="stretched-link">
                   {lang === 'en' ? post.titleEn : post.titlePl}
                 </Link>
-                <span aria-hidden="true" style={{ color: 'var(--w-pomarancz-tekst)', flexShrink: 0 }}>→</span>
               </h4>
-              <p style={{ color: 'var(--w-tusz-2)', fontSize: '0.95rem', margin: 0, lineHeight: 1.55 }}>
-                {lang === 'en' ? post.descEn : post.descPl}
-              </p>
-            </div>
+              <p>{lang === 'en' ? post.descEn : post.descPl}</p>
+              <span className="blog-powiazane-strzalka" aria-hidden="true">→</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
-      <div style={{ borderTop: '1px solid var(--w-linia)', marginTop: '4rem', paddingTop: '4rem' }}>
-        <div style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', padding: 'clamp(2rem, 4vw, 3rem)', textAlign: 'center' }}>
-          <p style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '1rem', display: 'block' }}>
-            {cta ? cta.title : lang === 'en' 
-              ? (customCtaTitleEn || 'Dominate your market') 
-              : (customCtaTitlePl || 'Zdominuj swój rynek')}
-          </p>
-          <p style={{ margin: 0, color: 'var(--w-tusz-2)', fontSize: '1.1rem', marginBottom: '2rem' }}>
-            {cta ? cta.text : lang === 'en' 
-              ? (customCtaTextEn || 'Want to outpace your competition in search results? Leave us a message below and we will prepare a dedicated SEO strategy.')
-              : (customCtaTextPl || 'Chcesz wyprzedzić konkurencję w wynikach wyszukiwania? Zostaw nam wiadomość poniżej, a przygotujemy dedykowaną strategię SEO.')}
-          </p>
-          {cta ? (
-            <Link href={cta.href} data-cta={`blog_cta_${cta.klaster}`} style={przyciskStyl}>
-              {cta.label}
-            </Link>
-          ) : (
-            <a href={hash('kontakt', activeLocale)} data-cta="blog_cta_kontakt" style={przyciskStyl}>
-              {lang === 'en' ? 'Consult Your Project' : 'Skonsultuj Projekt'}
-            </a>
-          )}
-        </div>
+      {/* Karta zamykająca (runda 7, 25.12.2026): tytuł, zdanie i jeden pomarańczowy przycisk, wszystko do lewej.
+          Tytuł zostaje akapitem (hierarchia nagłówków artykułu bez zmian). Wygląd: .blog-cta w app/r7-tresc.css. */}
+      <div className="blog-cta">
+        <Figura className="blog-cta-figura" nazwa={currentSlug ? figuraWpisu(currentSlug) : 'cel'} motyw="pomarancz" />
+        <p className="blog-cta-tytul">
+          {cta ? cta.title : lang === 'en' 
+            ? (customCtaTitleEn || 'Dominate your market') 
+            : (customCtaTitlePl || 'Zdominuj swój rynek')}
+        </p>
+        <p className="blog-cta-tekst">
+          {cta ? cta.text : lang === 'en' 
+            ? (customCtaTextEn || 'Want to outpace your competition in search results? Leave us a message below and we will prepare a dedicated SEO strategy.')
+            : (customCtaTextPl || 'Chcesz wyprzedzić konkurencję w wynikach wyszukiwania? Zostaw nam wiadomość poniżej, a przygotujemy dedykowaną strategię SEO.')}
+        </p>
+        {cta ? (
+          <Link href={cta.href} data-cta={`blog_cta_${cta.klaster}`} className="btn btn-primary blog-cta-przycisk">
+            {cta.label}
+          </Link>
+        ) : (
+          <a href={hash('kontakt', activeLocale)} data-cta="blog_cta_kontakt" className="btn btn-primary blog-cta-przycisk">
+            {lang === 'en' ? 'Consult Your Project' : 'Skonsultuj Projekt'}
+          </a>
+        )}
       </div>
     </>
   );

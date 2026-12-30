@@ -18,7 +18,6 @@ import { BASE, RODZIC_OKRUSZKOW, stronaNarzedzia } from '@/lib/narzedzia';
 import { stronaNarzedziaL } from '@/lib/narzedzia.en';
 import { obrazKarty } from '@/lib/narzedziaObrazy';
 import { CENY, cena } from '@/lib/narzedziaLiczby';
-import Ozdoba from './Ozdoba';
 import NawBok from './NawBok';
 import CoDostajesz from './CoDostajesz';
 import ZrzutWyniku from './ZrzutWyniku';
@@ -149,7 +148,6 @@ export function TesterRobotowAiStrona({ locale = 'pl' } = {}) {
       />
 
       <section className={st.hero} style={s.hero}>
-        <Ozdoba rodzaj="llms" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1rem' }}>
             <div className="section-tag" style={s.tag}>

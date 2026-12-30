@@ -122,12 +122,13 @@ export default async function ArticleCwvPage({ params }) {
       {locale === 'en' ? (
         <>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Technical SEO & Speed
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Core Web Vitals and Rankings
           </h1>
           <Byline sciezka={KLUCZ_CWV} takzeEn />
@@ -156,19 +157,19 @@ export default async function ArticleCwvPage({ params }) {
               <ul style={{ listStyle: 'none' }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Render time of the largest visible element on the page. Google requires a score below 2.5 seconds. To achieve this, implement modern media formats (WebP, AVIF), preload critical resources, and deploy server-side rendering.</span>
                   </div>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Visual stability metric (ideal score is below 0.1). Most often results from asynchronously loading fonts (FOUT) or dynamically loading images and ads. Recipe: always declare fixed width and height attributes for all media.</span>
                   </div>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>A new standard replacing the outdated FID. It measures interaction delays. Optimizing INP requires breaking up Long Tasks in the main JavaScript thread and reducing unnecessary rendering in React/Next.js.</span>
                   </div>
                 </li>
@@ -180,7 +181,7 @@ export default async function ArticleCwvPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CWV} title="Frequently asked questions" sectionId="pytania-cwv" />
+        <AppleFaq waska faqData={FAQ_CWV} title="Frequently asked questions" sectionId="pytania-cwv" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">
@@ -200,8 +201,9 @@ export default async function ArticleCwvPage({ params }) {
         <>
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Techniczne SEO & Speed
             </span>
           </div>
@@ -209,7 +211,7 @@ export default async function ArticleCwvPage({ params }) {
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
           <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
+            fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
             marginBottom: '1.5rem', 
@@ -261,7 +263,7 @@ export default async function ArticleCwvPage({ params }) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Czas renderowania największego widocznego elementu na stronie (najczęściej jest to baner z obrazkiem lub duży nagłówek tekstowy). Google wymaga wyniku poniżej 2,5 sekundy. Aby to osiągnąć, wdroż nowoczesne formaty mediów (WebP, AVIF), wstępnie ładuj (preload) krytyczne zasoby i wdróż renderowanie serwerowe.</span>
                   </div>
                 </li>
@@ -270,7 +272,7 @@ export default async function ArticleCwvPage({ params }) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Miernik stabilności wizualnej (wynik idealny to poniżej 0,1). Wynika najczęściej z asynchronicznie ładujących się fontów (FOUT) lub z dynamicznie doczytujących się obrazków i reklam. Recepta: zadeklaruj zawsze stałą szerokość i wysokość atrybutów <code>width</code> i <code>height</code> dla wszystkich mediów oraz zablokuj miejsce pod ładowane z opóźnieniem skrypty (np. chat).</span>
                   </div>
                 </li>
@@ -279,7 +281,7 @@ export default async function ArticleCwvPage({ params }) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
+                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Nowy standard zastępujący przestarzały FID. Mierzy opóźnienia interakcji - to znaczy czas między np. kliknięciem przycisku rozwinięcia menu, a fizyczną reakcją ekranu. Optymalizacja INP wymaga rozbicia długich zadań (Long Tasks) w głównym wątku JavaScript, zmniejszenia ilości wtyczek i redukcji zbędnego renderowania w React/Next.js.</span>
                   </div>
                 </li>
@@ -297,7 +299,7 @@ export default async function ArticleCwvPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CWV} title="Najczęstsze pytania" sectionId="pytania-cwv" />
+        <AppleFaq waska faqData={FAQ_CWV} title="Najczęstsze pytania" sectionId="pytania-cwv" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">

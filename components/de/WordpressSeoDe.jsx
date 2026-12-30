@@ -1,5 +1,6 @@
 // Deutsche Leistungsseite /de/wordpress-seo-agentur (E1b, 22.11.2026; Schluessel PL: /pozycjonowanie-wordpress).
-import { Seite, Hero, Abschnitt, Absatz, Unterueberschrift, Tabelle, Karten, CtaZeile, Faq, LINK } from './UslugiBausteine';
+import { Seite, Hero, Absatz, Unterueberschrift, Tabelle, CtaZeile, Faq, LINK, fest } from './UslugiBausteine';
+import { Pas, Glowa, Warstwy } from '@/components/lokalne/Klocki';
 import AnswerBox from '@/components/AnswerBox';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
@@ -83,22 +84,41 @@ export default function WordpressSeoDe() {
           cta="WordPress-Analyse anfragen"
         />
 
-        <Abschnitt titel="Kurzantwort: Was bringt spezialisiertes WordPress SEO?" id="kurzantwort">
+        <Pas id="kurzantwort">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa"><h2 lang="de">Kurzantwort: Was bringt spezialisiertes WordPress SEO?</h2></div>
+            <div>
           <AnswerBox etykieta="Kurzantwort">
             <p lang="de" style={{ margin: 0 }}>{WP_KURZANTWORT}</p>
           </AnswerBox>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
-        <Karten
-          id="schwerpunkte"
-          titel="Die 4 technischen Hebel jeder WordPress-Optimierung"
-          untertitel="Statt pauschal neue Plugins zu installieren, reduzieren wir Komplexität im Code, in der Datenbank und im Google-Index."
-          items={WP_BAUSTELLEN}
-        />
+        <Pas id="schwerpunkte">
+          <Glowa lang="de" tag="Leistungen" tytul="Die 4 technischen Hebel jeder WordPress-Optimierung">
+            <p lang="de">Statt pauschal neue Plugins zu installieren, reduzieren wir Komplexität im Code, in der Datenbank und im Google-Index.</p>
+          </Glowa>
+          <Warstwy
+            lang="de"
+            pozycje={WP_BAUSTELLEN.map((k, i) => ({
+              figura: ['predkosc', 'klaster', 'tekst', 'rozmowa'][i],
+              etykieta: k.kicker,
+              tytul: fest(k.titel),
+              tresc: (
+                <>
+                  <p>{fest(k.text)}</p>
+                  {k.lieferung && <ul className="lb-lista-dost">{k.lieferung.map((l) => <li key={l}>{l}</li>)}</ul>}
+                </>
+              ),
+            }))}
+          />
+        </Pas>
 
         <CtaZeile text="WordPress-Audit & Angebot in 24 Std." />
 
-        <Abschnitt titel="Ehrliche Abwägung: WordPress optimieren oder im Booster Pack auf Next.js wechseln?" id="wordpress-oder-nextjs">
+        <Pas ton="brzoskwinia" id="wordpress-oder-nextjs">
+          <Glowa lang="de" tag="Plattformwahl" tytul="Ehrliche Abwägung: WordPress optimieren oder im Booster Pack auf Next.js wechseln?" />
           <Absatz>
             Weil wir sowohl bestehende WordPress-Seiten im SEO betreuen als auch neue B2B-Websites in Next.js entwickeln, müssen wir Ihnen keine Einheitslösung verkaufen. Nach dem Blick in Ihr Backend empfehlen wir transparent den wirtschaftlicheren Weg:
           </Absatz>
@@ -115,9 +135,15 @@ export default function WordpressSeoDe() {
             {maWersjeDe('/narzedzia/tester-robotow-ai-robots-txt') && <>Ob Ihre Sicherheits-Firewall ChatGPT oder Perplexity aussperrt, zeigt unser <Link href="/narzedzia/tester-robotow-ai-robots-txt" style={LINK}>KI-Bot- & robots.txt-Prüfer</Link>. </>}
             {maWersjeDe('/porownania/nextjs-vs-wordpress-seo') && <>Den ausführlichen Architekturvergleich lesen Sie unter <Link href="/porownania/nextjs-vs-wordpress-seo" style={LINK}>Next.js vs WordPress für SEO</Link>.</>}
           </Absatz>
-        </Abschnitt>
+        </Pas>
 
-        <Abschnitt titel="Was kostet WordPress SEO bei uns?" id="preise">
+        <Pas id="preise">
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <div className="section-tag">Preise</div>
+              <h2 lang="de">Was kostet WordPress SEO bei uns?</h2>
+            </div>
+            <div>
           <Absatz>
             Sie wählen zwischen einem einmaligen technischen Tiefenaudit zur Umsetzung durch Ihr eigenes Team und unseren monatlich kündbaren Betreuungspaketen inklusive Content, Linkaufbau und 24/7-Kundenportal:
           </Absatz>
@@ -130,11 +156,13 @@ export default function WordpressSeoDe() {
           <Absatz style={{ marginTop: '1rem', marginBottom: 0 }}>
             {maWersjeDe('/cennik-pozycjonowania') && <>Alle Paketdetails im Direktvergleich finden Sie unter <Link href="/cennik-pozycjonowania" style={LINK}>SEO Kosten</Link>.</>}
           </Absatz>
-        </Abschnitt>
+            </div>
+          </div>
+        </Pas>
 
         <Faq eintraege={WP_FAQ} titel="Häufige Fragen zu WordPress SEO" id="faq" />
 
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingBottom: '3.5rem' }}>
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingBottom: '3.5rem' }}>
           <ZrodlaDe zrodla={WP_QUELLEN} />
         </div>
       </Seite>

@@ -17,6 +17,7 @@ import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
+import { Pas, Glowa, Warstwy } from '@/components/lokalne/Klocki';
 import { AUDYT, CENY, POROWNYWARKA_CWV } from '@/lib/narzedziaLiczby';
 
 const SCIEZKA = '/pozycjonowanie-webflow';
@@ -41,22 +42,22 @@ const ZRODLA_EN = [
 
 const OBSZARY_PL = [
   {
-    nr: '01 / ARCHITEKTURA KOLEKCJI CMS',
+    nr: 'Architektura kolekcji CMS',
     tytul: 'Obejście płaskich URL-i kolekcji i czyszczenie pustych szablonów',
     opis: 'Każda kolekcja Webflow CMS narzuca dwupoziomowy adres /kolekcja/slug i automatycznie tworzy osobne podstrony dla każdego rekordu - nawet wtedy, gdy kolekcja służy wyłącznie do wyświetlania kafelków opinii, logotypów klientów lub pytań FAQ na stronie głównej. Wyłączamy publikację pustych szablonów kolekcji pomocniczych, blokujemy indeksację roboczej subdomeny *.webflow.io i projektujemy architekturę klastrów łączącą foldery statyczne z kolekcjami CMS.',
   },
   {
-    nr: '02 / WEBFLOW LOCALIZATION & HREFLANG',
+    nr: 'Webflow localization & hreflang',
     tytul: 'Wielojęzyczne SEO bez nieprzetłumaczonych slugów i błędów hreflang',
     opis: 'Podstawowy dodatek Webflow Localization Essential ($9/mies. za język przy płatności rocznej) nie pozwala przetłumaczyć samego adresu URL (sluga), co ogranicza dopasowanie do lokalnych fraz w EN czy DE; pełną lokalizację adresów daje dopiero plan Advanced ($29/mies. za język). Weryfikujemy dwukierunkowe tagi hreflang, wskazanie x-default, mapy XML dla każdego języka oraz pola CMS, które po niepełnym tłumaczeniu tworzą strony mieszanojęzyczne.',
   },
   {
-    nr: '03 / DANE STRUKTURALNE W CUSTOM CODE',
+    nr: 'Dane strukturalne w custom code',
     tytul: 'Dynamiczne szablony JSON-LD spięte z polami Webflow CMS',
     opis: 'W Webflow nie ma wtyczek pokroju Rank Math, dlatego większość stron ma zerowe lub ręcznie wklejone, zepsute znaczniki schema.org. Wdrażamy w sekcji Custom Code (<head>) szablony JSON-LD (Organization, Service, Article, FAQPage, BreadcrumbList) pobierające dane z pól kolekcji CMS i zabezpieczone przed błędami składni przy znakach cudzysłowu.',
   },
   {
-    nr: '04 / INP, LOTTIE, RODO & BOTY AI',
+    nr: 'INP, Lottie, RODO & boty AI',
     tytul: 'Odchudzanie animacji Webflow, lokalne fonty WOFF2 i gotowość na AI',
     opis: 'Hosting AWS/Fastly w Webflow jest szybki, ale rozbudowane animacje Lottie, nieskompresowane wideo w tle i zewnętrzne kontenery GTM potrafią wybić mobilny wskaźnik INP ponad 200 ms. Optymalizujemy interakcje, podmieniamy zdalne Google Fonts na lokalnie wgrane pliki WOFF2 (zgodność z RODO/DSGVO i szybszy LCP) oraz porządkujemy robots.txt i tabele odpowiedzi pod OAI-SearchBot i PerplexityBot.',
   },
@@ -64,22 +65,22 @@ const OBSZARY_PL = [
 
 const OBSZARY_EN = [
   {
-    nr: '01 / CMS COLLECTION ARCHITECTURE',
+    nr: 'CMS collection architecture',
     tytul: 'Solving flat CMS URLs, orphan collection pages & webflow.io leaks',
     opis: 'Every Webflow CMS collection enforces a rigid two-level /collection/item path and creates live template URLs by default - even for helper collections storing testimonials, partner logos or FAQ cards. We disable template publishing on utility collections, block *.webflow.io staging indexing, clean up pagination canonicals and architect hybrid static-folder + CMS topic clusters.',
   },
   {
-    nr: '02 / WEBFLOW LOCALIZATION & HREFLANG',
+    nr: 'Webflow localization & hreflang',
     tytul: 'International SEO without unlocalized URL slugs or broken hreflang',
     opis: 'Webflow Localization Essential ($9/locale/mo billed annually) translates on-page text but locks URL slugs to the primary language; localized URL slugs require Localization Advanced ($29/locale/mo). We audit reciprocal hreflang annotations, x-default tags, per-locale XML sitemaps and untranslated CMS fallback fields that trigger mixed-language soft-404s.',
   },
   {
-    nr: '03 / CUSTOM-CODE JSON-LD GRAPHS',
+    nr: 'Custom-code JSON-LD graphs',
     tytul: 'Dynamic schema.org bindings inside Webflow Page & Collection Settings',
     opis: 'Without SEO plugins, most Webflow sites ship zero structured data or broken copy-pasted scripts. We implement validated JSON-LD graphs (Organization, Service, Article, FAQPage, BreadcrumbList) wired to Webflow CMS fields in Custom Code and sanitized against quote-escaping syntax errors.',
   },
   {
-    nr: '04 / LOTTIE INP, LOCAL FONTS & AI SEARCH',
+    nr: 'Lottie INP, local fonts & AI search',
     tytul: 'Interaction tuning, GDPR-safe WOFF2 fonts & AI crawler readiness',
     opis: 'Webflow’s AWS/Fastly CDN delivers fast TTFB, yet heavy Lottie JSON files, autoplay hero videos and third-party tag managers still push mobile INP past 200 ms. We trim interaction scripts, replace external Google Fonts calls with locally uploaded WOFF2 files, verify OAI-SearchBot and PerplexityBot rules in Webflow SEO settings, and structure citable comparison tables.',
   },
@@ -245,12 +246,8 @@ const FAQ_EN = [
   },
 ];
 
-const kontener = { maxWidth: '880px', margin: '0 auto' };
-const h2Styl = { fontSize: 'clamp(1.6rem, 3.3vw, 2.2rem)', fontWeight: 500, lineHeight: 1.12, letterSpacing: '-0.03em', color: 'var(--w-tusz)', margin: '0 0 1.15rem', scrollMarginTop: '110px' };
-const h3Styl = { fontSize: 'clamp(1.18rem, 2.2vw, 1.38rem)', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '0 0 0.65rem' };
-const akapit = { fontSize: '1.06rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
-const link = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
-const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)' };
+const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
+const FIGURY = ['klaster', 'mapa', 'tekst', 'predkosc'];
 
 export default function WebflowSeoClient() {
   const lang = useLocale();
@@ -268,78 +265,62 @@ export default function WebflowSeoClient() {
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
 
   return (
-    <main className="subpage-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {en ? 'Webflow CMS, Localization & GEO' : 'Webflow CMS · Localization · AI SEO'}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.15rem, 4.8vw, 3.4rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1.35rem', color: 'var(--w-tusz)' }}>
+          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{en ? 'Webflow CMS, Localization & GEO' : 'Webflow CMS · Localization · AI SEO'}</div>
+            <h1>
               {en
                 ? 'Webflow SEO services: CMS structure, international hreflang and AI search visibility'
                 : 'Pozycjonowanie Webflow: architektura kolekcji CMS, hreflang i widoczność w AI'}
             </h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
+              <a href={kontakt} className="hero-btn-primary" data-cta="wf_seo_hero" data-plan="standard">
+                {en ? 'Request a Webflow SEO quote in 24h' : 'Zamów wycenę pozycjonowania Webflow w 24 h'}{' '}<span aria-hidden="true">→</span>
+              </a>
+              <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wf_seo_cennik">
+                {en ? 'See Webflow SEO plans & rates' : 'Sprawdź stawki i warunki współpracy'}
+              </a>
+            </div>
+            <Byline sciezka={SCIEZKA} takzeEn />
+            <div className="hero-bok">
+              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+                {en
+                  ? `Webflow ships fast CDN hosting out of the box, but scaling organic traffic requires fixing Webflow-specific bottlenecks: flat /collection/item URL rules, accidentally indexed utility collections and *.webflow.io staging subdomains, unlocalized URL slugs on basic Localization tiers, missing Custom-Code JSON-LD, and heavy Lottie scripts hurting mobile INP. We run monthly Webflow SEO retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo - or migrate multilingual teams off Webflow fees onto custom Next.js inside our Booster Pack (€${fmtEn(CENY.boosterPack.eur)} net/mo).`
+                  : `Webflow daje szybki hosting CDN od pierwszego dnia, ale przy skalowaniu ruchu organicznego ujawnia specyficzne ograniczenia: płaskie ścieżki kolekcji (/kolekcja/wpis), przypadkowo zaindeksowane kolekcje pomocnicze i subdomeny *.webflow.io, brak tłumaczenia slugów URL w podstawowym planie Localization, brak natywnych wtyczek JSON-LD oraz ciężkie animacje Lottie psujące mobilne INP. Pozycjonujemy serwisy Webflow w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies., a wielojęzyczne projekty przenosimy bez opłaty startowej na własny Next.js w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies.).`}
+              </AnswerBox>
+            </div>
           </Reveal>
-
-          <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-            {en
-              ? `Webflow ships fast CDN hosting out of the box, but scaling organic traffic requires fixing Webflow-specific bottlenecks: flat /collection/item URL rules, accidentally indexed utility collections and *.webflow.io staging subdomains, unlocalized URL slugs on basic Localization tiers, missing Custom-Code JSON-LD, and heavy Lottie scripts hurting mobile INP. We run monthly Webflow SEO retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo - or migrate multilingual teams off Webflow fees onto custom Next.js inside our Booster Pack (€${fmtEn(CENY.boosterPack.eur)} net/mo).`
-              : `Webflow daje szybki hosting CDN od pierwszego dnia, ale przy skalowaniu ruchu organicznego ujawnia specyficzne ograniczenia: płaskie ścieżki kolekcji (/kolekcja/wpis), przypadkowo zaindeksowane kolekcje pomocnicze i subdomeny *.webflow.io, brak tłumaczenia slugów URL w podstawowym planie Localization, brak natywnych wtyczek JSON-LD oraz ciężkie animacje Lottie psujące mobilne INP. Pozycjonujemy serwisy Webflow w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies., a wielojęzyczne projekty przenosimy bez opłaty startowej na własny Next.js w pakiecie Booster Pack (${fmtPl(CENY.boosterPack.pln)} zł netto/mies.).`}
-          </AnswerBox>
-
-          <Byline sciezka={SCIEZKA} takzeEn />
-
-          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-            <a href={kontakt} className="hero-btn-primary" data-cta="wf_seo_hero" data-plan="standard">
-              {en ? 'Request a Webflow SEO quote in 24h' : 'Zamów wycenę pozycjonowania Webflow w 24 h'}
-            </a>
-            <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wf_seo_cennik">
-              {en ? 'See Webflow SEO plans & rates' : 'Sprawdź stawki i warunki współpracy'}
-            </a>
-          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id={en ? 'webflow-fixes' : 'co-optymalizujemy'}>
-        <div className="container" style={kontener}>
-          <h2 style={h2Styl}>
-            {en
-              ? '4 Webflow-specific SEO bottlenecks we resolve inside your project'
-              : '4 specyficzne wąskie gardła Webflow, które rozwiązujemy w Twoim projekcie'}
-          </h2>
-          <p style={akapit}>
-            {en
-              ? 'Generic SEO checklists written for WordPress miss half of what actually breaks on Webflow. Our work goes straight into Webflow Designer, CMS Collection Templates and Custom Code:'
-              : 'Ogólne poradniki SEO pisane pod WordPressa nie pasują do architektury Webflow. Pracujemy bezpośrednio w Webflow Designerze, szablonach Collection Pages oraz sekcji Custom Code:'}
-          </p>
-          <div style={{ display: 'grid', gap: '1.15rem', marginTop: '1.25rem' }}>
-            {OBSZARY.map((o) => (
-              <div key={o.nr} style={karta}>
-                <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.45rem' }}>
-                  {o.nr}
-                </div>
-                <h3 style={h3Styl}>{o.tytul}</h3>
-                <p style={{ ...akapit, margin: 0 }}>{o.opis}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="de-abschnitt" id={en ? 'scale-or-migrate' : 'skalowac-czy-migrowac'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>
+      <Pas id={en ? 'webflow-fixes' : 'co-optymalizujemy'}>
+        <Glowa tag={en ? 'Scope' : 'Zakres'} tytul={en
+                  ? '4 Webflow-specific SEO bottlenecks we resolve inside your project'
+                  : '4 specyficzne wąskie gardła Webflow, które rozwiązujemy w Twoim projekcie'}>
+          <p>
               {en
-                ? 'When to keep scaling on Webflow vs when to move to Next.js'
-                : 'Kiedy rozwijać stronę na Webflow, a kiedy opłaca się przejść na Next.js?'}
-            </h2>
-            <p style={akapit}>
+                ? 'Generic SEO checklists written for WordPress miss half of what actually breaks on Webflow. Our work goes straight into Webflow Designer, CMS Collection Templates and Custom Code:'
+                : 'Ogólne poradniki SEO pisane pod WordPressa nie pasują do architektury Webflow. Pracujemy bezpośrednio w Webflow Designerze, szablonach Collection Pages oraz sekcji Custom Code:'}
+          </p>
+        </Glowa>
+        <Warstwy
+          pozycje={OBSZARY.map((o, i) => ({ figura: FIGURY[i], etykieta: o.nr, tytul: o.tytul, tresc: <p>{o.opis}</p> }))}
+        />
+      </Pas>
+
+      <Pas ton="brzoskwinia" id={en ? 'scale-or-migrate' : 'skalowac-czy-migrowac'}>
+        <Glowa tag={en ? 'Decision' : 'Decyzja'} tytul={en
+                  ? 'When to keep scaling on Webflow vs when to move to Next.js'
+                  : 'Kiedy rozwijać stronę na Webflow, a kiedy opłaca się przejść na Next.js?'}>
+          <p>
               {en
                 ? 'We optimize client Webflow domains every week while building custom Next.js applications in-house. Before signing a retainer, we check whether Webflow’s CMS limits and Localization add-ons fit your 24-month roadmap:'
                 : 'Na co dzień pozycjonujemy strony klientów na Webflow i budujemy własne serwisy w Next.js. Zanim zaczniemy, sprawdzamy na twardych liczbach, czy limity kolekcji i cennik Webflow Localization spinają się z Twoim planem na kolejne 24 miesiące:'}
-            </p>
+          </p>
+        </Glowa>
             <CompareTable
               id="tabela-decyzja-webflow-nextjs"
               caption={en ? 'Stay on Webflow vs migrate to Next.js in Booster Pack: decision guide' : 'Pozostanie na Webflow czy migracja na Next.js w Booster Packu: tabela decyzyjna'}
@@ -359,38 +340,37 @@ export default function WebflowSeoClient() {
                 ? 'Webflow Localization pricing per webflow.com/pricing (accessed Nov 22, 2026); AI SEO COMPANY rates in EUR net.'
                 : 'Cennik Webflow Localization według webflow.com/pricing (odczyt 22.11.2026); stawki AI SEO COMPANY w PLN netto.'}
             />
-            <p style={{ ...akapit, marginTop: '1.1rem', marginBottom: 0 }}>
+            <p className="lb-tekst">
               {en ? (
                 <>
                   Benchmark your Webflow site right now:{' '}
-                  {hrefAudytNarz && <>scan up to {AUDYT.stron} URLs in our <Link href="/narzedzia/audyt-seo" style={link}>free {AUDYT.regul}-rule SEO audit</Link></>}
-                  {hrefCwvNarz && <>, compare {POROWNYWARKA_CWV.dniCrux}-day CrUX mobile INP/LCP against a rival in our <Link href="/narzedzia/test-core-web-vitals-porownanie" style={link}>Core Web Vitals comparator</Link></>}
-                  {hrefWfVsWp && <>, or read <Link href="/porownania/webflow-vs-wordpress-seo" style={link}>Webflow vs WordPress for SEO (24-month TCO)</Link></>}.
+                  {hrefAudytNarz && <>scan up to {AUDYT.stron} URLs in our <Link href="/narzedzia/audyt-seo">free {AUDYT.regul}-rule SEO audit</Link></>}
+                  {hrefCwvNarz && <>, compare {POROWNYWARKA_CWV.dniCrux}-day CrUX mobile INP/LCP against a rival in our <Link href="/narzedzia/test-core-web-vitals-porownanie">Core Web Vitals comparator</Link></>}
+                  {hrefWfVsWp && <>, or read <Link href="/porownania/webflow-vs-wordpress-seo">Webflow vs WordPress for SEO (24-month TCO)</Link></>}.
                 </>
               ) : (
                 <>
                   Przetestuj swój serwis Webflow od ręki:{' '}
-                  {hrefAudytNarz && <>sprawdź do {AUDYT.stron} podstron w naszym <Link href="/narzedzia/audyt-seo" style={link}>darmowym audycie SEO ({AUDYT.regul} reguł)</Link></>}
-                  {hrefCwvNarz && <>, porównaj {POROWNYWARKA_CWV.dniCrux}-dniowe wyniki mobilnego INP i LCP z konkurentem w <Link href="/narzedzia/test-core-web-vitals-porownanie" style={link}>porównywarce Core Web Vitals</Link></>}
-                  {hrefWfVsWp && <> albo zobacz zestawienie <Link href="/porownania/webflow-vs-wordpress-seo" style={link}>Webflow vs WordPress pod SEO</Link></>}.
+                  {hrefAudytNarz && <>sprawdź do {AUDYT.stron} podstron w naszym <Link href="/narzedzia/audyt-seo">darmowym audycie SEO ({AUDYT.regul} reguł)</Link></>}
+                  {hrefCwvNarz && <>, porównaj {POROWNYWARKA_CWV.dniCrux}-dniowe wyniki mobilnego INP i LCP z konkurentem w <Link href="/narzedzia/test-core-web-vitals-porownanie">porównywarce Core Web Vitals</Link></>}
+                  {hrefWfVsWp && <> albo zobacz zestawienie <Link href="/porownania/webflow-vs-wordpress-seo">Webflow vs WordPress pod SEO</Link></>}.
                 </>
               )}
             </p>
-          </div>
-        </div>
-      </section>
+      </Pas>
 
-      <section className="de-abschnitt" id={en ? 'pricing' : 'cennik'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>
-              {en ? 'Webflow SEO pricing & monthly retainers (2026)' : 'Cennik pozycjonowania Webflow: jawne stawki bez długich umów'}
-            </h2>
-            <p style={akapit}>
+      <Pas id={en ? 'pricing' : 'cennik'}>
+        <div className="lb-bok">
+          <div className="lb-bok-glowa">
+            <div className="section-tag">{en ? 'Costs' : 'Koszty'}</div>
+            <h2 className="w-kropka">{en ? 'Webflow SEO pricing & monthly retainers (2026)' : 'Cennik pozycjonowania Webflow: jawne stawki bez długich umów'}</h2>
+            <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>
               {en
                 ? 'Choose a one-off Webflow technical audit for your internal team or a rolling monthly retainer where we ship pages, schema, links and AI visibility tracking for you:'
                 : 'Wybierz jednorazowy audyt z instrukcją dla Twojego webdesignera albo stały abonament z umową miesięczną, w którym wdrażamy zmiany, piszemy treści i budujemy autorytet domeny:'}
             </p>
+          </div>
+          <div>
             <CompareTable
               id="tabela-cennik-webflow-seo"
               caption={en ? 'Webflow SEO audit, monthly retainers & Booster Pack rates (EUR net)' : 'Stawki audytu, pakietów pozycjonowania Webflow i Booster Packa (PLN netto)'}
@@ -413,17 +393,17 @@ export default function WebflowSeoClient() {
                 : 'Źródło: publiczny cennik AI SEO COMPANY (lib/narzedziaLiczby.js, stan: listopad 2026). Kwoty netto (+ 23% VAT).'}
             />
             {hrefCennik && (
-              <p style={{ ...akapit, marginTop: '1rem', marginBottom: 0 }}>
+              <p className="lb-tekst">
                 {en ? (
-                  <>Compare all retainer tiers on our <Link href="/cennik-pozycjonowania" style={link}>SEO pricing page</Link>.</>
+                  <>Compare all retainer tiers on our <Link href="/cennik-pozycjonowania">SEO pricing page</Link>.</>
                 ) : (
-                  <>Pełne porównanie pakietów sprawdzisz na stronie <Link href="/cennik-pozycjonowania" style={link}>cennik pozycjonowania</Link>.</>
+                  <>Pełne porównanie pakietów sprawdzisz na stronie <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link>.</>
                 )}
               </p>
             )}
           </div>
         </div>
-      </section>
+      </Pas>
 
       <AppleFaq
         faqData={FAQ}

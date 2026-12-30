@@ -22,7 +22,9 @@ import Pricing from '@/components/Pricing';
 import ServiceCarousel from '@/components/service/ServiceCarousel';
 import AppleFaq from '@/components/service/AppleFaq';
 import SubpagePortfolio from '@/components/service/SubpagePortfolio';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import { Reveal } from '@/components/ScrollReveal';
+import Wiersze from '@/components/Wiersze';
+import { Pas, Glowa, Mapa } from '@/components/lokalne/Klocki';
 import ServiceSchema from '@/components/ServiceSchema';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -30,6 +32,7 @@ import { hash } from '@/lib/anchors';
 import Image from 'next/image';
 import Byline from '@/components/Byline';
 import TloGory from '@/components/TloGory';
+import DowodyGsc from '@/components/DowodyGsc';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import PowiazaneUslugi from '@/components/service/PowiazaneUslugi';
 
@@ -101,8 +104,8 @@ const faqData = [
 // Karta 1 (alt i plik z frazą „pozycjonowanie lokalne”) bez zmian do D18; alty EN bez zmian.
 const portfolioCases = [
   {
-    tag: 'WIZYTÓWKA GOOGLE (GBP)',
-    tagEn: 'GOOGLE BUSINESS PROFILE (GBP)',
+    tag: 'Wizytówka Google (GBP)',
+    tagEn: 'Google Business Profile (GBP)',
     title: 'Optymalizacja Profilu Firmy',
     titleEn: 'Business Profile Optimization',
     description: 'Konfigurujemy Twoją wizytówkę Google od A do Z. Wdrażamy odpowiednie słowa kluczowe, precyzyjne kategorie i system postów, który przyciąga uwagę klientów',
@@ -112,7 +115,7 @@ const portfolioCases = [
     imgAltEn: 'Local SEO',
     imgTitle: 'Pozycjonowanie lokalne',
     imgTitleEn: 'Local SEO Company',
-    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #1E1B4B 50%, #312E81 100%)',
+    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #111111 50%, #E1532C 100%)',
     // Audyt 3 (MT-05): bez liczb. Były „+150%” i „+85%” bez źródła; teraz wskaźniki, które mierzymy
     // w Profilu Firmy (wyświetlenia i połączenia), bez obiecanego wyniku.
     metric: 'Wyświetlenia',
@@ -125,17 +128,17 @@ const portfolioCases = [
     metric2LabelEn: 'Calls from the profile'
   },
   {
-    tag: 'SYGNAŁY NAP & CYTACJE',
-    tagEn: 'NAP SIGNALS & CITATIONS',
+    tag: 'Sygnały NAP & cytacje',
+    tagEn: 'NAP signals & citations',
     title: 'Budowanie Autorytetu Lokalnego',
     titleEn: 'Building Local Authority',
     description: 'Rejestrujemy firmę w katalogach branżowych i lokalnych, które mają ruch w Twojej branży (np. Panorama Firm, Pkt.pl). Pilnujemy, żeby nazwa, adres i telefon były wszędzie identyczne, bo spójne dane ułatwiają klientom znalezienie firmy.',
     descriptionEn: 'We register your business in industry and local directories that get traffic in your industry (e.g. Panorama Firm, Pkt.pl). We keep the name, address and phone number identical everywhere, because consistent data makes the business easier for customers to find.',
-    image: '/images/unsplash-1555529902-5261145633bf.jpg',
+    image: '/images/unsplash-1526289034009-0240ddb68ce3.jpg', // fasada budynku; poprzednie zdjęcie w pionowym kadrze było pustą ścianą
     decorative: true,
     imgAltEn: 'Local authority and NAP consistency',
     imgTitleEn: 'Building local authority',
-    gradient: 'linear-gradient(135deg, #064E3B 0%, #047857 50%, #059669 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
     // Audyt 3 (MT-05): bez „100%” i „Top 3” (wynik nie jest gwarantowany ani zmierzony u klienta).
     metric: 'NAP',
     metricLabel: 'Spójne nazwa, adres i telefon',
@@ -146,8 +149,8 @@ const portfolioCases = [
     metric2LabelEn: 'Industry and local directories'
   },
   {
-    tag: 'OPINIE KLIENTÓW',
-    tagEn: 'CUSTOMER REVIEWS',
+    tag: 'Opinie klientów',
+    tagEn: 'Customer reviews',
     title: 'Strategia Zbierania Opinii',
     titleEn: 'Review Collection Strategy',
     description: 'Wdrażamy proces prośby o opinię po każdej usłudze, do każdego klienta, z bezpośrednim linkiem i odpowiedzią na każdą recenzję, zgodnie z zasadami Google (bez selekcji klientów i bez zachęt). Opinie to ważny sygnał',
@@ -156,7 +159,7 @@ const portfolioCases = [
     decorative: true,
     imgAltEn: 'Review collection strategy',
     imgTitleEn: 'Review collection strategy',
-    gradient: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #7C3AED 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
     // Z1 / AV-06 (5.11.2026): „Średnia ocen 5.0” nie miała źródła. Teraz proces, który obiecujemy
     // (PLAN-v2 6.26, LOK: odpowiedź na każdą opinię ≤ 48 h), a nie wynik klienta.
     // Poprawka 6.11.2026: bez obietnicy czasu odpowiedzi (≤ 48 h) do potwierdzenia przez właściciela.
@@ -173,9 +176,10 @@ const portfolioCases = [
 
 const carouselItems = [
   {
-    number: '01 / AUDYT',
-    numberEn: '01 / AUDIT',
+    number: 'Audyt',
+    numberEn: 'Audit',
     metric: 'Diagnoza',
+    figura: 'lupa',
     metricEn: 'Diagnosis',
     title: 'Analiza Konkurencji',
     titleEn: 'Competitor Analysis',
@@ -185,9 +189,10 @@ const carouselItems = [
     minHeight: '370px'
   },
   {
-    number: '02 / MAPY',
-    numberEn: '02 / MAPS',
+    number: 'Mapy',
+    numberEn: 'Maps',
     metric: 'Profil Firmy',
+    figura: 'mapa',
     title: 'Konfiguracja Wizytówki',
     titleEn: 'Profile Configuration',
     description: 'Konfigurujemy Twój Profil Firmy w Google z dostępem menedżera (właścicielem pozostajesz Ty), uzupełniając go o odpowiednie frazy i tagi.',
@@ -195,9 +200,10 @@ const carouselItems = [
     width: 'min(75vw, 360px)'
   },
   {
-    number: '03 / LINKI',
-    numberEn: '03 / LINKS',
+    number: 'Linki',
+    numberEn: 'Links',
     metric: 'Autorytet',
+    figura: 'linki',
     metricEn: 'Authority',
     title: 'Lokalny Link Building',
     titleEn: 'Local Link Building',
@@ -207,9 +213,10 @@ const carouselItems = [
     minHeight: '380px'
   },
   {
-    number: '04 / TREŚĆ',
-    numberEn: '04 / CONTENT',
+    number: 'Treść',
+    numberEn: 'Content',
     metric: 'On-Page',
+    figura: 'okno',
     title: 'Optymalizacja Witryny',
     titleEn: 'Website Optimization',
     description: 'Dodajemy modyfikatory lokalne (nazwy dzielnic Warszawy) na stronę oraz wdrażamy Schema LocalBusiness.',
@@ -232,90 +239,64 @@ export default async function SeoLokalneWarszawaPage({ params }) {
       <ServiceSchema variant="seo-lokalne" />
       <Header />
       <Breadcrumbs pl="SEO Lokalne Warszawa" en="Local SEO Warsaw" />
-      <main className="subpage-main" style={{ paddingTop: '100px', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
+      <main className="subpage-main lb-main" style={{ paddingTop: '100px', color: 'var(--color-text-main)', minHeight: '100vh' }}>
         
         {/* Hero Banner */}
-        <section className="subpage-hero tlo-gory-hero" style={{ paddingTop: '80px', paddingBottom: '80px', position: 'relative', textAlign: 'center' }}>
+        <section className="subpage-hero tlo-gory-hero" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>
           <TloGory />
-          <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <div className="container">
             <Reveal>
-            <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.75rem', color: 'var(--w-tusz-2)', marginBottom: '0.5rem', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 400 }}>Search Engine Optimization - Local SEO Warsaw</div>
-              <div className="section-tag" style={{ color: 'var(--color-cta)', marginBottom: '1.5rem', display: 'inline-flex', justifyContent: 'center', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '0.85rem' }}>
-                {lang === 'pl' ? 'SEO Warszawa. Konkurent wyżej?' : 'LOCAL B2B & B2C MARKETING'}
+              <div className="section-tag">
+                <span className="asterisk" aria-hidden="true">✳</span>
+                {lang === 'pl' ? 'SEO Warszawa. Konkurent wyżej?' : 'Local B2B & B2C marketing'}
               </div>
               
-              <h1 style={{ 
-                fontSize: 'clamp(3.5rem, 7vw, 6rem)', 
-                fontWeight: 500, 
-                lineHeight: 1.05, 
-                color: 'var(--color-text-main)', 
-                marginBottom: '1rem', 
-                letterSpacing: '-0.04em'
-              }}>
+              <h1 className="hu-h1" style={{ fontWeight: 500, color: 'var(--w-tusz)', letterSpacing: '-0.04em' }}>
                 {lang === 'pl' ? 'SEO lokalne i pozycjonowanie lokalne w Warszawie' : 'Local SEO and Google Maps visibility in Warsaw'}
               </h1>
 
-              <div style={{ 
-                width: '120px', 
-                height: '6px', 
-                background: 'linear-gradient(90deg, var(--color-cta) 0%, #FF8A65 100%)', 
-                margin: '0 auto 2rem auto', 
-                borderRadius: '3px',
-                boxShadow: '0 4px 15px rgba(216, 90, 48, 0.4)'
-              }}></div>
-
-              <div style={{ 
-                fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
-                fontWeight: 700, 
-                color: 'var(--color-text-main)', 
-                marginBottom: '1.5rem', 
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em'
-              }}>
+              <p className="hu-pod">
                 {lang === 'pl' ? (
                   <>Zdominuj Swoją Ofertą<br/>Mapy Google</>
                 ) : (
                   <>Dominate Your Offer<br/>Google Maps</>
                 )}
-              </div>
+              </p>
 
-              <p className="hero-lead" style={{ 
-                fontSize: 'clamp(1.1rem, 2vw, 1.3rem)', 
-                color: 'var(--color-text-main)', 
-                lineHeight: 1.6, 
-                maxWidth: '700px', 
-                margin: '0 auto 3rem auto',
-                fontWeight: 400
-              }}>
+              <p className="hero-lead">
                 {lang === 'pl' 
-                  ? <>Pozycjonowanie stron w Warszawie od <span style={{ color: 'var(--color-cta)', fontWeight: 'bold' }}>1 900 zł netto/mies.</span> Umowa na miesiąc. Wizytówka Google, Mapy i wyniki organiczne dla firm z Warszawy - skuteczne <span style={{ fontWeight: 'bold' }}>pozycjonowanie lokalne</span> bez wieloletnich umów.</>
-                  : <>Harness the power of local searches. Effective local SEO optimization helps scale businesses by combining <span style={{ color: 'var(--color-cta)' }}>advanced analytics with proven visibility strategies</span>. Dominate your market!</>}
+                  ? <>Pozycjonowanie stron w Warszawie od <span style={{ color: 'var(--w-pomarancz-tekst)', fontWeight: 'bold' }}>1 900 zł netto/mies.</span> Umowa na miesiąc. Wizytówka Google, Mapy i wyniki organiczne dla firm z Warszawy - skuteczne <span style={{ fontWeight: 'bold' }}>pozycjonowanie lokalne</span> bez wieloletnich umów.</>
+                  : <>Harness the power of local searches. Effective local SEO optimization helps scale businesses by combining <span style={{ color: 'var(--w-pomarancz-tekst)' }}>advanced analytics with proven visibility strategies</span>. Dominate your market!</>}
               </p>
-              {/* Obietnice z nagłówków RSA w pierwszym ekranie. */}
-              <p className="hero-proof" style={{ margin: '-1.75rem auto 2.25rem auto', fontSize: '0.95rem', fontWeight: 600, color: 'var(--w-tusz-2)' }}>
-                {lang === 'pl'
-                  ? '✓ Wizytówka Google w cenie · ✓ Raport co miesiąc · ✓ Odpowiedź w 24 h w dni robocze'
-                  : '✓ Google Business Profile included · ✓ Monthly report · ✓ Reply within 24 h on business days'}
-              </p>
-              
-              <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <div className="hero-cta-row">
                 <a href={hash('kontakt', locale)} className="hero-btn-primary" data-cta="service_hero_warszawa">
                   {lang === 'pl' ? 'Sprawdź Swój Potencjał' : 'Check Your Potential'} 
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  <span aria-hidden="true">→</span>
                 </a>
                 <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_warszawa_tel">
                   {lang === 'pl' ? 'Zadzwoń: 518 815 055' : 'Call: +48 518 815 055'}
                 </a>
               </div>
+              {/* Obietnice z nagłówków RSA w pierwszym ekranie. */}
+              <p className="hero-proof hero-proof--lista">
+                {/* Każda obietnica w całości w jednym wierszu; na telefonie jedna pod drugą (app/r7-uslugi.css). */}
+                {(lang === 'pl'
+                  ? ['✓ Wizytówka Google w cenie', '✓ Raport co miesiąc', '✓ Odpowiedź w 24 h w dni robocze']
+                  : ['✓ Google Business Profile included', '✓ Monthly report', '✓ Reply within 24 h on business days']
+                ).map((o, i) => <span key={o}>{i > 0 && <span className="hero-proof-kropka"> · </span>}<span style={{ whiteSpace: 'nowrap' }}>{o}</span></span>)}
+              </p>
+              <p className="hu-dodatek">Search Engine Optimization - <span style={{ whiteSpace: 'nowrap' }}>Local SEO Warsaw</span></p>
               {/* OP-14: autor i data (LASTMOD); na /en Byline nic nie renderuje. */}
-              <Byline sciezka="/seo-lokalne-warszawa" style={{ margin: '2rem auto 0', order: 6 }} />
+              <Byline sciezka="/seo-lokalne-warszawa" />
             </Reveal>
           </div>
         </section>
 
+        <DowodyGsc />
+
         {/* Carousel */}
         <ServiceCarousel
-          tag={lang === 'pl' ? 'SKUTECZNY PROCES' : 'PROVEN PROCESS'}
+          tag={lang === 'pl' ? 'Skuteczny proces' : 'Proven process'}
           title={lang === 'pl'
             ? 'Inżynieria Zysku na Rynku Lokalnym'
             : 'Engineering Profit in the Local Market'}
@@ -325,133 +306,114 @@ export default async function SeoLokalneWarszawaPage({ params }) {
           items={carouselItems}
         />
 
-        {/* Standards Section */}
-        <section style={{ padding: '120px 0' }}>
-          <div className="container" style={{ maxWidth: '1240px', margin: '0 auto' }}>
-            <Reveal className="section-header" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 4rem auto' }}>
-              <h2 className={lang === 'pl' ? 'bez-kropki' : undefined} style={{ fontSize: 'clamp(2.5rem, 4vw, 3.8rem)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.04em', lineHeight: 1.15, marginBottom: '1rem' }}>
-                {lang === 'pl' ? 'Pozycjonowanie stron w Warszawie - dlaczego lokalnie?' : 'Why Local SEO & Search Engine Optimization Matters'}
-              </h2>
-              <p style={{ fontSize: '1.2rem', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500 }}>
-                {lang === 'pl'
+        <Pas>
+          <Glowa tytul={lang === 'pl' ? 'Pozycjonowanie stron w Warszawie - dlaczego lokalnie?' : 'Why Local SEO & Search Engine Optimization Matters'}>
+            <p>
+              {lang === 'pl'
                   ? 'Zrozum, jak zachowują się użytkownicy smartfonów poszukujący usług.'
                   : 'Understand how smartphone users behave when they search for services near them.'}
+            </p>
+            {/* OP-09 (link 21): osłabia kanibalizację „pozycjonowanie stron warszawa” ze stroną główną;
+                anchor zgodny z istniejącym „agencja seo warszawa” → /. Bez nowego H2 z „Warszawa” (G1). */}
+            {lang === 'pl' && (
+              <p>
+                Jeśli szukasz agencji do pozycjonowania całej strony, a nie tylko widoczności w okolicy, zobacz, jak pracuje nasza <Link href="/">agencja SEO w Warszawie</Link>.
               </p>
-              {/* OP-09 (link 21): osłabia kanibalizację „pozycjonowanie stron warszawa” ze stroną główną;
-                  anchor zgodny z istniejącym „agencja seo warszawa” → /. Bez nowego H2 z „Warszawa” (G1). */}
-              {lang === 'pl' && (
-                <p style={{ fontSize: '1.05rem', color: 'var(--color-text-main)', margin: '1rem auto 0 auto', lineHeight: 1.6 }}>
-                  Jeśli szukasz agencji do pozycjonowania całej strony, a nie tylko widoczności w okolicy, zobacz, jak pracuje nasza <Link href="/" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>agencja SEO w Warszawie</Link>.
-                </p>
-              )}
-            </Reveal>
-
-            <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
-              <RevealItem style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)', padding: 'clamp(1.5rem, 3.5vw, 2.75rem)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)', marginBottom: '1.5rem', letterSpacing: '0.05em' }}>{lang === 'pl' ? 'ZASADA 1' : 'RULE 1'}</div>
-                <h3 style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1.25rem', lineHeight: 1.2 }}>{lang === 'pl' ? 'Wyszukiwania z Intencją "Near Me"' : 'Searches with local intent'}</h3>
-                <p style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.55 }}>{lang === 'pl' ? <>Duża część wyszukiwań w Google ma intencję lokalną, a Google pokazuje w nich pakiet lokalny z Mapami. Profesjonalne <span style={{ fontWeight: 'bold' }}>pozycjonowanie lokalne</span> sprawia, że klienci są gotowi do natychmiastowego telefonu lub wizyty w lokalu. Polecamy także sprawdzić <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>jak pozyskiwać opinie</Link>.</> : <>A large share of searches have local intent, and Google shows a local pack with Maps for them. Check out our <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>Google reviews guide</Link>.</>}</p>
-              </RevealItem>
-              
-              <RevealItem style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)', padding: 'clamp(1.5rem, 3.5vw, 2.75rem)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)', marginBottom: '1.5rem', letterSpacing: '0.05em' }}>{lang === 'pl' ? 'ZASADA 2' : 'RULE 2'}</div>
-                <h3 style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1.25rem', lineHeight: 1.2 }}>{lang === 'pl' ? 'Widoczność Mobilna' : 'Mobile visibility'}</h3>
-                <p style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.55 }}>{lang === 'pl' ? 'Dominacja na urządzeniach mobilnych to klucz w branżach lokalnych (gastronomia, usługi prawne, beauty), gdzie decyzje podejmuje się "w drodze".' : 'Mobile dominance is key in local industries (gastronomy, legal services, beauty), where decisions are made on the go.'}</p>
-              </RevealItem>
-              
-              <RevealItem style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: 'var(--w-promien-karta)', padding: 'clamp(1.5rem, 3.5vw, 2.75rem)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)', marginBottom: '1.5rem', letterSpacing: '0.05em' }}>{lang === 'pl' ? 'ZASADA 3' : 'RULE 3'}</div>
-                <h3 style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1.25rem', lineHeight: 1.2 }}>{lang === 'pl' ? 'Wysoka Konwersja' : 'High conversion rate'}</h3>
-                <p style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.55 }}>{lang === 'pl' ? 'Zapytania z Map często kończą się telefonem lub wizytą; mierzymy to w panelu klienta (połączenia, trasy).' : 'Searches in Maps often end in a call or a visit; we measure this in the client portal (calls, directions).'}</p>
-              </RevealItem>
-            </RevealStagger>
-            {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
-            <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-              <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_1">
-                {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w 24 h' : 'Ask for a quote - reply within 24 h'}
-              </a>
-            </div>
+            )}
+          </Glowa>
+          <Wiersze
+            pozycje={[
+              {
+                figura: 'lupa',
+                tytul: lang === 'pl' ? 'Wyszukiwania z Intencją "Near Me"' : 'Searches with local intent',
+                tresc: (
+                  <>
+                    <p className="sr-only">{lang === 'pl' ? 'Zasada' : 'Rule'}</p>
+                    <p>{lang === 'pl' ? <>Duża część wyszukiwań w Google ma intencję lokalną, a Google pokazuje w nich pakiet lokalny z Mapami. Profesjonalne <span style={{ fontWeight: 'bold' }}>pozycjonowanie lokalne</span> sprawia, że klienci są gotowi do natychmiastowego telefonu lub wizyty w lokalu. Polecamy także sprawdzić <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" >jak pozyskiwać opinie</Link>.</> : <>A large share of searches have local intent, and Google shows a local pack with Maps for them. Check out our <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" >Google reviews guide</Link>.</>}</p>
+                  </>
+                ),
+              },
+              {
+                figura: 'okno',
+                tytul: lang === 'pl' ? 'Widoczność Mobilna' : 'Mobile visibility',
+                tresc: (
+                  <>
+                    <p className="sr-only">{lang === 'pl' ? 'Zasada' : 'Rule'}</p>
+                    <p>{lang === 'pl' ? 'Dominacja na urządzeniach mobilnych to klucz w branżach lokalnych (gastronomia, usługi prawne, beauty), gdzie decyzje podejmuje się "w drodze".' : 'Mobile dominance is key in local industries (gastronomy, legal services, beauty), where decisions are made on the go.'}</p>
+                  </>
+                ),
+              },
+              {
+                figura: 'cel',
+                tytul: lang === 'pl' ? 'Wysoka Konwersja' : 'High conversion rate',
+                tresc: (
+                  <>
+                    <p className="sr-only">{lang === 'pl' ? 'Zasada' : 'Rule'}</p>
+                    <p>{lang === 'pl' ? 'Zapytania z Map często kończą się telefonem lub wizytą; mierzymy to w panelu klienta (połączenia, trasy).' : 'Searches in Maps often end in a call or a visit; we measure this in the client portal (calls, directions).'}</p>
+                  </>
+                ),
+              },
+            ]}
+          />
+          <div className="lb-cta">
+            <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_1">
+              {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w 24 h' : 'Ask for a quote - reply within 24 h'}
+            </a>
           </div>
-        </section>
+        </Pas>
 
         {/* Warszawa dzielnica po dzielnicy - tresc lokalna, ktorej nie da sie
             przeniesc do innego miasta. Strona celowala we fraze lokalna, nie
             majac ani jednej nazwy dzielnicy w tresci. */}
-        <section style={{ padding: '80px 0' }}>
-          <div className="container" style={{ maxWidth: '1240px', margin: '0 auto' }}>
-            <Reveal className="section-header" style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3rem auto' }}>
-              <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1rem' }}>
-                {lang === 'pl' ? 'Pozycjonowanie lokalne w Warszawie dzielnica po dzielnicy' : 'Local SEO in Warsaw, district by district'}
-              </h2>
-              <p style={{ fontSize: '1.1rem', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500, lineHeight: 1.6 }}>
-                {lang === 'pl'
+        <Pas ton="pomarancz">
+          <Glowa tytul={lang === 'pl' ? 'Pozycjonowanie lokalne w Warszawie dzielnica po dzielnicy' : 'Local SEO in Warsaw, district by district'}>
+            <p>
+              {lang === 'pl'
                   ? 'W wynikach lokalnych Google bierze pod uwagę trafność, odległość i rozpoznawalność firmy. Odległości nie zmienisz, więc w Warszawie liczy się to, gdzie szukający stoi względem firmy, i nie ma jednej strategii: inaczej wygląda walka o widoczność w Śródmieściu, a inaczej na Ursynowie.'
                   : 'In local results Google considers relevance, distance and prominence. You cannot change the distance, so in Warsaw what matters is where the searcher stands in relation to the business, and there is no single strategy: competing in Srodmiescie looks nothing like competing in Ursynow.'}
-              </p>
-            </Reveal>
-            <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '2rem' }}>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--color-text-main)' }}>
-                    {lang === 'pl' ? 'Śródmieście i Wola' : 'Srodmiescie and Wola'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Dzielnica biurowa, w której o te same frazy walczy wiele firm z jednej branży i w podobnej odległości od szukającego. Przy zbliżonej odległości o kolejności pomagają trafność wizytówki i jej rozpoznawalność: według Google m.in. liczba opinii i ocen oraz kompletność danych.' : 'An office district where many companies from one industry compete for the same phrases at a similar distance from the searcher. At a similar distance, the relevance of the profile and its prominence help: according to Google, among other things the number of reviews and ratings, and the completeness of the data.'}
-                  </p>
-                </RevealItem>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--color-text-main)' }}>
-                    {lang === 'pl' ? 'Mokotów i Służewiec' : 'Mokotow and Sluzewiec'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Dzielnica biurowa o wyraźnym rytmie dnia: szczyt wyszukiwań przypada na godziny pracy, a zapytania mają charakter „teraz i blisko". Kluczowe są aktualne godziny otwarcia, zdjęcia wnętrza i możliwość dojścia pieszo w kilka minut.' : 'An office district with a clear daily rhythm: searches peak during working hours and the intent is immediate and local. Accurate opening hours, interior photos and a few minutes\' walking distance decide the outcome.'}
-                  </p>
-                </RevealItem>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--color-text-main)' }}>
-                    {lang === 'pl' ? 'Ursynów, Wilanów, Białołęka' : 'Ursynow, Wilanow and Bialoleka'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Dzielnice mieszkaniowe, w których klienci szukają usług blisko domu. Odległość działa tu na korzyść firm z sąsiedztwa, a opinie od osób z okolicy wzmacniają rozpoznawalność wizytówki.' : 'Residential districts where customers look for services close to home. Distance works in favour of businesses from the neighbourhood, and reviews from people nearby strengthen the prominence of the profile.'}
-                  </p>
-                </RevealItem>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--color-text-main)' }}>
-                    {lang === 'pl' ? 'Praga-Południe i Praga-Północ' : 'Praga-Poludnie and Praga-Polnoc'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Gastronomia, rzemiosło i usługi. Regularne posty i odpowiedzi na opinie pomagają wyróżnić wizytówkę: według Google pozytywne opinie i pomocne odpowiedzi mogą pomóc firmie się wyróżnić.' : 'Restaurants, crafts and services. Regular posts and replies to reviews help a profile stand out: according to Google, positive reviews and helpful replies can help a business stand out.'}
-                  </p>
-                </RevealItem>
-            </RevealStagger>
-            <Reveal>
-              <p style={{ maxWidth: '820px', margin: '3rem auto 0 auto', color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.65, textAlign: 'center' }}>
-                {lang === 'pl'
+            </p>
+          </Glowa>
+          <Mapa>
+            <Wiersze
+              pozycje={[
+                { tytul: lang === 'pl' ? 'Śródmieście i Wola' : 'Srodmiescie and Wola', tresc: <p>{lang === 'pl' ? 'Dzielnica biurowa, w której o te same frazy walczy wiele firm z jednej branży i w podobnej odległości od szukającego. Przy zbliżonej odległości o kolejności pomagają trafność wizytówki i jej rozpoznawalność: według Google m.in. liczba opinii i ocen oraz kompletność danych.' : 'An office district where many companies from one industry compete for the same phrases at a similar distance from the searcher. At a similar distance, the relevance of the profile and its prominence help: according to Google, among other things the number of reviews and ratings, and the completeness of the data.'}</p> },
+                { tytul: lang === 'pl' ? 'Mokotów i Służewiec' : 'Mokotow and Sluzewiec', tresc: <p>{lang === 'pl' ? 'Dzielnica biurowa o wyraźnym rytmie dnia: szczyt wyszukiwań przypada na godziny pracy, a zapytania mają charakter „teraz i blisko". Kluczowe są aktualne godziny otwarcia, zdjęcia wnętrza i możliwość dojścia pieszo w kilka minut.' : 'An office district with a clear daily rhythm: searches peak during working hours and the intent is immediate and local. Accurate opening hours, interior photos and a few minutes\' walking distance decide the outcome.'}</p> },
+                { tytul: lang === 'pl' ? 'Ursynów, Wilanów, Białołęka' : 'Ursynow, Wilanow and Bialoleka', tresc: <p>{lang === 'pl' ? 'Dzielnice mieszkaniowe, w których klienci szukają usług blisko domu. Odległość działa tu na korzyść firm z sąsiedztwa, a opinie od osób z okolicy wzmacniają rozpoznawalność wizytówki.' : 'Residential districts where customers look for services close to home. Distance works in favour of businesses from the neighbourhood, and reviews from people nearby strengthen the prominence of the profile.'}</p> },
+                { tytul: lang === 'pl' ? 'Praga-Południe i Praga-Północ' : 'Praga-Poludnie and Praga-Polnoc', tresc: <p>{lang === 'pl' ? 'Gastronomia, rzemiosło i usługi. Regularne posty i odpowiedzi na opinie pomagają wyróżnić wizytówkę: według Google pozytywne opinie i pomocne odpowiedzi mogą pomóc firmie się wyróżnić.' : 'Restaurants, crafts and services. Regular posts and replies to reviews help a profile stand out: according to Google, positive reviews and helpful replies can help a business stand out.'}</p> },
+              ]}
+            />
+            <p className="lb-tekst lb-cta">
+              {lang === 'pl'
                   ? 'Jeśli obsługujesz klientów w całym mieście i nie masz lokalu z obsługą, konfigurujemy wizytówkę jako Service Area Business z obszarem obejmującym wszystkie dzielnice - wtedy o widoczność walczymy zasięgiem i opiniami, a nie adresem.'
                   : 'If you serve the whole city and have no walk-in location, we set the profile up as a Service Area Business covering every district - then visibility is won with service area and reviews rather than with an address.'}
-              </p>
-            </Reveal>
-            {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
-            <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-              <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_2">
+            </p>
+            <div className="lb-cta">
+              <a href={hash('kontakt', locale)} className="btn lb-btn-noc" data-cta="service_mid_warszawa_2">
                 {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w 24 h' : 'Ask for a quote - reply within 24 h'}
               </a>
             </div>
-          </div>
-        </section>
+          </Mapa>
+        </Pas>
 
         {/* LO1 (OP-10, PLAN-v2 6.21): information gain z panelu - pomiar siatką 7×7 (49 punktów co 14 dni,
             PanelPageClient.jsx:27). Tylko PL. Obraz = demo panelu, więc podpis „dane przykładowe”; od W4
             skan GRID własnej wizytówki z datą skanu (zmiana obrazu i podpisu = dodanie treści). */}
         {lang === 'pl' && (
-          <section style={{ padding: '80px 0' }}>
-            <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
-              <Reveal>
-                <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1.5rem' }}>
+          <Pas ton="brzoskwinia">
+            <div className="lb-obraz">
+              <div className="lb-bok-glowa">
+                <h2>
                   Jak mierzymy pozycjonowanie lokalne: siatka 7×7 w Mapach Google
                 </h2>
-                <p style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.65, marginBottom: '2rem' }}>
+                <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>
                   Pozycja wizytówki w Mapach Google zależy od tego, gdzie stoi szukający. Dlatego co 14 dni sprawdzamy ją w siatce 7×7, czyli w 49 punktach wokół adresu firmy, a wynik widzisz w panelu klienta jako mapę. Od razu widać, w których miejscach wokół firmy jesteś w TOP 3, a gdzie wizytówka jeszcze nie wchodzi do pakietu lokalnego.
                 </p>
+                {HREF_L1 && (
+                  <p className="lb-tekst lb-cta">
+                    Pracę nad samym Profilem Firmy w Google, od kategorii po posty i opinie, opisujemy osobno na stronie <Link href={HREF_L1}>pozycjonowanie wizytówki Google</Link>.
+                  </p>
+                )}
+              </div>
                 <figure style={{ margin: 0 }}>
                   <Image
                     src="/images/panel/mapy.webp"
@@ -459,65 +421,47 @@ export default async function SeoLokalneWarszawaPage({ params }) {
                     width={1600}
                     height={1025}
                     sizes="(max-width: 960px) 100vw, 900px"
-                    style={{ width: '100%', height: 'auto', aspectRatio: '1600 / 940', objectFit: 'cover', objectPosition: 'top', display: 'block', borderRadius: '12px', boxShadow: 'none', border: '1px solid var(--w-linia)' }}
+                    style={{ width: '100%', height: 'auto', aspectRatio: '1600 / 940', objectFit: 'cover', objectPosition: 'top', display: 'block', borderRadius: '16px', boxShadow: 'none' }}
                   />
-                  <figcaption style={{ marginTop: '0.75rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
+                  <figcaption style={{ marginTop: '0.75rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
                     Panel klienta, dane przykładowe: zielone punkty to miejsca, z których wizytówka jest w TOP 3 Map.
                   </figcaption>
                 </figure>
-                {HREF_L1 && (
-                  <p style={{ color: 'var(--color-text-main)', fontSize: '1.1rem', lineHeight: 1.65, margin: '2rem 0 0 0' }}>
-                    Pracę nad samym Profilem Firmy w Google, od kategorii po posty i opinie, opisujemy osobno na stronie <Link href={HREF_L1} style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>pozycjonowanie wizytówki Google</Link>.
-                  </p>
-                )}
-              </Reveal>
             </div>
-          </section>
+          </Pas>
         )}
 
         {/* Local SEO Strategy Section */}
-        <section style={{ padding: '80px 0', background: 'var(--w-papier-2)' }}>
-            <div className="container" style={{ maxWidth: '1240px', margin: '0 auto' }}>
-              <Reveal className="section-header" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 3rem auto' }}>
-                <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1rem' }}>
-                  {lang === 'pl' ? 'Lokalna Optymalizacja Wyszukiwarek' : 'Local Search Engine Optimization'}
-                </h2>
-                <p style={{ fontSize: '1.1rem', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500 }}>
-                  {lang === 'pl' ? 'Zaawansowane strategie dla firm szukających lokalnych rozwiązań SEO.' : 'Advanced strategies for businesses looking for local SEO solutions.'}
-                </p>
-              </Reveal>
-              <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '2rem' }}>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem' }}>
-                    {lang === 'pl' ? 'Firma SEO w Twojej Okolicy' : 'A local SEO company'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Znalezienie wiarygodnego partnera jest kluczowe. Zapewniamy eksperckie strategie dominacji na lokalnym rynku, trafiając do klientów szukających usług w Twojej okolicy.' : 'Finding a reliable partner is crucial. If you are searching for SEO near me, we provide expert strategies to dominate your local market.'}
-                  </p>
-                </RevealItem>
-                <RevealItem style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '1rem' }}>
-                    {lang === 'pl' ? 'Najlepsze Lokalne SEO' : 'Leading local SEO'}
-                  </h3>
-                  <p style={{ color: 'var(--color-text-main)', lineHeight: 1.6 }}>
-                    {lang === 'pl' ? 'Nie gwarantujemy pozycji nr 1 - Google nas o zdanie nie pyta. Obiecujemy plan, robotę, panel klienta z mapami i wynikami organicznymi na bieżąco, comiesięczny raport oraz cel TOP 3 dla uzgodnionych fraz w 2-3 miesiące. Dedykowane usługi lokalnego SEO dopasowane do Twojego obszaru.' : 'We do not guarantee the #1 spot - Google does not ask our opinion. We promise a plan, the work, a client portal with map pack and organic results, a monthly report and a TOP 3 goal for agreed keywords within 2-3 months. Dedicated local SEO services tailored to your area.'}
-                  </p>
-                </RevealItem>
-              </RevealStagger>
+        <Pas>
+          <div className="lb-bok">
+            <div className="lb-bok-glowa">
+              <h2 className="w-kropka">{lang === 'pl' ? 'Lokalna Optymalizacja Wyszukiwarek' : 'Local Search Engine Optimization'}</h2>
+              <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>{lang === 'pl' ? 'Zaawansowane strategie dla firm szukających lokalnych rozwiązań SEO.' : 'Advanced strategies for businesses looking for local SEO solutions.'}</p>
+            </div>
+            <div>
+              <div className="lb-duo">
+            <div>
+                <h3>{lang === 'pl' ? 'Firma SEO w Twojej Okolicy' : 'A local SEO company'}</h3>
+                <p>{lang === 'pl' ? 'Znalezienie wiarygodnego partnera jest kluczowe. Zapewniamy eksperckie strategie dominacji na lokalnym rynku, trafiając do klientów szukających usług w Twojej okolicy.' : 'Finding a reliable partner is crucial. If you are searching for SEO near me, we provide expert strategies to dominate your local market.'}</p>
+              </div>
+              <div>
+                <h3>{lang === 'pl' ? 'Najlepsze Lokalne SEO' : 'Leading local SEO'}</h3>
+                <p>{lang === 'pl' ? 'Nie gwarantujemy pozycji nr 1 - Google nas o zdanie nie pyta. Obiecujemy plan, robotę, panel klienta z mapami i wynikami organicznymi na bieżąco, comiesięczny raport oraz cel TOP 3 dla uzgodnionych fraz w 2-3 miesiące. Dedykowane usługi lokalnego SEO dopasowane do Twojego obszaru.' : 'We do not guarantee the #1 spot - Google does not ask our opinion. We promise a plan, the work, a client portal with map pack and organic results, a monthly report and a TOP 3 goal for agreed keywords within 2-3 months. Dedicated local SEO services tailored to your area.'}</p>
+              </div>
+              </div>
               {lang === 'en' && (
-                <div style={{ maxWidth: '880px', margin: '2.5rem auto 0 auto' }}>
-                  <Reveal style={{ background: '#FFFFFF', borderRadius: '24px', padding: '2.5rem' }}>
-                    <h2 id="local-seo-vs-national-seo" style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.2rem)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '1rem' }}>
-                      Local SEO vs national SEO
-                    </h2>
-                    <p style={{ color: 'var(--color-text-main)', lineHeight: 1.65, margin: 0 }}>
-                      Local SEO targets searches tied to a location (near me, city or district queries, and the Google Maps local pack) and relies on your Google Business Profile, reviews, NAP consistency and local service pages. National SEO targets country-wide queries without a city modifier through topic hubs, technical SEO and domain-level links. Service businesses that sell both locally and remotely often combine both in one roadmap.
-                    </p>
-                  </Reveal>
+                <div className="lb-cta">
+                  <h2 id="local-seo-vs-national-seo" className="lb-podtytul">
+                    Local SEO vs national SEO
+                  </h2>
+                  <p className="lb-tekst">
+                    Local SEO targets searches tied to a location (near me, city or district queries, and the Google Maps local pack) and relies on your Google Business Profile, reviews, NAP consistency and local service pages. National SEO targets country-wide queries without a city modifier through topic hubs, technical SEO and domain-level links. Service businesses that sell both locally and remotely often combine both in one roadmap.
+                  </p>
                 </div>
               )}
             </div>
-          </section>
+          </div>
+        </Pas>
 
         {/* Portfolio Section */}
         <SubpagePortfolio

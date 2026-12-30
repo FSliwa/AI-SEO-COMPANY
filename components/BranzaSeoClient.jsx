@@ -20,13 +20,11 @@ import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { BIURO } from '@/lib/firma';
 import { BRANZE_SEO } from '@/lib/branzeSeo';
+import { glownyKpi } from '@/lib/glownyKpi';
+import Wiersze from '@/components/Wiersze';
+import { Pas, Glowa, Liczby, FIGURY_BRANZ } from '@/components/lokalne/Klocki';
 
-const kontener = { maxWidth: '880px', margin: '0 auto' };
-const h2Styl = { fontSize: 'clamp(1.6rem, 3.3vw, 2.2rem)', fontWeight: 500, lineHeight: 1.12, letterSpacing: '-0.03em', color: 'var(--w-tusz)', margin: '0 0 1.15rem', scrollMarginTop: '110px' };
-const h3Styl = { fontSize: 'clamp(1.18rem, 2.2vw, 1.38rem)', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '0 0 0.6rem' };
-const akapit = { fontSize: '1.06rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
-const linkStyl = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
-const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)', minWidth: 0, maxWidth: '100%' };
+const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
 
 export default function BranzaSeoClient({ kluczBranzy }) {
   const lang = useLocale();
@@ -42,202 +40,131 @@ export default function BranzaSeoClient({ kluczBranzy }) {
   const hrefKalkulator = hrefJesliOpublikowana('/narzedzia/kalkulator-strat-seo');
 
   return (
-    <main className="subpage-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
-          <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.12em' }}>
-            <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {t.tag}
-          </div>
-
-          <h1 style={{ fontSize: 'clamp(2.15rem, 4.8vw, 3.35rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1.15rem', color: 'var(--w-tusz)' }}>
-            {t.h1}
-          </h1>
-
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'baseline',
-              gap: '0.55rem',
-              padding: '0.55rem 0.95rem',
-              marginBottom: '1.35rem',
-              borderRadius: '12px',
-              background: 'var(--w-karta)',
-              border: '1px solid var(--w-linia)',
-              fontSize: '0.88rem',
-              lineHeight: 1.45,
-              color: 'var(--w-tusz)',
-              fontVariantNumeric: 'tabular-nums',
-              maxWidth: '100%',
-            }}
-          >
-            <span aria-hidden="true" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500 }}>GSC</span>
-            <span>{t.gscBadge}</span>
-          </div>
-
-          <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-            {t.answerBox}
-          </AnswerBox>
-
-          <Byline sciezka={d.sciezka} takzeEn />
-
-          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-            <a href={kontakt} className="hero-btn-primary" data-cta={`branza_${d.klucz}_hero`} data-plan="standard">
-              {t.ctaPrimary}
-            </a>
-            <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta={`branza_${d.klucz}_gsc`}>
-              {t.ctaSecondary}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="de-abschnitt" id={en ? 'pillars' : 'filary-strategii'}>
-        <div className="container" style={kontener}>
-          <Reveal>
-            <h2 style={h2Styl}>{t.filaryTytul}</h2>
-            <p style={akapit}>{t.filaryWstep}</p>
+          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{t.tag}</div>
+            <h1>{t.h1}</h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0 0 1.75rem' }}>
+              <a href={kontakt} className="hero-btn-primary" data-cta={`branza_${d.klucz}_hero`} data-plan="standard">
+                {t.ctaPrimary}{' '}<span aria-hidden="true">→</span>
+              </a>
+              <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta={`branza_${d.klucz}_gsc`}>
+                {t.ctaSecondary}
+              </a>
+            </div>
+            <p className="hero-dowod lb-dowod">
+              <span aria-hidden="true">GSC</span> <span>{t.gscBadge}</span>
+            </p>
+            <Byline sciezka={d.sciezka} takzeEn />
+            <div className="hero-bok">
+              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+                {t.answerBox}
+              </AnswerBox>
+            </div>
           </Reveal>
-          <div style={{ display: 'grid', gap: '1.15rem', marginTop: '1.25rem' }}>
-            {t.filary.map((f) => (
-              <div key={f.nr} style={karta}>
-                <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.45rem' }}>
-                  {f.nr}
-                </div>
-                <h3 style={h3Styl}>{f.tytul}</h3>
-                <p style={{ ...akapit, margin: f.dostarczenie ? '0 0 0.95rem' : 0 }}>{f.opis}</p>
-                {f.dostarczenie && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                    {f.dostarczenie.map((el) => (
-                      <span
-                        key={el}
-                        style={{
-                          fontFamily: 'var(--w-mono)',
-                          fontSize: '0.75rem',
-                          padding: '0.28rem 0.65rem',
-                          borderRadius: '999px',
-                          background: 'var(--w-papier-2)',
-                          border: '1px solid var(--w-linia)',
-                          color: 'var(--w-tusz-2)',
-                        }}
-                      >
-                        {el}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt w-szklo-otoczenie" id={en ? 'verified-results' : 'wyniki-gsc'}>
-        <div className="container" style={kontener}>
-          <div className="w-tafla-szklo" style={{ borderRadius: '24px', padding: 'clamp(1.5rem, 4vw, 2.5rem)', minWidth: 0, maxWidth: '100%' }}>
-            <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.55rem' }}>
-              {t.caseStudy.kicker}
-            </div>
-            <h2 style={h2Styl}>{t.caseStudy.tytul}</h2>
-            <p style={akapit}>{t.caseStudy.opis}</p>
+      <Pas id={en ? 'pillars' : 'filary-strategii'}>
+        <Glowa tag={en ? 'Strategy' : 'Strategia'} tytul={t.filaryTytul}>
+          <p>{t.filaryWstep}</p>
+        </Glowa>
+        <Wiersze
+          pozycje={t.filary.map((f, i) => ({
+            figura: FIGURY_BRANZ[d.klucz]?.[i],
+            tytul: f.tytul,
+            tresc: (
+              <>
+                <p><strong>{f.nr}</strong></p>
+                <p>{f.opis}</p>
+                {f.dostarczenie && <ul className="lb-lista-dost">{f.dostarczenie.map((el) => <li key={el}>{el}</li>)}</ul>}
+              </>
+            ),
+          }))}
+        />
+      </Pas>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(175px, 100%), 1fr))',
-                gap: '0.85rem',
-                margin: '1.25rem 0 1.75rem',
-              }}
-            >
-              {t.caseStudy.kpis.map((k) => (
-                <div
-                  key={k.etykieta}
-                  style={{
-                    padding: '1rem 1.1rem',
-                    borderRadius: '16px',
-                    background: 'var(--w-papier-2)',
-                    border: '1px solid var(--w-linia)',
-                    fontVariantNumeric: 'tabular-nums',
-                  }}
-                >
-                  <div style={{ fontSize: '0.78rem', color: 'var(--w-tusz-2)', marginBottom: '0.35rem', lineHeight: 1.35 }}>
-                    {k.etykieta}
-                  </div>
-                  <div style={{ fontSize: 'clamp(1.45rem, 2.8vw, 1.85rem)', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--w-tusz)', lineHeight: 1.1 }}>
-                    {k.wartosc}
-                  </div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--w-tusz-2)', marginTop: '0.35rem', lineHeight: 1.35 }}>
-                    {k.opis}
-                  </div>
-                </div>
-              ))}
-            </div>
+      <Pas ton="noc" id={en ? 'verified-results' : 'wyniki-gsc'}>
+        <Glowa
+          tag={t.caseStudy.kicker}
+          tytul={String(t.caseStudy.tytul).split(/(\(sc-domain:[\w.-]+\w\):?)/).map((c, i) => (i % 2 ? <span key={c} style={{ whiteSpace: 'nowrap' }}>{c}</span> : c))}
+        >
+          <p>{t.caseStudy.opis}</p>
+        </Glowa>
+        <Liczby kpis={t.caseStudy.kpis} glowny={glownyKpi(t.caseStudy.kpis)} />
+        <h3 className="lb-podtytul">{t.caseStudy.wykresTytul}</h3>
+        <SeriaTygodniowaGsc seria={d.gscSeria} en={en} klientNazwa={d.gscMetryki.nazwa} />
+      </Pas>
 
-            <h3 style={{ ...h3Styl, marginBottom: '0.75rem' }}>{t.caseStudy.wykresTytul}</h3>
-            <SeriaTygodniowaGsc seria={d.gscSeria} en={en} klientNazwa={d.gscMetryki.nazwa} />
+      <Pas ton="bialy">
+        <CompareTable
+          id={`tabela-gsc-${d.klucz}`}
+          caption={en
+            ? `Verified Google Search Console milestones: ${d.gscMetryki.nazwa} (${d.gscMetryki.url})`
+            : `Kluczowe punkty pomiarowe w Google Search Console: ${d.gscMetryki.nazwa} (${d.gscMetryki.url})`}
+          columns={t.caseStudy.kolumny}
+          rows={t.caseStudy.etapy}
+          przypis={t.caseStudy.przypis}
+        />
+      </Pas>
 
-            <CompareTable
-              id={`tabela-gsc-${d.klucz}`}
-              caption={en
-                ? `Verified Google Search Console milestones: ${d.gscMetryki.nazwa} (${d.gscMetryki.url})`
-                : `Kluczowe punkty pomiarowe w Google Search Console: ${d.gscMetryki.nazwa} (${d.gscMetryki.url})`}
-              columns={t.caseStudy.kolumny}
-              rows={t.caseStudy.etapy}
-              przypis={t.caseStudy.przypis}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="de-abschnitt" id={en ? 'comparison' : 'porownanie-kanalow'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>{t.porownanie.tytul}</h2>
-            <p style={akapit}>{t.porownanie.wstep}</p>
-
-            <CompareTable
-              id={`tabela-porownanie-${d.klucz}`}
-              caption={t.porownanie.caption}
-              columns={t.porownanie.kolumny}
-              rows={t.porownanie.wiersze}
-              przypis={t.porownanie.przypis}
-            />
-
+      <Pas ton="brzoskwinia" id={en ? 'comparison' : 'porownanie-kanalow'}>
+        <Glowa tag={en ? 'Channel comparison' : 'Porównanie kanałów'} tytul={t.porownanie.tytul}>
+          <p>{t.porownanie.wstep}</p>
+        </Glowa>
+        <CompareTable
+          id={`tabela-porownanie-${d.klucz}`}
+          caption={t.porownanie.caption}
+          columns={t.porownanie.kolumny}
+          rows={t.porownanie.wiersze}
+          przypis={t.porownanie.przypis}
+        />
+        {(narzedziaAktywne.length > 0 || uslugiAktywne.length > 0) && (
+          <div className="kolumny-tekstu">
             {narzedziaAktywne.length > 0 && (
-              <p style={{ ...akapit, marginTop: '1.1rem' }}>
-                <strong>{en ? 'Test your website free before booking a call:' : 'Sprawdź swoją stronę za darmo przed rozmową:'}</strong>{' '}
-                {en ? 'run a live check in our ' : 'przetestuj swój obecny serwis w '}
-                {narzedziaAktywne.map((n, idx) => (
-                  <Fragment key={n.href}>
-                    {idx > 0 && (idx === narzedziaAktywne.length - 1 ? (en ? ' or ' : ' lub ') : ', ')}
-                    <Link href={n.href} style={linkStyl}>{en ? n.en : n.pl}</Link>
-                  </Fragment>
-                ))}
-                .
-              </p>
+              <div>
+                <p>
+                  <strong>{en ? 'Test your website free before booking a call:' : 'Sprawdź swoją stronę za darmo przed rozmową:'}</strong>{' '}
+                  {en ? 'run a live check in our ' : 'przetestuj swój obecny serwis w '}
+                  {narzedziaAktywne.map((n, idx) => (
+                    <Fragment key={n.href}>
+                      {idx > 0 && (idx === narzedziaAktywne.length - 1 ? (en ? ' or ' : ' lub ') : ', ')}
+                      <Link href={n.href}>{en ? n.en : n.pl}</Link>
+                    </Fragment>
+                  ))}
+                  .
+                </p>
+              </div>
             )}
-
             {uslugiAktywne.length > 0 && (
-              <p style={{ ...akapit, marginBottom: 0 }}>
-                <strong>{en ? `Related services from our Warsaw team (${BIURO.ulica}):` : `Powiązane usługi naszego zespołu (${BIURO.ulica}):`}</strong>{' '}
-                {uslugiAktywne.map((u, idx) => (
-                  <Fragment key={u.href}>
-                    {idx > 0 && (idx === uslugiAktywne.length - 1 ? (en ? ' and ' : ' oraz ') : ', ')}
-                    <Link href={u.href} style={linkStyl}>{en ? u.en : u.pl}</Link>
-                  </Fragment>
-                ))}
-                .
-              </p>
+              <div>
+                <p>
+                  <strong>{en ? `Related services from our Warsaw team (${BIURO.ulica}):` : `Powiązane usługi naszego zespołu (${BIURO.ulica}):`}</strong>{' '}
+                  {uslugiAktywne.map((u, idx) => (
+                    <Fragment key={u.href}>
+                      {idx > 0 && (idx === uslugiAktywne.length - 1 ? (en ? ' and ' : ' oraz ') : ', ')}
+                      <Link href={u.href}>{en ? u.en : u.pl}</Link>
+                    </Fragment>
+                  ))}
+                  .
+                </p>
+              </div>
             )}
           </div>
-        </div>
-      </section>
+        )}
+      </Pas>
 
-      <section className="de-abschnitt" id={en ? 'pricing' : 'cennik'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>{t.cennik.tytul}</h2>
-            <p style={akapit}>{t.cennik.wstep}</p>
-
+      <Pas id={en ? 'pricing' : 'cennik'}>
+        <div className="lb-bok">
+          <div className="lb-bok-glowa">
+            <div className="section-tag">{en ? 'Pricing' : 'Cennik'}</div>
+            <h2 className={/[?!.]$/.test(t.cennik.tytul) ? undefined : 'w-kropka'}>{t.cennik.tytul}</h2>
+            <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>{t.cennik.wstep}</p>
+          </div>
+          <div>
             <CompareTable
               id={`tabela-cennik-${d.klucz}`}
               caption={t.cennik.caption}
@@ -257,29 +184,28 @@ export default function BranzaSeoClient({ kluczBranzy }) {
               rows={t.cennik.wiersze}
               przypis={t.cennik.przypis}
             />
-
             {(hrefCennik || hrefKalkulator) && (
-              <p style={{ ...akapit, marginTop: '1rem', marginBottom: 0 }}>
+              <p className="lb-tekst">
                 {en ? (
                   <>
                     Compare all package deliverables side-by-side on our{' '}
-                    {hrefCennik ? <Link href="/cennik-pozycjonowania" style={linkStyl}>SEO pricing page</Link> : 'SEO pricing page'}
-                    {hrefKalkulator && <>, or estimate your monthly payback timeline in our <Link href="/narzedzia/kalkulator-strat-seo" style={linkStyl}>SEO ROI &amp; loss calculator</Link></>}.
-                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> For other B2B industries, see our <NextLink href="/en/b2b-seo-agency" style={linkStyl}>B2B SEO agency</NextLink> page.</>}
+                    {hrefCennik ? <Link href="/cennik-pozycjonowania">SEO pricing page</Link> : 'SEO pricing page'}
+                    {hrefKalkulator && <>, or estimate your monthly payback timeline in our <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI &amp; loss calculator</Link></>}.
+                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> For other B2B industries, see our <NextLink href="/en/b2b-seo-agency">B2B SEO agency</NextLink> page.</>}
                   </>
                 ) : (
                   <>
                     Pełne porównanie pakietów sprawdzisz na stronie{' '}
-                    {hrefCennik ? <Link href="/cennik-pozycjonowania" style={linkStyl}>cennik pozycjonowania</Link> : 'cennik pozycjonowania'}
-                    {hrefKalkulator && <>, a orientacyjny miesiąc zwrotu z inwestycji wyliczysz w <Link href="/narzedzia/kalkulator-strat-seo" style={linkStyl}>kalkulatorze strat i zwrotu z SEO</Link></>}.
-                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> Eksportujesz? Zobacz <Link href="/pozycjonowanie-stron-w-niemczech" style={linkStyl}>pozycjonowanie stron w Niemczech</Link>.</>}
+                    {hrefCennik ? <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link> : 'cennik pozycjonowania'}
+                    {hrefKalkulator && <>, a orientacyjny miesiąc zwrotu z inwestycji wyliczysz w <Link href="/narzedzia/kalkulator-strat-seo">kalkulatorze strat i zwrotu z SEO</Link></>}.
+                    {d.sciezka === '/seo-dla-firm-produkcyjnych-b2b' && <> Eksportujesz? Zobacz <Link href="/pozycjonowanie-stron-w-niemczech">pozycjonowanie stron w Niemczech</Link>.</>}
                   </>
                 )}
               </p>
             )}
           </div>
         </div>
-      </section>
+      </Pas>
 
       <AppleFaq
         faqData={t.faq}

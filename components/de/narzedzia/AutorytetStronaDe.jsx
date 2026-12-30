@@ -45,7 +45,7 @@ const PRZYKLADY = [
 ];
 
 // Zrzut przykładowego wyniku z trybu demo z interfejsem DE (domeny fikcyjne, *.example); powstaje w kroku renderu.
-const ZRZUT = { src: '/images/narzedzia/przyklady/domain-authority-checker-beispielergebnis.webp', width: 1200, height: 1330 };
+const ZRZUT = { src: '/images/narzedzia/przyklady-li/domain-authority-checker-beispielergebnis.webp', width: 1200, height: 1330 };
 
 const FAQ = [
   { id: 'website-authority-checker', question: 'Ist das ein kostenloser Website Authority Checker?', answer: 'Ja: Sie erhalten kostenlos einen Autoritätswert von 0 bis 100 für jede öffentliche Domain, berechnet aus dem Link-Graphen von Common Crawl, inklusive Vergleich mit bis zu drei Konkurrenten. Es handelt sich um unsere eigene Kennzahl, nicht um Moz Domain Authority oder Ahrefs Domain Rating, weshalb die Zahlen nicht direkt vergleichbar sind.' },
@@ -113,7 +113,7 @@ export default function AutorytetStronaDe() {
         ]}
         przypis="Die E-Mail schaltet auf der Seite nichts frei: Das ganze Ergebnis sehen Sie auch ohne sie. Zu jedem Wert gehören die Datenquelle und das Release des Graphen."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT}
             sizes="(max-width: 700px) 100vw, 640px"

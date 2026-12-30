@@ -11,7 +11,11 @@ import ServiceSchema from '@/components/ServiceSchema';
 import AnswerBox from '@/components/AnswerBox';
 import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import { Reveal } from '@/components/ScrollReveal';
+import Proces from '@/components/service/Proces';
+import Rozmowa from '@/components/ai/Rozmowa';
+import './Wiersze.css';
+import './ai/ai.css';
 import NextLink from 'next/link';
 import { Link } from '../i18n/routing';
 import { hash, sectionId } from '@/lib/anchors';
@@ -153,7 +157,7 @@ const T = {
 
 // Linki w odpowiedziach FAQ (AppleFaq renderuje odpowiedź jako HTML). Link do strony przed
 // publikacją = całe zdanie wypada, żeby nie odsyłać do czegoś, czego jeszcze nie ma.
-const styl = 'text-decoration:underline';
+const styl = 'color:var(--w-pomarancz-tekst);text-decoration:underline';
 const aWew = (href, tekst) => `<a href="${href}" style="${styl}">${tekst}</a>`;
 const aZew = (href, tekst) => `<a href="${href}" rel="noopener" style="${styl}">${tekst}</a>`;
 const jesli = (href, zdanie) => (href ? zdanie(href) : '');
@@ -317,11 +321,6 @@ const POMIAR_WIERSZE = [
 ];
 
 // Pierwsze 90 dni (MSA-05).
-const PLAN_KOLUMNY = [
-  { key: 'okres', label: 'Okres' },
-  { key: 'robimy', label: 'Co robimy' },
-  { key: 'panel', label: 'Co widzisz w panelu' },
-];
 const PLAN_WIERSZE = [
   { id: 't1', okres: 'Tydzień 1', robimy: 'Ustalamy z Tobą 30 pytań i robimy pomiar bazowy we wszystkich czterech źródłach.', panel: 'Pierwszy wynik i listę stron, które modele cytują w Twojej branży.' },
   { id: 't2-4', okres: 'Tygodnie 2-4', robimy: 'Audyt i poprawki techniczne: dostęp botów, dane strukturalne, te same dane firmy w katalogach, opcjonalnie llms.txt.', panel: 'Dziennik prac i sprawy do akceptacji.' },
@@ -329,40 +328,35 @@ const PLAN_WIERSZE = [
   { id: 'm3', okres: 'Miesiąc 3', robimy: 'Wzmianki w katalogach i serwisach, które modele cytują, oraz porównanie z pomiarem bazowym.', panel: 'Zmianę odsetka odpowiedzi z nazwą firmy od startu.' },
 ];
 
-const card = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none' };
-const tekstStyl = { margin: 0, fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' };
-const h3Styl = { fontSize: '1.15rem', fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 0.5rem', color: 'var(--w-tusz)' };
-const linkStyl = { textDecoration: 'underline' };
-const przypisStyl = { margin: '0.6rem 0 0', fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' };
+const linkStyl = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline' };
 
-function Karta({ k }) {
+function Glowa({ tag, title, children }) {
   return (
-    <RevealItem id={k.id} style={{ ...card, padding: '1.5rem 1.6rem', display: 'flex', flexDirection: 'column', scrollMarginTop: '110px' }}>
-      <h3 style={h3Styl}>{k.pytanie}</h3>
-      <p style={{ ...tekstStyl, fontSize: '1rem' }}>{k.odpowiedz}</p>
-      {k.zrodlo && (
-        <p style={przypisStyl}>
-          Źródło: {k.zrodlo.url ? <a href={k.zrodlo.url} rel="noopener" style={linkStyl}>{k.zrodlo.tekst}</a> : k.zrodlo.tekst}
-          {k.zrodlo.data ? `, ${k.zrodlo.data}.` : ''}
-        </p>
-      )}
-      {k.href && (
-        <p style={{ margin: 'auto 0 0', paddingTop: '0.9rem', fontWeight: 600 }}>
-          <Link href={k.href} style={linkStyl}>{k.anchor} →</Link>
-        </p>
-      )}
-    </RevealItem>
+    <div className="section-header ai-glowa">
+      {tag && <div className="section-tag">{tag}</div>}
+      <h2 className="w-kropka">{title}</h2>
+      {children}
+    </div>
   );
 }
 
-function SekcjaTekstowa({ id, title, children }) {
+function PytanieWiersz({ k }) {
   return (
-    <section id={id} className="de-abschnitt">
-      <div className="container" style={{ maxWidth: '850px', margin: '0 auto' }}>
-        <Reveal className="section-header"><h2>{title}</h2></Reveal>
-        <Reveal style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1rem', marginTop: '1.5rem' }}>{children}</Reveal>
+    <li id={k.id} className="wiersz" data-w-oknie="">
+      <h3 className="wiersz-tytul">{k.pytanie}</h3>
+      <div className="wiersz-tresc">
+        <p>{k.odpowiedz}</p>
+        {k.zrodlo && (
+          <p className="ai-zrodlo">
+            Źródło: {k.zrodlo.url ? <a href={k.zrodlo.url} rel="noopener" style={linkStyl}>{k.zrodlo.tekst}</a> : k.zrodlo.tekst}
+            {k.zrodlo.data ? `, ${k.zrodlo.data}.` : ''}
+          </p>
+        )}
+        {k.href && (
+          <p className="ai-wiecej"><Link href={k.href}>{k.anchor} →</Link></p>
+        )}
       </div>
-    </section>
+    </li>
   );
 }
 
@@ -371,56 +365,69 @@ function SekcjePl() {
   const hrefMapy = HREF.l1 ?? '/seo-lokalne-warszawa';
   return (
     <>
-      <section style={{ padding: '40px 0 60px' }}>
-        <div className="container">
-          <Reveal className="section-header"><h2>Pytania o widoczność w AI, na które odpowiadamy</h2></Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', marginTop: '2rem' }}>
-            {KARTY.map((k) => <Karta key={k.id} k={k} />)}
-          </RevealStagger>
+      <section className="ai-sek">
+        <div className="ai-szer">
+          <Glowa tag="Pytania klientów" title="Pytania o widoczność w AI, na które odpowiadamy" />
+          <ul className="wiersze ai-pytania">
+            {KARTY.map((k) => <PytanieWiersz key={k.id} k={k} />)}
+          </ul>
         </div>
       </section>
 
-      <SekcjaTekstowa title="Co modele polecają dziś: pomiar z listopada 2026">
-        <p style={tekstStyl}>Zadajemy modelom pytania, jakie zadają klienci, i sprawdzamy, kogo polecają i skąd biorą informacje. Poniżej wynik z 4 i 5 listopada 2026 roku. Pokazujemy źródła, a nie nazwy polecanych firm.</p>
+      <section className="ai-sek ai-papier">
+        <div className="ai-szer">
+          <Glowa tag="Pomiar" title="Co modele polecają dziś: pomiar z listopada 2026">
+            <p>Zadajemy modelom pytania, jakie zadają klienci, i sprawdzamy, kogo polecają i skąd biorą informacje. Poniżej wynik z 4 i 5 listopada 2026 roku. Pokazujemy źródła, a nie nazwy polecanych firm.</p>
+          </Glowa>
         <CompareTable
           caption="Pomiar odpowiedzi AI, 4-5 listopada 2026"
           columns={POMIAR_KOLUMNY}
           rows={POMIAR_WIERSZE}
           przypis="Metoda: odpowiedzi pobrane przez API DataForSEO z ChatGPT (gpt-4.1-mini z wyszukiwaniem w sieci, lokalizacja wyszukiwania Warszawa, także dla pytań o Kraków i Poznań) i z Perplexity (sonar), jedna odpowiedź na pytanie. Pytanie o naszą markę (5 linków, 0 do Map) i porady bez wyszukiwania liczymy osobno. Przegląd AI: wyniki Google PL na komputerze, 4.11.2026."
         />
-        <p style={tekstStyl}>Wniosek: ChatGPT przy poleceniu podaje zwykle adres i godziny otwarcia, a link prowadzi do Map Google, gdzie klient widzi wizytówkę. Dla firmy usługowej pierwszym krokiem jest więc zadbana wizytówka, a dla agencji i firm B2B profile w katalogach i treści odpowiadające wprost na pytania, z których korzysta Perplexity. Strona z jawnym cennikiem bywa cytowana przy pytaniach o ceny.</p>
-      </SekcjaTekstowa>
+          <div className="ai-tekst ai-wniosek">
+        <p>Wniosek: ChatGPT przy poleceniu podaje zwykle adres i godziny otwarcia, a link prowadzi do Map Google, gdzie klient widzi wizytówkę. Dla firmy usługowej pierwszym krokiem jest więc zadbana wizytówka, a dla agencji i firm B2B profile w katalogach i treści odpowiadające wprost na pytania, z których korzysta Perplexity. Strona z jawnym cennikiem bywa cytowana przy pytaniach o ceny.</p>
+          </div>
+        </div>
+      </section>
 
-      <SekcjaTekstowa title="Dla kogo jest pozycjonowanie w AI, a kiedy jeszcze nie">
-        <p style={tekstStyl}>Pozycjonowanie w AI to warstwa nad podstawami, a nie skrót do klientów. Najwięcej daje firmom, o które ludzie pytają przed zakupem, a najmniej tym, których strony Google jeszcze nie zna.</p>
-        <div style={{ display: 'grid', gap: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
-          <div style={{ ...card, padding: '1.5rem 1.6rem' }}>
-            <h3 style={h3Styl}>Ma sens, gdy</h3>
-            <ul style={{ ...tekstStyl, paddingLeft: '1.15rem', display: 'grid', gap: '0.6rem', fontSize: '1rem' }}>
+      <section className="ai-sek">
+        <div className="ai-szer">
+          <Glowa tag="Dla kogo" title="Dla kogo jest pozycjonowanie w AI, a kiedy jeszcze nie">
+            <p>Pozycjonowanie w AI to warstwa nad podstawami, a nie skrót do klientów. Najwięcej daje firmom, o które ludzie pytają przed zakupem, a najmniej tym, których strony Google jeszcze nie zna.</p>
+          </Glowa>
+          <div className="ai-tak-nie">
+            <div>
+            <h3>Ma sens, gdy</h3>
+            <ul>
               <li>klienci przed zakupem porównują wykonawców i pytają o rekomendacje: usługi B2B, usługi z wyższą ceną, gabinety, kancelarie, firmy remontowe;</li>
               <li>strona jest już zaindeksowana, ma podstrony usług i podstawowe SEO, a firma ma wizytówkę Google z opiniami;</li>
               <li>chcesz wiedzieć, co modele mówią o Twojej marce i kogo polecają zamiast Ciebie.</li>
             </ul>
-          </div>
-          <div style={{ ...card, padding: '1.5rem 1.6rem' }}>
-            <h3 style={h3Styl}>Jeszcze nie, gdy</h3>
-            <ul style={{ ...tekstStyl, paddingLeft: '1.15rem', display: 'grid', gap: '0.6rem', fontSize: '1rem' }}>
-              <li>strona nie jest w indeksie Google albo nie ma osobnych podstron usług: zacznij od <Link href="/pozycjonowanie-stron-internetowych" style={linkStyl}>pozycjonowania strony</Link>;</li>
+            </div>
+            <div>
+            <h3>Jeszcze nie, gdy</h3>
+            <ul>
+              <li>strona nie jest w indeksie Google albo nie ma osobnych podstron usług: zacznij od <Link href="/pozycjonowanie-stron-internetowych">pozycjonowania strony</Link>;</li>
               {/* „zacznij od Map” -> L1 po publikacji, do tego czasu /seo-lokalne-warszawa (brief A1). */}
-              <li>firma lokalna nie ma zweryfikowanej wizytówki Google: <Link href={hrefMapy} style={linkStyl}>zacznij od Map</Link>, bo do nich prowadziły polecenia ChatGPT w naszym teście;</li>
+              <li>firma lokalna nie ma zweryfikowanej wizytówki Google: <Link href={hrefMapy}>zacznij od Map</Link>, bo do nich prowadziły polecenia ChatGPT w naszym teście;</li>
               <li>oczekujesz gwarancji wzmianki w konkretnym terminie: tego nikt uczciwie nie obieca.</li>
             </ul>
+            </div>
           </div>
         </div>
-      </SekcjaTekstowa>
+      </section>
 
       {/* CS-02, OP-05: 180-250 słów, „agencja GEO” 2×, adres jak w LocalBusiness (layout.js). */}
-      <SekcjaTekstowa title="Agencja GEO i SEO AI: jak wybrać i co robimy">
-        <p style={tekstStyl}>AI SEO COMPANY to agencja SEO AI z Warszawy ({adresLinia(BIURO, 'pl')}). Łączymy pozycjonowanie stron z pracą nad widocznością w ChatGPT, Gemini i przeglądach AI, czyli z tym, czym zajmuje się agencja GEO. Pracujemy z firmami z Warszawy i całej Polski na umowie miesięcznej. Zobacz <Link href="/cennik-pozycjonowania" style={linkStyl}>cennik pozycjonowania</Link> i <a href={PANEL_DEMO_URL} data-cta="geo_agencja_demo" style={linkStyl}>demo panelu</a> bez logowania.</p>
-        <h3 style={{ ...h3Styl, marginTop: '0.75rem' }}>Co robi agencja GEO co miesiąc</h3>
-        <p style={tekstStyl}>Rzetelna agencja GEO co miesiąc powtarza pomiar na tych samych pytaniach, poprawia profile firmy w katalogach i w Mapach, dopisuje treści z odpowiedziami na pytania klientów i pilnuje danych strukturalnych. U nas w SEO Premium to 2 działania miesięcznie pod AI i pomiar 30 pytań co tydzień.</p>
-        <h3 style={{ ...h3Styl, marginTop: '0.75rem' }}>8 pytań do agencji GEO przed podpisaniem umowy</h3>
-        <ol style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.4rem' }}>
+      <section className="ai-sek ai-sek--bez-gory">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag="Agencja" title="Agencja GEO i SEO AI: jak wybrać i co robimy" />
+          <div className="ai-tekst">
+        <p>AI SEO COMPANY to agencja SEO AI z Warszawy ({adresLinia(BIURO, 'pl')}). Łączymy pozycjonowanie stron z pracą nad widocznością w ChatGPT, Gemini i przeglądach AI, czyli z tym, czym zajmuje się agencja GEO. Pracujemy z firmami z Warszawy i całej Polski na umowie miesięcznej. Zobacz <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link> i <a href={PANEL_DEMO_URL} data-cta="geo_agencja_demo">demo panelu</a> bez logowania.</p>
+        <h3>Co robi agencja GEO co miesiąc</h3>
+        <p>Rzetelna agencja GEO co miesiąc powtarza pomiar na tych samych pytaniach, poprawia profile firmy w katalogach i w Mapach, dopisuje treści z odpowiedziami na pytania klientów i pilnuje danych strukturalnych. U nas w SEO Premium to 2 działania miesięcznie pod AI i pomiar 30 pytań co tydzień.</p>
+        <h3>8 pytań do agencji GEO przed podpisaniem umowy</h3>
+        <ol>
           <li>Ile pytań mierzycie i czy ustalamy je razem?</li>
           <li>W których modelach i z jakiej lokalizacji sprawdzacie odpowiedzi?</li>
           <li>Jak często dostanę wynik i czy zobaczę pełne odpowiedzi modeli?</li>
@@ -432,57 +439,81 @@ function SekcjePl() {
         </ol>
         {/* CS-02 (6.11.2026, publikacja P6): zdanie o zmianie agencji zostaje (strona chroniona -
             tylko dodawanie), link do P6 dochodzi obok. */}
-        <p style={tekstStyl}>Jak przejąć konta, treści i linki od obecnej agencji, opisujemy w poradniku „<Link href="/zmiana-agencji-seo" style={linkStyl}>zmiana agencji SEO bez utraty pozycji</Link>”.</p>
+        <p>Jak przejąć konta, treści i linki od obecnej agencji, opisujemy w poradniku „<Link href="/zmiana-agencji-seo">zmiana agencji SEO bez utraty pozycji</Link>”.</p>
         {HREF.p6 && (
-          <p style={tekstStyl}>Dobre odpowiedzi i czerwone flagi do 12 pytań opisujemy w poradniku <Link href={HREF.p6} style={linkStyl}>jak wybrać agencję SEO</Link>.</p>
+          <p>Dobre odpowiedzi i czerwone flagi do 12 pytań opisujemy w poradniku <Link href={HREF.p6}>jak wybrać agencję SEO</Link>.</p>
         )}
-        <h3 style={{ ...h3Styl, marginTop: '0.75rem' }}>Jak mierzymy efekt GEO</h3>
-        <p style={tekstStyl}>
+        <h3>Jak mierzymy efekt GEO</h3>
+        <p>
           Efekt liczymy jako odsetek odpowiedzi, w których pada nazwa firmy albo adres jej strony, na tych samych 30 pytaniach co tydzień. Porównujemy go z pomiarem bazowym z pierwszego tygodnia i pokazujemy, które źródła modele zaczęły cytować.
-          {HREF.sprawdzarka && <> Szybki test bez umowy: <Link href={HREF.sprawdzarka} style={linkStyl}>sprawdź widoczność w AI</Link>.</>}
+          {HREF.sprawdzarka && <> Szybki test bez umowy: <Link href={HREF.sprawdzarka}>sprawdź widoczność w AI</Link>.</>}
         </p>
-      </SekcjaTekstowa>
+          </div>
+        </div>
+      </section>
 
       {/* 18.11.2026 (partia 2, poz. 10): GEO / geo seo (390), AI SEO (720), LLM SEO (110) jako nazwy tej samej usługi.
           „AEO” celowo pominięte: po polsku to status celny (patrz karta o skrótach). Źródło: poradnik Google, odczyt 18.11.2026. */}
-      <SekcjaTekstowa title="GEO, AI SEO i LLM SEO: różne nazwy tej samej usługi">
-        <p style={tekstStyl}>Na rynku pozycjonowanie w AI ma kilka nazw. GEO, zapisywane też jako „geo seo”, AI SEO i LLM SEO są w praktyce synonimami: chodzi o to, żeby modele językowe i przeglądy AI wymieniały firmę i cytowały jej stronę. Różnią się głównie nazwą i tym, które odpowiedzi mierzymy: Google AI Overview, ChatGPT, Gemini czy Perplexity.</p>
-        <p style={tekstStyl}>Google w <a href={ZRODLO.googleGuide} rel="noopener" style={linkStyl}>poradniku o generatywnych funkcjach AI w Wyszukiwarce</a> (odczyt 18.11.2026) traktuje optymalizację pod AI jako część SEO, więc fundamentem zostaje strona, którą roboty czytają i która odpowiada wprost na pytania klientów.</p>
-      </SekcjaTekstowa>
-
-      {/* 24.12.2026 (rozszerzenia airSlate): „agencja AI SEO Warszawa” jako sekcja, bez osobnej strony miasta. */}
-      <SekcjaTekstowa id="agencja-ai-seo-warszawa" title="Agencja AI SEO w Warszawie: jak pracujemy">
-        <p style={tekstStyl}>AI SEO COMPANY to agencja AI SEO z biurem w Warszawie ({adresLinia(BIURO, 'pl')}). Z firmami spoza Warszawy pracujemy zdalnie, w tych samych cenach.</p>
-        <ul style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' }}>
+      {/* Spacje nierozdzielające: „AI SEO” i „LLM SEO” nie łamią się między wierszami wąskiej kolumny nagłówka. */}
+      <section className="ai-sek ai-sek--bez-gory">
+        <div className="ai-szer ai-para">
+          <div className="ai-tekst">
+            <div className="section-tag">Nazewnictwo</div>
+            <h2>{'GEO, AI\u00a0SEO i LLM\u00a0SEO: różne nazwy tej samej usługi'}</h2>
+        <p>Na rynku pozycjonowanie w AI ma kilka nazw. GEO, zapisywane też jako „geo seo”, AI SEO i LLM SEO są w praktyce synonimami: chodzi o to, żeby modele językowe i przeglądy AI wymieniały firmę i cytowały jej stronę. Różnią się głównie nazwą i tym, które odpowiedzi mierzymy: Google AI Overview, ChatGPT, Gemini czy Perplexity.</p>
+        <p>Google w <a href={ZRODLO.googleGuide} rel="noopener">poradniku o generatywnych funkcjach AI w Wyszukiwarce</a> (odczyt 18.11.2026) traktuje optymalizację pod AI jako część SEO, więc fundamentem zostaje strona, którą roboty czytają i która odpowiada wprost na pytania klientów.</p>
+          </div>
+          <div className="ai-tekst" id="agencja-ai-seo-warszawa">
+            <div className="section-tag">Warszawa</div>
+            <h2>Agencja AI SEO w Warszawie: jak pracujemy</h2>
+        <p>AI SEO COMPANY to agencja AI SEO z biurem w Warszawie ({adresLinia(BIURO, 'pl')}). Z firmami spoza Warszawy pracujemy zdalnie, w tych samych cenach.</p>
+        <ul>
           <li>Godziny kontaktu: {GODZINY_TEKST.pl}. Na zapytania odpowiadamy w 24 h w dni robocze.</li>
           <li>Pytania do pomiaru dobieramy do Twojego rynku. Dla firmy lokalnej dodajemy pytania z nazwą miasta, na przykład „jaką firmę polecasz w Warszawie”.</li>
-          <li>Przy usługach lokalnych łączymy pracę nad odpowiedziami AI z wizytówką i mapami. Zakres opisuje strona <Link href="/seo-lokalne-warszawa" style={linkStyl}>SEO lokalne w Warszawie</Link>.</li>
-          <li>Wyniki widzisz co tydzień w <Link href="/panel-klienta" style={linkStyl}>panelu klienta</Link>, z pełną treścią odpowiedzi.</li>
+          <li>Przy usługach lokalnych łączymy pracę nad odpowiedziami AI z wizytówką i mapami. Zakres opisuje strona <Link href="/seo-lokalne-warszawa">SEO lokalne w Warszawie</Link>.</li>
+          <li>Wyniki widzisz co tydzień w <Link href="/panel-klienta">panelu klienta</Link>, z pełną treścią odpowiedzi.</li>
         </ul>
-      </SekcjaTekstowa>
+          </div>
+        </div>
+      </section>
 
       {/* MSA-05; dowody z naszej domeny: PLAN-v2 3.2 i AV-14 (botcheck 4.11 20:26 i 5.11 01:16). */}
-      <SekcjaTekstowa title="Co wdrażamy technicznie">
-        <ul style={{ ...tekstStyl, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' }}>
+      <section className="ai-sek ai-noc w-ciemne">
+        <div className="ai-szer">
+          <Glowa tag="Technika" title="Co wdrażamy technicznie" />
+          <ul className="ai-technika">
           <li>Dostęp dla botów AI: sprawdzamy, czy robots.txt i zapora serwera nie blokują GPTBot, OAI-SearchBot, PerplexityBot ani ClaudeBot.</li>
-          <li>Opcjonalnie plik llms.txt z krótkim opisem firmy i listą kluczowych adresów. Google go nie używa i nie wymaga go do przeglądu AI (<a href={ZRODLO.googleGuide} rel="noopener" style={linkStyl}>poradnik Google Search Central</a>, odczyt 18.11.2026), więc robimy go tylko tam, gdzie korzystają z niego inne narzędzia.</li>
+          <li>Opcjonalnie plik llms.txt z krótkim opisem firmy i listą kluczowych adresów. Google go nie używa i nie wymaga go do przeglądu AI (<a href={ZRODLO.googleGuide} rel="noopener">poradnik Google Search Central</a>, odczyt 18.11.2026), więc robimy go tylko tam, gdzie korzystają z niego inne narzędzia.</li>
           <li>Dane strukturalne zgodne z tym, co widać na stronie: firma z adresem, usługi z cenami, pytania z odpowiedziami i okruszki. Nie są wymagane do przeglądu AI, ale pomagają w wynikach rozszerzonych.</li>
           <li>
             Bing Webmaster Tools i IndexNow, żeby nowe i zmienione podstrony szybciej trafiały do indeksu Bing.
-            {HREF.b1 && <> Jak to ustawić: <Link href={HREF.b1} style={linkStyl}>konfiguracja Bing Webmaster Tools i IndexNow</Link>.</>}
+            {HREF.b1 && <> Jak to ustawić: <Link href={HREF.b1}>konfiguracja Bing Webmaster Tools i IndexNow</Link>.</>}
           </li>
         </ul>
-        <p style={tekstStyl}>Na naszej domenie robots.txt blokuje tylko katalog /api/. W teście z 4 i 5 listopada 2026 16 robotów, m.in. GPTBot, OAI-SearchBot, PerplexityBot i ClaudeBot, dostało na 7 sprawdzonych adresach kod 200 i tę samą treść co przeglądarka Chrome. Plik <a href="/llms.txt" style={linkStyl}>llms.txt</a> jest publiczny, a zmienione adresy po każdym wydaniu zgłaszamy przez IndexNow.</p>
-      </SekcjaTekstowa>
+          <p className="ai-dopisek">Na naszej domenie robots.txt blokuje tylko katalog /api/. W teście z 4 i 5 listopada 2026 16 robotów, m.in. GPTBot, OAI-SearchBot, PerplexityBot i ClaudeBot, dostało na 7 sprawdzonych adresach kod 200 i tę samą treść co przeglądarka Chrome. Plik <a href="/llms.txt">llms.txt</a> jest publiczny, a zmienione adresy po każdym wydaniu zgłaszamy przez IndexNow.</p>
+        </div>
+      </section>
 
-      <SekcjaTekstowa title="Pierwsze 90 dni: harmonogram pozycjonowania w AI">
-        <CompareTable
-          caption="Harmonogram pierwszych 90 dni"
-          columns={PLAN_KOLUMNY}
-          rows={PLAN_WIERSZE}
-          przypis="Harmonogram dotyczy pomiaru co tydzień w SEO Premium albo w dopłacie do SEO Standard. Sam audyt kończy się raportem po 5 dniach roboczych."
-        />
-      </SekcjaTekstowa>
+      <section className="ai-sek">
+        <div className="ai-szer">
+          <Glowa tag="Harmonogram" title="Pierwsze 90 dni: harmonogram pozycjonowania w AI" />
+          <p className="ai-podpis-tab">Harmonogram pierwszych 90 dni</p>
+          <Proces
+            etykieta="Okres"
+            Tytul="div"
+            kroki={PLAN_WIERSZE.map((w) => ({
+              tytul: w.okres,
+              tresc: (
+                <>
+                  <p><span className="ai-panel-etykieta">Co robimy</span> {w.robimy}</p>
+                  <p><span className="ai-panel-etykieta">Co widzisz w panelu</span> {w.panel}</p>
+                </>
+              ),
+            }))}
+          />
+          <p className="ai-przypis">Harmonogram dotyczy pomiaru co tydzień w SEO Premium albo w dopłacie do SEO Standard. Sam audyt kończy się raportem po 5 dniach roboczych.</p>
+        </div>
+      </section>
     </>
   );
 }
@@ -497,134 +528,127 @@ export default function GeoPageClient() {
       <Header />
       <Breadcrumbs pl="Pozycjonowanie w AI" en="AI Search Optimization" />
 
-      <section style={{ paddingTop: 'clamp(120px, 14vw, 160px)', paddingBottom: '40px' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <Reveal className="section-header" style={{ margin: '0 auto', maxWidth: '880px' }}>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', justifyContent: 'center', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {t.tag}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>{t.h1}</h1>
-            {pl ? (
-              // Klasa hero-lead: na telefonie blok idzie pod przyciski (globals.css, baner cookies).
-              <div className="hero-lead" style={{ maxWidth: '760px', margin: '0 auto' }}>
-                <AnswerBox>{t.answer}</AnswerBox>
-              </div>
-            ) : (
-              <p className="hero-lead" style={{ fontSize: '1.2rem', color: 'var(--color-text-muted)', maxWidth: '740px', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>
-            )}
+      {/* Klasa jak w cenniku i na stronie panelu: etykieta stoi 24-44 px pod okruszkami (było 56-88 px). */}
+      <section className="sekcja-po-okruszkach">
+        <div className="container">
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{t.tag}</div>
+            <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>{t.h1}</h1>
+            {!pl && <p className="hero-wstep" style={{ fontSize: '1.25rem', color: 'var(--color-text-muted)', maxWidth: '740px', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>}
             <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               {pl ? (
-                <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{t.ctaCheck}</Link>
+                <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{t.ctaCheck}{' '}<span aria-hidden="true">→</span></Link>
               ) : (
-                <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="geo_hero_quote">{t.ctaAudit}</a>
+                <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="geo_hero_quote">{t.ctaAudit}{' '}<span aria-hidden="true">→</span></a>
               )}
               {pl && <a href={hash('kontakt', lang)} className="hero-btn-secondary" data-cta="geo_hero_audit">{t.ctaAudit}</a>}
             </div>
             {/* Autor i data = LASTMOD huba (PLAN-v2 6.0, OP-14); na EN Byline zwraca null. */}
-            <Byline sciezka="/pozycjonowanie-w-ai" style={{ margin: '1.5rem auto 0', order: 6 }} />
+            <Byline sciezka="/pozycjonowanie-w-ai" />
+            {pl && (
+              <div className="hero-bok">
+                <AnswerBox>{t.answer}</AnswerBox>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>
 
+      <Rozmowa lang={lang} />
+
       {/* 18.11.2026 (partia 2, poz. 3): H2 odpowiadający na „what is generative engine optimization” (5 280/mies. US+GB). Tylko EN. */}
       {!pl && (
-        <SekcjaTekstowa id="what-is-generative-engine-optimization" title="What is generative engine optimization?">
-          <p style={tekstStyl}>Generative engine optimization (GEO) is the practice of making a company more likely to be named, and its pages cited, in answers that generative AI tools write: ChatGPT, Gemini, Perplexity and the AI overviews in Google Search. Instead of competing for a position in a list of ten links, you work on whether the model mentions you at all and on the sources it uses to decide.</p>
-          <p style={tekstStyl}>The terms overlap. Answer engine optimization (AEO) focuses on being the direct answer, and AI SEO and LLM SEO are other names used on the market. In its guide to <a href={ZRODLO.googleGuide} rel="noopener" style={linkStyl}>optimizing for generative AI features on Google Search</a> (read 18 November 2026), Google treats the whole area as part of SEO. The fundamentals are shared: pages that bots can read, clear answers, consistent business data and mentions on other sites. What differs is the measurement: we count the share of AI answers that name your company, not a position.{HREF.p2 && <> The <Link href={HREF.p2} style={linkStyl}>SEO vs GEO comparison</Link> shows the differences side by side.</>}</p>
-        </SekcjaTekstowa>
+        <section id="what-is-generative-engine-optimization" className="ai-sek">
+          <div className="ai-szer ai-dwie">
+            <Glowa tag="Definition" title="What is generative engine optimization?" />
+            <div className="ai-tekst">
+          <p>Generative engine optimization (GEO) is the practice of making a company more likely to be named, and its pages cited, in answers that generative AI tools write: ChatGPT, Gemini, Perplexity and the AI overviews in Google Search. Instead of competing for a position in a list of ten links, you work on whether the model mentions you at all and on the sources it uses to decide.</p>
+          <p>The terms overlap. Answer engine optimization (AEO) focuses on being the direct answer, and AI SEO and LLM SEO are other names used on the market. In its guide to <a href={ZRODLO.googleGuide} rel="noopener">optimizing for generative AI features on Google Search</a> (read 18 November 2026), Google treats the whole area as part of SEO. The fundamentals are shared: pages that bots can read, clear answers, consistent business data and mentions on other sites. What differs is the measurement: we count the share of AI answers that name your company, not a position.{HREF.p2 && <> The <Link href={HREF.p2}>SEO vs GEO comparison</Link> shows the differences side by side.</>}</p>
+              </div>
+          </div>
+        </section>
       )}
 
-      <section style={{ padding: '40px 0 60px' }}>
-        <div className="container">
-          <Reveal className="section-header"><h2>{t.howTitle}</h2></Reveal>
-          <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', alignItems: 'center', marginTop: '2rem' }}>
-            <RevealStagger style={{ display: 'grid', gap: '1rem' }}>
+      <section className="ai-sek">
+        <div className="ai-szer">
+          <Glowa tag={pl ? 'Jak pracujemy' : 'How we work'} title={t.howTitle} />
+          <div className="ai-pomiar">
+            <ul className="wiersze">
               {t.how.map(([h, p]) => (
-                <RevealItem key={h} style={{ ...card, padding: '1.25rem 1.5rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.35rem', color: 'var(--w-tusz)' }}>{h}</h3>
-                  <p style={{ margin: 0, lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>{p}</p>
-                </RevealItem>
+                <li key={h} className="wiersz" data-w-oknie="">
+                  <h3 className="wiersz-tytul">{h}</h3>
+                  <div className="wiersz-tresc"><p>{p}</p></div>
+                </li>
               ))}
-            </RevealStagger>
-            <Reveal style={{ textAlign: 'center' }}>
-              <Image src={pl ? '/images/panel/ai.webp' : '/images/panel/en/ai.webp'} alt={t.shotAlt} width={1600} height={1025} sizes="(max-width: 800px) 100vw, 560px" style={{ width: '100%', height: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
-              <a href={panelDemoUrl(lang)} data-cta="geo_demo" style={{ display: 'inline-block', marginTop: '1rem', fontWeight: 600, textDecoration: 'underline' }}>{t.demo} →</a>
-            </Reveal>
+            </ul>
+            <div className="ai-kadr" data-wskaznik="">
+              <Image src={pl ? '/images/panel/ai.webp' : '/images/panel/en/ai.webp'} alt={t.shotAlt} width={1600} height={1025} sizes="(max-width: 960px) 100vw, 700px" />
+              <a href={panelDemoUrl(lang)} data-cta="geo_demo">{t.demo} →</a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* id tylko w PL (CB-04/CB-20): cel linków z cennika (A4), A2 i frazy.csv. */}
-      <section id={sectionId('ileKosztuje', pl ? 'pl' : 'en')} style={{ padding: '40px 0 60px' }}>
-        <div className="container">
-          <Reveal className="section-header"><h2>{t.offerTitle}</h2></Reveal>
-          {pl && (
-            // OP-06: jedno zdanie bez kwot (17 słów) zamiast powtarzania cen z kart i FAQ; OP-04 link 23.
-            <Reveal style={{ maxWidth: '760px', margin: '1rem 0 0' }}>
-              <p style={tekstStyl}>Pozycjonowanie AI rozliczamy na dwa sposoby: jednorazowym audytem albo stałym pomiarem i działaniami w miesięcznym <Link href="/cennik-pozycjonowania" style={linkStyl}>abonamencie SEO</Link>.</p>
-            </Reveal>
-          )}
-          <RevealStagger style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', marginTop: '2rem' }}>
+      <section id={sectionId('ileKosztuje', pl ? 'pl' : 'en')} className="ai-sek ai-sek--bez-gory">
+        <div className="ai-szer">
+          <Glowa tag={pl ? 'Ceny' : 'Pricing'} title={t.offerTitle}>
+            {/* OP-06: jedno zdanie bez kwot; OP-04 link 23. */}
+            {pl && <p>Pozycjonowanie AI rozliczamy na dwa sposoby: jednorazowym audytem albo stałym pomiarem i działaniami w miesięcznym <Link href="/cennik-pozycjonowania" className="ai-link">abonamencie SEO</Link>.</p>}
+          </Glowa>
+          <div className="ai-ceny">
             {t.offer.map((o, i) => (
-              <RevealItem key={o.name} style={{ ...card, padding: '1.75rem', border: o.featured ? '1.5px solid var(--w-pomarancz)' : '1px solid var(--w-linia)' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)' }}>{o.name}</h3>
-                <p style={{ margin: '0.75rem 0 0', fontSize: '2rem', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--w-tusz)' }}>{o.price}</p>
-                <p style={{ margin: 0, color: 'var(--w-tusz-2)' }}>{o.unit}</p>
-                {/* 6.11.2026 (publikacja A5): lista punktow zostaje, link do A5 dochodzi pod nia
-                    (strona chroniona - tylko dodawanie; wczesniejszy wariant zamienial liste na akapit). */}
-                <ul style={{ margin: '1rem 0 0', paddingLeft: '1.1rem', display: 'grid', gap: '0.45rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
-                    {o.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
+              <div key={o.name} className={`ai-cena ai-cena--${i}`}>
+                <h3>{o.name}</h3>
+                <p className="ai-kwota">{o.price}</p>
+                <p className="ai-jedn">{o.unit}</p>
+                {/* 6.11.2026 (publikacja A5): lista punktow zostaje, link do A5 dochodzi pod nia. */}
+                <ul>{o.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 {pl && i === 0 && HREF.a5 && (
-                  <p style={{ margin: '0.75rem 0 0', fontWeight: 600 }}>Zakres i przykład wyniku: <Link href={HREF.a5} style={linkStyl}>audyt widoczności w AI</Link></p>
+                  <p className="ai-cena-link">Zakres i przykład wyniku: <Link href={HREF.a5}>audyt widoczności w AI</Link></p>
                 )}
-                {/* 9.11.2026: spoke'i A2 i A5 mają wersje EN (lib/stronyEn.js) - ten sam link w EN. */}
+                {/* 9.11.2026: spoke'i A2 i A5 mają wersje EN (lib/stronyEn.js). */}
                 {!pl && i === 0 && HREF.a5 && (
-                  <p style={{ margin: '0.75rem 0 0', fontWeight: 600 }}>Scope and a sample result: <Link href={HREF.a5} style={linkStyl}>AI visibility audit</Link></p>
+                  <p className="ai-cena-link">Scope and a sample result: <Link href={HREF.a5}>AI visibility audit</Link></p>
                 )}
                 {!pl && i === 0 && HREF.a2 && (
-                  <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}>Where ChatGPT finds the companies it recommends: <Link href={HREF.a2} style={linkStyl}>ChatGPT optimization guide</Link></p>
+                  <p className="ai-cena-link">Where ChatGPT finds the companies it recommends: <Link href={HREF.a2}>ChatGPT optimization guide</Link></p>
                 )}
-              </RevealItem>
+              </div>
             ))}
-          </RevealStagger>
+          </div>
           {pl ? (
-            <Reveal style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <p style={przypisStyl}>Stan cen: 11.2026. Ceny netto.</p>
-              {HREF.a6 && <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><Link href={HREF.a6} style={linkStyl}>porównanie cen pozycjonowania w AI →</Link></p>}
-            </Reveal>
+            <div className="ai-ceny-pod">
+              <p>Stan cen: 11.2026. Ceny netto.</p>
+              {HREF.a6 && <p><Link href={HREF.a6}>porównanie cen pozycjonowania w AI →</Link></p>}
+            </div>
           ) : (
-            <Reveal style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <p style={przypisStyl}>Pricing updated November 2026. All amounts net of VAT.</p>
-              {HREF.a6 && <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><Link href={HREF.a6} style={linkStyl}>Compare AI search optimization (GEO) pricing models →</Link></p>}
-              <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><NextLink href="/en/ai-visibility-tracking" style={linkStyl}>AI visibility tracking: weekly measurement →</NextLink></p>
-              <p style={{ margin: '0.5rem 0 0', fontWeight: 600 }}><NextLink href="/en/comparisons/ai-seo-tools" style={linkStyl}>AI SEO tools compared: prices, prompts and engines →</NextLink></p>
-            </Reveal>
+            <div className="ai-ceny-pod">
+              <p>Pricing updated November 2026. All amounts net of VAT.</p>
+              {HREF.a6 && <p><Link href={HREF.a6}>Compare AI search optimization (GEO) pricing models →</Link></p>}
+              <p><NextLink href="/en/ai-visibility-tracking">AI visibility tracking: weekly measurement →</NextLink></p>
+              <p><NextLink href="/en/comparisons/ai-seo-tools">AI SEO tools compared: prices, prompts and engines →</NextLink></p>
+            </div>
           )}
-          <Reveal style={{ textAlign: 'center', marginTop: '2rem' }}>
+          <p style={{ marginTop: '24px' }}>
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="geo_offer_audit">{t.ctaAudit}</a>
-          </Reveal>
+          </p>
         </div>
       </section>
 
       {pl && <SekcjePl />}
 
-      <section style={{ padding: '20px 0 80px' }}>
-        <div className="container" style={{ maxWidth: '850px', margin: '0 auto', display: 'grid', gap: '2rem' }}>
-          <Reveal>
-            <div style={{ ...card, padding: 'clamp(1.75rem, 5vw, 3rem)' }}>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: '1.25rem', color: 'var(--w-tusz)' }}>{t.doTitle}</h2>
-              <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.75rem', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>
-                {t.do.map((d) => <li key={d}>{d}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div style={{ ...card, padding: 'clamp(1.75rem, 5vw, 3rem)' }}>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: '1rem', color: 'var(--w-tusz)' }}>{t.honestTitle}</h2>
-              <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' }}>{t.honest}</p>
-            </div>
-          </Reveal>
+      <section className="ai-sek">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag={pl ? 'Zakres' : 'Scope'} title={t.doTitle} />
+          <ul className="ai-zdania">{t.do.map((d) => <li key={d}>{d}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="ai-sek ai-pomarancz">
+        <div className="ai-szer ai-dwie">
+          <Glowa tag={pl ? 'Uczciwie' : 'Limits'} title={t.honestTitle} />
+          <p className="ai-uczciwie">{t.honest}</p>
         </div>
       </section>
 

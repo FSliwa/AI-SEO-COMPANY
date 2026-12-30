@@ -116,12 +116,13 @@ export default async function ArticleLokalnePage({ params }) {
       {locale === 'en' ? (
         <>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Local SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Local SEO for Companies | 2026 Guide
           </h1>
           <Byline sciezka={KLUCZ_LOKALNE} takzeEn />
@@ -143,20 +144,20 @@ export default async function ArticleLokalnePage({ params }) {
               <p>Your website must clearly communicate your service areas. Create dedicated subpages for different districts or nearby cities. Include localized keywords in your H1 tags, meta titles, and naturally within the body content. Embedding a Google Map on your contact page helps users find you; it is not a confirmed ranking signal.</p>
 
               <h2 id="opinie">The Power of Reviews</h2>
-              <p>Online reviews are a critical ranking factor in the local pack. Implement a systemic approach to asking every customer for an honest review (see our dedicated <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: '#0066cc', textDecoration: 'underline' }}>guide on getting Google reviews</Link>). More genuine, high-rating reviews will directly impact your click-through rate (CTR) and overall local authority.</p>
+              <p>Online reviews are a critical ranking factor in the local pack. Implement a systemic approach to asking every customer for an honest review (see our dedicated <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: '#B63A18', textDecoration: 'underline' }}>guide on getting Google reviews</Link>). More genuine, high-rating reviews will directly impact your click-through rate (CTR) and overall local authority.</p>
               
               <h2 id="local-citations">Local Citations and Directory Listings</h2>
-              <p>Beyond your Google Business Profile, your business needs consistent representation across the broader internet. This is where Local Citations come into play. A local citation is any online mention of the name, address, and phone number (NAP) of your local business. Citations can occur on local business directories, on websites and apps, and on social platforms. When search engines like Google scan the web, they look for these consistent data points to verify your business&apos;s legitimacy. Having your business listed on reputable national directories (for Poland, e.g. Panorama Firm, Pkt.pl and Zumi, plus Bing Places and Apple Business Connect) as well as highly specific local or industry niches (like a city chamber of commerce) helps search engines match your business to its listing. However, inconsistency is a local SEO killer. If your phone number differs between a directory and Google Business Profile, it creates confusion and can make it harder for Google to match your listing to your business. Directory listings and NAP consistency checks are part of our <Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>local SEO service in Warsaw</Link>.</p>
+              <p>Beyond your Google Business Profile, your business needs consistent representation across the broader internet. This is where Local Citations come into play. A local citation is any online mention of the name, address, and phone number (NAP) of your local business. Citations can occur on local business directories, on websites and apps, and on social platforms. When search engines like Google scan the web, they look for these consistent data points to verify your business&apos;s legitimacy. Having your business listed on reputable national directories (for Poland, e.g. Panorama Firm, Pkt.pl and Zumi, plus Bing Places and Apple Business Connect) as well as highly specific local or industry niches (like a city chamber of commerce) helps search engines match your business to its listing. However, inconsistency is a local SEO killer. If your phone number differs between a directory and Google Business Profile, it creates confusion and can make it harder for Google to match your listing to your business. Directory listings and NAP consistency checks are part of our <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>local SEO service in Warsaw</Link>.</p>
 
               <h2 id="localized-content">Creating Localized Content</h2>
-              <p>If you serve multiple cities or districts, relying solely on your homepage to rank for all of them is a flawed strategy. Instead, you must deploy localized landing pages and blog content. For instance, if you are a law firm in Warsaw, creating separate, highly detailed pages for &quot;Divorce Lawyer Mokotow&quot; or &quot;Real Estate Attorney Ursynow&quot; allows you to capture hyper-specific, high-intent traffic. This content shouldn&apos;t just be duplicated text with the city name swapped out. It needs to provide real local value - mentioning local landmarks, discussing local regulations, and showcasing case studies or testimonials from clients within that specific neighborhood. Additionally, maintaining an active blog where you discuss local events or industry news relevant to your community sends powerful localized signals to Google&apos;s ranking algorithms. If you are planning the budget for this work, see what our <Link href="/cennik-pozycjonowania" style={{ color: '#0066cc', textDecoration: 'underline' }}>SEO packages cost</Link> per month.</p>
+              <p>If you serve multiple cities or districts, relying solely on your homepage to rank for all of them is a flawed strategy. Instead, you must deploy localized landing pages and blog content. For instance, if you are a law firm in Warsaw, creating separate, highly detailed pages for &quot;Divorce Lawyer Mokotow&quot; or &quot;Real Estate Attorney Ursynow&quot; allows you to capture hyper-specific, high-intent traffic. This content shouldn&apos;t just be duplicated text with the city name swapped out. It needs to provide real local value - mentioning local landmarks, discussing local regulations, and showcasing case studies or testimonials from clients within that specific neighborhood. Additionally, maintaining an active blog where you discuss local events or industry news relevant to your community sends powerful localized signals to Google&apos;s ranking algorithms. If you are planning the budget for this work, see what our <Link href="/cennik-pozycjonowania" style={{ color: '#B63A18', textDecoration: 'underline' }}>SEO packages cost</Link> per month.</p>
 
               <h2 id="mobile-optimization">Mobile Optimization for Local Search</h2>
               <p>Most local searches happen on the go, on mobile devices (check the device split for your own domain in Google Search Console). When someone searches for a &quot;restaurant near me&quot; or an &quot;emergency plumber,&quot; they are usually on the go and need immediate answers. If your website is not perfectly optimized for mobile, you will lose these high-converting leads instantly. Mobile optimization goes beyond simply having a responsive design. It involves ensuring lightning-fast load times (Core Web Vitals), making phone numbers clickable (click-to-call), and ensuring your address easily opens in a navigation app. A seamless mobile user experience keeps visitors on your site and helps them convert; Google does not confirm bounce rate as a ranking factor, but it does measure page experience (Core Web Vitals).</p>
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_LOKALNE} title="Frequently asked questions" sectionId="pytania-lokalne" />
+        <AppleFaq waska faqData={FAQ_LOKALNE} title="Frequently asked questions" sectionId="pytania-lokalne" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">
@@ -166,8 +167,8 @@ export default async function ArticleLokalnePage({ params }) {
             <div style={{ borderTop: '1px solid var(--w-linia)', marginTop: '2.5rem', paddingTop: '2.5rem' }}>
               <div style={{ background: 'var(--w-papier-2)', borderRadius: '24px', padding: '3rem', textAlign: 'center' }}>
                 <h3>Dominate your local market</h3>
-                <p style={{ margin: 0, color: 'var(--w-tusz-2)', fontSize: '1.1rem', marginBottom: '2rem' }}>Let our experts position your business at the top of Google Maps.</p>
-                <a href={hash('kontakt', locale)} style={{ display: 'inline-block', background: 'var(--w-tusz)', color: '#FFFFFF', padding: '1rem 2rem', borderRadius: '999px', fontSize: '1.05rem', fontWeight: 600, textDecoration: 'none' }}>Get a Local SEO Quote</a>
+                <p style={{ margin: 0, color: 'var(--w-tusz-2)', fontSize: '1.125rem', marginBottom: '2rem' }}>Let our experts position your business at the top of Google Maps.</p>
+                <a href={hash('kontakt', locale)} style={{ display: 'inline-block', background: 'var(--w-tusz)', color: '#FFFFFF', padding: '1rem 2rem', borderRadius: '999px', fontSize: '1rem', fontWeight: 600, textDecoration: 'none' }}>Get a Local SEO Quote</a>
               </div>
             </div>
           </div>
@@ -177,8 +178,9 @@ export default async function ArticleLokalnePage({ params }) {
         <>
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Lokalne SEO Warszawa
             </span>
           </div>
@@ -186,7 +188,7 @@ export default async function ArticleLokalnePage({ params }) {
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
           <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
+            fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
             marginBottom: '1.5rem', 
@@ -205,7 +207,7 @@ export default async function ArticleLokalnePage({ params }) {
               <AnswerBox>
                 Skuteczne SEO lokalne w Warszawie w 2026 roku opiera się na 3 czynnikach Google: trafności Profilu Firmy, odległości od szukającego oraz rozpoznawalności (opinie, spójny NAP i podstrony dzielnic). Ponieważ wynik zależy od ulicy klienta, w AI SEO COMPANY mierzymy pozycje w Mapach z 49 punktów siatki co 14 dni (pakiety od 1 900 zł netto/mies.).
               </AnswerBox>
-              <p style={{ fontSize: '1.4rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+              <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                 Rynek usług w Warszawie charakteryzuje się ogromną konkurencją. Aby docierać do klientów lokalnych, samo posiadanie strony to za mało. Poniżej przedstawiamy kompletny Poradnik 2026: Jak Pozycjonować Firmę Lokalnie w Google?
               </p>
               <ArticleTOC items={tocItems} />
@@ -224,30 +226,30 @@ export default async function ArticleLokalnePage({ params }) {
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Wybierz odpowiednią kategorię główną.</span>
+                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Wybierz odpowiednią kategorię główną.</span>
                 </li>
                 <li>
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Dodaj fizyczny adres i precyzyjne godziny otwarcia.</span>
+                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Dodaj fizyczny adres i precyzyjne godziny otwarcia.</span>
                 </li>
                 <li>
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.15rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Publikuj posty, oferty i zdjęcia bezpośrednio w wizytówce.</span>
+                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Publikuj posty, oferty i zdjęcia bezpośrednio w wizytówce.</span>
                 </li>
               </ul>
 
               <h2 id="strategia-nap-name-address-phone">Strategia NAP (Name, Address, Phone)</h2>
               <p>
-                Spójność NAP pomaga Google powiązać wizytówkę z firmą i unikać błędów w danych; Google wymienia jako czynniki rankingu lokalnego trafność, odległość i znaczenie (m.in. linki i opinie). Dlatego nazwa firmy, jej adres i numer telefonu muszą być identyczne w każdym miejscu w Internecie. Zmiana nazwy ulicy lub nowy numer telefonu w jednym z zewnętrznych katalogów (np. Panorama Firm, Zumi, Pkt.pl) podczas gdy wizytówka Google posiada inny format, wprowadza zamieszanie w danych i utrudnia Google powiązanie wizytówki z firmą. Rejestrację w katalogach i pilnowanie spójności danych NAP obejmuje nasze <Link href="/seo-lokalne-warszawa" style={{ color: '#0066cc', textDecoration: 'underline' }}>pozycjonowanie lokalne w Warszawie</Link>.
+                Spójność NAP pomaga Google powiązać wizytówkę z firmą i unikać błędów w danych; Google wymienia jako czynniki rankingu lokalnego trafność, odległość i znaczenie (m.in. linki i opinie). Dlatego nazwa firmy, jej adres i numer telefonu muszą być identyczne w każdym miejscu w Internecie. Zmiana nazwy ulicy lub nowy numer telefonu w jednym z zewnętrznych katalogów (np. Panorama Firm, Zumi, Pkt.pl) podczas gdy wizytówka Google posiada inny format, wprowadza zamieszanie w danych i utrudnia Google powiązanie wizytówki z firmą. Rejestrację w katalogach i pilnowanie spójności danych NAP obejmuje nasze <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowanie lokalne w Warszawie</Link>.
               </p>
 
               <h2 id="znaczenie-prawdziwych-recenzji-od-klient-w">Znaczenie prawdziwych recenzji od klientów</h2>
               <p>
-                W Warszawie konkurencja z 500 pozytywnymi opiniami zawsze zdominuje firmę, która ma ich tylko 10. Kluczem do lokalnego SEO jest wdrożenie w firmie procesu ciągłego pozyskiwania opinii (zobacz nasz dedykowany <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: '#0066cc', textDecoration: 'underline' }}>poradnik jak zdobywać opinie Google</Link>). Pamiętaj jednak o dwóch zasadach:
+                W Warszawie konkurencja z 500 pozytywnymi opiniami zawsze zdominuje firmę, która ma ich tylko 10. Kluczem do lokalnego SEO jest wdrożenie w firmie procesu ciągłego pozyskiwania opinii (zobacz nasz dedykowany <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={{ color: '#B63A18', textDecoration: 'underline' }}>poradnik jak zdobywać opinie Google</Link>). Pamiętaj jednak o dwóch zasadach:
               </p>
               <ul>
                 <li>Liczba, ocena i świeżość opinii wpływają na widoczność; nie podpowiadaj klientom treści opinii.</li>
@@ -281,7 +283,7 @@ export default async function ArticleLokalnePage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_LOKALNE} title="Najczęstsze pytania" sectionId="pytania-lokalne" />
+        <AppleFaq waska faqData={FAQ_LOKALNE} title="Najczęstsze pytania" sectionId="pytania-lokalne" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">

@@ -2,16 +2,19 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { Reveal } from './ScrollReveal';
+import ZakresPakietu from './ZakresPakietu';
+import Dwuton from './Dwuton';
 import { sectionId } from '@/lib/anchors';
 import { hash } from '@/lib/anchors';
-import { Link } from '../i18n/routing';
+import { Link, usePathname } from '../i18n/routing';
 import { panelDemoUrl } from '@/lib/panel';
-import kosm from './KosmetykaSekcji.module.css';
 
 export default function Pricing({ isMainContent = false }) {
   const lang = useLocale();
   const t = useTranslations('pricing');
-  const t3 = (pl, en, de) => (lang === 'de' ? de : lang === 'pl' ? pl : en);
+  // Na stronie głównej zaraz pod cennikiem stoi sekcja panelu z tymi samymi dwiema akcjami, więc linki pod notą
+  // zostają tylko na podstronach (runda 7, 25.12.2026).
+  const naGlownej = usePathname() === '/';
 
   const Wrapper = isMainContent ? 'section' : 'aside';
   const wrapperProps = isMainContent ? {} : { 'data-nosnippet': 'true', 'aria-label': 'Cennik' };
@@ -23,26 +26,22 @@ export default function Pricing({ isMainContent = false }) {
           <div className="section-tag" style={{ color: 'var(--color-primary)' }}>
             <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t('tag')}
           </div>
-          <h2>{t('title')}</h2>
+          <h2><Dwuton tekst={t('title')} od={lang === 'pl' ? 'bez ukrytych' : 'with no'} /></h2>
           <p>{t('subtitle')}</p>
-          <div style={{ marginTop: '1rem', display: 'inline-block', background: 'rgba(29, 29, 31, 0.05)', color: 'var(--w-tusz)', padding: '0.5rem 1.2rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 600 }}>
+          <div className="pricing-w-cenie">
             {lang === 'pl' ? '✓ SEO Lokalne & Mapy Google w cenie każdego pakietu' : '✓ Local SEO & Google Maps included in all plans'}
           </div>
         </Reveal>
 
         <Reveal className="pricing-grid">
           {/* Package 1: SEO Standard */}
-          <div className="pricing-card">
+          <div className="pricing-card pricing-card--start">
             <div className="pricing-header">
-              <div className={kosm.cennikKodNagl} aria-hidden="true">
-                <span className={kosm.cennikKodNr}>{t3('PAKIET 01', 'PLAN 01', 'PAKET 01')}</span>
-                <span className={kosm.cennikKodIndeks}>01 / 03</span>
-              </div>
               <div className="pricing-kategoria pricing-kicker" aria-hidden="true">
                 <span className="pricing-kicker-gwiazdka">✳</span>
-                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'PAKIET SEO' : 'SEO PACKAGE'}</span>
+                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'Pakiet SEO' : 'SEO package'}</span>
                 <span className="pricing-kicker-ukosnik">/</span>
-                <span className="pricing-kicker-cel">{lang === 'pl' ? 'DLA STARTU' : 'FOR STARTERS'}</span>
+                <span className="pricing-kicker-cel">{lang === 'pl' ? 'dla startu' : 'for starters'}</span>
               </div>
               <h3>{t('standardTitle')}</h3>
               <p className="pricing-desc">{t('standardDesc')}</p>
@@ -58,7 +57,24 @@ export default function Pricing({ isMainContent = false }) {
                 </div>
               </div>
             </div>
-            <ul className="pricing-features">
+            {/* Telefon: pełny zakres jest zwinięty, więc różnice między pakietami stoją nad przyciskiem (app/r7-gora.css). */}
+            <ul className="pricing-roznice" data-lastmod="pomin">
+              {lang === 'pl' ? (
+                <>
+                  <li>Do 20 fraz, 2 treści i 2 linki miesięcznie</li>
+                  <li>Widoczność w AI: opcja +490 zł netto/mies.</li>
+                </>
+              ) : (
+                <>
+                  <li>Up to 20 keywords, 2 content pieces and 2 links a month</li>
+                  <li>AI visibility: add-on +€115 net/mo</li>
+                </>
+              )}
+            </ul>
+            <a href={hash('kontakt', lang)} className="btn btn-dark-fill" data-cta="pricing" data-plan="standard">{t('btnChoose')} <span className="sr-only"> {t('standardTitle')}</span></a>
+            {/* Wszystko pod przyciskiem stoi w jednym bloku: nagłówek, cena i przycisk leżą na wspólnych liniach trzech kart (app/r7-srodek.css). */}
+            <div className="pricing-reszta">
+            <ZakresPakietu lang={lang}>
               {lang === 'pl' ? (
                 <>
                   <li data-ikona="panel">Panel klienta 24/7: dane z Google, zapytania i dziennik prac</li>
@@ -82,29 +98,25 @@ export default function Pricing({ isMainContent = false }) {
                   <li data-ikona="tarcza">Cancel anytime flexible policy</li>
                 </>
               )}
-            </ul>
+            </ZakresPakietu>
             <div className="pricing-mikro-pasek" aria-hidden="true">
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Start prac: ≤ 48 h' : 'Kick-off: ≤ 48 h'}</span>
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Rezygnacja: 1 mies.' : 'Notice: 1 month'}</span>
             </div>
-            <a href={hash('kontakt', lang)} className="btn btn-secondary" data-cta="pricing" data-plan="standard">{t('btnChoose')} <span className="sr-only"> {t('standardTitle')}</span></a>
+            </div>
           </div>
 
           {/* Package 2: SEO Premium */}
           <div className="pricing-card pricing-card--popular">
             <span className="pricing-popular-badge">
-              {lang === 'pl' ? 'NAJCZĘŚCIEJ WYBIERANY · SEO + AI' : 'MOST POPULAR · SEO + AI'}
+              {lang === 'pl' ? 'Najczęściej wybierany · SEO + AI' : 'Most popular · SEO + AI'}
             </span>
             <div className="pricing-header">
-              <div className={kosm.cennikKodNagl} aria-hidden="true">
-                <span className={kosm.cennikKodNr}>{t3('PAKIET 02', 'PLAN 02', 'PAKET 02')}</span>
-                <span className={kosm.cennikKodIndeks}>02 / 03</span>
-              </div>
               <div className="pricing-kategoria pricing-kicker" aria-hidden="true">
                 <span className="pricing-kicker-gwiazdka">✳</span>
-                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'PAKIET SEO' : 'SEO PACKAGE'}</span>
+                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'Pakiet SEO' : 'SEO package'}</span>
                 <span className="pricing-kicker-ukosnik">/</span>
-                <span className="pricing-kicker-cel">{lang === 'pl' ? 'DLA WZROSTU' : 'FOR GROWTH'}</span>
+                <span className="pricing-kicker-cel">{lang === 'pl' ? 'dla wzrostu' : 'for growth'}</span>
               </div>
               <h3>{t('premiumTitle')}</h3>
               <p className="pricing-desc">{t('premiumDesc')}</p>
@@ -119,7 +131,23 @@ export default function Pricing({ isMainContent = false }) {
                 </div>
               </div>
             </div>
-            <ul className="pricing-features">
+            {/* Telefon: pełny zakres jest zwinięty, więc różnice między pakietami stoją nad przyciskiem (app/r7-gora.css). */}
+            <ul className="pricing-roznice" data-lastmod="pomin">
+              {lang === 'pl' ? (
+                <>
+                  <li>Do 50 fraz, 4 treści i 4 linki miesięcznie</li>
+                  <li>Widoczność w AI w cenie: 30 pytań co tydzień</li>
+                </>
+              ) : (
+                <>
+                  <li>Up to 50 keywords, 4 content pieces and 4 links a month</li>
+                  <li>AI visibility included: 30 questions weekly</li>
+                </>
+              )}
+            </ul>
+            <a href={hash('kontakt', lang)} className="btn btn-dark-fill" data-cta="pricing" data-plan="premium">{t('btnChoose')} <span className="sr-only"> {t('premiumTitle')}</span></a>
+            <div className="pricing-reszta">
+            <ZakresPakietu lang={lang}>
               {lang === 'pl' ? (
                 <>
                   <li data-ikona="panel">Panel klienta 24/7: dane z Google, zapytania i dziennik prac</li>
@@ -143,27 +171,23 @@ export default function Pricing({ isMainContent = false }) {
                   <li data-ikona="tarcza">Cancel anytime flexible policy</li>
                 </>
               )}
-            </ul>
+            </ZakresPakietu>
             <div className="pricing-mikro-pasek" aria-hidden="true">
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Start prac: ≤ 48 h' : 'Kick-off: ≤ 48 h'}</span>
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Silniki AI: 4 modele' : 'AI engines: 4 models'}</span>
             </div>
-            <a href={hash('kontakt', lang)} className="btn btn-dark-fill" data-cta="pricing" data-plan="premium">{t('btnChoose')} <span className="sr-only"> {t('premiumTitle')}</span></a>
+            </div>
           </div>
 
           {/* Package 3 (Featured Booster Pack) */}
           <div className="pricing-card featured">
-            <span className="pricing-featured-badge">{lang === 'pl' ? 'STRONA WWW W CENIE' : 'WEBSITE INCLUDED'}</span>
+            <span className="pricing-featured-badge">{lang === 'pl' ? 'Strona WWW w cenie' : 'Website included'}</span>
             <div className="pricing-header">
-              <div className={kosm.cennikKodNagl} aria-hidden="true">
-                <span className={kosm.cennikKodNr}>{t3('PAKIET 03', 'PLAN 03', 'PAKET 03')}</span>
-                <span className={kosm.cennikKodIndeks}>03 / 03</span>
-              </div>
               <div className="pricing-kategoria pricing-kicker" aria-hidden="true">
                 <span className="pricing-kicker-gwiazdka">✳</span>
-                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'PAKIET WWW + SEO' : 'WEB + SEO PACKAGE'}</span>
+                <span className="pricing-kicker-glowny">{lang === 'pl' ? 'Pakiet WWW + SEO' : 'Web + SEO package'}</span>
                 <span className="pricing-kicker-ukosnik">/</span>
-                <span className="pricing-kicker-cel">{lang === 'pl' ? 'DLA WZROSTU' : 'FOR GROWTH'}</span>
+                <span className="pricing-kicker-cel">{lang === 'pl' ? 'dla wzrostu' : 'for growth'}</span>
               </div>
               <h3>{t('boosterTitle')}</h3>
               <p className="pricing-desc">{t('boosterDesc')}</p>
@@ -177,6 +201,23 @@ export default function Pricing({ isMainContent = false }) {
                 </div>
               </div>
             </div>
+            {/* Telefon: pełny zakres jest zwinięty, więc różnice między pakietami stoją nad przyciskiem (app/r7-gora.css). */}
+            <ul className="pricing-roznice" data-lastmod="pomin">
+              {lang === 'pl' ? (
+                <>
+                  <li>Nowa strona WWW z projektem UX/UI</li>
+                  <li>SSL, serwer i opieka techniczna</li>
+                </>
+              ) : (
+                <>
+                  <li>New website with a bespoke UX/UI design</li>
+                  <li>SSL, hosting and ongoing maintenance</li>
+                </>
+              )}
+            </ul>
+            <a href={hash('kontakt', lang)} className="btn btn-dark-fill" data-cta="pricing" data-plan="booster">{t('btnChoose')} <span className="sr-only"> {t('boosterTitle')}</span></a>
+            <div className="pricing-reszta">
+            {/* Ramka o stronie WWW stoi pod przyciskiem: wcześniej spychała przycisk Booster o 125 px niżej niż w dwóch pozostałych kartach. */}
             <div className="pricing-www-callout">
               <div className="pricing-www-tytul">
                 <span className="pricing-www-kropka" aria-hidden="true" />
@@ -188,7 +229,7 @@ export default function Pricing({ isMainContent = false }) {
                 <span>{lang === 'pl' ? 'SSL + serwer' : 'SSL + hosting'}</span>
               </div>
             </div>
-            <ul className="pricing-features">
+            <ZakresPakietu lang={lang}>
               {lang === 'pl' ? (
                 <>
                   <li data-ikona="pedzel">Indywidualny projekt graficzny UX/UI (RWD)</li>
@@ -210,12 +251,12 @@ export default function Pricing({ isMainContent = false }) {
                   <li data-ikona="nieskonczonosc">No hidden setup or maintenance fees</li>
                 </>
               )}
-            </ul>
+            </ZakresPakietu>
             <div className="pricing-mikro-pasek" aria-hidden="true">
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Makieta WWW: 7 dni' : 'Web mockup: 7 days'}</span>
               <span className="pricing-mikro-el">{lang === 'pl' ? 'Gwarancja ceny: 0 zł dopłat' : 'Price lock: €0 extra fees'}</span>
             </div>
-            <a href={hash('kontakt', lang)} className="btn btn-primary btn-glow" data-cta="pricing" data-plan="booster">{t('btnChoose')} <span className="sr-only"> {t('boosterTitle')}</span></a>
+            </div>
           </div>
         </Reveal>
 
@@ -234,11 +275,13 @@ export default function Pricing({ isMainContent = false }) {
           )}
         </Reveal>
         {/* Panel klienta to wyroznik oferty (analiza konkurencji 25.10.2026): 4 z 17 agencji maja panel, zadna nie pokazuje go bez logowania. */}
-        <Reveal className="pricing-panel-links">
-          <Link href="/panel-klienta" data-cta="pricing_panel_page">{lang === 'pl' ? 'Co widzisz w panelu klienta' : 'What you see in the client portal'}</Link>
-          <span aria-hidden="true"> · </span>
-          <a href={panelDemoUrl(lang)} data-cta="pricing_panel_demo">{lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'} →</a>
-        </Reveal>
+        {!naGlownej && (
+          <Reveal className="pricing-panel-links">
+            <Link href="/panel-klienta" data-cta="pricing_panel_page">{lang === 'pl' ? 'Co widzisz w panelu klienta' : 'What you see in the client portal'}</Link>
+            <span aria-hidden="true"> · </span>
+            <a href={panelDemoUrl(lang)} data-cta="pricing_panel_demo">{lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'} →</a>
+          </Reveal>
+        )}
       </div>
     </Wrapper>
   );

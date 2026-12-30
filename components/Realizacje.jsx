@@ -255,15 +255,16 @@ function Wykres({ klucz, daneGsc, lang, idPanelu }) {
           {model.etykiety.map(([x, t]) => (
             <span key={t} className="realizacje-os-x" data-t={t} style={{ left: `${(x / SZER) * 100}%` }} aria-hidden="true" />
           ))}
-          <div
-            className="realizacje-dymek"
-            aria-hidden="true"
-            data-strona={px > SZER * 0.72 ? 'lewa' : px < SZER * 0.22 ? 'prawa' : 'srodek'}
-            data-pion={py < 66 ? 'dol' : 'gora'}
-            style={{ left: `${(px / SZER) * 100}%`, top: `${(py / WYS) * 100}%` }}
-          >
-            <span className="realizacje-dymek-data" data-t={zakresDat(seria[indeks][0], seria[indeks][1], lang)} />
-            <span className="realizacje-dymek-wartosc" data-t={`${okolo} ${liczba(wartosc, lang)} ${jednostka}`} />
+          {/* Tor ma rozmiar ramki, więc translate w procentach ustawia dymek nad punktem bez animowania left/top. */}
+          <div className="realizacje-dymek-tor" aria-hidden="true" style={{ translate: `${(px / SZER) * 100}% ${(py / WYS) * 100}%` }}>
+            <div
+              className="realizacje-dymek"
+              data-strona={px > SZER * 0.72 ? 'lewa' : px < SZER * 0.22 ? 'prawa' : 'srodek'}
+              data-pion={py < 66 ? 'dol' : 'gora'}
+            >
+              <span className="realizacje-dymek-data" data-t={zakresDat(seria[indeks][0], seria[indeks][1], lang)} />
+              <span className="realizacje-dymek-wartosc" data-t={`${okolo} ${liczba(wartosc, lang)} ${jednostka}`} />
+            </div>
           </div>
         </div>
         <figcaption className="sr-only" aria-live="polite">

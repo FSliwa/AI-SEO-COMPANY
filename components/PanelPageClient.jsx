@@ -10,15 +10,20 @@ import FairDeal from '@/components/FairDeal';
 import AppleFaq from '@/components/service/AppleFaq';
 import AnswerBox from '@/components/AnswerBox';
 import Byline from '@/components/Byline';
-import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
+import PanelTelefon from './PanelTelefon';
+import { Reveal } from '@/components/ScrollReveal';
+import Przeglad from '@/components/Przeglad';
+import KadrPrzegladu from './panel/KadrPrzegladu';
+import PanelPodglad from './panel/PanelPodglad';
+import Rozlozony from './panel/Rozlozony';
+import Pytania from './panel/Pytania';
+import './panel/panel.css';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { panelDemoUrl } from '@/lib/panel';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 
-// Podstrona panelu klienta (zadanie 1.1 planu przewagi). Opisuje tylko to, co panel
-// robi dziś (etapy 1-3 panelu, stan 4.11.2026); nowe moduły dopisywać po wdrożeniu, nie wcześniej.
-// Asystenta AI („Zapytaj o dane”) opisać dopiero, gdy działa na produkcji.
+
 const features = {
   pl: [
     { img: '/images/panel/przeglad.webp', title: 'Przegląd: zapytania, cel i ruch', text: 'Zapytania z formularza, telefonu i e-maila, cel na miesiąc z prognozą, kliknięcia i wyświetlenia z Google Search Console oraz komentarz opiekuna: co się stało, dlaczego i co dalej.' },
@@ -149,137 +154,115 @@ export default function PanelPageClient() {
     ) : null,
   };
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="panel-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
       <Breadcrumbs pl="Panel klienta" en="Client Portal" />
 
       <section className="sekcja-po-okruszkach">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <Reveal className="section-header" style={{ margin: '0 auto', maxWidth: '860px' }}>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', justifyContent: 'center', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {lang === 'pl' ? 'Panel klienta 24/7' : '24/7 client portal'}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.25rem, 5vw, 3.8rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>
+        <div className="container">
+          <Reveal className="hero-2kol hero-uklad panel-hero">
+            <div className="section-tag">{lang === 'pl' ? 'Panel klienta 24/7' : '24/7 client portal'}</div>
+            <h1>
               {lang === 'pl' ? 'Panel klienta: widzisz naszą pracę codziennie' : 'Client portal: see our work every day'}
             </h1>
             {/* 5.11.2026 (PLAN-v2 6.0 i 6.22, PK1; OP-11): w PL Krótka odpowiedź (50 słów, marka
                 w drugim zdaniu) zamiast leadu i podpis autora z datą = LASTMOD /panel-klienta.
-                Opakowanie ma klasę hero-lead, żeby na telefonie przyciski zostały nad długim tekstem
-                (reguła w globals.css „div:has(> .hero-cta-row)” - baner zgody). Kolor i rozmiar
-                tekstu inline, bo .section-header p nadpisałby wygląd AnswerBox. EN: lead bez zmian. */}
-            {lang === 'pl' ? (
-              <div className="hero-lead" style={{ maxWidth: '720px', margin: '0 auto' }}>
-                <AnswerBox>
-                  <p style={{ margin: 0, color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.65 }}>Panel klienta to strona, na której widzisz wyniki i pracę agencji SEO: zapytania od klientów, kliknięcia z Google Search Console, pozycje fraz tydzień po tygodniu, dziennik prac, zmiany na stronie i zdobyte linki. Dostaje go każdy klient AI SEO COMPANY bez dopłat, a demo działa bez logowania, na danych przykładowych.</p>
-                </AnswerBox>
-                <Byline sciezka="/panel-klienta" style={{ margin: '0 auto 1.5rem' }} />
-              </div>
-            ) : (
-              <p className="hero-lead" style={{ fontSize: '1.2rem', color: 'var(--color-text-muted)', maxWidth: '720px', margin: '0 auto 2rem', lineHeight: 1.65 }}>
+                EN: lead bez zmian. */}
+            {lang !== 'pl' && (
+              <p className="hero-wstep">
                 Google data, customer enquiries, a log of our work and a summary of every change to your site in one place. Every AI SEO COMPANY client gets the portal at no extra cost. The demo runs without login on sample data.
               </p>
             )}
-            <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="hero-cta-row">
               <a href={panelDemoUrl(lang)} className="hero-btn-primary" data-cta="panel_page_demo">
-                {lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'}
+                {lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={hash('kontakt', lang)} className="hero-btn-secondary" data-cta="panel_page_quote">
                 {lang === 'pl' ? 'Wyceń projekt' : 'Get a quote'}
               </a>
             </div>
-          </Reveal>
-          <Reveal style={{ marginTop: '3rem' }}>
-            <Image src={lang === 'en' ? '/images/panel/en/przeglad.webp' : '/images/panel/przeglad.webp'} alt={lang === 'pl' ? 'Przegląd w panelu klienta na danych przykładowych' : 'Client portal overview with sample data'} width={1600} height={1025} priority sizes="(max-width: 1100px) 100vw, 1060px" style={{ width: '100%', maxWidth: '1060px', height: 'auto', display: 'block', margin: '0 auto', borderRadius: '16px', boxShadow: 'none', border: '1px solid var(--w-linia)' }} />
+            <Byline sciezka="/panel-klienta" />
+            {lang === 'pl' && (
+              <AnswerBox>
+                <p>Panel klienta to strona, na której widzisz wyniki i pracę agencji SEO: zapytania od klientów, kliknięcia z Google Search Console, pozycje fraz tydzień po tygodniu, dziennik prac, zmiany na stronie i zdobyte linki. Dostaje go każdy klient AI SEO COMPANY bez dopłat, a demo działa bez logowania, na danych przykładowych.</p>
+              </AnswerBox>
+            )}
+            <div className="hero-bok">
+              <PanelPodglad lang={lang} />
+            </div>
           </Reveal>
         </div>
       </section>
+
+      <Rozlozony lang={lang} />
 
       <section className="sekcja-kompakt">
         <div className="container">
           <Reveal className="section-header">
+            <div className="section-tag">{lang === 'pl' ? 'Funkcje' : 'Features'}</div>
             <h2>{lang === 'pl' ? 'Co jest w panelu klienta' : 'What is in the client portal'}</h2>
           </Reveal>
-          <RevealStagger style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', marginTop: '2rem' }}>
-            {features[lang].map((f) => (
-              <RevealItem key={f.img} style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', overflow: 'hidden', boxShadow: 'none' }}>
-                <Image src={f.img} alt={lang === 'pl' ? `${f.title} (dane przykładowe)` : `${f.title} (sample data)`} width={1600} height={1025} sizes="(max-width: 760px) 100vw, 400px" style={{ width: '100%', height: 'auto', display: 'block', borderBottom: '1px solid var(--w-linia)' }} />
-                <div style={{ padding: '1.25rem 1.5rem 1.5rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.5rem', color: 'var(--w-tusz)' }}>{f.title}</h3>
-                  <p style={{ margin: 0, lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>{f.text}{f.dopisek ? dopiski[f.dopisek] : null}</p>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealStagger>
-          <Reveal style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', alignItems: 'center', marginTop: '3rem', background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', padding: 'clamp(1.5rem, 4vw, 2.5rem)', boxShadow: 'none' }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.15rem)', fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: '1rem', color: 'var(--w-tusz)' }}>{lang === 'pl' ? 'Na telefonie też' : 'On your phone too'}</h2>
-              <p style={{ margin: 0, lineHeight: 1.65, color: 'var(--w-tusz-2)', fontSize: '1.05rem' }}>
-                {lang === 'pl'
-                  ? 'Panel działa w przeglądarce telefonu bez instalowania aplikacji. Zapytania z ostatnich dni i sprawy do akceptacji sprawdzisz w dwie minuty.'
-                  : 'The portal works in your phone browser without installing an app. You can check recent enquiries and pending approvals in two minutes.'}
-              </p>
-            </div>
-            <Image src={lang === 'en' ? '/images/panel/en/przeglad-telefon.webp' : '/images/panel/przeglad-telefon.webp'} alt={lang === 'pl' ? 'Panel klienta na telefonie (dane przykładowe)' : 'Client portal on a phone (sample data)'} width={780} height={1688} sizes="(max-width: 760px) 70vw, 300px" style={{ width: '100%', maxWidth: '300px', height: 'auto', justifySelf: 'center', borderRadius: '24px', border: '1px solid var(--w-linia)', boxShadow: 'none' }} />
-          </Reveal>
+          <div className="panel-przeglad">
+            <Przeglad
+              nazwa={lang === 'pl' ? 'Funkcje panelu klienta' : 'Client portal features'}
+              pozycje={features[lang].map((f) => ({
+                id: f.img,
+                tytul: f.title,
+                tresc: <p>{f.text}{f.dopisek ? dopiski[f.dopisek] : null}</p>,
+                kadr: <KadrPrzegladu img={f.img} alt={lang === 'pl' ? `${f.title} (dane przykładowe)` : `${f.title} (sample data)`} />,
+              }))}
+            />
+          </div>
+          <PanelTelefon lang={lang} />
         </div>
       </section>
 
-      <section className="de-abschnitt" aria-labelledby="porownanie">
-        <div className="container" style={{ maxWidth: '1060px' }}>
+      <section className="de-abschnitt panel-porownanie" aria-labelledby="porownanie">
+        <div className="container">
           <Reveal className="section-header">
+            <div className="section-tag">{lang === 'pl' ? 'Porównanie' : 'Comparison'}</div>
             <h2 id="porownanie">{lang === 'pl' ? 'Czego nie pokaże raport PDF' : 'What a PDF report will not show you'}</h2>
-            <p style={{ color: 'var(--w-tusz-2)', maxWidth: '720px', margin: '0.75rem 0 0', lineHeight: 1.65 }}>
+            <p>
               {lang === 'pl'
                 ? 'Porównanie z formami raportowania, które spotkasz u agencji SEO, na podstawie przeglądu cenników i opisów usług 17 agencji w Polsce (stan na 25.10.2026). Kolumna środkowa to uproszczony typowy panel, który pokazuje głównie pozycje fraz; część agencji oferuje więcej.'
                 : 'A comparison with the reporting you will find at SEO agencies, based on a review of the price lists and service descriptions of 17 agencies in Poland (as of 25 October 2026). The middle column is a simplified typical portal that mainly shows keyword positions; some agencies offer more.'}
             </p>
           </Reveal>
-          <Reveal style={{ marginTop: '2rem' }}>
-            <div style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', overflow: 'hidden', boxShadow: 'none' }}>
-              <div className="tabela-przewijana" role="region" aria-labelledby="porownanie" tabIndex={0} style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                <table style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '0.98rem', lineHeight: 1.45 }}>
-                  <thead>
-                    <tr style={{ background: 'var(--w-papier-2)' }}>
-                      {compare.head[lang].map((h, i) => (
-                        <th key={h} scope="col" style={{ textAlign: 'left', padding: '1rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: i === 3 ? 'var(--w-pomarancz-tekst)' : 'var(--w-tusz)', fontWeight: 600 }}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {compare.rows.map((r) => (
-                      <tr key={r.pl}>
-                        <th scope="row" style={{ textAlign: 'left', padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', fontWeight: 600, color: 'var(--w-tusz)' }}>{r[lang]}</th>
-                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.pdf[lang === 'pl' ? 0 : 1]}</td>
-                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: 'var(--w-tusz-2)' }}>{r.typ[lang === 'pl' ? 0 : 1]}</td>
-                        <td style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--w-linia)', color: '#047857', fontWeight: 600 }}>{lang === 'pl' ? 'tak' : 'yes'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <p className="tabela-wskazowka" aria-hidden="true" />
-          </Reveal>
-          <Reveal style={{ display: 'flex', justifyContent: 'center', marginTop: '1.75rem' }}>
+          <div className="tabela-przewijana tabela-porownanie panel-tabela" role="region" aria-labelledby="porownanie" tabIndex={0}>
+            <table role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  {compare.head[lang].map((h) => <th key={h} role="columnheader" scope="col">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {compare.rows.map((r) => (
+                  <tr key={r.pl} role="row">
+                    <th role="rowheader" scope="row">{r[lang]}</th>
+                    <td role="cell">{r.pdf[lang === 'pl' ? 0 : 1]}</td>
+                    <td role="cell">{r.typ[lang === 'pl' ? 0 : 1]}</td>
+                    <td role="cell">{lang === 'pl' ? 'tak' : 'yes'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="tabela-wskazowka tabela-wskazowka--porownanie" aria-hidden="true" />
+          <div style={{ display: 'flex', marginTop: '1.75rem' }}>
             <a href={panelDemoUrl(lang)} className="btn btn-primary" data-cta="panel_page_compare_demo">{lang === 'pl' ? 'Sprawdź to w demo' : 'Check it in the demo'}</a>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {lang === 'pl' && (
-        <section className="de-abschnitt" aria-labelledby="jak-sprawdzic-panel">
-          <div className="container" style={{ maxWidth: '850px', margin: '0 auto' }}>
-            <Reveal style={{ background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', padding: 'clamp(1.75rem, 5vw, 3rem)', boxShadow: 'none' }}>
-              <h2 id="jak-sprawdzic-panel" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.15rem)', fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: '1rem', color: 'var(--w-tusz)' }}>Jak sprawdzić panel agencji przed podpisaniem umowy: 6 pytań</h2>
-              <p style={{ margin: '0 0 1.25rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', fontSize: '1.05rem' }}>
-                Przed podpisaniem umowy poproś agencję o dostęp do panelu na danych przykładowych i przejdź sześć pytań poniżej. Nasz panel sprawdzisz od razu w <a href={panelDemoUrl(lang)} data-cta="panel_page_checklist_demo" style={podkreslenie}>demo bez logowania</a>.
-              </p>
-              <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.9rem', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--w-tusz-2)' }}>
-                {pytaniaPanelu.map((p) => (
-                  <li key={p.q}><strong style={{ color: 'var(--w-tusz)', fontWeight: 600 }}>{p.q}</strong> {p.a}</li>
-                ))}
-              </ol>
-            </Reveal>
+        <section className="panel-pytania" aria-labelledby="jak-sprawdzic-panel">
+          <div className="container">
+            <div className="section-tag">Weryfikacja</div>
+            <h2 id="jak-sprawdzic-panel">Jak sprawdzić panel agencji przed podpisaniem umowy: 6 pytań</h2>
+            <p className="panel-wstep">
+              Przed podpisaniem umowy poproś agencję o dostęp do panelu na danych przykładowych i przejdź sześć pytań poniżej. Nasz panel sprawdzisz od razu w <a href={panelDemoUrl(lang)} data-cta="panel_page_checklist_demo">demo bez logowania</a>.
+            </p>
+            <Pytania pytania={pytaniaPanelu.map((p) => [p.q, p.a])} />
           </div>
         </section>
       )}

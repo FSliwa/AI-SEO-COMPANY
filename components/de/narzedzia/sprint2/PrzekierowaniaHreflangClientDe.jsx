@@ -4,6 +4,7 @@
 // API: POST ${PANEL_API}/przekierowania-hreflang mit { url, lang: 'de' }.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
 import { CENY } from '@/lib/narzedziaLiczby';
@@ -321,13 +322,28 @@ export function PrzekierowaniaHreflangClientDe() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_przekierowania_de_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'redir-blad-de' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_przekierowania_de_start">
             {stan.status === 'loading' ? 'Prüfe 4 Host-Varianten & hreflang...' : '301, Canonical & hreflang prüfen'}
           </button>
           <button type="button" className="sp2-btn-demo" onClick={zaladujDemo} disabled={stan.status === 'loading'}>
             DEMO-Ergebnis laden
           </button>
         </div>
+        {stan.status === 'error' && (
+          <p id="redir-blad-de" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
+        {stan.status === 'loading' && (
+          <Postep
+            kroki={[
+              'Abruf von http://, https://, http://www. und https://www. Sprung für Sprung',
+              'Abgleich von <link rel="canonical"> und HTTP-Link-Headern mit der Zieladresse',
+              'Prüfung aller Sprachversionen auf Statuscode 200, Rückverlinkung und x-default',
+            ]}
+            co={1200}
+          />
+        )}
 
         <PrzykladAdresu
           adresy={['ai-seo-company.pl', 'staniax.pl']}
@@ -341,22 +357,6 @@ export function PrzekierowaniaHreflangClientDe() {
           Kostenlos ohne Anmeldung: verfolgt Weiterleitungsketten aller 4 Host-Varianten (http, https, www), prüft die Übereinstimmung von Canonical-Tag und Ziel-URL, testet die gegenseitige A&lt;-&gt;B-Rückverlinkung im hreflang und generiert kopierfertige Server-Regeln.
         </p>
 
-        {stan.status === 'loading' && (
-          <Postep
-            kroki={[
-              'Abruf von http://, https://, http://www. und https://www. Sprung für Sprung',
-              'Abgleich von <link rel="canonical"> und HTTP-Link-Headern mit der Zieladresse',
-              'Prüfung aller Sprachversionen auf Statuscode 200, Rückverlinkung und x-default',
-            ]}
-            co={1200}
-          />
-        )}
-
-        {stan.status === 'error' && (
-          <p id="redir-blad-de" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -397,6 +397,7 @@ export function PrzekierowaniaHreflangClientDe() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="przekierowania_hreflang" />
 
             <div className="sp2-sekcja-wyniku">
               <h2 className="narz-h2">4 Host-Varianten &amp; Weiterleitungsketten</h2>
@@ -431,7 +432,7 @@ export function PrzekierowaniaHreflangClientDe() {
                       return (
                         <tr key={v.startUrl || idx}>
                           <th scope="row" style={{ textAlign: 'left' }}>
-                            <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.86rem' }}>
+                            <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem' }}>
                               {etykietaWariantu}
                             </span>
                             {v.wariant && v.startUrl && <span className="narz-mikro">{v.startUrl}</span>}
@@ -472,13 +473,13 @@ export function PrzekierowaniaHreflangClientDe() {
               <div className="sp2-siatka-kafle">
                 <div className="sp2-kafel">
                   <p className="sp2-kafel-etykieta">HTML &lt;link rel=&quot;canonical&quot;&gt;</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.92rem', fontFamily: 'var(--w-mono, monospace)' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)' }}>
                     {can.html || 'Fehlt im <head>'}
                   </p>
                 </div>
                 <div className="sp2-kafel">
                   <p className="sp2-kafel-etykieta">HTTP-Link-Header (rel=&quot;canonical&quot;)</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.92rem', fontFamily: 'var(--w-mono, monospace)' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)' }}>
                     {canHttp || 'Nicht gesetzt (optional)'}
                   </p>
                 </div>
@@ -623,7 +624,7 @@ export function PrzekierowaniaHreflangClientDe() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={async () => {
                     const ok = await skopiujTekst(aktywnyKod);
                     if (ok) {

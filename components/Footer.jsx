@@ -15,7 +15,10 @@ import { track } from '@/lib/track';
 import { GODZINY_TEKST } from '@/lib/godziny';
 import { BIURO, SIEDZIBA, ETYKIETY, REJESTR, adresLinia } from '@/lib/firma';
 
-// A3b/BL-02 (PLAN-v2 6.17): funkcja bezFormularza(s, jezyk) współdzielona z Header.jsx w lib/anchors.js.
+// A3b/BL-02 (PLAN-v2 6.17): funkcja bezFormularza(s) współdzielona z Header.jsx w lib/anchors.js.
+
+// Kod pocztowy, numer lokalu i zakres godzin nie łamią się na łączniku („00-” / „132 Warszawa”). Tekst bez zmian, dochodzi tylko <span>.
+const bezLamania = (tekst) => String(tekst).split(/(\S+-\S+)/).map((cz, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{cz}</span> : cz));
 
 export default function Footer() {
   const lang = useLocale();
@@ -94,7 +97,9 @@ export default function Footer() {
     const cennik = document.getElementById(sectionId('cennik', lang));
     const ctaWTresci = Array.from(
       document.querySelectorAll('a[href*="#kontakt"], a[href*="#contact"], a[href^="tel:"]')
-    ).filter((a) => !a.classList.contains('kota-floating-cta') && !a.closest('header, nav, footer, .cookie-banner'));
+    ).filter((a) => !a.classList.contains('kota-floating-cta') && !a.closest('header, nav, footer, .cookie-banner, .kota-fullscreen-menu, [class*="menu-"]'));
+    // Menu (30.12.2026): zamknięte menu to nakładka na cały ekran poza <header>. Jej linki liczyły się jako
+    // „wezwanie w widoku”, więc na telefonie przycisk nie pokazywał się na żadnej podstronie.
     // W02 (18.11): przycisk nie zaslania miniatur portfolio, wynikow, cennika, panelu klienta ani paska kalkulatora
     const sekcjeTresci = Array.from(document.querySelectorAll('.portfolio, .results, .pricing, .panel-showcase, .kalk-akcja'));
     const cele = [kontakt, cennik, stopkaRef.current, ...ctaWTresci, ...sekcjeTresci].filter(Boolean);
@@ -140,16 +145,16 @@ export default function Footer() {
               <Link href="/" className="logo" style={{ color: '#FFFFFF', marginBottom: '1rem' }}>
                 AI SEO COMPANY
               </Link>
-              <p style={{ fontSize: '0.9rem', maxWidth: '320px', color: 'rgba(255,255,255,0.72)' }}>
+              <p style={{ fontSize: '0.875rem', maxWidth: '320px', color: 'rgba(255,255,255,0.72)' }}>
                 {t('desc')}
               </p>
-              <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', marginTop: '1rem', lineHeight: '1.5' }}>
+              <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.6)', marginTop: '1rem', lineHeight: '1.5' }}>
                 <p style={{ margin: 0 }}><strong>AI SEO COMPANY</strong> {tr(lang, 'to marka należąca do:', 'is a brand of:')}</p>
                 {/* Art. 300(5) KSH: a prosta spółka akcyjna must state its firm,
                     registered office and address, the registry court and KRS
                     number, NIP, and the amount of share capital (kapitał akcyjny). */}
                 <p style={{ margin: 0 }}>AI SIGNALS COMPANY Prosta Spółka Akcyjna</p>
-                <p style={{ margin: 0 }}>{ETYKIETY.siedziba[lang]}: {adresLinia(SIEDZIBA, lang)}</p>
+                <p style={{ margin: 0 }}>{ETYKIETY.siedziba[lang]}: {bezLamania(adresLinia(SIEDZIBA, lang))}</p>
                 <p style={{ margin: 0 }}>
                   {lang === 'de'
                     ? 'Amtsgericht für die Hauptstadt Warschau, XII. Wirtschaftsabteilung des KRS'
@@ -160,7 +165,7 @@ export default function Footer() {
                   {lang === 'de' ? 'Aktienkapital:' : tr(lang, 'Kapitał akcyjny:', 'Share capital:')}{' '}
                   {REJESTR.kapital[lang] || REJESTR.kapital.en}
                 </p>
-                <p style={{ margin: 0 }}>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')} {GODZINY_TEKST[lang]}</p>
+                <p style={{ margin: 0 }}>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')} {bezLamania(GODZINY_TEKST[lang])}</p>
               </div>
             </div>
             <div className="footer-col">
@@ -246,9 +251,9 @@ export default function Footer() {
             <div className="footer-col">
               <p className="footer-heading">{tr(lang, 'Kontakt', 'Contact')}</p>
               <ul className="footer-links">
-                <li><a href="tel:+48518815055" data-cta="footer">{lang === 'de' ? '+48 518 815 055' : '518 815 055'}</a></li>
+                <li><a href="tel:+48518815055" data-cta="footer">{lang === 'pl' ? '518 815 055' : '+48 518 815 055'}</a></li>
                 <li><a href="mailto:kontakt@ai-seo-company.pl" data-cta="footer">kontakt@ai-seo-company.pl</a></li>
-                <li>{ETYKIETY.biuro[lang]}: {adresLinia(BIURO, lang)}</li>
+                <li>{ETYKIETY.biuro[lang]}: {bezLamania(adresLinia(BIURO, lang))}</li>
                 <li><Link href={homeHash('kontakt', lang)} data-cta="footer">{tr(lang, 'Formularz Wyceny', 'Get Proposal Form')}</Link></li>
                 <li><Link href="/cookies">{tr(lang, 'Polityka Prywatności', 'Privacy Policy')}</Link></li>
                 <li><Link href="/regulamin">{tr(lang, 'Regulamin', 'Terms of Service')}</Link></li>

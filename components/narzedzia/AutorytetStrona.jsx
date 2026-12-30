@@ -33,8 +33,8 @@ const en = (n) => n.toLocaleString('en-GB');
 // (przyklad-firmy.pl, konkurent-a/b/c.pl bez rekordów NS i bez miejsca w grafie; EN: *.example), a liczby to
 // mediany z danych dla danego wyniku. Podpis mówi to wprost.
 const ZRZUT = {
-  pl: { src: '/images/narzedzia/przyklady/autorytet-domeny-przykladowy-wynik.webp', width: 1200, height: 1261 },
-  en: { src: '/images/narzedzia/przyklady/domain-authority-checker-example-result.webp', width: 1200, height: 1261 },
+  pl: { src: '/images/narzedzia/przyklady-li/autorytet-domeny-przykladowy-wynik.webp', width: 1200, height: 1261 },
+  en: { src: '/images/narzedzia/przyklady-li/domain-authority-checker-example-result.webp', width: 1200, height: 1261 },
 };
 const schemaZrzutu = (z) => ({ url: z.src, width: z.width, height: z.height });
 
@@ -113,7 +113,7 @@ export function AutorytetStrona({ locale = 'pl' } = {}) {
         ]}
         przypis="E-mail niczego nie odblokowuje na stronie: cały wynik widzisz bez niego. Przy każdym wyniku podajemy źródło danych i wydanie grafu."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.pl}
             sizes="(max-width: 700px) 100vw, 640px"
@@ -322,7 +322,7 @@ function AutorytetEn() {
         ]}
         przypis="The email does not unlock anything on the page: you see the whole result without it. Every score comes with its data source and the graph release."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.en}
             sizes="(max-width: 700px) 100vw, 640px"

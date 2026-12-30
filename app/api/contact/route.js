@@ -89,6 +89,12 @@ async function logRejected(body, reason, ip) {
   }
 }
 
+const POTWIERDZENIE = {
+  pl: { temat: 'Dostaliśmy Twoje zapytanie', tresc: 'Dzień dobry,\n\ndziękujemy za wiadomość. Zapytanie jest u nas i odpowiemy w ciągu 24 godzin w dni robocze. Odpisze osoba, która robi SEO, a nie handlowiec.\n\nJeśli sprawa jest pilna, zadzwoń: 518 815 055. Możesz też odpowiedzieć na tę wiadomość.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warszawa\n\nTa wiadomość potwierdza wysłanie formularza na ai-seo-company.pl. Jeśli to nie Ty, zignoruj ją.' },
+  en: { temat: 'We have received your enquiry', tresc: 'Hello,\n\nthank you for your message. We have your enquiry and will reply within 24 hours on business days. You will hear from the person who does the SEO work, not from a salesperson.\n\nIf it is urgent, call +48 518 815 055 or simply reply to this email.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warsaw, Poland\n\nThis email confirms a form sent on ai-seo-company.pl. If it was not you, please ignore it.' },
+  de: { temat: 'Ihre Anfrage ist bei uns eingegangen', tresc: 'Guten Tag,\n\nvielen Dank für Ihre Nachricht. Ihre Anfrage ist bei uns eingegangen, und wir antworten innerhalb von 24 Stunden an Werktagen. Es antwortet die Person, die das SEO umsetzt, kein Vertrieb.\n\nWenn es eilt, rufen Sie uns an: +48 518 815 055. Sie können auch direkt auf diese E-Mail antworten.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warschau, Polen\n\nDiese E-Mail bestätigt ein Formular auf ai-seo-company.pl. Falls Sie es nicht gesendet haben, ignorieren Sie sie bitte.' },
+};
+
 export async function POST(request) {
   // Wersja niemiecka (18.11.2026): formularz z /de wysyła lang: 'de' (page_path też zaczyna się od /de).
   // Tylko dla DE: komunikaty błędów po niemiecku, znacznik [DE] w temacie maila, pole lang w arkuszu.
@@ -224,6 +230,25 @@ export async function POST(request) {
       }
       // Arkusz przyjął zgłoszenie - dla użytkownika to sukces i konwersja
       // odpala. Nie każemy mu wysyłać drugi raz czegoś, co już mamy.
+    }
+
+    // Potwierdzenie dla osoby, która wysłała formularz (30.12.2026, decyzja właściciela). Bez treści zgłoszenia
+    // i bez imienia, żeby nikt nie rozsyłał przez formularz własnych tekstów na cudze adresy. Błąd wysyłki
+    // nie zmienia odpowiedzi: zgłoszenie jest już zapisane.
+    if (service !== 'ai_check') {
+      try {
+        const t = POTWIERDZENIE[jezykDe ? 'de' : /^\/en(\/|$)/.test(String(body.page_path || '')) ? 'en' : 'pl'];
+        const { error: bladPotwierdzenia } = await resend.emails.send({
+          from: `AI SEO COMPANY <${fromEmail}>`,
+          to: [emailNorm],
+          replyTo: 'kontakt@ai-seo-company.pl',
+          subject: t.temat,
+          text: t.tresc,
+        });
+        if (bladPotwierdzenia) console.warn('Potwierdzenie dla klienta:', bladPotwierdzenia.message || bladPotwierdzenia);
+      } catch (e) {
+        console.warn('Potwierdzenie dla klienta:', e && e.name);
+      }
     }
 
     return NextResponse.json({ success: true, lead_id: leadId, id: data && data.id });

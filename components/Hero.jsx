@@ -3,7 +3,6 @@
 // - po prawej: pływające kafelki narzędzi i panelu klienta ułożone w kompozycji airSlate BEZ tła-kafla
 //   pod nimi - bezpośrednio nad czystymi górami (bez podkładki pod satelitę) i przejściem chmurowym.
 
-import { preload } from 'react-dom';
 import './Hero.css';
 import { hash } from '@/lib/anchors';
 import { tekstyHero, scenaHero } from '@/lib/heroNarzedzia';
@@ -24,19 +23,22 @@ export default function Hero({ locale = 'pl' }) {
   const t = tekstyHero(lang);
   const sc = scenaHero(lang);
 
-  // Preload warstwy chmur dla szybkiego LCP.
-  preload('/images/wyglad/chmury-v2.avif?v=4x', { as: 'image', type: 'image/avif', fetchPriority: 'high' });
+  // Bez preload() dla chmur (30.12.2026): podpowiedź szła też w danych wstępnie pobieranej strony głównej
+  // (link w logo), więc każda podstrona ściągała 146 kB z wysokim priorytetem. Chmury leżą pod mgłą, nie są LCP.
 
   return (
-    <section className="hero hero--narz" id="hero" data-petla="">
+    <section className="hero hero--narz" id="hero" data-petla="" data-wskaznik="">
       {/* Czyste niebo i góry w rozdzielczości 4x (bez betonowej podkładki pod satelitę) */}
       <div className="hero-tlo-sceny" aria-hidden="true" data-kursor="obraz">
         <picture>
-          <source media="(max-width: 1200px)" type="image/avif" srcSet="/images/wyglad/hero-gory-czyste-1200.avif?v=4x" />
-          <source type="image/avif" srcSet="/images/wyglad/hero-gory-czyste-1600.avif?v=4x" />
-          <source media="(max-width: 1200px)" type="image/webp" srcSet="/images/wyglad/hero-gory-czyste-1200.webp?v=4x" />
+          {/* Telefon: 2000 px szerokości wystarcza na ekran 3x (plik „1200” ma 4800 px i ok. 69 MB po rozpakowaniu). */}
+          <source media="(max-width: 767.98px)" type="image/avif" srcSet="/images/li/tel/hero-gory.avif" />
+          <source media="(max-width: 767.98px)" type="image/webp" srcSet="/images/li/tel/hero-gory.webp" />
+          <source media="(max-width: 1200px)" type="image/avif" srcSet="/images/li/hero-gory-czyste-1200.avif?v=4x" />
+          <source type="image/avif" srcSet="/images/li/hero-gory-czyste-1600.avif?v=4x" />
+          <source media="(max-width: 1200px)" type="image/webp" srcSet="/images/li/hero-gory-czyste-1200.webp?v=4x" />
           <img
-            src="/images/wyglad/hero-gory-czyste-1600.webp?v=4x"
+            src="/images/li/hero-gory-czyste-1600.webp?v=4x"
             alt=""
             width={1600}
             height={1194}
@@ -77,6 +79,10 @@ export default function Hero({ locale = 'pl' }) {
             </a>
           </div>
           {t.mikro && <p className="hn-mikro">{t.mikro}</p>}
+          {/* Spacja nierozdzielająca: strzałka nie zostaje sama w drugim wierszu na wąskim telefonie. */}
+          <a href={t.demo.href} className="hn-demo" data-cta="hero_panel_demo">
+            {t.demo.tekst}{'\u00A0'}<span aria-hidden="true">→</span>
+          </a>
         </div>
 
         {/* Prawa kompozycja kafelków narzędzi bezpośrednio na niebie, górach i mgle (bez kafla-tła za nimi) */}
@@ -87,28 +93,28 @@ export default function Hero({ locale = 'pl' }) {
           <svg className="hn-przeplyw" viewBox="0 0 700 560" fill="none" aria-hidden="true" focusable="false">
             <path
               d="M 88 260 L 88 414 Q 88 432 106 432 L 136 432"
-              stroke="rgba(184, 74, 38, 0.44)"
+              stroke="rgba(182, 58, 24, 0.44)"
               strokeWidth="1.5"
               strokeDasharray="5 5"
               strokeLinecap="round"
             />
             <path
               d="M 130 426.5 L 138 432 L 130 437.5"
-              stroke="rgba(184, 74, 38, 0.72)"
+              stroke="rgba(182, 58, 24, 0.72)"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
               d="M 556 426 L 602 426 Q 620 426 620 408 L 620 318"
-              stroke="rgba(184, 74, 38, 0.44)"
+              stroke="rgba(182, 58, 24, 0.44)"
               strokeWidth="1.5"
               strokeDasharray="5 5"
               strokeLinecap="round"
             />
             <path
               d="M 614.5 324 L 620 316 L 625.5 324"
-              stroke="rgba(184, 74, 38, 0.72)"
+              stroke="rgba(182, 58, 24, 0.72)"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -178,25 +184,19 @@ export default function Hero({ locale = 'pl' }) {
 
               <span className="hn-panel-ekran" aria-hidden="true">
                 <span className="hn-ekran-gora">
-                  <span className="hn-ekran-liczba">{sc.panel.ekranLiczba}</span>
+                  <span className="hn-ekran-liczba">{sc.panel.ekranLiczba} <span className="hn-ekran-jedn">{sc.panel.ekranJednostka}</span></span>
                   <svg className="hn-ekran-wykres" viewBox="0 0 160 44" fill="none">
-                    <path d="M2 38 C26 35 44 29 68 24 S108 17 132 10 S148 5 158 3 L158 44 L2 44 Z" fill="#D85A30" fillOpacity="0.16" />
-                    <path d="M2 38 C26 35 44 29 68 24 S108 17 132 10 S148 5 158 3" stroke="#D85A30" strokeWidth="2.4" strokeLinecap="round" />
-                    <circle cx="156" cy="3.5" r="3.5" fill="#D85A30" />
+                    <path d="M2 38 C26 35 44 29 68 24 S108 17 132 10 S148 5 158 3 L158 44 L2 44 Z" fill="#E1532C" fillOpacity="0.16" />
+                    <path d="M2 38 C26 35 44 29 68 24 S108 17 132 10 S148 5 158 3" stroke="#E1532C" strokeWidth="2.4" strokeLinecap="round" />
+                    <circle cx="156" cy="3.5" r="3.5" fill="#E1532C" />
                   </svg>
                 </span>
                 <span className="hn-ekran-meta">{sc.panel.ekranMeta}</span>
               </span>
 
               <span className="hn-panel-wer" aria-hidden="true">
-                <span className="hn-wer-kropki">
-                  <span className="hn-wer-badge hn-wer-badge--g">G</span>
-                  <span className="hn-wer-badge hn-wer-badge--ai">AI</span>
-                </span>
-                <span className="hn-wer-ok">
-                  <svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 5" /></svg>
-                </span>
-                <span className="hn-wer-tekst">{sc.panel.weryfikacja}</span>
+                <span className="hn-wer-badge">{sc.panel.doAkceptacji}</span>
+                <span className="hn-wer-tekst">{sc.panel.akceptacjeTekst}</span>
               </span>
 
               <span className="hn-panel-chipy" aria-hidden="true">
@@ -206,7 +206,7 @@ export default function Hero({ locale = 'pl' }) {
               </span>
             </a>
 
-            {/* Oszroniona pływająca plakietka nachodząca na prawą krawędź ciemnej karty */}
+            {/* Plakietka na górnym prawym rogu ciemnej karty (25.12.2026: niżej zasłaniała podpis i wykres makiety; app/r7-gora.css) */}
             <div className="hn-plakietka-plywajaca" aria-hidden="true">
               <span className="hn-plakietka-ikona">
                 <svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 5" /></svg>

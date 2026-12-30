@@ -82,9 +82,14 @@ export default async function ArticleCennikPage({ params }) {
   const { locale } = await params;
   const dataPubl = articleDates(KLUCZ_CENNIK, locale);
   const tocItemsPl = [
+    { id: 'znaczenie-certyfikatow-oraz-doswiadczenia-zespo-u', title: 'Znaczenie certyfikatów oraz doświadczenia zespołu (Perspektywa 2026)' },
+    { id: 'audyt-poczatkowy-dlaczego-nie-moze-byc-darmowy', title: 'Audyt początkowy: Dlaczego nie może być darmowy?' },
     { id: 'szybki-przegl-d-typowych-bud-et-w', title: 'Ile kosztuje SEO w agencjach: co pokazują cenniki' },
     { id: 'dla-roznych-firm', title: 'Ile kosztuje pozycjonowanie dla różnych typów firm?' },
     { id: 'co-zawiera-pakiet', title: 'Co zawiera pakiet SEO, a co jest płatnym dodatkiem?' },
+    { id: 'znaczenie-content-marketingu', title: 'Znaczenie Content Marketingu w cenie pozycjonowania' },
+    { id: 'rola-analityki', title: 'Rola analityki i raportowania w cenniku SEO' },
+    { id: 'koszty-narzedzi', title: 'Wysokie koszty narzędzi SEO (Stack Technologiczny)' },
     { id: '10-czynnikow', title: 'Jakie 10 czynników wpływa na koszt SEO?' },
     { id: 'kiedy-efekty', title: 'Kiedy zobaczysz efekty i jak liczyć opłacalność?' },
     { id: 'modele-rozliczen', title: 'Jakie modele rozliczeń stosują agencje SEO?' },
@@ -129,12 +134,13 @@ export default async function ArticleCennikPage({ params }) {
       {locale === 'en' ? (
         <>
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Strategy & Pricing
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             How much does SEO cost? Pricing
           </h1>
           <Byline sciezka={KLUCZ_CENNIK} takzeEn />
@@ -172,7 +178,7 @@ export default async function ArticleCennikPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CENNIK} title="Frequently asked questions" sectionId="pytania-cennik" />
+        <AppleFaq waska faqData={FAQ_CENNIK} title="Frequently asked questions" sectionId="pytania-cennik" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">
@@ -188,8 +194,9 @@ export default async function ArticleCennikPage({ params }) {
         <>
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--w-tusz-2)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
+          <div style={{ marginBottom: '1rem', textAlign: 'left' }}>
+            <span className="section-tag" style={{ display: 'flex', marginBottom: 0 }}>
+              <span className="asterisk" aria-hidden="true">✳</span>{' '}
               Budżet SEO
             </span>
           </div>
@@ -197,7 +204,7 @@ export default async function ArticleCennikPage({ params }) {
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
           <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
+            fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
             marginBottom: '1.5rem', 
@@ -251,7 +258,7 @@ export default async function ArticleCennikPage({ params }) {
               <p>
                 Rozpiętość wynika przede wszystkim z zakresu: pakiet za kilkaset złotych i abonament za kilka tysięcy to zwykle różne usługi. Dlatego porównuj zakres prac, a nie samą kwotę.
               </p>
-              <p style={{ fontSize: '0.9rem', color: 'var(--w-tusz-2)' }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
                 Źródło: strony ofertowe i cenniki 17 agencji SEO, opracowanie AI SEO COMPANY. Nie podajemy nazw agencji i nie oceniamy jakości ich usług; nasza firma nie jest wliczona do 17.
               </p>
               
@@ -472,7 +479,7 @@ export default async function ArticleCennikPage({ params }) {
           </div>
         </div>
 
-        <AppleFaq faqData={FAQ_CENNIK} title="Najczęstsze pytania" sectionId="pytania-cennik" />
+        <AppleFaq waska faqData={FAQ_CENNIK} title="Najczęstsze pytania" sectionId="pytania-cennik" />
 
         <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="article-content">

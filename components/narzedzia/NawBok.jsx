@@ -16,7 +16,8 @@ const ETYKIETY = { pl: 'Na tej stronie', en: 'On this page', de: 'Auf dieser Sei
 // Linia „bieżącej sekcji” mierzona od góry okna: pod nagłówkiem strony (+ pasek na telefonie).
 const LINIA_PX = 160;
 
-export default function NawBok({ rootId, etykieta }) {
+// korzen / naglowki: selektory dla stron szablonów, gdzie treść nie ma id, a H2 nie stoi bezpośrednio w <section>.
+export default function NawBok({ rootId, korzen, naglowki: selNaglowki = 'section > h2[id]', etykieta }) {
   const locale = useLocale();
   const opis = etykieta ?? ETYKIETY[locale] ?? ETYKIETY.pl;
   const panelId = useId();
@@ -29,9 +30,9 @@ export default function NawBok({ rootId, etykieta }) {
   const lista = useRef(null);
 
   useEffect(() => {
-    const root = document.getElementById(rootId);
+    const root = korzen ? document.querySelector(korzen) : document.getElementById(rootId);
     if (!root) return undefined;
-    const naglowki = [...root.querySelectorAll('section > h2[id]')].filter((h) => !h.closest('[aria-live]'));
+    const naglowki = [...root.querySelectorAll(selNaglowki)].filter((h) => !h.closest('[aria-live]'));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- spis czytany z DOM po hydracji
     setPoz(naglowki.map((h) => ({ id: h.id, tekst: h.textContent.trim() })));
     if (naglowki[0]) setAktywna(naglowki[0].id);
@@ -58,7 +59,7 @@ export default function NawBok({ rootId, etykieta }) {
       window.removeEventListener('resize', zaplanuj);
       if (ramka) cancelAnimationFrame(ramka);
     };
-  }, [rootId]);
+  }, [rootId, korzen, selNaglowki]);
 
   const zamknij = useCallback((fokus) => {
     setOtwarta(false);

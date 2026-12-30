@@ -77,22 +77,22 @@ const T = {
 const FOKUSOWALNE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
 
 const CSS = `
-.nlp-okno{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:transparent;width:min(460px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible;color:var(--w-tusz,#1E1E1E)}
-.nlp-okno::backdrop{background:rgba(10,19,55,.45)}
-.nlp-okno[open]{animation:nlp-pojaw .28s cubic-bezier(.16,1,.3,1)}
+.nlp-okno{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:transparent;width:min(460px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible;color:var(--w-tusz,#111111)}
+.nlp-okno::backdrop{background:rgba(17, 17, 17, .45)}
+.nlp-okno[open]{transition:opacity var(--r-d-std) var(--r-ease),transform var(--r-d-std) var(--r-ease)}
 .nlp-arkusz{margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh}
-.nlp-arkusz[open]{animation:nlp-wjazd .28s cubic-bezier(.16,1,.3,1)}
-.nlp-karta{position:relative;background:var(--w-karta,#FFFCF8);border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(10,19,55,.25);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+.nlp-arkusz[open]{transition:transform var(--r-d-wej) var(--r-ease)}
+.nlp-karta{position:relative;background:var(--w-karta,#FFFFFF);border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(17, 17, 17, .25);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
 .nlp-arkusz .nlp-karta{border-radius:24px 24px 0 0;max-height:88dvh;padding:24px 16px calc(20px + env(safe-area-inset-bottom))}
 .nlp-zamknij{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:inherit;display:grid;place-items:center;padding:0}
-.nlp-zamknij:hover{background:rgba(30,30,30,.07)}
-.nlp-zamknij:focus-visible{outline:2px solid var(--w-pomarancz-hover,#C24A22);outline-offset:2px}
-.nlp-kicker{margin:0 44px 6px 0;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--w-pomarancz-hover,#C24A22)}
+.nlp-zamknij:hover{background:rgba(17, 17, 17, .07)}
+.nlp-zamknij:focus-visible{outline:2px solid var(--w-pomarancz-hover,#F06A45);outline-offset:2px}
+.nlp-kicker{margin:0 44px 6px 0;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--w-pomarancz-tekst,#B63A18)}
 .nlp-tytul{margin:0 40px 10px 0;font-size:1.3rem;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 .nlp-korzysc{margin:0 0 16px;line-height:1.5;font-size:.98rem}
 .nlp-form{display:grid;gap:12px}
 .nlp-etykieta{font-weight:600}
-.nlp-pole{width:100%;box-sizing:border-box;padding:.75rem 1rem;border-radius:14px;border:1px solid rgba(15,23,42,.22);font-size:1rem;background:#fff;color:var(--w-tusz,#1E1E1E)}
+.nlp-pole{width:100%;box-sizing:border-box;padding:.75rem 1rem;border-radius:14px;border:1px solid rgba(17, 17, 17, .22);font-size:1rem;background:#fff;color:var(--w-tusz,#111111)}
 .nlp-zgoda{display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.45}
 .nlp-zgoda input{margin-top:.15rem;width:18px;height:18px;flex-shrink:0}
 .nlp-zgoda a{text-decoration:underline;color:inherit}
@@ -100,17 +100,16 @@ const CSS = `
 .nlp-pulapka{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .nlp-wyslij{width:100%;justify-content:center}
 .nlp-blad{margin:0;color:#b3261e}
-.nlp-ok{margin:0;font-weight:600;color:#047857;line-height:1.5}
-.nlp-pasek{position:fixed;left:8px;right:8px;bottom:8px;margin-inline:auto;max-width:560px;z-index:2147483000;max-height:25vh;overflow:auto;box-sizing:border-box;background:var(--w-karta,#FFFCF8);color:var(--w-tusz,#1E1E1E);border:1px solid var(--w-linia,rgba(30,30,30,.12));border-radius:18px;box-shadow:0 -6px 28px rgba(10,19,55,.18);padding:10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;animation:nlp-wjazd .28s cubic-bezier(.16,1,.3,1)}
+.nlp-ok{margin:0;font-weight:600;color:#111111;line-height:1.5}
+.nlp-pasek{position:fixed;left:8px;right:8px;bottom:8px;margin-inline:auto;max-width:560px;z-index:2147483000;max-height:25vh;overflow:auto;box-sizing:border-box;background:var(--w-karta,#FFFFFF);color:var(--w-tusz,#111111);border:1px solid var(--w-linia,rgba(17, 17, 17, .12));border-radius:18px;box-shadow:0 -6px 28px rgba(17, 17, 17, .18);padding:10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;transition:transform var(--r-d-wej) var(--r-ease)}
 .nlp-pasek .nlp-zamknij{top:2px;right:2px}
 .nlp-pasek .nlp-kicker{margin:0 44px 2px 0;font-size:.7rem}
 .nlp-pasek .nlp-tytul{font-size:.98rem;margin:0 44px 8px 0;line-height:1.3}
 .nlp-pasek .btn{width:calc(100% - 6px);justify-content:center;min-height:44px;padding-top:.55rem;padding-bottom:.55rem}
 body.has-nlp-pasek .kota-floating-cta{transform:translateY(calc(-1 * var(--nlp-pasek-h, 140px) - 4px))}
 @media (max-height: 500px){.nlp-pasek{padding-top:6px;max-height:min(160px,46vh)}.nlp-pasek .nlp-kicker{display:none}.nlp-pasek .nlp-tytul{margin-bottom:6px}}
-@keyframes nlp-wjazd{from{transform:translateY(110%)}to{transform:none}}
-@keyframes nlp-pojaw{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.nlp-pasek,.nlp-okno[open],.nlp-arkusz[open]{animation:none}}
+@starting-style{.nlp-okno[open]{opacity:0;transform:translateY(8px) scale(.98)}.nlp-arkusz[open]{opacity:1;transform:translateY(100%)}.nlp-pasek{transform:translateY(110%)}}
+@media (prefers-reduced-motion: reduce){.nlp-pasek,.nlp-okno[open],.nlp-arkusz[open]{transition:none}}
 `;
 
 function widoczneFokusowalne(kontener) {
@@ -119,6 +118,12 @@ function widoczneFokusowalne(kontener) {
 
 function Formularz({ oferta, t, params, idPola, poleRef, onWyslano }) {
   const [stan, setStan] = useState({ status: 'idle', blad: null, newsletter: false });
+  // Stały region role=status; po sukcesie przejmuje fokus, bo formularz z przyciskiem znika.
+  const statusRef = useRef(null);
+  const gotowe = stan.status === 'done';
+  useEffect(() => {
+    if (gotowe) statusRef.current?.focus();
+  }, [gotowe]);
   async function onSubmit(e) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
@@ -155,14 +160,17 @@ function Formularz({ oferta, t, params, idPola, poleRef, onWyslano }) {
       setStan({ status: 'error', blad: t.brakPolaczenia, newsletter });
     }
   }
-  if (stan.status === 'done')
-    return (
-      <p role="status" className="nlp-ok">
-        {t.ok}
-        {stan.newsletter === 'pending' ? t.okNewsletter : stan.newsletter === 'confirmed' ? t.okNewsletterJest : stan.newsletterBlad ? t.okNewsletterBlad : ''}
-      </p>
-    );
   return (
+    <>
+    <div ref={statusRef} role="status" tabIndex={-1}>
+      {gotowe && (
+        <p className="nlp-ok">
+          {t.ok}
+          {stan.newsletter === 'pending' ? t.okNewsletter : stan.newsletter === 'confirmed' ? t.okNewsletterJest : stan.newsletterBlad ? t.okNewsletterBlad : ''}
+        </p>
+      )}
+    </div>
+    {!gotowe && (
     <form className="nlp-form" onSubmit={onSubmit}>
       <label htmlFor={idPola} className="nlp-etykieta">{t.etykieta}</label>
       <input ref={poleRef} id={idPola} name="email" type="email" required maxLength={200} autoComplete="email" inputMode="email" placeholder={t.placeholder} className="nlp-pole" />
@@ -185,6 +193,8 @@ function Formularz({ oferta, t, params, idPola, poleRef, onWyslano }) {
       </button>
       {stan.status === 'error' && <p role="alert" className="nlp-blad">{stan.blad}</p>}
     </form>
+    )}
+    </>
   );
 }
 
@@ -330,8 +340,6 @@ export default function NewsletterPopup({ oferta: mapa, tryb, onKoniec }) {
       onLink={onLink}
       onWyslano={() => {
         wyslanoRef.current = true;
-        // Formularz znika (zostaje komunikat), więc fokus przechodzi na przycisk zamknięcia.
-        window.setTimeout(() => zamknijRef.current?.focus(), 0);
       }}
     />
   );

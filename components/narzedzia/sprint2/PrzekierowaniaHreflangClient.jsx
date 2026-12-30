@@ -5,6 +5,7 @@
 // Obsluguje ?url= oraz ?wynik=<uuid> (GET ${PANEL_API}/wynik/<id>) i przycisk 1-klik DEMO.
 
 import { useEffect, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
@@ -338,7 +339,7 @@ export function PrzekierowaniaHreflangClient() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_przekierowania_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'redir-blad' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_przekierowania_start">
             {stan.status === 'loading'
               ? (en ? 'Tracing 4 host variants & hreflang...' : 'Śledzę 4 warianty i hreflang...')
               : (en ? 'Inspect 301, Canonical & hreflang' : 'Sprawdź przekierowania i hreflang')}
@@ -347,21 +348,11 @@ export function PrzekierowaniaHreflangClient() {
             {en ? 'See instant DEMO' : 'Zobacz wynik DEMO'}
           </button>
         </div>
-
-        <PrzykladAdresu
-          adresy={['ai-seo-company.pl', 'staniax.pl']}
-          onWybierz={(a) => {
-            setAdres(a);
-            poleRef.current?.focus();
-          }}
-        />
-
-        <p className="narz-mikro" style={{ margin: 0 }}>
-          {en
-            ? 'Free without registration: traces HTTP/HTTPS and www/non-www redirect chains, checks HTML & HTTP Link canonical consistency, verifies bidirectional A<->B hreflang tags, and generates 1-click server redirect rules.'
-            : 'Za darmo i bez rejestracji: narzędzie śledzi łańcuchy przekierowań dla 4 wariantów hosta (http, https, www), weryfikuje spójność canonicala, bada zwrotność A<->B tagów hreflang i generuje gotowe reguły serwerowe.'}
-        </p>
-
+        {stan.status === 'error' && (
+          <p id="redir-blad" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
         {stan.status === 'loading' && (
           <Postep
             kroki={en
@@ -379,11 +370,20 @@ export function PrzekierowaniaHreflangClient() {
           />
         )}
 
-        {stan.status === 'error' && (
-          <p id="redir-blad" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
+        <PrzykladAdresu
+          adresy={['ai-seo-company.pl', 'staniax.pl']}
+          onWybierz={(a) => {
+            setAdres(a);
+            poleRef.current?.focus();
+          }}
+        />
+
+        <p className="narz-mikro" style={{ margin: 0 }}>
+          {en
+            ? 'Free without registration: traces HTTP/HTTPS and www/non-www redirect chains, checks HTML & HTTP Link canonical consistency, verifies bidirectional A<->B hreflang tags, and generates 1-click server redirect rules.'
+            : 'Za darmo i bez rejestracji: narzędzie śledzi łańcuchy przekierowań dla 4 wariantów hosta (http, https, www), weryfikuje spójność canonicala, bada zwrotność A<->B tagów hreflang i generuje gotowe reguły serwerowe.'}
+        </p>
+
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -437,6 +437,7 @@ export function PrzekierowaniaHreflangClient() {
                 </div>
               </div>
             </div>
+            <WycenNaprawe narzedzie="przekierowania_hreflang" />
 
             {/* 2. Tabela 4 wariantow hosta */}
             <div className="sp2-sekcja-wyniku">
@@ -476,7 +477,7 @@ export function PrzekierowaniaHreflangClient() {
                       return (
                         <tr key={v.startUrl || idx}>
                           <th scope="row" style={{ textAlign: 'left' }}>
-                            <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.86rem' }}>
+                            <span className="narz-silnik" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '0.875rem' }}>
                               {etykietaWariantu}
                             </span>
                             {v.wariant && v.startUrl && <span className="narz-mikro">{v.startUrl}</span>}
@@ -526,13 +527,13 @@ export function PrzekierowaniaHreflangClient() {
               <div className="sp2-siatka-kafle">
                 <div className="sp2-kafel">
                   <p className="sp2-kafel-etykieta">{en ? 'HTML <link rel="canonical">' : 'Tag HTML <link rel="canonical">'}</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.92rem', fontFamily: 'var(--w-mono, monospace)' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)' }}>
                     {can.html || (en ? 'Missing in <head>' : 'Brak w sekcji <head>')}
                   </p>
                 </div>
                 <div className="sp2-kafel">
                   <p className="sp2-kafel-etykieta">{en ? 'HTTP Link Header Canonical' : 'Nagłówek HTTP Link (rel="canonical")'}</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.92rem', fontFamily: 'var(--w-mono, monospace)' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)' }}>
                     {canHttp || (en ? 'Not set (optional for HTML)' : 'Brak (opcjonalny dla HTML)')}
                   </p>
                 </div>
@@ -693,7 +694,7 @@ export function PrzekierowaniaHreflangClient() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                  style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                   onClick={async () => {
                     const ok = await skopiujTekst(aktywnyKod);
                     if (ok) {

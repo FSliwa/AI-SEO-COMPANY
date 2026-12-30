@@ -29,14 +29,17 @@ import { maWersjeDe, STRONY_DE, hrefDe } from '@/lib/stronyDe';
 import { Postep } from '@/components/narzedzia/Wspolne';
 import { LinkWyniku } from '@/components/de/narzedzia/WspolneDe';
 import Zwin from '@/components/narzedzia/Zwin';
+import Rozwin from '@/components/narzedzia/Rozwin';
 import { zachowaniePrzewijania } from '@/lib/ruch';
 import '@/components/narzedzia/ruch-c.css';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import { Sekcja } from '@/components/narzedzia/Sekcja';
-import Ozdoba from '@/components/narzedzia/Ozdoba';
 import { WeitereToolsDe } from '@/components/de/narzedzia/WeitereToolsDe';
 import st from '@/components/narzedzia/narzedzia.module.css';
 import * as s from '@/components/narzedzia/styl';
+import Proces from '@/components/service/Proces';
+import Rozmowa from '@/components/ai/Rozmowa';
+import '@/components/ai/ai.css';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { KOPF, ODER_NACH_EMAIL, SCHRITTE, METHODE, LESEN, WEITER, WEITER_LINKS, QUELLEN, FAQ, SCHEMA, STAND, SCHLUESSEL, listeEngines } from '@/lib/de/kiSichtbarkeit';
 import { SIEDZIBA } from '@/lib/firma';
@@ -126,7 +129,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = txt.split(re);
   if (czesci.length <= 1) return txt;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(216, 90, 48, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -176,7 +179,7 @@ async function pobierzPytania(body) {
 }
 
 const ETYKIETA_ZRODLA = { szablon: 'aus Branche und Stadt', strona: 'aus dem Inhalt Ihrer Website', uzytkownik: 'von Ihnen geändert' };
-const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
+const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
 
 function liniaNaZywo(kraj = 'DE') {
   const fuer = FUER_KRAJ_DE[kraj] || 'Deutschland';
@@ -251,15 +254,15 @@ function PigulkiPozycjiISentymentuDe({ pozycja, sentyment, kompakt = false }) {
     ? { background: 'rgba(4, 120, 87, 0.12)', color: '#047857' }
     : sentyment === 'negatywny'
     ? { background: 'rgba(179, 38, 30, 0.12)', color: '#b3261e' }
-    : { background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)' };
+    : { background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)' };
   return (
     <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '0.25rem', alignItems: 'center', marginLeft: kompakt ? '0.3rem' : '0.4rem', verticalAlign: 'middle' }}>
       {maPoz && (
         <span
           style={{
             ...stylBazowy,
-            background: pozycja <= 3 ? 'rgba(216, 90, 48, 0.14)' : 'rgba(15, 23, 42, 0.08)',
-            color: pozycja <= 3 ? '#b4471f' : 'var(--w-tusz)',
+            background: pozycja <= 3 ? 'rgba(225, 83, 44, 0.14)' : 'rgba(17, 17, 17, 0.08)',
+            color: pozycja <= 3 ? '#B63A18' : 'var(--w-tusz)',
           }}
           title={`Empfehlungsplatz #${pozycja}`}
         >
@@ -384,6 +387,8 @@ function PruefTool() {
   const [wstepne, setWstepne] = useState({});
   const [kraj, setKraj] = useState('DE');
   const [krajReczny, setKrajReczny] = useState(false);
+  // Pola dodatkowe na telefonie: rozwinięte po dotknięciu albo po wpisaniu czegokolwiek (Rozwin.jsx).
+  const [wiecej, setWiecej] = useState(false);
   const [propozycje, setPropozycje] = useState(null);
   const [edycje, setEdycje] = useState(['', '', '']);
   const [bledyPytan, setBledyPytan] = useState([null, null, null]);
@@ -538,28 +543,31 @@ function PruefTool() {
             <label htmlFor="ai-branza" className="narz-etykieta">Branche oder Leistung</label>
             <input id="ai-branza" name="branza" required minLength={2} maxLength={60} defaultValue={wstepne.branza} placeholder="z. B. Schreiner" className="narz-pole" />
           </div>
-          <div>
-            <label htmlFor="ai-miasto" className="narz-etykieta">Stadt <span style={OPCJONALNIE}>(optional)</span></label>
-            <input id="ai-miasto" name="miasto" maxLength={60} defaultValue={wstepne.miasto} placeholder={kraj === 'AT' ? 'z. B. Wien' : kraj === 'CH' ? 'z. B. Zürich' : 'z. B. München'} className="narz-pole" aria-describedby="ai-miasto-opis" />
-          </div>
-          <div>
-            <label htmlFor="ai-www" className="narz-etykieta">Website <span style={OPCJONALNIE}>(optional)</span></label>
-            <input id="ai-www" name="www" maxLength={200} defaultValue={wstepne.www} onChange={onWwwZmiana} placeholder={kraj === 'AT' ? 'z. B. firma.at' : kraj === 'CH' ? 'z. B. firma.ch' : 'z. B. firma.de'} className="narz-pole" inputMode="url" aria-describedby="ai-www-opis" />
-          </div>
-          <div style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="ai-kraj" className="narz-etykieta">Land / Zielmarkt</label>
-            <select
-              id="ai-kraj"
-              name="kraj"
-              value={kraj}
-              onChange={(e) => { setKraj(e.target.value); setKrajReczny(true); }}
-              className="narz-pole"
-            >
-              {KRAJE_DE.map(([kod, nazwa]) => (
-                <option key={kod} value={kod}>{nazwa}</option>
-              ))}
-            </select>
-          </div>
+          {/* Pola dodatkowe: na telefonie zwinięte pod jednym wierszem, zawsze w formularzu (jak w WidocznoscAiClient.jsx). */}
+          <Rozwin wariant="pola" otwarte={wiecej} onZmiana={setWiecej} etykieta={<>Stadt, Website, Land <span style={OPCJONALNIE}>(optional)</span></>}>
+            <div>
+              <label htmlFor="ai-miasto" className="narz-etykieta">Stadt <span style={OPCJONALNIE}>(optional)</span></label>
+              <input id="ai-miasto" name="miasto" maxLength={60} defaultValue={wstepne.miasto} placeholder={kraj === 'AT' ? 'z. B. Wien' : kraj === 'CH' ? 'z. B. Zürich' : 'z. B. München'} className="narz-pole" aria-describedby="ai-miasto-opis" />
+            </div>
+            <div>
+              <label htmlFor="ai-www" className="narz-etykieta">Website <span style={OPCJONALNIE}>(optional)</span></label>
+              <input id="ai-www" name="www" maxLength={200} defaultValue={wstepne.www} onChange={onWwwZmiana} placeholder={kraj === 'AT' ? 'z. B. firma.at' : kraj === 'CH' ? 'z. B. firma.ch' : 'z. B. firma.de'} className="narz-pole" inputMode="url" aria-describedby="ai-www-opis" />
+            </div>
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label htmlFor="ai-kraj" className="narz-etykieta">Land / Zielmarkt</label>
+              <select
+                id="ai-kraj"
+                name="kraj"
+                value={kraj}
+                onChange={(e) => { setKraj(e.target.value); setKrajReczny(true); }}
+                className="narz-pole"
+              >
+                {KRAJE_DE.map(([kod, nazwa]) => (
+                  <option key={kod} value={kod}>{nazwa}</option>
+                ))}
+              </select>
+            </div>
+          </Rozwin>
           <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" className="narz-pulapka" />
           <div className="narz-kalk-akcja">
             <button type="submit" className="btn btn-primary c-zajety" disabled={stan.status === 'loading' || stan.status === 'pytania'} aria-busy={stan.status === 'loading' || stan.status === 'pytania' ? 'true' : undefined} data-cta="ai_check_submit">
@@ -722,7 +730,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.72rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -735,7 +743,7 @@ function PruefTool() {
                     {resztaZrodel > 0 && ` Dazu ${resztaZrodel} weitere ${resztaZrodel === 1 ? 'Seite' : 'Seiten'} nach Eingabe Ihrer E-Mail.`}
                   </p>
                   {Array.isArray(p.lukaCytowan) && p.lukaCytowan.length > 0 && (
-                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(216, 90, 48, 0.07)', border: '1px solid rgba(216, 90, 48, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
+                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
                       <strong>{`Citation-Gap erkannt (${p.lukaCytowan.length} ${p.lukaCytowan.length === 1 ? 'Quelle' : 'Quellen'}):`}</strong>{' '}
                       Schalten Sie unten das Citation-Gap-Playbook frei, um zu sehen, auf welchen Branchenseiten Wettbewerber ohne Ihr Unternehmen zitiert werden.
                     </p>
@@ -785,7 +793,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.72rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -805,7 +813,7 @@ function PruefTool() {
                   <div
                     role="region"
                     aria-labelledby="ai-luka-cytowan-de"
-                    style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier, #f6f4ef)', border: '1px solid rgba(216, 90, 48, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                    style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                   >
                     <div>
                       <h2 id="ai-luka-cytowan-de" className="narz-h2" style={{ margin: 0 }}>
@@ -823,7 +831,7 @@ function PruefTool() {
                           <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                             <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                               <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                              <span style={{ fontSize: '0.73rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(15, 23, 42, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                              <span style={{ fontSize: '0.8125rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                                 {etykietaKategoriiDe(kat)}
                               </span>
                               <span>{`zitiert in ${ile} ${ile === 1 ? 'Antwort' : 'Antworten'}`}</span>
@@ -876,25 +884,20 @@ function PruefTool() {
   );
 }
 
-const card = s.karta;
-const kartaListy = { ...card, margin: 0, paddingLeft: 'clamp(2.5rem, 6vw, 3.5rem)', display: 'grid', gap: '1rem', lineHeight: 1.6, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
 const URL_SEITE = 'https://www.ai-seo-company.pl/de/ki-sichtbarkeit-pruefen';
 
 export default function KiSichtbarkeitPruefenDe() {
   const reg = STRONY_DE[SCHLUESSEL];
   const audit = hrefDe('/pozycjonowanie-w-ai');
   return (
-    <main className={st.strona} style={s.main}>
+    <main className={`${st.strona} ai-chk`} style={s.main}>
       <Header />
       <Breadcrumbs pl="KI-Sichtbarkeit prüfen" en="KI-Sichtbarkeit prüfen" de="KI-Sichtbarkeit prüfen" />
 
       <section className={st.hero} style={{ paddingTop: 'clamp(112px, 12vw, 152px)', paddingBottom: '80px' }}>
-        <Ozdoba rodzaj="ai" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
-            <div className="section-tag" style={s.tag}>
-              <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {KOPF.tag}
-            </div>
+            <div className="section-tag">{KOPF.tag}</div>
             <h1 lang="de" style={{ ...s.h1, hyphens: 'auto', overflowWrap: 'break-word' }}>{reg.h1}</h1>
             <p lang="de" className={st.lead} style={s.lead}>{KOPF.lead}</p>
           </div>
@@ -905,8 +908,8 @@ export default function KiSichtbarkeitPruefenDe() {
             <AnswerBox etykieta="Kurz gesagt"><p lang="de" style={{ margin: 0 }}>{KOPF.kurz}</p></AnswerBox>
           </div>
 
-          <div style={{ ...card, marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            <p lang="de" style={{ margin: 0, maxWidth: '520px', lineHeight: 1.6 }}>{KOPF.angebot}</p>
+          <div className="ai-oferta">
+            <p lang="de">{KOPF.angebot}</p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               {audit
                 ? <Link href="/pozycjonowanie-w-ai" className="btn btn-primary" data-cta="ai_check_offer">{KOPF.angebotKnopf}</Link>
@@ -929,11 +932,9 @@ export default function KiSichtbarkeitPruefenDe() {
             </CoDostajesz>
 
             <Sekcja id="ac-ablauf" tytul={SCHRITTE.titel}>
-              <ol lang="de" style={kartaListy}>
-                {SCHRITTE.schritte.map(([h, t]) => (
-                  <li key={h}><strong style={{ color: 'var(--color-text-dark)' }}>{h}.</strong> {t}</li>
-                ))}
-              </ol>
+              <div className="ai-chk-kroki" lang="de">
+                <Proces etykieta="Schritt" Tytul="div" kroki={SCHRITTE.schritte.map(([h, t]) => ({ tytul: `${h}.`, tresc: <p>{t}</p> }))} />
+              </div>
             </Sekcja>
 
             <Sekcja id="ac-methode" tytul={METHODE.titel}>
@@ -946,18 +947,18 @@ export default function KiSichtbarkeitPruefenDe() {
             </Sekcja>
 
             <Sekcja id="ac-ergebnis" tytul={LESEN.titel}>
-              <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}>
-                {LESEN.stufen.map(([h, t]) => (
-                  <div key={h} style={{ ...card, padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.6rem', fontWeight: 600, margin: '0 0 0.5rem', color: 'var(--color-text-dark)' }}>{h}</h3>
-                    <p lang="de" style={{ margin: 0, lineHeight: 1.6, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' }}>{t}</p>
-                  </div>
+              <ul className="ai-skala" lang="de">
+                {LESEN.stufen.map(([h, t], i) => (
+                  <li key={h} className={`ai-skala-${i}`} data-w-oknie="">
+                    <h3>{h}</h3>
+                    <p>{t}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Sekcja>
 
             <Sekcja id="ac-wie-weiter" tytul={WEITER.titel}>
-              <ul lang="de" style={{ ...kartaListy, gap: '0.85rem' }}>
+              <ul lang="de" className="ai-zdania ai-zdania--male">
                 {WEITER.punkte.map((t, i) => {
                   const l = WEITER_LINKS.find(([idx, schluessel]) => idx === i && maWersjeDe(schluessel));
                   return (
@@ -980,6 +981,7 @@ export default function KiSichtbarkeitPruefenDe() {
           </div></div>
         </div>
       </section>
+      <Rozmowa lang="de" />
       <AppleFaq faqData={faqFuerAppleFaq(FAQ)} title="Fragen zur KI-Sichtbarkeit" />
       <Contact />
       <WebAppSchema

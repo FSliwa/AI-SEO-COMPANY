@@ -8,27 +8,23 @@
 // Tekst (string) trafia do jednego <p>; elementy renderują się bez opakowania.
 
 const pudelko = {
-  background: 'var(--w-karta)',
-  border: '1px solid var(--w-linia)',
-  borderLeft: '3px solid var(--w-pomarancz)',
-  borderRadius: '16px',
+  background: 'var(--w-papier-2)',
+  border: 0,
+  borderRadius: '24px',
   padding: 'clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem)',
   boxShadow: 'none',
   margin: '0 0 2rem',
   textAlign: 'left',
   color: 'var(--w-tusz)',
-  fontSize: '1.05rem',
+  fontSize: '1rem',
   lineHeight: 1.65,
 };
 
 const etykietaStyl = {
   margin: '0 0 0.45rem',
-  fontFamily: 'var(--w-mono)',
-  fontSize: '0.76rem',
-  fontWeight: 500,
-  letterSpacing: '0.12em',
-  textTransform: 'uppercase',
-  color: 'var(--w-pomarancz-tekst)',
+  fontSize: '1rem',
+  fontWeight: 600,
+  color: 'var(--w-tusz)',
 };
 
 export default function AnswerBox({ children, etykieta = 'Krótka odpowiedź', id }) {

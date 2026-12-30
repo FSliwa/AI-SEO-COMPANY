@@ -25,14 +25,16 @@ import ZrzutWyniku from '@/components/narzedzia/ZrzutWyniku';
 // widoczna od razu, bez bramki e-mail). Firma „Przykład”/„Example”, konkurenci (Stolarnia A…) i cytowane strony
 // (*.example) są zmyślone; podpis mówi to wprost. Etykiety silników jak w panelu (Gemini z wyszukiwaniem Google).
 const ZRZUT = {
-  pl: { src: '/images/narzedzia/przyklady/widocznosc-w-ai-przykladowy-wynik.webp', width: 1200, height: 1614 },
-  en: { src: '/images/narzedzia/przyklady/ai-visibility-check-example-result.webp', width: 1200, height: 1647 },
+  pl: { src: '/images/narzedzia/przyklady-li/widocznosc-w-ai-przykladowy-wynik.webp', width: 1200, height: 1614 },
+  en: { src: '/images/narzedzia/przyklady-li/ai-visibility-check-example-result.webp', width: 1200, height: 1647 },
 };
 import { Sekcja } from '@/components/narzedzia/Sekcja';
-import Ozdoba from '@/components/narzedzia/Ozdoba';
 import NawBok from '@/components/narzedzia/NawBok';
 import st from '@/components/narzedzia/narzedzia.module.css';
 import * as s from '@/components/narzedzia/styl';
+import Proces from '@/components/service/Proces';
+import Rozmowa from '@/components/ai/Rozmowa';
+import './ai/ai.css';
 
 // Audyt widoczności w AI (9.11.2026, decyzja Filipa: aplikacja zastępuje sprawdzarkę „Czy ChatGPT
 // poleca Twoją firmę?”, która pytała tylko ChatGPT i Gemini). Pytania zadaje panel
@@ -153,9 +155,6 @@ const OGRANICZENIA_EN = [
   'You can select one of six markets in the form (United States, United Kingdom, Germany, Austria, Switzerland or Poland): ChatGPT, Claude and Google AI Overviews query results for that chosen country. For businesses operating outside those six markets, treat the score as an approximation.',
 ];
 
-const card = s.karta;
-const kartaListy = { ...card, margin: 0, paddingLeft: 'clamp(2.5rem, 6vw, 3.5rem)', display: 'grid', gap: '1rem', lineHeight: 1.6, color: 'var(--color-text-main)' };
-
 export default function AiCheckerClient() {
   const en = useLocale() === 'en';
   const locale = en ? 'en' : 'pl';
@@ -163,18 +162,15 @@ export default function AiCheckerClient() {
   const wynik = en ? WYNIK_EN : WYNIK;
   const tabela = en ? TABELA.en : TABELA.pl;
   return (
-    <main className={st.strona} style={s.main}>
+    <main className={`${st.strona} ai-chk`} style={s.main}>
       <Header />
       {/* Z-02 pkt 3 / Z-W8: okruszek przez hub (BreadcrumbList 3 poziomy jak pozostałe narzędzia). */}
       <Breadcrumbs pl="Sprawdź widoczność w AI" en="AI Visibility Check" parent={RODZIC_HUBA} />
 
       <section className={st.hero} style={{ paddingTop: 'clamp(112px, 12vw, 152px)', paddingBottom: '80px' }}>
-        <Ozdoba rodzaj="ai" />
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
-            <div className="section-tag" style={s.tag}>
-              <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {en ? 'Free check' : 'Bezpłatne sprawdzenie'}
-            </div>
+            <div className="section-tag">{en ? 'Free check' : 'Bezpłatne sprawdzenie'}</div>
             {/* Z-W1: H1 = title (fraza „Widoczność w AI”), dawne pytanie zostaje w nagłówku. */}
             <h1 style={s.h1}>
               {en ? 'AI visibility check: does ChatGPT recommend your business?' : 'Widoczność w AI (AI visibility): czy ChatGPT poleca firmę'}
@@ -198,8 +194,8 @@ export default function AiCheckerClient() {
           </div>
 
           {/* Oferta (Z-W10): link do strony audytu widoczności w AI, cena ze stałej CENY. */}
-          <div style={{ ...card, marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            <p style={{ margin: 0, maxWidth: '520px', lineHeight: 1.6 }}>
+          <div className="ai-oferta">
+            <p>
               {en
                 ? 'Want to know how to change that? In the audit we check 30 questions in ChatGPT, Perplexity, Gemini and Google, and show you who the models recommend instead of you and which sites they rely on.'
                 : 'Chcesz wiedzieć, jak to zmienić? W audycie sprawdzamy 30 pytań w ChatGPT, Perplexity, Gemini i Google, pokazujemy, kogo modele polecają zamiast Ciebie i z jakich stron korzystają.'}
@@ -247,7 +243,7 @@ export default function AiCheckerClient() {
                 ? 'the sites on the sources list are where a mention is worth having. The businesses on the list are your competitors in AI answers, even if you do not see them in Google.'
                 : 'strony z listy źródeł to miejsca, w których warto mieć wzmiankę. Firmy z listy to Twoja konkurencja w odpowiedziach AI, nawet jeśli nie widzisz ich w Google.'}
             </p>
-            <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+            <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
               <ZrzutWyniku
                 {...(en ? ZRZUT.en : ZRZUT.pl)}
                 sizes="(max-width: 700px) 100vw, 640px"
@@ -262,11 +258,9 @@ export default function AiCheckerClient() {
           </CoDostajesz>
 
           <Sekcja id="ac-jak" tytul={en ? 'How the AI visibility checker works' : 'Jak działa sprawdzarka widoczności w AI'}>
-            <ol style={kartaListy}>
-              {kroki.map(([h, p]) => (
-                <li key={h}><strong style={{ color: 'var(--color-text-dark)' }}>{h}.</strong> {p}</li>
-              ))}
-            </ol>
+            <div className="ai-chk-kroki">
+              <Proces etykieta={en ? 'Step' : 'Krok'} Tytul="div" kroki={kroki.map(([h, p]) => ({ tytul: `${h}.`, tresc: <p>{p}</p> }))} />
+            </div>
           </Sekcja>
 
           {/* Z-W6: metoda i ograniczenia (bez nazw konkurentów). */}
@@ -284,18 +278,18 @@ export default function AiCheckerClient() {
           </Sekcja>
 
           <Sekcja id="ac-wynik" tytul={en ? 'How to read the result' : 'Jak czytać wynik'}>
-            <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}>
-              {wynik.map(([h, p]) => (
-                <div key={h} style={{ ...card, padding: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1.6rem', fontWeight: 600, margin: '0 0 0.5rem', color: 'var(--color-text-dark)' }}>{h}</h3>
-                  <p style={{ margin: 0, lineHeight: 1.6, color: 'var(--color-text-main)' }}>{p}</p>
-                </div>
+            <ul className="ai-skala">
+              {wynik.map(([h, p], i) => (
+                <li key={h} className={`ai-skala-${i}`} data-w-oknie="">
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </Sekcja>
 
           <Sekcja id="ac-co-dalej" tytul={en ? 'What to do when ChatGPT does not recommend your business' : 'Co zrobić, gdy ChatGPT nie poleca Twojej firmy'}>
-            <ul style={{ ...kartaListy, gap: '0.85rem' }}>
+            <ul className="ai-zdania ai-zdania--male">
               {en ? (
                 <>
                   <li>Complete your Google Business Profile and collect reviews after every job, because that is the foundation of <Link href="/seo-lokalne-warszawa" style={s.podkreslenie}>local SEO</Link>. We describe the process step by step in the guide on <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik" style={s.podkreslenie}>how to get Google reviews</Link>.</li>
@@ -357,6 +351,7 @@ export default function AiCheckerClient() {
           </div><NawBok rootId="nw-tresc" /></div>
         </div>
       </section>
+      <Rozmowa lang={locale} />
       <AppleFaq faqData={en ? FAQ_EN : FAQ} title={en ? 'Questions about AI visibility' : 'Pytania o widoczność w AI'} />
       {/* A3b (BL-02): formularz kontaktowy, jak GeoPageClient.jsx. Wcześniej „Wyceń projekt”
           (#kontakt) w nagłówku i stopce nie miał tu celu i wyprowadzał na stronę główną. */}

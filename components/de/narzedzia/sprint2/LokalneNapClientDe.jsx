@@ -4,6 +4,7 @@
 // API: POST ${PANEL_API}/lokalne-nap mit { url, twojaOcena, twojeOpinie, celOcena, konkurentOcena, konkurentOpinie, linkWizytowki, lang: 'de' }.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { Link } from '@/i18n/routing';
 import { DEMO, PANEL_API } from '@/lib/narzedziaApi';
 import { CENY } from '@/lib/narzedziaLiczby';
@@ -51,7 +52,7 @@ function pobierzPngQr1024(tekst, nazwaPliku = 'google-bewertung-qr-1024px.png') 
   ctx.fillRect(0, 0, rozmiarPx, rozmiarPx);
 
   const skala = rozmiarPx / liczbaModulow;
-  ctx.fillStyle = '#101935';
+  ctx.fillStyle = '#111111';
   for (let w = 0; w < wynik.rozmiar; w += 1) {
     for (let k = 0; k < wynik.rozmiar; k += 1) {
       if (wynik.macierz[w][k]) {
@@ -388,22 +389,18 @@ export function LokalneNapClientDe() {
         </div>
 
         <div className="sp2-akcje-form">
-          <button type="submit" className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_lokalne_nap_de_start">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'nap-blad-de' : undefined} className="btn btn-primary" disabled={stan.status === 'loading'} data-cta="narzedzie_lokalne_nap_de_start">
             {stan.status === 'loading' ? 'Vergleiche HTML & LocalBusiness...' : 'NAP-Konsistenz jetzt prüfen'}
           </button>
           <button type="button" className="sp2-btn-demo" onClick={zaladujDemo} disabled={stan.status === 'loading'}>
             DEMO-Ergebnis laden
           </button>
         </div>
-
-        <PrzykladAdresu
-          adresy={['ai-seo-company.pl', 'staniax.pl']}
-          onWybierz={(a) => {
-            setAdres(a);
-            poleRef.current?.focus();
-          }}
-        />
-
+        {stan.status === 'error' && (
+          <p id="nap-blad-de" role="alert" className="narz-blad">
+            {stan.blad}
+          </p>
+        )}
         {stan.status === 'loading' && (
           <Postep
             kroki={[
@@ -415,11 +412,14 @@ export function LokalneNapClientDe() {
           />
         )}
 
-        {stan.status === 'error' && (
-          <p id="nap-blad-de" role="alert" className="narz-blad">
-            {stan.blad}
-          </p>
-        )}
+        <PrzykladAdresu
+          adresy={['ai-seo-company.pl', 'staniax.pl']}
+          onWybierz={(a) => {
+            setAdres(a);
+            poleRef.current?.focus();
+          }}
+        />
+
       </form>
 
       <Zwin otwarte={stan.status === 'done' && Boolean(w)}>
@@ -444,6 +444,7 @@ export function LokalneNapClientDe() {
                 </p>
               </div>
             </div>
+            <WycenNaprawe narzedzie="lokalne_nap" />
 
             <div className="sp2-sekcja-wyniku">
               <h2 className="narz-h2">Vergleich: Sichtbares HTML vs. JSON-LD LocalBusiness</h2>
@@ -648,7 +649,7 @@ export function LokalneNapClientDe() {
                   <button
                     type="button"
                     className="btn btn-primary"
-                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                     onClick={() => {
                       const svgXml = zbudujPlikSvgQr(kodQr.tekst);
                       if (svgXml) {
@@ -662,7 +663,7 @@ export function LokalneNapClientDe() {
                   <button
                     type="button"
                     className="btn btn-secondary"
-                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}
+                    style={{ padding: '0.6rem 1.15rem', fontSize: '0.875rem' }}
                     onClick={() => {
                       pobierzPngQr1024(kodQr.tekst, 'google-bewertung-qr-1024px.png');
                       track('narzedzie_pobierz_qr_png', { lang: 'de' });
@@ -682,7 +683,7 @@ export function LokalneNapClientDe() {
                   style={{ display: 'block', width: '100%', height: 'auto' }}
                 >
                   <rect width={kodQr.viewBoxRozmiar} height={kodQr.viewBoxRozmiar} fill="#ffffff" />
-                  <path d={kodQr.d} fill="#101935" />
+                  <path d={kodQr.d} fill="#111111" />
                 </svg>
               </div>
             </div>

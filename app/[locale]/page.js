@@ -44,7 +44,6 @@ import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
 import Pricing from '@/components/Pricing';
 import WhyUs from '@/components/WhyUs';
-import Process from '@/components/Process';
 import Results from '@/components/Results';
 import DarmoweNarzedzia from '@/components/DarmoweNarzedzia';
 import PanelShowcase from '@/components/PanelShowcase';
@@ -68,7 +67,7 @@ export default async function Home({ params }) {
           hero (kolumna kafli z narzedziami na tle gor, 19.11), oferta na pasmie gor, realizacje,
           panel, cennik, wiedza, kontakt. Zadna sekcja nie zniknela; zmienila sie tylko kolejnosc
           (oferta przed "Dlaczego my", cennik za panelem klienta) i tla. */}
-      <main style={{ overflowX: 'clip' }}>
+      <main className="glowna" style={{ overflowX: 'clip' }}>
         <Hero locale={locale} />
         <div className="gory-oferta" data-kursor="obraz" data-petla="">
           {/* 7.11.2026: dryfujace chmury na styku hero i oferty (dekoracja, app/wyglad.css). */}
@@ -82,13 +81,14 @@ export default async function Home({ params }) {
         <WhyUs isMainContent={true} />
         <Portfolio />
         <Results />
-        <DarmoweNarzedzia locale={locale} />
         {/* 19.11.2026 (analiza konwersji): cennik przed panelem klienta - po narzędziach i wynikach
             odwiedzający widzi ceny o jedną sekcję wcześniej (17 wejść do cennika na 73 sesje w 28 dni). */}
         <Pricing isMainContent={true} />
         {/* 29.10.2026: panel klienta zamiast Testimonials (5 opinii bez nazw firm, decyzja D3).
             Komponent Testimonials zostaje w repo na prawdziwe opinie z Google. */}
         <PanelShowcase />
+        {/* 24.12.2026 (runda 6): narzędzia pod cennikiem i panelem, żeby cena była o sekcję wcześniej. */}
+        <DarmoweNarzedzia locale={locale} />
         <div className="w-noc-panele" data-kursor="ciemne">
           <Blog />
           <HomeFaq />

@@ -30,36 +30,36 @@
 
 :root {
   /* Color Palette (KOTA Mesh Ambient Light + VIS Editorial + Cosmic Hero) */
-  --color-bg-dark: #030712;
+  --color-bg-dark: #111111;
   --color-bg-surface: #F6F6F4;
   --color-bg-alt: #EFEFEA;
   --color-card-bg: #FFFFFF;
 
-  --color-dark-accent: #000000;
-  --color-text-main: #1E293B;
-  --color-text-dark: #0F172A;
-  --color-text-muted: #333336;
-  --color-text-dim: #94A3B8;
+  --color-dark-accent: #111111;
+  --color-text-main: #111111;
+  --color-text-dark: #111111;
+  --color-text-muted: #5B5B5B;
+  --color-text-dim: #8B8B8B;
 
-  --color-primary: #185FA5;
-  --color-primary-light: #38BDF8;
+  --color-primary: #E1532C;
+  --color-primary-light: #E1532C;
 
-  --color-cta: #D85A30;
-  --color-cta-hover: #C24A22;
-  --color-cta-glow: rgba(216, 90, 48, 0.35);
+  --color-cta: #E1532C;
+  --color-cta-hover: #F06A45;
+  --color-cta-glow: rgba(225, 83, 44, 0.35);
 
-  --color-growth: #10B981;
-  --color-growth-bg: #ECFDF5;
+  --color-growth: #E1532C;
+  --color-growth-bg: #FBE6DD;
 
-  --color-border: rgba(15, 23, 42, 0.08);
-  --color-border-hover: rgba(24, 95, 165, 0.35);
+  --color-border: rgba(17, 17, 17, 0.08);
+  --color-border-hover: rgba(225, 83, 44, 0.35);
 
   /* Elevation & Shadows */
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.09);
-  --shadow-cta: 0 10px 25px rgba(216, 90, 48, 0.35);
-  --shadow-floating: 0 14px 40px rgba(0, 0, 0, 0.25);
+  --shadow-sm: var(--w-cien-karta);
+  --shadow-md: var(--w-cien-karta);
+  --shadow-lg: var(--w-cien-okno);
+  --shadow-cta: none;
+  --shadow-floating: var(--w-cien-okno);
 
   /* Radii & Physics */
   --radius-sm: 8px;
@@ -67,8 +67,8 @@
   --radius-lg: 24px;
   --radius-full: 9999px;
   --container-width: 1240px;
-  --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: var(--r-d-std) var(--r-ease);
+  --transition-normal: var(--r-d-std) var(--r-ease);
 }
 
 *, *::before, *::after {
@@ -101,7 +101,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip; /* hidden robiło z body osobny kontener przewijania: psuło position: sticky i animation-timeline */
   position: relative;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -128,9 +128,9 @@ body::before {
   position: fixed;
   inset: 0;
   background: 
-    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 15% 65%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 75% 85%, rgba(216, 90, 48, 0.05) 0%, transparent 35%);
+    radial-gradient(circle at 85% 15%, rgba(225, 83, 44, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 15% 65%, rgba(225, 83, 44, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(225, 83, 44, 0.05) 0%, transparent 35%);
   pointer-events: none;
   z-index: 0;
 }
@@ -170,7 +170,7 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -179,21 +179,9 @@ button, input, select, textarea {
 }
 
 .section-tag span.asterisk {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   color: var(--color-primary);
   line-height: 1;
-}
-
-.hero-badge-tag {
-  color: #38BDF8 !important;
-  background: rgba(56, 189, 248, 0.12) !important;
-  border: 1px solid rgba(56, 189, 248, 0.3) !important;
-  padding: 0.35rem 0.9rem !important;
-  border-radius: var(--radius-full) !important;
-}
-
-.hero-badge-tag span.asterisk {
-  color: #38BDF8 !important;
 }
 
 .section-header {
@@ -217,7 +205,7 @@ button, input, select, textarea {
 }
 
 .section-header p {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   color: var(--color-text-muted);
 }
 
@@ -231,7 +219,7 @@ button, input, select, textarea {
   font-weight: 600;
   font-size: 1rem;
   border-radius: var(--radius-full);
-  transition: all var(--transition-normal);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
   cursor: pointer;
   white-space: nowrap;
   max-width: 100%;
@@ -250,14 +238,14 @@ button, input, select, textarea {
 
 .btn-primary {
   background-color: var(--color-cta);
-  color: #FFFFFF;
+  color: var(--w-na-pomaranczu, #111111);
   box-shadow: var(--shadow-cta);
 }
 
 .btn-primary:hover {
   background-color: var(--color-cta-hover);
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 35px rgba(216, 90, 48, 0.45);
+  transform: translateY(-2px);
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -269,9 +257,9 @@ button, input, select, textarea {
 
 .btn-secondary:hover {
   border-color: var(--color-text-dark);
-  background-color: #000000;
+  background-color: #111111;
   color: #FFFFFF;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 /* --- Header / Navigation (KOTA Style Menu) --- */
@@ -282,15 +270,15 @@ button, input, select, textarea {
   width: 100%;
   z-index: 1000;
   padding: 1.35rem 0;
-  transition: all var(--transition-normal);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
 }
 
 .header.scrolled {
   background: rgba(246, 246, 244, 0.92);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   padding: 0.9rem 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--w-cien-karta);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -301,7 +289,7 @@ button, input, select, textarea {
 }
 
 .logo {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text-dark);
   letter-spacing: -0.02em;
@@ -335,7 +323,7 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--color-text-dark);
   background: rgba(255, 255, 255, 0.9);
@@ -352,7 +340,7 @@ button, input, select, textarea {
 .lang-btn {
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: color var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease);
   min-width: 44px;
   min-height: 44px;
   display: inline-flex;
@@ -370,20 +358,20 @@ button, input, select, textarea {
 
 /* Header Hire Us Pill Button */
 .header-hire-btn {
-  background: #000000;
+  background: #111111;
   color: #FFFFFF;
   padding: 0.7rem 1.4rem;
   border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: all var(--transition-fast);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 0.875rem;
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
+  box-shadow: var(--w-cien-karta);
 }
 
 .header-hire-btn:hover {
   background: var(--color-cta);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(216, 90, 48, 0.35);
+  box-shadow: none;
 }
 
 /* Logowanie do panelu klienta (obok „Wyceń projekt”). Ta sama wysokość
@@ -398,7 +386,7 @@ button, input, select, textarea {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -410,7 +398,7 @@ button, input, select, textarea {
 }
 
 .header-login-btn:hover {
-  color: var(--color-cta) !important;
+  color: var(--w-pomarancz-tekst, #B63A18) !important;
   border-color: var(--color-cta) !important;
 }
 
@@ -424,15 +412,15 @@ button, input, select, textarea {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #000000;
+  background: #111111;
   color: #FFFFFF;
   font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
+  box-shadow: var(--w-cien-karta);
   /* Nie kurczy sie w ciasnym naglowku: przy 810-834 px flex sciskal go
      ponizej progu dotyku 44 px. */
   flex-shrink: 0;
@@ -447,7 +435,7 @@ button, input, select, textarea {
 .kota-fullscreen-menu {
   position: fixed;
   inset: 0;
-  background: #030712; /* Dark immersive background */
+  background: #111111; /* Dark immersive background */
   z-index: 2000;
   display: flex;
   flex-direction: column;
@@ -471,132 +459,27 @@ button, input, select, textarea {
   pointer-events: auto;
 }
 
-.kota-fullscreen-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-bottom: 5rem;
-}
-
 /* Giant Display Links */
-.kota-fullscreen-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-top: 2rem;
-}
-
-.kota-fullscreen-links li {
-  overflow: hidden;
-}
-
-.kota-fullscreen-links a {
-  display: inline-block;
-  font-family: var(--font-space), system-ui, sans-serif !important;
-  font-size: clamp(2.5rem, 4.8vw, 5rem);
-  font-weight: 800;
-  color: #FFFFFF;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  opacity: 0;
-  transform: translateY(100%);
-  animation: linkSlideUp 0.6s cubic-bezier(0.2, 1, 0.3, 1) forwards;
-  animation-delay: calc(0.3s + var(--delay, 0s));
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.kota-fullscreen-links a:hover {
-  color: var(--color-cta);
-  transform: translateX(20px);
-}
 
 /* On ~360px handsets (Galaxy S21 FE and similar) the clamp floor pinned these
    links at 2.5rem, which is wider than the viewport for the longest item
    ("POZYCJONOWANIE", 14 characters) and pushed it onto a second line.
    Below 430px the size scales with the viewport instead. */
-@media (max-width: 430px) {
-  .kota-fullscreen-links a {
-    font-size: clamp(1.5rem, 7.5vw, 2.5rem);
-  }
-}
-
-.kota-fullscreen-menu.closing .kota-fullscreen-links a {
-  animation: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
 
 .kota-menu-trigger.close-variant {
   background: #FFFFFF;
-  color: #000000;
+  color: #111111;
 }
 
 .kota-menu-trigger.close-variant:hover {
   background: var(--color-cta);
-  color: #FFFFFF;
+  color: var(--w-na-pomaranczu, #111111);
   transform: scale(1.08) rotate(90deg);
-}
-
-.kota-fullscreen-footer {
-  margin-top: auto;
-  display: flex;
-  /* Zawijanie: po przywroceniu widocznosci (keyframes fadeInOverlay nizej)
-     przy 390 px adres e-mail i numer lamaly sie w srodku przy gap 4rem. */
-  flex-wrap: wrap;
-  gap: 1.25rem 4rem;
-  opacity: 0;
-  animation: fadeInOverlay 0.6s ease forwards;
-  animation-delay: 0.8s;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 2rem;
-}
-
-.footer-contact, .footer-socials {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-label {
-  font-size: 0.85rem;
-  /* #333336 na tle menu #030712 mialo 1,60:1 - etykiety "Napisz do nas" /
-     "Zadzwon" byly praktycznie niewidoczne. #A1A1AA = 7,86:1. */
-  color: #A1A1AA;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.footer-value {
-  /* Prog dotykowy 44 px - bylo 29 px (sam wiersz tekstu). */
-  display: inline-flex;
-  white-space: nowrap;
-  align-items: center;
-  min-height: 44px;
-  color: #FFFFFF;
-  font-weight: 500;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-}
-
-.footer-value:hover {
-  color: var(--color-cta);
-}
-
-.contact-map-iframe {
-  filter: grayscale(100%) contrast(1.2) opacity(0.8);
-  transition: all 0.5s ease;
-}
-
-.contact-map-iframe:hover {
-  filter: grayscale(0%) contrast(1) opacity(1);
 }
 
 /* Hero Button Animations */
 .hero-btn-primary {
-  background: #0F172A;
+  background: #111111;
   color: #FFFFFF;
   padding: 1rem 2rem;
   border-radius: 9999px;
@@ -621,7 +504,7 @@ button, input, select, textarea {
   background: var(--color-cta);
   z-index: -1;
   clip-path: circle(0% at 50% 50%);
-  transition: clip-path 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: clip-path var(--r-d-wej) var(--r-ease);
 }
 
 .hero-btn-primary:hover::before {
@@ -630,8 +513,8 @@ button, input, select, textarea {
 
 .hero-btn-secondary {
   background: #FFFFFF;
-  color: #0F172A;
-  border: 1px solid #E2E8F0;
+  color: #111111;
+  border: 1px solid #E2E2E2;
   padding: 1rem 2rem;
   border-radius: 9999px;
   font-size: 1rem;
@@ -642,7 +525,7 @@ button, input, select, textarea {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  transition: color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease);
 }
 
 .hero-btn-secondary::before {
@@ -655,7 +538,7 @@ button, input, select, textarea {
   background: var(--color-cta);
   z-index: -1;
   clip-path: circle(0% at 50% 50%);
-  transition: clip-path 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: clip-path var(--r-d-wej) var(--r-ease);
 }
 
 .hero-btn-secondary:hover {
@@ -665,24 +548,6 @@ button, input, select, textarea {
 
 .hero-btn-secondary:hover::before {
   clip-path: circle(150% at 50% 50%);
-}
-
-@keyframes kotaMenuExpand {
-  0% {
-    clip-path: circle(0px at var(--trigger-x, calc(100vw - 3rem)) var(--trigger-y, 3rem));
-  }
-  100% {
-    clip-path: circle(150% at var(--trigger-x, calc(100vw - 3rem)) var(--trigger-y, 3rem));
-  }
-}
-
-@keyframes kotaMenuCollapse {
-  0% {
-    clip-path: circle(150% at var(--trigger-x, calc(100vw - 3rem)) var(--trigger-y, 3rem));
-  }
-  100% {
-    clip-path: circle(0px at var(--trigger-x, calc(100vw - 3rem)) var(--trigger-y, 3rem));
-  }
 }
 
 @keyframes linkSlideUp {
@@ -698,8 +563,8 @@ button, input, select, textarea {
 
 /* Global Apple-style Dense Spacing (Overriding inline styles) */
 section, aside.pricing, aside.contact, aside.why-us {
-  padding-top: 5.5rem !important;
-  padding-bottom: 5.5rem !important;
+  padding-top: var(--w-odstep, 5.5rem) !important;
+  padding-bottom: var(--w-odstep, 5.5rem) !important;
 }
 
 /* Biblioteka wpisow nie ma okruszkow ani .subpage-hero, wiec jej pierwsza
@@ -707,9 +572,6 @@ section, aside.pricing, aside.contact, aside.why-us {
    naglowkiem (przy 390 i 768 px gorne 7 px liter pod paskiem). Odstep =
    wysokosc naglowka + ten sam rytm sekcji. !important, bo regula ogolna
    wyzej tez go ma (05.10.2026). */
-.blog-library-top {
-  padding-top: calc(89px + 5.5rem) !important;
-}
 
 .section-header {
   margin-bottom: 2.5rem !important;
@@ -734,46 +596,6 @@ section, aside.pricing, aside.contact, aside.why-us {
   padding-top: 1.5rem !important;
 }
 
-
-
-.hero-grid {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 3.5rem;
-  align-items: center;
-}
-
-.hero-content h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
-  line-height: 1.12;
-}
-
-.hero-content h1 span.highlight {
-  background: linear-gradient(135deg, #60A5FA, #38BDF8, #F97316);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: #94A3B8;
-  margin-bottom: 2.25rem;
-  max-width: 620px;
-}
-
-.hero-cta-group {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
 .hero-proof {
   display: flex;
   align-items: center;
@@ -782,160 +604,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.proof-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #E2E8F0;
-}
-
-.proof-stars {
-  color: #F59E0B;
-}
-
-.hero-visual {
-  position: relative;
-}
-
-.hero-card-preview {
-  background: #0F172A;
-  border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  color: #FFFFFF;
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.preview-badge {
-  display: inline-block;
-  background: rgba(56, 189, 248, 0.12);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 0.3rem 0.85rem;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
-}
-
-.preview-metric {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: #38BDF8;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.preview-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.preview-bar {
-  width: 100%;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-top: 1.5rem;
-}
-
-.preview-progress {
-  width: 83%;
-  height: 100%;
-  background: linear-gradient(90deg, #38BDF8, var(--color-growth));
-  border-radius: 4px;
-}
-
-.floating-pill {
-  position: absolute;
-  background: #FFFFFF;
-  padding: 0.85rem 1.35rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border: 1px solid var(--color-border);
-  color: var(--color-text-dark);
-}
-
-.pill-1 {
-  bottom: -20px;
-  left: -20px;
-}
-
-.pill-2 {
-  top: -15px;
-  right: -15px;
-}
-
-.pill-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--color-growth-bg);
-  color: var(--color-growth);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
 /* --- 02. Trust Bar --- */
-.trust-bar {
-  padding: 4rem 0;
-}
-
-.trust-title {
-  text-align: left;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-text-dark);
-  font-weight: 600;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.trust-marquee-track {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  width: max-content;
-}
-
-.trust-pill-tile {
-  background: #000000;
-  color: #FFFFFF;
-  padding: 1.4rem 2.8rem;
-  border-radius: 20px;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-width: 170px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: transform var(--transition-fast);
-  flex-shrink: 0;
-}
-
-.trust-pill-tile:hover {
-  transform: translateY(-4px);
-}
 
 /* --- 03. Services --- */
 .services {
@@ -956,9 +625,8 @@ section, aside.pricing, aside.contact, aside.why-us {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: 2.25rem 2rem;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast);
+  border: 1px solid #E2E2E2;
+  transition: transform var(--r-d-std) var(--r-ease);
 }
 
 .kota-pillar-card:hover {
@@ -967,7 +635,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .kota-pillar-num {
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-text-muted);
   margin-bottom: 1.5rem;
@@ -978,7 +646,7 @@ section, aside.pricing, aside.contact, aside.why-us {
    (reset marginesów w * { margin: 0 }, font-family i text-wrap mają h3 i h4 wspólne). */
 .kota-pillar-card h3,
 .kota-pillar-card h4 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text-dark);
   line-height: 1.15;
@@ -986,7 +654,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .kota-pillar-card p {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -1020,11 +688,11 @@ section, aside.pricing, aside.contact, aside.why-us {
   border-radius: var(--radius-lg);
   padding: 2.75rem 2.25rem;
   box-shadow: var(--shadow-md);
-  transition: all var(--transition-normal);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
 }
 
 .service-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
   border-color: var(--color-border-hover);
 }
@@ -1033,7 +701,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: rgba(24, 95, 165, 0.08);
+  background: rgba(225, 83, 44, 0.08);
   color: var(--color-primary);
   display: flex;
   align-items: center;
@@ -1042,14 +710,14 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .service-card h3 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   margin-bottom: 1rem;
   color: var(--color-text-dark);
 }
 
 .service-card p {
   color: var(--color-text-muted);
-  font-size: 0.975rem;
+  font-size: 1rem;
   margin-bottom: 1.5rem;
 }
 
@@ -1063,7 +731,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .service-features li {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -1078,278 +746,14 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 /* --- 04. Portfolio (KOTA LIGHT THEME DECK) --- */
-.portfolio-kota-section {
-  padding: 8rem 0;
-  position: relative;
-  overflow: hidden;
-  background-color: transparent;
-  color: var(--color-text-dark);
-}
-
-.dark-tag {
-  color: #38BDF8 !important;
-}
-
-.dark-tag span.asterisk {
-  color: #38BDF8 !important;
-}
-
-.kota-deck-container {
-  position: relative;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  height: 580px;
-  perspective: 1500px;
-}
 
 /* KOTA True Deck Stacked Card */
-.kota-stacked-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #FFFFFF;
-  border-radius: 36px;
-  border-top-right-radius: 140px;
-  padding: 4.5rem 4.5rem;
-  border: 1px solid #1a1a1a;
-  display: grid;
-  grid-template-columns: 1.1fr 1.25fr;
-  gap: 4rem;
-  align-items: center;
-  min-height: 560px;
-  overflow: hidden;
-  user-select: none;
-  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform, opacity;
-}
-
-.kota-slide-animating {
-  transform: translateX(110%) rotate(5deg) scale(0.9) !important;
-  opacity: 0 !important;
-  pointer-events: none;
-}
-
-.kota-card-mesh-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: background 0.8s ease;
-  z-index: 1;
-}
-
-.kota-card-left {
-  position: relative;
-  z-index: 5;
-}
-
-.kota-brand-logo-wrapper {
-  margin-bottom: 2.75rem;
-}
-
-.kota-metric-wrapper {
-  margin-bottom: 2.5rem;
-}
-
-.kota-giant-metric {
-  font-size: clamp(5rem, 8vw, 7.2rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.1rem;
-}
-
-.kota-metric-subtext {
-  font-size: 1.3rem;
-  color: var(--color-text-muted);
-  line-height: 1.4;
-  max-width: 440px;
-}
-
-.kota-view-project-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.95rem 2rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: transparent;
-  color: var(--color-text-dark);
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.kota-view-project-btn:hover {
-  background: #000000;
-  color: #FFFFFF;
-  border-color: #000000;
-  transform: translateY(-2px);
-}
-
-.kota-btn-arrow {
-  font-size: 1.2rem;
-  transition: transform 0.3s ease;
-}
-
-.kota-view-project-btn:hover .kota-btn-arrow {
-  transform: translateX(4px);
-}
 
 /* KOTA Right Desktop Web Preview Mockup Card (WOGAN style - Frame 20) */
-.kota-desktop-preview-card {
-  background: #D1FAE5;
-  border-radius: 24px;
-  padding: 2.25rem;
-  color: #064E3B;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  min-height: 360px;
-  justify-content: space-between;
-}
-
-.kota-desktop-img {
-  height: 180px;
-  border-radius: 14px;
-  background-size: cover;
-  background-position: center;
-}
-
-.kota-desktop-content h3 {
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: #064E3B;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.kota-desktop-content p {
-  font-size: 0.875rem;
-  color: #047857;
-  line-height: 1.4;
-  margin-bottom: 1rem;
-}
-
-.kota-desktop-pill-btn {
-  display: inline-block;
-  background: #059669;
-  color: #FFFFFF;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.5rem 1.25rem;
-  border-radius: var(--radius-full);
-}
 
 /* KOTA Right Side 3 White Phone Screen Cards */
-.kota-card-right {
-  position: relative;
-  z-index: 5;
-}
-
-.kota-phone-trio {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
-}
-
-.kota-phone-card {
-  width: 185px;
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  padding: 0.85rem;
-  color: #0F172A;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  flex-shrink: 0;
-}
-
-.kota-phone-card.highlight-phone {
-  width: 205px;
-  border-color: #38BDF8;
-  box-shadow: 0 30px 60px rgba(56, 189, 248, 0.35);
-  z-index: 2;
-}
-
-.kota-phone-screen-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
-  padding: 0 0.2rem;
-}
-
-.kota-phone-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #000000;
-}
-
-.kota-phone-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #333336;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.kota-phone-img {
-  height: 195px;
-  border-radius: 14px;
-  background-size: cover;
-  background-position: center;
-  margin-bottom: 0.75rem;
-}
-
-.kota-phone-body h4 {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #0F172A;
-  margin-bottom: 0.25rem;
-  line-height: 1.2;
-}
-
-.kota-phone-body p {
-  font-size: 0.75rem;
-  color: #333336;
-  line-height: 1.3;
-}
 
 /* KOTA Bottom-Right Carousel Next Arrow */
-.kota-deck-next-btn {
-  position: absolute;
-  bottom: 2.75rem;
-  right: 2.75rem;
-  z-index: 20;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.05);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.kota-deck-next-btn:hover {
-  background: #FFFFFF;
-  color: #000000;
-  transform: scale(1.12);
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
-}
 
 /* --- 05. Pricing --- */
 .pricing {
@@ -1371,7 +775,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-md);
-  transition: all var(--transition-normal);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
   position: relative;
 }
 
@@ -1393,18 +797,18 @@ section, aside.pricing, aside.contact, aside.why-us {
   padding: 0.25rem 0.95rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(24, 95, 165, 0.3);
+  box-shadow: none;
   z-index: 2;
 }
 
 .pricing-header h3 {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   color: var(--color-text-dark);
   margin-bottom: 0.5rem;
 }
 
 .pricing-desc {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
   min-height: 4.8rem;
   margin-bottom: 1.25rem;
@@ -1429,7 +833,7 @@ section, aside.pricing, aside.contact, aside.why-us {
    samej linii bazowej. Inline-owy span dziedziczy zawijanie z .price-amount,
    wiec na waskich kartach przedrostek lamie sie razem z kwota, a nie osobno. */
 .price-from {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-text-muted);
   margin-right: 0.45rem;
@@ -1447,7 +851,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .pricing-features li {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-text-main);
   display: flex;
   align-items: flex-start;
@@ -1467,7 +871,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   background: #FFFFFF;
   padding: 1.75rem;
   border-radius: var(--radius-lg);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-text-main);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
@@ -1476,44 +880,6 @@ section, aside.pricing, aside.contact, aside.why-us {
 /* --- 06. Why Us --- */
 .why-us {
   padding: 7rem 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-}
-
-.stat-card {
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 3.5rem 2rem;
-  text-align: center;
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-normal);
-}
-
-.stat-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-}
-
-.stat-number {
-  font-size: clamp(3.2rem, 5.5vw, 4.5rem);
-  font-weight: 700;
-  color: var(--color-text-dark);
-  line-height: 1;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.03em;
-}
-
-.stat-label {
-  font-size: 1.05rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  max-width: 280px;
-  margin: 0 auto;
 }
 
 /* --- 07. Process --- */
@@ -1539,13 +905,13 @@ section, aside.pricing, aside.contact, aside.why-us {
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
 }
 
 .kota-tab.active, .kota-tab:hover {
-  background: #000000;
+  background: #111111;
   color: #FFFFFF;
-  border-color: #000000;
+  border-color: #111111;
 }
 
 .process-diagram-wrapper {
@@ -1564,7 +930,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   width: 55%;
   height: 55%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(225, 83, 44, 0.15) 0%, rgba(225, 83, 44, 0.08) 50%, transparent 70%);
   pointer-events: none;
   filter: blur(20px);
 }
@@ -1573,10 +939,10 @@ section, aside.pricing, aside.contact, aside.why-us {
   position: absolute;
   width: 82%;
   height: 82%;
-  border: 1.5px dashed rgba(15, 23, 42, 0.25);
+  border: 1.5px dashed rgba(17, 17, 17, 0.25);
   border-radius: 50%;
   pointer-events: none;
-  transition: transform 0.05s linear;
+  transition: transform var(--r-d-mikro) linear;
 }
 
 .process-center-text {
@@ -1586,7 +952,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   border-radius: 50%;
   background: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--w-cien-okno);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1594,7 +960,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   text-align: center;
   padding: 1.75rem;
   z-index: 2;
-  transition: all 0.3s ease;
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
 }
 
 /* Larger Node Circles (135px x 135px) Directly Centered On Ring Line */
@@ -1602,14 +968,14 @@ section, aside.pricing, aside.contact, aside.why-us {
   width: 135px;
   height: 135px;
   border-radius: 50%;
-  background: #0F172A;
+  background: #111111;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--w-cien-okno);
+  transition: transform var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease);
   z-index: 4;
   user-select: none;
   cursor: pointer;
@@ -1634,7 +1000,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .process-node-title {
-  font-size: 0.83rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.25;
   font-family: var(--font-space), system-ui, sans-serif;
@@ -1643,24 +1009,24 @@ section, aside.pricing, aside.contact, aside.why-us {
 /* Node Highlight & Active States (No black outline on green circle!) */
 .process-node-interactive.highlight,
 .process-node-interactive.active {
-  background: #D2F535;
-  color: #0F172A;
+  background: #E1532C;
+  color: #111111;
   border: none !important;
-  box-shadow: 0 15px 35px rgba(210, 245, 53, 0.45);
+  box-shadow: none;
 }
 
 /* Hover Animation: Zoom + Neon Glow */
 .process-node-interactive:hover {
   transform: translate(-50%, -50%) scale(1.18) !important;
-  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.5);
-  border-color: #38BDF8;
+  box-shadow: none;
+  border-color: #E1532C;
   z-index: 10;
 }
 
 .process-node-interactive.highlight:hover,
 .process-node-interactive.active:hover {
-  box-shadow: 0 20px 45px rgba(210, 245, 53, 0.7);
-  border-color: #0F172A;
+  box-shadow: none;
+  border-color: #111111;
 }
 
 .process-grid-fallback {
@@ -1723,61 +1089,13 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .results-text p {
   color: var(--color-text-dim);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   max-width: 600px;
 }
 
 /* --- 09. Testimonials --- */
 .testimonials {
   padding: 7rem 0;
-}
-
-.testimonial-card {
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 3rem 2.5rem;
-  max-width: 820px;
-  margin: 0 auto;
-  box-shadow: var(--shadow-md);
-  text-align: center;
-}
-
-.testimonial-quote {
-  font-size: 1.25rem;
-  color: var(--color-text-dark);
-  margin-bottom: 2rem;
-  line-height: 1.65;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.author-avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--color-text-dark);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
-.author-info h4 {
-  font-size: 1rem;
-  color: var(--color-text-dark);
-  margin-bottom: 0.1rem;
-}
-
-.author-info p {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
 }
 
 /* --- 10. Blog --- */
@@ -1812,7 +1130,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   /* Kreska akcentu jest tu przezroczysta, zeby wiersze nie przeskakiwaly
      w poziomie po wyroznieniu najnowszego. */
   border-left: 2px solid transparent;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: border-color var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease);
 }
 
 .blog-index-row--latest {
@@ -1834,7 +1152,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--color-text-dark);
-  transition: color var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease);
 }
 
 /* Tytul jest teraz <h3>, a globalna regula h1-h6 narzuca Inter z !important.
@@ -1867,7 +1185,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   align-items: flex-end;
   gap: 0.35rem;
   white-space: nowrap;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
@@ -1884,7 +1202,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   }
 
   .blog-index-row:hover .blog-index-title {
-    color: var(--color-cta);
+    color: var(--w-pomarancz-tekst, #B63A18);
   }
 }
 
@@ -1926,7 +1244,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   }
 
   .blog-index-standfirst {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 }
 
@@ -1975,7 +1293,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .company-details li {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-text-main);
   display: flex;
   gap: 0.75rem;
@@ -1987,7 +1305,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .form-label {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--color-text-dark);
@@ -2000,37 +1318,12 @@ section, aside.pricing, aside.contact, aside.why-us {
   border-radius: var(--radius-sm);
   background: #FAFAFA;
   color: var(--color-text-dark);
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--r-d-std) var(--r-ease);
 }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   border-color: var(--color-primary);
   background: #FFFFFF;
-}
-
-.budget-pills {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.budget-pill {
-  padding: 0.55rem 1.1rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  background: #FAFAFA;
-  color: var(--color-text-muted);
-  transition: all var(--transition-fast);
-}
-
-.budget-pill.selected {
-  background: var(--color-text-dark);
-  color: #FFFFFF;
-  border-color: var(--color-text-dark);
-  font-weight: 600;
 }
 
 /* --- KOTA Floating Project Pill CTA Button (Bottom Right) --- */
@@ -2039,17 +1332,17 @@ section, aside.pricing, aside.contact, aside.why-us {
   bottom: 2rem;
   right: 2rem;
   z-index: 999;
-  background: #000000;
+  background: #111111;
   color: #FFFFFF;
   padding: 0.85rem 1.6rem;
   border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   box-shadow: var(--shadow-floating);
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: all var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
 }
 
 /* Na telefonie i tablecie przycisk pojawia sie dopiero po przewinieciu
@@ -2075,8 +1368,8 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .kota-floating-cta:hover {
   background: var(--color-cta);
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 16px 40px rgba(216, 90, 48, 0.45);
+  transform: translateY(-2px);
+  box-shadow: none;
 }
 
 /* Baner zgody jest fixed na dole ekranu z z-index 100000, a staly przycisk
@@ -2092,8 +1385,8 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* --- Footer --- */
 .footer {
-  background: #000000;
-  color: #94A3B8;
+  background: #111111;
+  color: #8B8B8B;
   padding: 4.5rem 0 2.5rem;
 }
 
@@ -2118,8 +1411,8 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 .footer-links a {
-  font-size: 0.9rem;
-  transition: color var(--transition-fast);
+  font-size: 0.875rem;
+  transition: color var(--r-d-std) var(--r-ease);
 }
 
 /* Prog dotyku 44 px tylko tam, gdzie sie dotyka (05.10.2026): linki stopki
@@ -2161,14 +1454,14 @@ body.has-cookie-banner .kota-floating-cta {
   text-align: center;
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
 }
 
 /* --- Modal Overlay --- */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(17, 17, 17, 0.7);
   backdrop-filter: blur(12px);
   z-index: 2000;
   display: flex;
@@ -2198,12 +1491,6 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 @media (max-width: 992px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .kota-main-card { grid-template-columns: 1fr; padding: 2.5rem; border-top-right-radius: 36px; }
-  .kota-deck-container { padding-left: 0; }
-  .kota-deck-edge { display: none; }
-  .kota-phone-trio { flex-wrap: wrap; }
-  .kota-phone-card { width: 140px; }
   .contact-box { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .process-diagram-wrapper { display: none; }
@@ -2229,7 +1516,7 @@ body.has-cookie-banner .kota-floating-cta {
   }
   .header-login-label { display: none; }
   .logo {
-    font-size: 1.15rem !important;
+    font-size: 1.125rem !important;
   }
   .lang-switcher {
     padding: 0.3rem 0.6rem !important;
@@ -2241,36 +1528,14 @@ body.has-cookie-banner .kota-floating-cta {
   .kota-menu-trigger {
     width: 44px !important;
     height: 44px !important;
-    font-size: 1.1rem !important;
+    font-size: 1.125rem !important;
   }
-
-  .hero-partners-row {
-    bottom: 1rem !important;
-    left: 1rem !important;
-    right: 1rem !important;
-    gap: 1.2rem !important;
-    justify-content: center !important;
-    opacity: 0.75 !important;
-  }
-
-  .hero-partners-row span {
-    font-size: 0.75rem !important;
-  }
-
-  .mobile-toggle { display: block; }
   .footer-grid { grid-template-columns: 1fr; }
 
   /* Global Section & Container Spacing Optimization (Apple Style) */
   .container {
     padding-left: 1.25rem !important;
     padding-right: 1.25rem !important;
-  }
-  section, aside.pricing, aside.contact, aside.why-us {
-    padding-bottom: 3.5rem !important;
-    padding-top: 3.5rem !important;
-  }
-  .blog-library-top {
-    padding-top: calc(79px + 3.5rem) !important;
   }
   /* Subpage Hero mobile padding */
   .subpage-hero {
@@ -2311,7 +1576,7 @@ body.has-cookie-banner .kota-floating-cta {
     bottom: 1.25rem;
     right: 1.25rem;
     padding: 0.65rem 1.2rem;
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     min-height: 44px;
   }
 
@@ -2345,7 +1610,7 @@ body.has-cookie-banner .kota-floating-cta {
     height: 240px !important;
     transform-origin: bottom center !important;
     border-radius: 20px 20px 0 0 !important;
-    box-shadow: 0 -15px 40px rgba(0,0,0,0.5) !important;
+    box-shadow: var(--w-cien-karta-hover) !important;
     border: 1px solid rgba(255,255,255,0.18) !important;
     border-bottom: none !important;
     margin-top: 0 !important;
@@ -2381,34 +1646,25 @@ body.has-cookie-banner .kota-floating-cta {
 /* --- Minimalist Animations & Micro-Interactions (Apple & KOTA Grade) --- */
 
 /* 1. Hero Partner Logo Hover Glow */
-.hero-partner-item {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.hero-partner-item:hover {
-  opacity: 1 !important;
-  color: #FFFFFF !important;
-  letter-spacing: 0.12em !important;
-  text-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
-}
 
 /* 2. WhyUs Card Hover Lift & Glass Sheen */
 .whyus-card-item {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease !important;
+  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease) !important;
 }
 .whyus-card-item:hover {
-  transform: translateY(-6px) !important;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08) !important;
-  border-color: rgba(24, 95, 165, 0.25) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: var(--w-cien-karta-hover) !important;
+  border-color: rgba(182, 58, 24, 0.25) !important;
 }
 
 /* 3. Services Card & Icon Hover Animation */
 .service-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease) !important;
 }
 .service-card:hover {
-  transform: translateY(-6px) !important;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(24, 95, 165, 0.3) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: var(--w-cien-karta-hover) !important;
+  border-color: rgba(182, 58, 24, 0.3) !important;
 }
 .service-card:hover .service-icon {
   transform: scale(1.08) rotate(4deg) !important;
@@ -2416,7 +1672,7 @@ body.has-cookie-banner .kota-floating-cta {
   color: #FFFFFF !important;
 }
 .service-icon {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, color 0.4s ease !important;
+  transition: transform var(--r-d-std) var(--r-ease), background var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease) !important;
 }
 
 /* 4. Pricing Badge Shimmer Glow & Button Arrow Slide */
@@ -2424,48 +1680,35 @@ body.has-cookie-banner .kota-floating-cta {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-.pricing-featured-badge, .booster-badge {
-  background: linear-gradient(90deg, #185FA5 0%, #38BDF8 50%, #185FA5 100%) !important;
+.pricing-featured-badge {
+  background: linear-gradient(90deg, #E1532C 0%, #E1532C 50%, #E1532C 100%) !important;
   background-size: 200% 100% !important;
   animation: shimmerGlow 4s infinite linear !important;
 }
 .pricing-card .btn {
   margin-top: auto !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease) !important;
 }
 .pricing-card .btn:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 20px rgba(24, 95, 165, 0.25) !important;
+  box-shadow: none!important;
 }
 
 /* 5. Clean Floating CTA Button Style (No Glow) */
 .kota-floating-cta {
   animation: none !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+  box-shadow: var(--w-cien-karta-hover) !important;
+  transition: transform var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease) !important;
 }
 .kota-floating-cta:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24) !important;
+  box-shadow: var(--w-cien-karta-hover) !important;
 }
 
 
 
 
 /* Portfolio Mobile Aware Image */
-.portfolio-mobile-aware-img {
-  width: 100%;
-  margin-top: -75px;
-  height: calc(100% + 75px);
-  object-fit: cover;
-  object-position: top;
-}
-@media (max-width: 768px) {
-  .portfolio-mobile-aware-img {
-    margin-top: 0;
-    height: 100%;
-  }
-}
 
 @media (max-width: 1024px) {
   .testimonials-arrows {
@@ -2477,13 +1720,13 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* --- Article Content Formatting --- */
 .article-content {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   line-height: 1.65;
   color: var(--color-text-main);
 }
 
 .article-content h2 {
-  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   color: var(--color-text-dark);
   margin-top: 3.5rem;
   margin-bottom: 1.5rem;
@@ -2492,7 +1735,7 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 .article-content h3 {
-  font-size: clamp(1.4rem, 2vw, 1.6rem);
+  font-size: 1.5rem;
   color: var(--color-text-dark);
   margin-top: 2.5rem;
   margin-bottom: 1.25rem;
@@ -2502,7 +1745,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 .article-content p {
   margin-bottom: 1.5rem;
-  color: #4B5563; /* slightly darker than standard muted for readability */
+  color: #5B5B5B; /* slightly darker than standard muted for readability */
 }
 
 .article-content ul, .article-content ol {
@@ -2514,7 +1757,7 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 .article-content li {
-  color: #4B5563;
+  color: #5B5B5B;
 }
 
 .article-content a {
@@ -2522,11 +1765,11 @@ body.has-cookie-banner .kota-floating-cta {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease);
 }
 
 .article-content a:hover {
-  color: var(--color-cta);
+  color: var(--w-pomarancz-tekst, #B63A18);
 }
 
 .article-content .pro-tip, .article-content blockquote {
@@ -2557,8 +1800,8 @@ body.has-cookie-banner .kota-floating-cta {
   margin: 0 0 1.75rem;
   padding: 1rem 1.15rem;
   border-radius: 14px;
-  background: var(--w-papier-2, #F5EFE6);
-  border: 1px solid var(--w-linia, rgba(10, 19, 55, 0.1));
+  background: var(--w-papier-2, #FDF3EE);
+  border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1));
   line-height: 1.55;
 }
 
@@ -2566,12 +1809,11 @@ body.has-cookie-banner .kota-floating-cta {
   background: transparent;
   padding: 0;
   border-radius: 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .article-content table {
   width: 100% !important;
-  min-width: max-content !important;
   border-collapse: collapse !important;
   text-align: left !important;
   margin-bottom: 2.5rem;
@@ -2588,7 +1830,7 @@ body.has-cookie-banner .kota-floating-cta {
 .article-content td {
   padding: 1rem;
   border-bottom: 1px solid var(--color-border);
-  color: #4B5563;
+  color: #5B5B5B;
   max-width: 450px;
 }
 
@@ -2597,9 +1839,21 @@ body.has-cookie-banner .kota-floating-cta {
   margin-bottom: 2.5rem;
 }
 
+/* Od 641 px kolumny mieszczą się w szerokości tekstu dzięki zawijaniu (30.12.2026: na tablecie tabele miały do 1 700 px
+   w ramce 680 px). W bok przewija się tylko tabela od 7 kolumn i tabela na telefonie. */
+@media (min-width: 641px) {
+  .article-content table { min-width: 0 !important; }
+  .article-content th { white-space: normal; }
+  .article-content td { max-width: none; }
+}
+@media (min-width: 641px) and (max-width: 899.98px) {
+  .article-content table:has(tr > :nth-child(7)) { min-width: max-content !important; }
+  .article-content table:not(:has(tr > :nth-child(7))) :is(th, td) { padding: 12px; font-size: 0.875rem; }
+}
+@media (max-width: 640px) { .article-content table { min-width: max-content !important; } }
 /* Jeden styl tabel w artykułach (CompareTable i zwykłe tabele): zawijanie tekstu,
    na telefonie tabela ma 560 px i przewija się w kontenerze. */
-.article-content .tabela-artykulu table { min-width: 0 !important; margin-bottom: 0; font-size: 0.95rem; }
+.article-content .tabela-artykulu table { min-width: 0 !important; margin-bottom: 0; font-size: 1rem; }
 .article-content .tabela-artykulu th,
 .article-content .tabela-artykulu td { white-space: normal; max-width: none; padding: 0.75rem 1rem; }
 .article-content .tabela-artykulu th { font-weight: 700; }
@@ -2610,8 +1864,8 @@ body.has-cookie-banner .kota-floating-cta {
 /* Podpis tabeli i wskazówka przewijania (CompareTable) */
 .tabela-przewijana {
   background:
-    linear-gradient(to right, var(--w-papier, #FDF9F4) 30%, rgba(253, 249, 244, 0)) 0 0 / 40px 100% no-repeat local,
-    linear-gradient(to left, var(--w-papier, #FDF9F4) 30%, rgba(253, 249, 244, 0)) 100% 0 / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 0 0 / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 100% 0 / 40px 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 0 0 / 14px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 100% 0 / 14px 100% no-repeat scroll;
 }
@@ -2638,7 +1892,7 @@ body.has-cookie-banner .kota-floating-cta {
     overflow-wrap: break-word !important;
   }
   .impressum-tabela th {
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     color: var(--w-tusz-2);
   }
 }
@@ -2650,9 +1904,9 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Article Content Formatting */
 .article-content {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
-  color: #333336;
+  color: #111111;
 }
 .article-content p {
   margin-bottom: 1.5rem;
@@ -2660,14 +1914,14 @@ body.has-cookie-banner .kota-floating-cta {
 .article-content h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1D1D1F;
+  color: #111111;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
 .article-content h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1D1D1F;
+  color: #111111;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -2679,19 +1933,19 @@ body.has-cookie-banner .kota-floating-cta {
   margin-bottom: 0.5rem;
 }
 .article-content a {
-  color: #1D1D1F;
+  color: #111111;
   text-decoration: underline;
   text-decoration-color: #86868B;
   text-underline-offset: 3px;
   font-weight: 500;
 }
 .article-content a:hover {
-  text-decoration-color: #1D1D1F;
+  text-decoration-color: #111111;
 }
 
 .article-content .lead {
-  font-size: 1.4rem;
-  color: #1D1D1F;
+  font-size: 1.5rem;
+  color: #111111;
   line-height: 1.5;
   margin-bottom: 2.5rem;
   font-weight: 500;
@@ -2699,15 +1953,6 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 /* PageSpeed LCP Fix - Desktop Only */
-@keyframes heroLcpPop {
-  0% { opacity: 0.99; transform: scale(0.98) translateY(20px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-@media (min-width: 768px) {
-  .hero-lcp-image {
-    animation: heroLcpPop 0.8s ease-out forwards;
-  }
-}
 
 /* ---------------------------------------------------------------------------
    HERO TYPOGRAPHY OVERLAY
@@ -2723,24 +1968,6 @@ body.has-cookie-banner .kota-floating-cta {
      EN  top of "SEO" =  92.1 / 810 = 11.37%
      PL  top of "SEO" = 132.5 / 810 = 16.36%
    --------------------------------------------------------------------------- */
-.hero-art {
-  position: relative;
-  width: 100%;
-  max-width: min(1400px, 133vh);
-  aspect-ratio: 1440 / 810;
-  margin: 0 auto;
-  container-type: inline-size;
-}
-
-.hero-art-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 30px rgba(216, 90, 48, 0.3));
-}
 
 /* English anchors, all measured off seo-for-companies.svg:
      top    92.1  = top edge of the "SEO" glyphs
@@ -2748,28 +1975,9 @@ body.has-cookie-banner .kota-floating-cta {
      left   507.1 = right edge of "SEO"; the column starts just clear of it
    Normal wrapping (not `balance`) so every line runs the full column width and
    the block actually reaches back toward "SEO" instead of shrinking away. */
-.hero-seo-h1 {
-  position: absolute;
-  top: 11.37%;
-  right: 16.97%;
-  width: 46%;
-  margin: 0;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 400;
-  color: var(--color-cta);
-  text-align: right;
-  letter-spacing: 0.08em;
-  font-size: 1.2vw; /* fallback for browsers without container query units */
-  font-size: 1.69cqw;
-  line-height: 1.36;
-  z-index: 10;
-}
 
 /* Everything after the lead sentence is white, mirroring how the SVG's own
    paragraphs open in the accent colour and continue in white. */
-.hero-seo-h1-rest {
-  color: #FFFFFF;
-}
 
 /* Polish artwork is laid out differently and must be measured separately:
      top    132.5 = top edge of "SEO" (40 units lower than the English one)
@@ -2778,14 +1986,6 @@ body.has-cookie-banner .kota-floating-cta {
    The narrower column (right edge 47 units further left than the paragraph
    block) needs a smaller size to still resolve to 4 lines and clear "które",
    whose own top edge starts at y 254.9. */
-.hero-seo-h1-pl {
-  top: 16.36%;
-  right: 27.92%;
-  width: 35%;
-  font-size: 1.04vw;
-  font-size: 1.43cqw;
-  line-height: 1.24;
-}
 
 
 /* ---------------------------------------------------------------------------
@@ -2810,8 +2010,8 @@ body.has-cookie-banner .kota-floating-cta {
 
 @media (max-width: 600px) {
   .subpage-hero h1 {
-    font-size: clamp(1.9rem, 8.4vw, 2.6rem) !important;
-    line-height: 1.15 !important;
+    font-size: var(--w-h1) !important;
+    line-height: 1.1 !important;
   }
 
   /* The sub-headline sits two siblings after the H1 - a div on three pages, an
@@ -2819,7 +2019,7 @@ body.has-cookie-banner .kota-floating-cta {
      would now outrank the H1 it follows, so it scales with it. */
   .subpage-hero h1 + div + div,
   .subpage-hero h1 + div + h2 {
-    font-size: clamp(1.5rem, 6.4vw, 2.05rem) !important;
+    font-size: clamp(1.5rem, 6.4vw, 2rem) !important;
     line-height: 1.2 !important;
   }
 }
@@ -3025,38 +2225,9 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Pasek klientów pod ścianą: to tu mieszka tekst, który wcześniej niosły
    karty karuzeli – widoczny, nie schowany pod hover. */
-.portfolio-clients {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: 1rem 1.25rem 0;
-}
-
-@media (min-width: 768px) {
-  .portfolio-clients { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-}
-
-.portfolio-client {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(15, 23, 42, 0.12);
-}
 
 /* Loga są narysowane w ciemnym kolorze i ściana wróciła na jasne tło sekcji,
    więc odwracanie ich (potrzebne przy ciemnym pasie) jest już zbędne. */
-.portfolio-client-logo {
-  opacity: 0.9;
-}
-
-.portfolio-client-note {
-  color: #4B5563;
-  font-size: 1rem;
-  line-height: 1.5;
-  margin: 0;
-}
 
 .portfolio-client-cta {
   /* Prog dotykowy 44 px - bylo 25 px (sam wiersz tekstu). */
@@ -3066,8 +2237,8 @@ body.has-cookie-banner .kota-floating-cta {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-cta);
-  font-size: 0.95rem;
+  color: var(--w-pomarancz-tekst, #B63A18);
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -3094,39 +2265,17 @@ body.has-cookie-banner .kota-floating-cta {
   }
 }
 
-.portfolio-head-visual img,
-.portfolio-head-visual video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.18);
-}
-
-/* Film reaguje na OBA wymiary okna: szerokosc ogranicza kolumna siatki,
-   wysokosc - proporcja okna (58vh przeliczone na szerokosc przez aspekt
-   16:9). Zmiana samej wysokosci okna tez przeskalowuje film - wczesniej
-   rozmiar liczyl sie wylacznie z szerokosci kolumny i przy zmianie
-   proporcji stal w miejscu. Aspekt sztywno 16:9, zero letterboxu. */
-.portfolio-head-visual video {
-  aspect-ratio: 16 / 9;
-  width: min(100%, calc(58vh * 16 / 9));
-  height: auto;
-  object-fit: cover;
-  margin-inline: auto;
-}
-
 .portfolio-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-cta);
+  color: var(--w-pomarancz-tekst, #B63A18);
   margin-bottom: 1.25rem;
 }
 
 .portfolio-title {
-  color: #1D1D1F;
+  color: #111111;
   font-size: clamp(2.4rem, 4.6vw, 4rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -3137,7 +2286,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 .portfolio-lede {
   color: #6E6E73;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   line-height: 1.55;
   margin: 0;
   max-width: 46ch;
@@ -3146,7 +2295,7 @@ body.has-cookie-banner .kota-floating-cta {
 /* Link pod akapitem – odpowiednik „Explore Ghost themes →". */
 /* Kropki paginacji (WhyUs, O nas) maja 8 px wysokosci - zamierzony wyglad.
    Pseudoelement powieksza SAM OBSZAR DOTYKU: w pionie do 44 px, w poziomie do
-   kropki + polowy przerwy z kazdej strony (kontener ma gap 12 px). Poprzednia
+   kropki + polowy przerwy z kazdej strony (kontener ma gap 16 px). Poprzednia
    wersja dawala 44 px takze w poziomie przy rozstawie kropek 20 px - pola
    sasiadow nachodzily o 24 px i dotkniecie kropki N wlaczalo slajd N+1
    (przeglad 05.10.2026). Teraz pola sie stykaja, a nie nachodza. */
@@ -3158,8 +2307,8 @@ body.has-cookie-banner .kota-floating-cta {
   content: '';
   position: absolute;
   top: 50%;
-  left: -6px;
-  right: -6px;
+  left: -8px;
+  right: -8px;
   height: 44px;
   transform: translateY(-50%);
 }
@@ -3171,7 +2320,7 @@ body.has-cookie-banner .kota-floating-cta {
   align-items: center;
   min-height: 44px;
   margin-top: 1.5rem;
-  color: var(--color-cta);
+  color: var(--w-pomarancz-tekst, #B63A18);
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
@@ -3221,7 +2370,7 @@ textarea,
   max-width: 1440px;
   margin: 0 auto;
   padding: 108px 24px 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: #86868B;
   position: relative;
   z-index: 1;
@@ -3232,7 +2381,7 @@ textarea,
    w poziomie, wiec powiekszone pola nie nachodza na sasiadow. */
 .breadcrumbs a::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 .breadcrumbs a:hover { text-decoration: underline; }
-.breadcrumbs [aria-current] { color: #1D1D1F; }
+.breadcrumbs [aria-current] { color: #111111; }
 .breadcrumbs + main.subpage-main { margin-top: -76px; }
 
 
@@ -3294,8 +2443,7 @@ footer a, footer a *, footer button, footer button *,
   }
 
   /* !important tylko dlatego, ze regula bazowa plakietki tez go ma. */
-  .pricing-featured-badge,
-  .booster-badge {
+  .pricing-featured-badge {
     animation: none !important;
   }
 
@@ -3328,7 +2476,7 @@ footer a, footer a *, footer button, footer button *,
    bialym i 6,03:1 na #F6F6F4. Tylko :focus-visible - klik mysza obrysu nie
    pokazuje. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid #185FA5;
+  outline: 3px solid #E1532C;
   outline-offset: 2px;
 }
 
@@ -3358,7 +2506,7 @@ body:has(.hero) .header:not(.scrolled) :focus-visible,
    wczesniej domyslny outline:auto rysowal sie wokol karty. Obrys idzie wiec
    na dziecko - karta siatki 4945 px przy 5,62:1. */
 .blog-grid a:focus-visible { outline: none; }
-.blog-grid a:focus-visible > div { outline: 3px solid #185FA5; outline-offset: 2px; }
+.blog-grid a:focus-visible > div { outline: 3px solid #E1532C; outline-offset: 2px; }
 
 /* Weryfikacja etapu 5, P2: pierwsze bledne pole formularza przy "ogranicz
    ruch" ladowalo pod stalym naglowkiem (natychmiastowe przewijanie dosuwa
@@ -3402,13 +2550,6 @@ aside[id][tabindex="-1"]:focus {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kota-fullscreen-footer {
-    animation: none;
-    opacity: 1;
-  }
 }
 
 /* ==== Naglowek na tabletach i telefonach poziomo (18.10.2026) ====
@@ -3464,9 +2605,6 @@ aside[id][tabindex="-1"]:focus {
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
   }
-  .hero.hero--narz .hero-partners-row {
-    bottom: 1.75rem !important;
-  }
 }
 
 /* ==== Nakladki na telefonie i ustawienia zgody w stopce (22.10.2026) ====
@@ -3488,10 +2626,10 @@ aside[id][tabindex="-1"]:focus {
   margin: 0;
   color: inherit;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   text-align: left;
   cursor: pointer;
-  transition: color var(--transition-fast);
+  transition: color var(--r-d-std) var(--r-ease);
 }
 
 .footer-links .footer-link-btn:hover {
@@ -3563,7 +2701,7 @@ aside[id][tabindex="-1"]:focus {
 
 /* Cennik: gwiazdka 0.82rem w kolorze pomarańczowym (wyglad.css). */
 .pricing-kicker-gwiazdka {
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--w-pomarancz);
 }
 

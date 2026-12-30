@@ -1,14 +1,24 @@
 import '../globals.css';
 import '../wyglad.css';
 import '../plynnosc.css';
+import '../glowna.css';
+import '../r7-gora.css';
+import '../r7-srodek.css';
+import '../r7-dol.css';
+import '../r7-de.css';
+import '../r7-uslugi.css';
+import '../r7-tresc.css';
+import '../r7-narzedzia.css';
+import '../r9.css';
+import '../r9-glowna.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { DEFAULT_ROBOTS } from '@/lib/blogPosts';
+import { openGraphStrony } from '@/lib/obrazyOg';
 import CookiesBanner from '@/components/CookiesBanner';
 import AnalyticsEvents from '@/components/AnalyticsEvents';
 import AttributionCapture from '@/components/AttributionCapture';
-import RuchUzytkownika from '@/components/RuchUzytkownika';
 import WebVitals from '@/components/WebVitals';
 import NewsletterPopupLoader from '@/components/NewsletterPopupLoader';
 import { GODZINY_JSONLD } from '@/lib/godziny';
@@ -78,6 +88,9 @@ export const revalidate = 3600;
 // serwisu i locale zalezny od jezyka. og:title, og:description i og:url celowo
 // nie sa tu ustawiane: bez nich scrapery biora tytul i opis z metadanych danej
 // strony, czyli dokladnie te, ktore sa dla niej napisane.
+// viewport-fit=cover: bez tego env(safe-area-inset-*) zwraca zero i paski przy dole ekranu wchodzą pod kreskę iPhone'a.
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const isEn = locale === 'en';
@@ -106,22 +119,10 @@ export async function generateMetadata({ params }) {
       shortcut: '/favicon.ico',
       apple: '/apple-touch-icon.png',
     },
-    openGraph: {
-      siteName: 'AI SEO COMPANY',
-      locale: isDe ? 'de_DE' : isEn ? 'en_US' : 'pl_PL',
-      type: 'website',
-      images: [
-        {
-          url: 'https://www.ai-seo-company.pl/og-image.jpg',
-          width: 1024,
-          height: 1024,
-          alt: isDe ? 'AI SEO COMPANY | SEO Agentur Warschau' : isEn ? 'AI SEO COMPANY | SEO Agency Warsaw' : 'AI SEO COMPANY | Agencja SEO Warszawa',
-        },
-      ],
-    },
+    openGraph: openGraphStrony('strona', locale),
+    // Bez images: Next bierze wtedy obraz z openGraph danej strony, wiec X pokazuje to samo co LinkedIn.
     twitter: {
       card: 'summary_large_image',
-      images: ['https://www.ai-seo-company.pl/og-image.jpg'],
     },
     // 14.10.2026: bez tej reguly Google moze pokazac podglad obrazu tylko
     // w rozmiarze domyslnym; 'large' to samo zezwolenie na duzy podglad,
@@ -237,6 +238,7 @@ const jsonLdDataPl = {
 
 import KursorWgTla from '@/components/KursorWgTla';
 import PetleWidoczne from '@/components/PetleWidoczne';
+import RuchStrony from '@/components/RuchStrony';
 import Typografia from '@/components/Typografia';
 import Script from 'next/script';
 
@@ -358,6 +360,7 @@ export default async function RootLayout({ children, params }) {
         <NextIntlClientProvider messages={messages}>
           <KursorWgTla />
           <PetleWidoczne />
+          <RuchStrony />
           <Typografia />
           {/* Baner zgody pierwszy w DOM (05.10.2026). Stal za <main> i <footer>,
               wiec z klawiatury "Odrzuc opcjonalne" wypadalo dopiero po 62-64 Tab
@@ -365,12 +368,9 @@ export default async function RootLayout({ children, params }) {
               fixed, wiec kolejnosc w DOM nie zmienia wygladu, a fokusu nie
               przejmuje - po zmianie to 2.-3. Tab (symulacja w DOM, 390/1440 px).
               Plywajacy przycisk zgody wychodzi portalem na koniec body
-              (CookiesBanner.jsx). Wewnatrz RuchUzytkownika, zeby wjazd banera
-              i skala okna preferencji tez respektowaly "ogranicz ruch". */}
-          <RuchUzytkownika>
-            <CookiesBanner />
-            {children}
-          </RuchUzytkownika>
+              (CookiesBanner.jsx). "Ogranicz ruch" obsluguje CSS (app/plynnosc.css). */}
+          <CookiesBanner />
+          {children}
           <AnalyticsEvents />
           {/* 5.11.2026 (RUM, TS-01): Core Web Vitals tylko do GA4 547365077. */}
           <WebVitals />

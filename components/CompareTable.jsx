@@ -11,88 +11,58 @@
 //   />
 //
 // Pierwsza kolumna = nagłówek wiersza (<th scope="row">), pozostałe <td>. Komórka może być
-// stringiem albo elementem (np. <Link>). Na 390 px przewija się tylko kontener tabeli
-// (role="region" z tabIndex, żeby dało się go przewinąć klawiaturą), nigdy cała strona.
-// minWidth: szerokość, poniżej której tabela się przewija (domyślnie 170 px na kolumnę od 3 kolumn).
+// stringiem albo elementem (np. <Link>). Do 640 px tabela od 3 kolumn zmienia się w karty z podpisem kolumny
+// przy każdej odpowiedzi (.tabela-karty w app/wyglad.css; role ARIA trzymają semantykę). Szerzej przewija się
+// tylko kontener (role="region" z tabIndex), nigdy cała strona.
+// minWidth: szerokość, poniżej której tabela się przewija (domyślnie 156 px na kolumnę od 3 kolumn).
 
-const tabelaStyl = {
-  width: '100%',
-  borderCollapse: 'collapse',
-  fontSize: '0.95rem',
-  lineHeight: 1.5,
-  color: 'var(--color-text-main)',
-  background: '#FFFFFF',
-};
-const captionStyl = {
-  textAlign: 'left',
-  fontWeight: 700,
-  fontSize: '1rem',
-  lineHeight: 1.4,
-  color: 'var(--color-text-dark)',
-  margin: '1.5rem 0 0.75rem',
-};
-const thKolumnaStyl = {
-  textAlign: 'left',
-  verticalAlign: 'bottom',
-  padding: '0.75rem 1rem',
-  borderBottom: '2px solid var(--w-linia)',
-  fontWeight: 700,
-  color: 'var(--color-text-dark)',
-  background: 'var(--w-papier-2)',
-};
-const thWierszStyl = {
-  textAlign: 'left',
-  verticalAlign: 'top',
-  padding: '0.75rem 1rem',
-  borderBottom: '1px solid var(--w-linia)',
-  fontWeight: 600,
-  color: 'var(--color-text-dark)',
-};
-const tdStyl = {
-  verticalAlign: 'top',
-  padding: '0.75rem 1rem',
-  borderBottom: '1px solid var(--w-linia)',
-};
+import { dlugoscTekstu, naCalaSzerokosc } from '@/lib/tekstWezla';
+
+// Wygląd: .porown-tabela w app/r7-tresc.css (czarny nagłówek, przyklejony przy przewijaniu strony).
 
 export default function CompareTable({ caption, columns, rows, id, przypis, minWidth }) {
   const [pierwsza, ...reszta] = columns;
-  const szerokosc = minWidth ?? (columns.length > 2 ? columns.length * 170 : undefined);
+  // Dwie kolumny mieszczą się na telefonie z zawijaniem, więc nie wymuszamy przewijania.
+  const szerokosc = columns.length > 2 ? (minWidth ?? columns.length * 156) : undefined;
   const etykieta = typeof caption === 'string' ? caption : undefined;
   const idPodpisu = id ? `${id}-podpis` : undefined;
+  const karty = columns.length > 2;
 
   return (
-    <div style={{ margin: '0 0 2rem', minWidth: 0, maxWidth: '100%' }}>
-      {caption && <p id={idPodpisu} style={captionStyl}>{caption}</p>}
+    <div className={columns.length > 4 ? 'porown-tabela' : 'porown-tabela porown-tabela--przyklejona'}>
+      {caption && <p id={idPodpisu} className="porown-podpis">{caption}</p>}
       <div
-        className="tabela-przewijana"
+        className={karty ? 'tabela-przewijana tabela-karty' : 'tabela-przewijana'}
         role="region"
         aria-label={etykieta}
         aria-labelledby={etykieta ? undefined : idPodpisu}
         tabIndex={0}
-        style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%' }}
       >
-        <table id={id} style={szerokosc ? { ...tabelaStyl, minWidth: `${szerokosc}px` } : tabelaStyl}>
-          <thead>
-            <tr>
+        <table role="table" id={id} style={szerokosc ? { minWidth: `${szerokosc}px` } : undefined}>
+          <thead role="rowgroup">
+            <tr role="row">
               {columns.map((c) => (
-                <th key={c.key} scope="col" style={thKolumnaStyl}>{c.label}</th>
+                <th key={c.key} role="columnheader" scope="col">{c.label}</th>
               ))}
             </tr>
           </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={r.id ?? i}>
-                <th scope="row" style={thWierszStyl}>{r[pierwsza.key]}</th>
-                {reszta.map((c) => (
-                  <td key={c.key} style={tdStyl}>{r[c.key]}</td>
+          <tbody role="rowgroup">
+            {rows.map((r, i) => {
+              const cale = naCalaSzerokosc(reszta.map((c) => dlugoscTekstu(r[c.key])));
+              return (
+              <tr key={r.id ?? i} role="row">
+                <th role="rowheader" scope="row">{r[pierwsza.key]}</th>
+                {reszta.map((c, j) => (
+                  <td key={c.key} role="cell" data-kolumna={typeof c.label === 'string' ? c.label : undefined} data-dlugie={cale[j] || (typeof r[c.key] === 'string' && /[^\s<>/]{20,}/.test(r[c.key])) ? '' : undefined} className={/[<>{}]/.test(String(typeof r[c.key] === 'string' ? r[c.key] : '')) ? 'komorka-kod' : undefined}>{r[c.key]}</td>
                 ))}
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
-      {szerokosc && <p className="tabela-wskazowka" aria-hidden="true" />}
-      {przypis && <p style={{ margin: '0.6rem 0 0', fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{przypis}</p>}
+      {szerokosc && <p className={karty ? 'tabela-wskazowka tabela-wskazowka--karty' : 'tabela-wskazowka'} aria-hidden="true" />}
+      {przypis && <p className="porown-przypis">{przypis}</p>}
     </div>
   );
 }

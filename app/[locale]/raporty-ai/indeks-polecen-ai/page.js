@@ -15,6 +15,7 @@ import { metadataStronyPl, wymagajStronyPl } from '@/lib/stronaPl';
 import { wpisPublikacji } from '@/lib/publikacja';
 import { POMIAR_AIO } from '@/lib/porownania';
 import styles from '@/components/porownania/porownania.module.css';
+import Cytowania from '@/components/ai/Cytowania';
 
 const BASE = 'https://www.ai-seo-company.pl';
 const SCIEZKA = '/raporty-ai/indeks-polecen-ai';
@@ -219,7 +220,7 @@ export default async function IndeksPolecenAiPage({ params }) {
           },
           {
             question: 'Jak sprawdzić, kogo modele AI polecają w mojej branży i mieście?',
-            answer: 'Możesz zrobić to od ręki i bez karty płatniczej w naszej bezpłatnej sprawdzaarce widoczności w AI, która odpytuje na żywo ChatGPT, Gemini, Perplexity, Claude, Groka i Google AI Overviews na edytowalnych pytaniach Twoich klientów.',
+            answer: 'Możesz zrobić to od ręki i bez karty płatniczej w naszej bezpłatnej sprawdzarce widoczności w AI, która odpytuje na żywo ChatGPT, Gemini, Perplexity, Claude, Groka i Google AI Overviews na edytowalnych pytaniach Twoich klientów.',
           },
         ];
 
@@ -242,7 +243,7 @@ export default async function IndeksPolecenAiPage({ params }) {
       ];
 
   return (
-    <main style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="tresc-2kol" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
       <Header />
       <Breadcrumbs
         parent={{
@@ -258,54 +259,59 @@ export default async function IndeksPolecenAiPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }} />
 
       <article>
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
-          <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-            <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span>{' '}
-            {de ? 'EMPIRISCHE ZITIERSTUDIE · CC BY 4.0' : en ? 'EMPIRICAL CITATION STUDY · CC BY 4.0' : 'BADANIE ŹRÓDEŁ CYTOWAŃ AI · CC BY 4.0'}
-          </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 4.8vw, 3.1rem)', lineHeight: 1.1, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
-            {de
-              ? 'KI-Empfehlungs-Index: Welche Quellen ChatGPT, Perplexity und AI Overviews zitieren'
-              : en
-                ? 'AI Recommendations Index: Which Sources ChatGPT, Perplexity and Google AI Overviews Cite'
-                : 'Indeks poleceń AI: z jakich źródeł korzystają ChatGPT, Perplexity i Google AI Overviews'}
-          </h1>
-          {de ? (
-            <BylineDe stand="2026-11-24" style={{ margin: '0 0 1rem' }} />
-          ) : (
-            <Byline sciezka={SCIEZKA} data="2026-11-24" takzeEn style={{ margin: '0 0 1rem' }} />
-          )}
-
-          <AnswerBox {...(de ? { etykieta: 'Wichtigster Messbefund' } : en ? { etykieta: 'Key empirical finding' } : {})}>
-            <p className={styles.tresc} style={{ margin: 0 }}>
+        <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
+          <div className="hero-2kol hero-uklad">
+            <div className="section-tag">
+              {de ? 'Empirische Zitierstudie · CC BY 4.0' : en ? 'Empirical citation study · CC BY 4.0' : 'Badanie źródeł cytowań AI · CC BY 4.0'}
+            </div>
+            <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
               {de
-                ? `In unserer Auswertung von ${POMIAR_AIO.frazSprawdzonych} B2B-Suchanfragen (DataForSEO, Desktop, ${POMIAR_AIO.daty[0]}) erschien eine Google AI Overview bei ${POMIAR_AIO.frazZPrzegladem} von ${POMIAR_AIO.frazSprawdzonych} Begriffen, doch nur ${POMIAR_AIO.procent} % (${POMIAR_AIO.wTop10} von ${POMIAR_AIO.cytowan} Zitaten über ${POMIAR_AIO.domen} Domains) stammten aus den klassischen Top 10. Bei lokalen Anbieterfragen in ChatGPT mit Websuche führten hingegen 59 von 62 Links (95,2 %) direkt zu Google Maps.`
+                ? 'KI-Empfehlungs-Index: Welche Quellen ChatGPT, Perplexity und AI Overviews zitieren'
                 : en
-                  ? `In our benchmark of ${POMIAR_AIO.frazSprawdzonych} B2B search queries (DataForSEO, Poland desktop, ${POMIAR_AIO.daty[0]}), Google AI Overviews appeared on ${POMIAR_AIO.frazZPrzegladem}/${POMIAR_AIO.frazSprawdzonych} queries, yet only ${POMIAR_AIO.procent}% (${POMIAR_AIO.wTop10} of ${POMIAR_AIO.cytowan} citations across ${POMIAR_AIO.domen} domains) came from the classic organic TOP 10. Meanwhile, in local company prompts in ChatGPT with search, 59 of 62 outbound links (95.2%) pointed directly to Google Maps.`
-                  : `W naszym badaniu ${POMIAR_AIO.frazSprawdzonych} zapytań branżowych B2B (DataForSEO, Polska, komputer, ${POMIAR_AIO.daty[0]}) przegląd Google AI Overviews pojawił się przy ${POMIAR_AIO.frazZPrzegladem} z ${POMIAR_AIO.frazSprawdzonych} haseł, ale tylko ${POMIAR_AIO.procent}% (${POMIAR_AIO.wTop10} ze ${POMIAR_AIO.cytowan} cytowań z ${POMIAR_AIO.domen} domen) pochodziło z klasycznego TOP 10. Z kolei przy lokalnych poleceniach firm w ChatGPT z wyszukiwaniem aż 59 z 62 linków (95,2%) prowadziło do Map Google.`}
-            </p>
-          </AnswerBox>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem' }}>
-            <a
-              href={csvHref}
-              download={de ? 'ki-empfehlungs-index-2026.csv' : en ? 'ai-recommendations-sources-2026.csv' : 'indeks-polecen-ai-2026.csv'}
-              className="btn btn-secondary"
-              style={{ fontSize: '0.9rem', padding: '0.6rem 1.1rem' }}
-            >
-              {de ? 'Datentabelle als CSV laden (CC BY 4.0)' : en ? 'Download summary CSV (CC BY 4.0)' : 'Pobierz tabelę danych CSV (CC BY 4.0)'}
-            </a>
-            <Link href="/sprawdz-widocznosc-w-ai" className="btn btn-primary" style={{ fontSize: '0.9rem', padding: '0.6rem 1.1rem' }}>
-              {de ? 'Eigene Marke in KI-Systemen prüfen' : en ? 'Test your brand across 6 AI engines' : 'Sprawdź swoją firmę w 6 silnikach AI'}
-            </Link>
+                  ? 'AI Recommendations Index: Which Sources ChatGPT, Perplexity and Google AI Overviews Cite'
+                  : 'Indeks poleceń AI: z jakich źródeł korzystają ChatGPT, Perplexity i Google AI Overviews'}
+            </h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary">
+                {de ? 'Eigene Marke in KI-Systemen prüfen' : en ? 'Test your brand across 6 AI engines' : 'Sprawdź swoją firmę w 6 silnikach AI'}{' '}<span aria-hidden="true">→</span>
+              </Link>
+              <a
+                href={csvHref}
+                download={de ? 'ki-empfehlungs-index-2026.csv' : en ? 'ai-recommendations-sources-2026.csv' : 'indeks-polecen-ai-2026.csv'}
+                className="hero-btn-secondary"
+              >
+                {de ? 'Datentabelle als CSV laden (CC BY 4.0)' : en ? 'Download summary CSV (CC BY 4.0)' : 'Pobierz tabelę danych CSV (CC BY 4.0)'}
+              </a>
+            </div>
+            {de ? (
+              <BylineDe stand="2026-11-24" />
+            ) : (
+              <Byline sciezka={SCIEZKA} data="2026-11-24" takzeEn />
+            )}
+            <div className="hero-bok">
+              <AnswerBox {...(de ? { etykieta: 'Wichtigster Messbefund' } : en ? { etykieta: 'Key empirical finding' } : {})}>
+                <p className={styles.tresc} style={{ margin: 0 }}>
+                  {de
+                    ? `In unserer Auswertung von ${POMIAR_AIO.frazSprawdzonych} B2B-Suchanfragen (DataForSEO, Desktop, ${POMIAR_AIO.daty[0]}) erschien eine Google AI Overview bei ${POMIAR_AIO.frazZPrzegladem} von ${POMIAR_AIO.frazSprawdzonych} Begriffen, doch nur ${POMIAR_AIO.procent} % (${POMIAR_AIO.wTop10} von ${POMIAR_AIO.cytowan} Zitaten über ${POMIAR_AIO.domen} Domains) stammten aus den klassischen Top 10. Bei lokalen Anbieterfragen in ChatGPT mit Websuche führten hingegen 59 von 62 Links (95,2 %) direkt zu Google Maps.`
+                    : en
+                      ? `In our benchmark of ${POMIAR_AIO.frazSprawdzonych} B2B search queries (DataForSEO, Poland desktop, ${POMIAR_AIO.daty[0]}), Google AI Overviews appeared on ${POMIAR_AIO.frazZPrzegladem}/${POMIAR_AIO.frazSprawdzonych} queries, yet only ${POMIAR_AIO.procent}% (${POMIAR_AIO.wTop10} of ${POMIAR_AIO.cytowan} citations across ${POMIAR_AIO.domen} domains) came from the classic organic TOP 10. Meanwhile, in local company prompts in ChatGPT with search, 59 of 62 outbound links (95.2%) pointed directly to Google Maps.`
+                      : `W naszym badaniu ${POMIAR_AIO.frazSprawdzonych} zapytań branżowych B2B (DataForSEO, Polska, komputer, ${POMIAR_AIO.daty[0]}) przegląd Google AI Overviews pojawił się przy ${POMIAR_AIO.frazZPrzegladem} z ${POMIAR_AIO.frazSprawdzonych} haseł, ale tylko ${POMIAR_AIO.procent}% (${POMIAR_AIO.wTop10} ze ${POMIAR_AIO.cytowan} cytowań z ${POMIAR_AIO.domen} domen) pochodziło z klasycznego TOP 10. Z kolei przy lokalnych poleceniach firm w ChatGPT z wyszukiwaniem aż 59 z 62 linków (95,2%) prowadziło do Map Google.`}
+                </p>
+              </AnswerBox>
+            </div>
           </div>
         </div>
 
-        <div className="container" style={{ maxWidth: '880px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem', paddingBottom: '2rem' }}>
-          <div id="pomiary-silnikow" className={styles.karta}>
+        <Cytowania pomiar={POMIAR_AIO} lang={de ? 'de' : en ? 'en' : 'pl'} />
+
+        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.5rem', paddingBottom: '2rem' }}>
+          <div id="pomiary-silnikow" className={`${styles.karta} karta-tresci`}>
+            <div className="kolumna-tytul">
+              <div className="section-tag">{de ? 'Messwerte' : en ? 'Findings' : 'Pomiary'}</div>
             <h2 className={styles.h2}>
               {de ? '1. Gemessene Quellenauswahl der KI-Antwortsysteme' : en ? '1. Measured source selection across AI answer engines' : '1. Zmierzony dobór źródeł w silnikach odpowiedzi AI'}
             </h2>
+            </div>
             <CompareTable
               id="tabela-pomiary-silnikow-ai"
               caption={de ? 'Empirische Zitierbefunde in AI Overviews, ChatGPT Search und RAG-Systemen' : en ? 'Empirical citation findings across AI Overviews, ChatGPT Search and RAG engines' : 'Wyniki pomiarów źródeł cytowań w AI Overviews, ChatGPT Search i silnikach RAG'}
@@ -324,10 +330,13 @@ export default async function IndeksPolecenAiPage({ params }) {
             />
           </div>
 
-          <div id="kategorie-zrodel" className={styles.karta}>
+          <div id="kategorie-zrodel" className={`${styles.karta} karta-tresci`}>
+            <div className="kolumna-tytul">
+              <div className="section-tag">{de ? 'Quellen' : en ? 'Sources' : 'Źródła'}</div>
             <h2 className={styles.h2}>
               {de ? '2. Fünf Quellenkategorien, die B2B-Empfehlungen in KI steuern' : en ? '2. Five source categories that shape B2B AI recommendations' : '2. Pięć kategorii źródeł decydujących o poleceniu firmy B2B'}
             </h2>
+            </div>
             <p className={styles.tresc}>
               {de
                 ? 'Weil Sprachmodelle Selbstaussagen einer Website vor einer Empfehlung mit externen Verzeichnissen, Kartendaten und Fachbeiträgen abgleichen, reicht eine isolierte Startseiten-Optimierung selten aus. Die folgende Tabelle ordnet jeder Quellenkategorie konkrete Maßnahmen zu:'
@@ -347,10 +356,13 @@ export default async function IndeksPolecenAiPage({ params }) {
             />
           </div>
 
-          <div id="powiazane-narzedzia" className={styles.karta}>
+          <div id="powiazane-narzedzia" className={`${styles.karta} karta-tresci`}>
+            <div className="kolumna-tytul">
+              <div className="section-tag">{de ? 'Selbsttest' : en ? 'Self-check' : 'Samodzielny test'}</div>
             <h2 className={styles.h2}>
               {de ? '3. Technische und inhaltliche KI-Bereitschaft kostenlos prüfen' : en ? '3. Verify your technical & entity readiness for free' : '3. Zweryfikuj techniczną gotowość własnej domeny za darmo'}
             </h2>
+            </div>
             <p className={styles.tresc} style={{ marginBottom: 0 }}>
               {de ? (
                 <>
@@ -383,7 +395,7 @@ export default async function IndeksPolecenAiPage({ params }) {
       </article>
 
       <AppleFaq faqData={faq} title={de ? 'Häufige Fragen zum KI-Empfehlungs-Index' : en ? 'Frequently asked questions' : 'Najczęstsze pytania o Indeks poleceń AI'} sectionId="faq" />
-      <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
+      <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
         {de ? (
           <ZrodlaDe zrodla={zrodlaDe} id="quellen" />
         ) : (

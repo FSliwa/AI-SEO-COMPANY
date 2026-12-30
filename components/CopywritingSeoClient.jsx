@@ -1,7 +1,7 @@
 'use client';
 
 // /copywriting-seo (PL) i /en/seo-copywriting (EN): usługa "copywriting SEO" w pakietach pozycjonowania.
-// 18.11.2026, zadanie airSlate "nowa-copywriting". Układ i komponenty jak WizytowkaClient.jsx
+// 18.11.2026, zadanie airSlate "nowa-copywriting". Układ (runda 9) w uslugi-male/; komponenty jak WizytowkaClient.jsx
 // (najnowszy wzorzec strony usługi): AnswerBox, Byline, CompareTable, Zrodla, AppleFaq, Contact.
 // Treść z lib/copywritingSeo.js (PL) i lib/copywritingSeo.en.js (EN), render wspólny.
 // Znacznik [[/sciezka|tekst]] w danych = link wewnętrzny (Link z i18n/routing tłumaczy adres na EN).
@@ -14,20 +14,14 @@ import AnswerBox from '@/components/AnswerBox';
 import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
-import { Reveal } from '@/components/ScrollReveal';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefWJezyku } from '@/lib/linkiEn';
+import { UmHero, UmGlowa, UmKroki } from './uslugi-male/Klocki';
+import { ScenaTekst, Kartka } from './uslugi-male/Sceny';
 import { PL, SCIEZKA, DATA_AKTUALIZACJI } from '@/lib/copywritingSeo';
 import { EN } from '@/lib/copywritingSeo.en';
 
-const sekcja = { padding: 'clamp(2.5rem, 6vw, 4rem) 0 0' };
-const kontener = { maxWidth: '850px', margin: '0 auto' };
-const h2Styl = { fontSize: 'clamp(1.65rem, 3.4vw, 2.25rem)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.035em', color: 'var(--w-tusz)', margin: '0 0 1.25rem', scrollMarginTop: '110px' };
-const akapit = { fontSize: '1.08rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
-const lista = { ...akapit, paddingLeft: '1.25rem', display: 'grid', gap: '0.6rem' };
-const link = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
-const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)' };
 
 const ZNACZNIK_ZRODLO = '\\[\\[([^|\\]]+)\\|([^\\]]+)\\]\\]';
 
@@ -38,7 +32,7 @@ function Tekst({ children }) {
   let ostatni = 0;
   for (const m of children.matchAll(new RegExp(ZNACZNIK_ZRODLO, 'g'))) {
     if (m.index > ostatni) czesci.push(children.slice(ostatni, m.index));
-    czesci.push(<Link key={m.index} href={m[1]} style={link}>{m[2]}</Link>);
+    czesci.push(<Link key={m.index} href={m[1]}>{m[2]}</Link>);
     ostatni = m.index + m[0].length;
   }
   if (ostatni < children.length) czesci.push(children.slice(ostatni));
@@ -76,95 +70,97 @@ export default function CopywritingSeoClient() {
   const faqData = D.faq.map((f) => ({ ...f, answer: faqHtml(f.answer, lang) }));
 
   return (
-    <main className="subpage-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
-      <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '1rem' }}>
-        <div className="container" style={kontener}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {D.tag}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.5rem', color: 'var(--w-tusz)' }}>
-              {D.h1}
-            </h1>
-          </Reveal>
+    <main className="subpage-main um um-copy" style={{ color: 'var(--w-tusz)', overflowX: 'clip' }}>
+      <UmHero
+        tlo="papier"
+        scena={<ScenaTekst />}
+        tag={<>{D.tag}</>}
+        h1={<>{D.h1}</>}
+        lead={<>{D.wstep}</>}
+        przyciski={<>
+              <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_copywriting" data-plan="standard">{D.ctaGlowny}{' '}<span aria-hidden="true">→</span></a>
+              <a href={`#${S.cena.id}`} className="hero-btn-secondary" data-cta="service_hero_copywriting_cena">{D.ctaDrugi}</a>
+        </>}
+        stopka={<Byline sciezka={SCIEZKA} data={DATA_AKTUALIZACJI} takzeEn />}
+      />
+      <div className="um-srodek um-odpowiedz">
+        <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+                {/* Kolor i rozmiar inline: reguła .section-header p zmieniłaby wygląd odpowiedzi. */}
+                <p style={{ margin: 0, color: 'var(--w-tusz)', fontSize: '1rem', lineHeight: 1.65 }}>{D.odpowiedz}</p>
+              </AnswerBox>
+      </div>
 
-          <AnswerBox etykieta={en ? 'Short answer' : undefined}>{D.odpowiedz}</AnswerBox>
+<section className="um-sek um-sek--ciasno">
+<div className="um-srodek">
+<UmGlowa tag={en ? 'Definition' : 'Definicja'} id={S.czym.id} h2={S.czym.h2}>
+{S.czym.akapity.map((a) => <p key={a}><Tekst>{a}</Tekst></p>)}
+</UmGlowa>
+<div className="um-tabela-mocna"><Tabela t={S.czym.tabela} minWidth={520} /></div>
+</div>
+</section>
 
-          <p style={akapit}>{D.wstep}</p>
+<section className="um-sek um-sek--papier">
+<div className="um-srodek">
+<UmGlowa tag={en ? 'Pricing' : 'Cennik'} id={S.cena.id} h2={S.cena.h2}>
+{S.cena.akapity.map((a) => <p key={a}><Tekst>{a}</Tekst></p>)}
+</UmGlowa>
+<Tabela t={S.cena.tabela} minWidth={640} />
+<div className="um-kolumny">
+  <div>{S.cena.akapityPo.map((a) => <p key={a}><Tekst>{a}</Tekst></p>)}</div>
+  <div>
+    <a href={kontakt} className="btn btn-primary" data-cta="service_cena_copywriting" data-plan="standard">
+      {D.ctaGlowny}{' - '}{D.ctaOdpowiedz}
+    </a>
+  </div>
+</div>
+</div>
+</section>
 
-          <Byline sciezka={SCIEZKA} data={DATA_AKTUALIZACJI} takzeEn />
+<section className="um-sek um-sek--noc um-sek--pisanie">
+<div className="um-srodek">
+<div className="um-pisanie">
+<div className="um-pisanie-bok">
+<UmGlowa tag={en ? 'Process' : 'Proces'} id={S.proces.id} h2={S.proces.h2}>
+<p>{S.proces.wstep}</p>
+</UmGlowa>
+<Kartka ile={S.proces.kroki.length} />
+</div>
+<UmKroki className="um-pisanie-kroki" kroki={S.proces.kroki.map(([tytul, opis]) => [tytul, <Tekst key={tytul}>{opis}</Tekst>])} />
+</div>
+</div>
+</section>
 
-          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-            <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_copywriting" data-plan="standard">{D.ctaGlowny}</a>
-            <a href={`#${S.cena.id}`} className="hero-btn-secondary" data-cta="service_hero_copywriting_cena">{D.ctaDrugi}</a>
-          </div>
-        </div>
-      </section>
+<section className="um-sek um-sek--brzoskwinia">
+<div className="um-srodek">
+<UmGlowa tag={en ? 'Resources' : 'Materiały'} id={S.szablony.id} h2={S.szablony.h2}>
+<p>{S.szablony.wstep}</p>
+</UmGlowa>
+<ul className="um-wielkie">
+  {S.szablony.lista.map((p) => <li key={p}><Tekst>{p}</Tekst></li>)}
+</ul>
+</div>
+</section>
 
-      <section className="sekcja-kompakt" style={sekcja}>
-        <div className="container" style={kontener}>
-          <h2 id={S.czym.id} style={h2Styl}>{S.czym.h2}</h2>
-          {S.czym.akapity.map((a) => <p key={a} style={akapit}><Tekst>{a}</Tekst></p>)}
-          <Tabela t={S.czym.tabela} minWidth={520} />
-        </div>
-      </section>
-
-      <section className="sekcja-kompakt" style={sekcja}>
-        <div className="container" style={kontener}>
-          <h2 id={S.cena.id} style={h2Styl}>{S.cena.h2}</h2>
-          {S.cena.akapity.map((a) => <p key={a} style={akapit}><Tekst>{a}</Tekst></p>)}
-          <Tabela t={S.cena.tabela} minWidth={640} />
-          {S.cena.akapityPo.map((a) => <p key={a} style={akapit}><Tekst>{a}</Tekst></p>)}
-          <div style={{ margin: '1.5rem 0 0' }}>
-            <a href={kontakt} className="btn btn-primary" data-cta="service_cena_copywriting" data-plan="standard">
-              {D.ctaGlowny}{' - '}{D.ctaOdpowiedz}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="sekcja-kompakt" style={sekcja}>
-        <div className="container" style={kontener}>
-          <h2 id={S.proces.id} style={h2Styl}>{S.proces.h2}</h2>
-          <p style={akapit}>{S.proces.wstep}</p>
-          <ol style={{ ...lista, gap: '0.9rem' }}>
-            {S.proces.kroki.map(([tytul, opis]) => (
-              <li key={tytul}>
-                <span style={{ fontWeight: 700, color: 'var(--color-text-dark)' }}>{tytul}</span> <Tekst>{opis}</Tekst>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="sekcja-kompakt" style={sekcja}>
-        <div className="container" style={kontener}>
-          <h2 id={S.szablony.id} style={h2Styl}>{S.szablony.h2}</h2>
-          <p style={akapit}>{S.szablony.wstep}</p>
-          <ul style={lista}>
-            {S.szablony.lista.map((p) => <li key={p}><Tekst>{p}</Tekst></li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="sekcja-kompakt" style={sekcja}>
-        <div className="container" style={kontener}>
-          <h2 id={S.nieWystarczy.id} style={h2Styl}>{S.nieWystarczy.h2}</h2>
-          {S.nieWystarczy.akapity.map((a) => <p key={a} style={akapit}><Tekst>{a}</Tekst></p>)}
-          <Zrodla zrodla={D.zrodla} en={en} naglowek={D.zrodlaNaglowek} />
-        </div>
-      </section>
+<section className="um-sek ">
+<div className="um-srodek">
+<div className="um-boki">
+<UmGlowa tag={en ? 'Limits' : 'Granice'} id={S.nieWystarczy.id} h2={S.nieWystarczy.h2} />
+<div className="um-tekst um-duzy">
+{S.nieWystarczy.akapity.map((a) => <p key={a}><Tekst>{a}</Tekst></p>)}
+</div>
+</div>
+</div>
+</section>
+      <div className="um-srodek um-zrodla"><Zrodla zrodla={D.zrodla} en={en} naglowek={D.zrodlaNaglowek} /></div>
 
       <AppleFaq faqData={faqData} title={D.faqTytul} sectionId={en ? 'faq' : 'pytania'} />
 
-      <section className="de-abschnitt">
-        <div className="container" style={kontener}>
-          <div style={{ ...karta, textAlign: 'center' }}>
-            <p style={{ ...akapit, fontSize: '1.2rem', fontWeight: 600, color: 'var(--color-text-dark)' }}>{D.ctaKoniec}</p>
+      <section className="um-koniec">
+<div className="um-srodek">
+            <p>{D.ctaKoniec}</p>
             <a href={kontakt} className="btn btn-primary" data-cta="service_bottom_copywriting" data-plan="standard">{D.ctaKoniecPrzycisk}</a>
           </div>
-        </div>
-      </section>
+</section>
 
       <Contact />
     </main>

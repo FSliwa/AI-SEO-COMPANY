@@ -14,8 +14,21 @@
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.96);
+  transform-origin: var(--menu-x, calc(100% - 46px)) var(--menu-y, 40px);
+  transition: opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease);
+}
+
+/* Znak ≡ znika, a ✕ w tym samym miejscu pojawia się; w drugą stronę przy zamykaniu. */
+.kota-menu-trigger .menu-ikona {
+  display: block;
+  transition: opacity var(--r-d-std) var(--r-ease), scale var(--r-d-std) var(--r-ease);
+}
+
+.kota-menu-trigger.jest-krzyzyk .menu-ikona,
+.menu-ov:not(.is-open) .close-variant .menu-ikona {
+  opacity: 0;
+  scale: 0.6;
 }
 
 .kota-fullscreen-menu.menu-ov.is-open {
@@ -37,7 +50,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-jezyk {
@@ -59,7 +71,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease);
 }
 
 .menu-jezyk-link:hover {
@@ -104,7 +116,6 @@
   max-width: var(--header-szer, var(--container-width));
   margin: 0 auto;
   padding: 0.5rem 1.5rem 2rem;
-  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-siatka {
@@ -121,7 +132,7 @@
   margin: 0 0 1.75rem;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.24s ease, transform 0.24s ease;
+  transition: opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease);
 }
 
 .menu-ov.is-open .menu-grupa {
@@ -134,12 +145,9 @@
   margin: 0 0 0.5rem;
   padding: 0 0 0.75rem;
   border-bottom: 1px solid var(--w-noc-linia);
-  font-family: var(--w-mono);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--w-brzoskwinia);
 }
 
@@ -164,7 +172,7 @@
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translate(-2px, -2px);
-  transition: transform 0.2s ease;
+  transition: transform var(--r-d-std) var(--r-ease);
 }
 
 .menu-grupa-przycisk[aria-expanded="true"] .menu-szewron {
@@ -188,11 +196,11 @@
   min-height: 44px;
   padding: 0.3rem 0;
   color: #fff;
-  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  font-size: clamp(1.125rem, 0.98rem + 0.3vw, 1.25rem);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease);
 }
 
 .menu-lista a:hover {
@@ -237,7 +245,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-akcje {
@@ -259,11 +266,11 @@
   line-height: 1.1;
   text-align: center;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), color var(--r-d-std) var(--r-ease);
 }
 
 .menu-cta {
-  background: var(--w-pomarancz-przycisk, #C94E24);
+  background: var(--w-pomarancz-przycisk, #E1532C);
   color: var(--w-na-pomaranczu);
 }
 
@@ -293,11 +300,8 @@
 }
 
 .menu-kontakt-etykieta {
-  font-family: var(--w-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #A1A1AA;
+  color: #8B8B8B;
 }
 
 .menu-kontakt-wartosc {
@@ -308,7 +312,7 @@
   font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: color var(--r-d-std) var(--r-ease);
 }
 
 .menu-kontakt-wartosc:hover {
@@ -365,7 +369,7 @@
   .menu-lista a {
     min-height: 38px;
     padding: 0.2rem 0;
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   .menu-stopka-wew {
@@ -455,7 +459,7 @@
   }
   .menu-lista a {
     min-height: 38px;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
   .menu-stopka-wew {
     padding: 0.35rem 1.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
@@ -465,7 +469,7 @@
   .menu-przycisk {
     min-height: 40px;
     padding: 0 1rem;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     flex: 1 1 auto;
   }
   .menu-kontakt {
@@ -475,6 +479,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kota-fullscreen-menu.menu-ov,
+  .kota-menu-trigger .menu-ikona,
   .menu-grupa,
   .menu-lista a,
   .menu-szewron {

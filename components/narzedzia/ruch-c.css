@@ -26,7 +26,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .c-pole { transition: box-shadow var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease); }
 }
-.c-pole:focus-visible { box-shadow: 0 0 0 3px rgba(216, 90, 48, 0.2); }
+.c-pole:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; border-color: #B63A18 !important; }
 
 /* ---------- Makieta: ramka z szkieletem, przełącznik szerokości, kafle przykładów ---------- */
 .mak-ramka { position: relative; }
@@ -40,7 +40,7 @@
   .mak-ramka:not([data-gotowa]) .mak-ramka-szk { display: block; }
   .mak-ramka-szk {
     position: absolute; inset: 34px 0 0; pointer-events: none;
-    background: linear-gradient(180deg, var(--w-papier, #fdf9f4) 0%, var(--w-papier-2, #f5ede3) 100%);
+    background: linear-gradient(180deg, var(--w-papier, #FFFFFF) 0%, var(--w-papier-2, #FDF3EE) 100%);
   }
   .mak-ramka-szk::after {
     content: ''; position: absolute; inset: 0;
@@ -76,7 +76,7 @@
   .llms-wiersz { position: relative; }
   .llms-wiersz[data-przesuniety]::before {
     content: ''; position: absolute; inset: 0 -0.4rem; border-radius: 10px; pointer-events: none;
-    background: rgba(216, 90, 48, 0.1); animation: llms-podswietl var(--r-d-wynik) var(--r-ease) both;
+    background: rgba(225, 83, 44, 0.1); animation: llms-podswietl var(--r-d-wej) var(--r-ease) both;
   }
   @keyframes llms-podswietl { 0% { opacity: 1; } 100% { opacity: 0; } }
   /* przycisk Pobierz: znak potwierdzenia wchodzi razem z przyciskiem */
@@ -84,7 +84,7 @@
   /* details edytora: płynne rozwijanie (Chrome/Edge 129+, reszta otwiera natychmiast) */
   @supports (interpolate-size: allow-keywords) and selector(::details-content) {
     .llms-edytor { interpolate-size: allow-keywords; }
-    .llms-edytor::details-content { block-size: 0; overflow: clip; transition: block-size var(--r-d-wej) var(--r-ease), content-visibility var(--r-d-wej) allow-discrete; }
+    .llms-edytor::details-content { block-size: 0; overflow: clip; transition: block-size var(--r-d-wej) var(--r-ease), content-visibility var(--r-d-wej) var(--r-ease) allow-discrete; }
     .llms-edytor[open]::details-content { block-size: auto; }
   }
 }

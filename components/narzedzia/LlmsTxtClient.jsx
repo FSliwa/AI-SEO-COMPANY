@@ -29,8 +29,8 @@ const API = '/api/llms-txt';
 const KOLOR = { ok: '#047857', uwaga: '#B45309', blad: '#b3261e' };
 const OCENA = { ok: 'OK', uwaga: 'Uwaga', blad: 'Problem' };
 const OCENA_EN = { ok: 'OK', uwaga: 'Warning', blad: 'Problem' };
-const pole = { width: '100%', padding: '0.8rem 1rem', borderRadius: '14px', border: '1px solid rgba(15,23,42,0.15)', fontSize: '1rem', background: '#FFFFFF', color: 'var(--w-tusz)' };
-const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: '0.95rem' };
+const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '52px', borderRadius: '12px', border: '1px solid #8B8B8B', fontSize: '1rem', background: '#FDF3EE', color: 'var(--w-tusz)' };
+const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: '1rem' };
 
 // Odmiana po polsku: 1 adres, 2-4 adresy, 5+ adresów (12-14 adresów).
 function adresy(n, en = false) {
@@ -218,8 +218,8 @@ function ListaAdresow({ id, tytul, opis, elementy }) {
   return (
     <div style={{ marginTop: '1.5rem' }}>
       <h3 id={id} style={{ ...s.h3, marginTop: 0 }}>{tytul}</h3>
-      {opis && <p style={{ ...s.akapit, fontSize: '0.95rem' }}>{opis}</p>}
-      <ul style={{ ...s.lista, fontSize: '0.92rem', gap: '0.35rem' }}>
+      {opis && <p style={{ ...s.akapit, fontSize: '1rem' }}>{opis}</p>}
+      <ul style={{ ...s.lista, fontSize: '0.875rem', gap: '0.35rem' }}>
         {elementy.map((e) => (
           <li key={e.url} style={{ overflowWrap: 'anywhere' }}>
             {e.url}{e.powod ? <span style={{ color: 'var(--w-tusz-2)' }}> · {e.powod}</span> : null}
@@ -398,18 +398,18 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
 
   return (
     <div className="llms-narz">
-      <form onSubmit={onSubmit} style={{ ...s.karta, display: 'grid', gap: '1rem' }} aria-describedby="llms-opis-formularza">
+      <form onSubmit={onSubmit} style={{ padding: 'clamp(20px, 3vw, 40px)', display: 'grid', gap: '1rem' }} aria-describedby="llms-opis-formularza">
         <div>
           <label htmlFor="llms-adres" style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--color-text-dark)' }}>{en ? 'Website address' : 'Adres strony'}</label>
-          <input ref={poleRef} id="llms-adres" name="url" type="text" inputMode="url" autoComplete="url" required minLength={4} maxLength={300} placeholder={en ? 'e.g. company.com' : 'np. firma.pl'} className="c-pole" style={pole} />
+          <input ref={poleRef} id="llms-adres" aria-describedby={stan.status === 'error' ? 'llms-blad' : undefined} name="url" type="text" inputMode="url" autoComplete="url" required minLength={4} maxLength={300} placeholder={en ? 'e.g. company.com' : 'np. firma.pl'} className="c-pole" style={pole} />
           <PrzykladAdresu onWybierz={(a) => { if (poleRef.current) { poleRef.current.value = a; poleRef.current.focus(); } }} />
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-          <button type="submit" className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="llms_generate_submit">
+          <button type="submit" aria-describedby={stan.status === 'error' ? 'llms-blad' : undefined} className="btn btn-primary c-zajety" disabled={stan.status === 'loading'} aria-busy={stan.status === 'loading' ? 'true' : undefined} data-cta="llms_generate_submit">
             {stan.status === 'loading' ? (en ? `Checking the sitemap and bots… (up to ${GENERATOR.sekund} s)` : `Sprawdzamy mapę strony i boty… (do ${GENERATOR.sekund} s)`) : (en ? 'Generate llms.txt' : 'Wygeneruj llms.txt')}
           </button>
-          {stan.status === 'error' && <p role="alert" className="llms-wchodzi" style={{ margin: 0, color: '#b3261e' }}>{stan.blad}</p>}
         </div>
+        {stan.status === 'error' && <p id="llms-blad" role="alert" className="llms-wchodzi" style={{ margin: 0, color: '#b3261e' }}>{stan.blad}</p>}
         {/* Z-L1 + Z-01 pkt 4: opis pod przyciskiem; „wybieramy do 50” = plik (zastępcy za adresy z błędem są ponad to). */}
         <p id="llms-opis-formularza" style={{ ...s.przypis, margin: 0 }}>
           {en
@@ -440,7 +440,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
             </p>
 
             {obecny && (
-              <p style={{ ...s.akapit, fontSize: '0.98rem' }}>
+              <p style={{ ...s.akapit, fontSize: '1rem' }}>
                 <span style={{ fontWeight: 700, color: KOLOR[obecny.ocena] }}>{ocena[obecny.ocena]}:</span> {obecny.tekst}
               </p>
             )}
@@ -460,7 +460,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
                 bot: (
                   <>
                     {b.nazwa}
-                    <span style={{ display: 'block', fontWeight: 400, fontSize: '0.85rem', color: 'var(--w-tusz-2)' }}>{b.firma}: {b.rola}</span>
+                    <span style={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>{b.firma}: {b.rola}</span>
                   </>
                 ),
                 robots: komorkaRobots(b, sprawdzone, en),
@@ -475,16 +475,16 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
             />
 
             <h3 style={s.h3}>{en ? 'Your llms.txt file' : 'Twój plik llms.txt'}</h3>
-            <p style={{ ...s.akapit, fontSize: '0.95rem' }}>
+            <p style={{ ...s.akapit, fontSize: '1rem' }}>
               {en
                 ? `Review the file before uploading it.${maOptional ? ' Terms and policies are in the "## Optional" section, which a model may skip when it is short on context.' : ''} ${edycja.model ? 'In the editor below, untick' : 'Remove'} pages with no value for customers (login, tags), ${maOpis ? 'check the sentence under the heading about what the company does' : 'add a sentence under the heading about what the company does (in the format "> One sentence")'}, and upload the file as /llms.txt.`
                 : `Przejrzyj plik przed wgraniem.${maOptional ? ' Regulamin i polityki są w sekcji „## Optional”, którą model może pominąć, gdy ma mało miejsca.' : ''} ${edycja.model ? 'W edytorze niżej odznacz' : 'Usuń'} podstrony bez wartości dla klientów (logowanie, tagi), ${maOpis ? 'sprawdź zdanie pod nagłówkiem o tym, czym zajmuje się firma' : 'dopisz pod nagłówkiem zdanie o tym, czym zajmuje się firma (w formacie „> Jedno zdanie”)'}, i wgraj plik jako /llms.txt.`}
             </p>
             {edycja.model && (
-              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(15,23,42,0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
+              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
                 <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                   {en ? 'Edit the file before downloading' : 'Edytuj plik przed pobraniem'}
-                  <span style={{ display: 'block', fontWeight: 400, fontSize: '0.9rem', color: 'var(--w-tusz-2)' }}>
+                  <span style={{ display: 'block', fontWeight: 400, fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
                     {en ? 'Untick the lines you do not want in the file. You can also change the name, description, titles, order and sections, and move links to "Optional".' : 'Odznacz linie, których nie chcesz w pliku. Możesz też zmienić nazwę, opis, tytuły, kolejność i sekcje oraz przenieść linki do „Optional”.'}
                   </span>
                 </summary>
@@ -508,7 +508,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
                   {en ? '/llms-full.txt (extended RAG context)' : '/llms-full.txt (rozszerzony kontekst RAG)'}
                 </button>
               </div>
-              <span style={{ fontSize: '0.84rem', color: 'var(--w-tusz-2)', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--w-tusz-2)', fontVariantNumeric: 'tabular-nums' }}>
                 {en
                   ? `${kbPliku} KB · ~${szacowaneTokeny.toLocaleString('en-US')} tokens (${tekstOkna128k} of 128k GPT-4o / Claude window)`
                   : `${kbPliku} KB · ~${szacowaneTokeny.toLocaleString('pl-PL')} tokenów (${tekstOkna128k} okna 128k GPT-4o / Claude)`}
@@ -529,7 +529,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
                   : `Plik po zmianach: ${linki(liczby.wPliku)}, sekcje: ${liczby.sekcji}${liczby.odznaczone ? `, odznaczone: ${liczby.odznaczone}` : ''}.`}
               </p>
             )}
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem', fontSize: '0.9rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem', fontSize: '0.875rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={zKomentarzemZrodla}
@@ -562,10 +562,10 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
               </span>
             </div>
 
-            <details style={{ border: '1px solid rgba(15,23,42,0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
+            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                 {en ? '60-second deployment guide' : 'Instrukcja wdrożenia w 60 sekund'}
-                <span style={{ display: 'block', fontWeight: 400, fontSize: '0.86rem', color: 'var(--w-tusz-2)' }}>
+                <span style={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>
                   {en ? 'Ready 1-click commands for Next.js, WordPress / SFTP and Cloudflare / Nginx.' : 'Gotowe komendy i konfiguracja 1-klik dla Next.js, WordPress / SFTP oraz Cloudflare / Nginx.'}
                 </span>
               </summary>
@@ -608,7 +608,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
             />
             <div className={st.snippetKarta}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                <strong style={{ fontSize: '0.92rem', color: 'var(--color-text-dark)' }}>
+                <strong style={{ fontSize: '0.875rem', color: 'var(--color-text-dark)' }}>
                   {en ? 'Ready llms.txt snippet (for project README or docs)' : 'Gotowy snippet llms.txt (do README projektu lub dokumentacji)'}
                 </strong>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -616,7 +616,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
                     {en ? 'Copy snippet' : 'Kopiuj snippet'}
                   </button>
                   {skopiowanoSnippet && (
-                    <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.85rem', fontWeight: 600 }}>
+                    <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.8125rem', fontWeight: 600 }}>
                       <svg className="r-ok-znak" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       {en ? 'Snippet copied' : 'Skopiowano snippet'}
                     </span>
@@ -643,7 +643,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
               />
             )}
 
-            <div style={{ borderTop: '1px solid rgba(15,23,42,0.08)', marginTop: '1.75rem', paddingTop: '1.25rem', display: 'grid', gap: '0.75rem' }}>
+            <div style={{ borderTop: '1px solid rgba(17, 17, 17, 0.08)', marginTop: '1.75rem', paddingTop: '1.25rem', display: 'grid', gap: '0.75rem' }}>
               <p style={{ ...s.akapit, margin: 0 }}>
                 {en ? 'The bots have access, yet ChatGPT still does not mention your company? Recommendations are decided by the sources the model draws on, not by the file itself.' : 'Boty mają dostęp, a ChatGPT i tak nie wymienia Twojej firmy? O poleceniach decydują źródła, z których korzysta model, a nie sam plik.'}
               </p>

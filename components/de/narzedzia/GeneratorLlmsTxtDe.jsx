@@ -5,6 +5,7 @@
 // Komponent serwerowy; interaktywna część: LlmsTxtClientDe. Bez linków do bloga (brak /de/blog).
 
 import { Link } from '@/i18n/routing';
+import PodpisPortret from '@/components/PodpisPortret';
 import CompareTable from '@/components/CompareTable';
 import { maWersjeDe, wpisDe } from '@/lib/stronyDe';
 import { GENERATOR, CENY } from '@/lib/narzedziaLiczby';
@@ -89,8 +90,8 @@ const ZRZUT = null;
 /** Podpis autora i data (jak components/Byline.jsx, tylko po niemiecku). Data = data zmiany treści strony. */
 function BylineDe({ data }) {
   return (
-    <p className="byline" style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
-      Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime={data}>{dataDlugaDe(data)}</time>
+    <p className="byline" style={{ margin: '0 0 1.5rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
+      <PodpisPortret>Verfasst von: <Link href="/o-nas" style={{ color: 'inherit', textDecoration: 'underline' }}>Filip Śliwa</Link>, SEO-Spezialist · aktualisiert: <time dateTime={data}>{dataDlugaDe(data)}</time></PodpisPortret>
     </p>
   );
 }
@@ -135,7 +136,7 @@ export default function GeneratorLlmsTxtDe() {
         przypis="Es gibt hier nichts per E-Mail freizuschalten: Das ganze Ergebnis steht auf der Seite. Wir speichern weder die Adresse noch das Ergebnis."
       >
         {ZRZUT && (
-          <div style={{ maxWidth: '640px', margin: '1.5rem auto 0' }}>
+          <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
             <ZrzutWyniku
               {...ZRZUT}
               sizes="(max-width: 700px) 100vw, 640px"

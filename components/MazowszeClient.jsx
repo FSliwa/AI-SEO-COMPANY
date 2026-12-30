@@ -20,6 +20,8 @@ import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { AUDYT, CENY } from '@/lib/narzedziaLiczby';
 import { BIURO, adresLinia } from '@/lib/firma';
+import Wiersze from '@/components/Wiersze';
+import { Pas, Glowa, Mapa } from '@/components/lokalne/Klocki';
 
 const SCIEZKA = '/pozycjonowanie-stron-mazowsze';
 const fmtPl = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -41,17 +43,17 @@ const ZRODLA_EN = [
 
 const SUBREGIONY_PL = [
   {
-    kierunek: 'KORYTARZ ZACHODNI A2 / S8 · PRZEMYSŁ I LOGISTYKA',
+    kierunek: 'Korytarz zachodni A2 / S8 · przemysł i logistyka',
     miasta: 'Pruszków, Grodzisk Mazowiecki, Błonie, Ożarów Mazowiecki, Sochaczew',
     specyfika: 'Zagłębie hal produkcyjnych, magazynów TSL, obróbki CNC, automatyki i hurtowni technicznych. Klienci B2B szukają tu wykonawców po konkretnych parametrach technologicznych, certyfikatach ISO i krótkim czasie dostawy na całą Polskę centralną.',
   },
   {
-    kierunek: 'OŚRODKI SUBREGIONALNE · POŁUDNIE, PÓŁNOC I WSCHÓD',
+    kierunek: 'Ośrodki subregionalne · południe, północ i wschód',
     miasta: 'Radom (S7), Płock, Siedlce (A2), Ciechanów',
     specyfika: 'Samodzielne rynki miejskie liczące od 40 do ponad 190 tys. mieszkańców z silnym sektorem metalowym, chemicznym, energetycznym i budowlanym. Konkurencja w wynikach organicznych i Mapach Google jest tu wyraźnie mniejsza niż w stolicy, co pozwala szybciej zająć pierwszą trójkę.',
   },
   {
-    kierunek: 'PASMO PODWARSZAWSKIE · USŁUGI DLA DOMU, MEDYCYNA I B2B',
+    kierunek: 'Pasmo podwarszawskie · usługi dla domu, medycyna i B2B',
     miasta: 'Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki, Wołomin, Nowy Dwór Mazowiecki',
     specyfika: 'Powiaty o wysokiej sile nabywczej i intensywnej zabudowie jednorodzinnej: pompy ciepła, fotowoltaika, stolarka, firmy remontowo-budowlane, kliniki medyczne i kancelarie. Dobrze ułożona strona łapie jednocześnie zapytania z własnego powiatu oraz z sąsiednich dzielnic Warszawy.',
   },
@@ -59,17 +61,17 @@ const SUBREGIONY_PL = [
 
 const SUBREGIONY_EN = [
   {
-    kierunek: 'WESTERN A2 / S8 CORRIDOR · MANUFACTURING & LOGISTICS',
+    kierunek: 'Western A2 / S8 corridor · manufacturing & logistics',
     miasta: 'Pruszków, Grodzisk Mazowiecki, Błonie, Ożarów Mazowiecki, Sochaczew',
     specyfika: 'Poland’s densest warehouse, CNC machining, industrial automation and B2B distribution belt. Procurement teams search by technical specifications, ISO standards and turnaround times rather than generic consumer keywords.',
   },
   {
-    kierunek: 'SUB-REGIONAL CITIES · RADOM, PŁOCK, SIEDLCE & CIECHANÓW',
+    kierunek: 'Sub-regional cities · Radom, Płock, Siedlce & Ciechanów',
     miasta: 'Radom (S7), Płock, Siedlce (A2), Ciechanów',
     specyfika: 'Self-contained regional hubs of 40,000 to 195,000+ residents anchoring metalworking, petrochemical/engineering, agribusiness and construction supply chains - with far lower SERP saturation than central Warsaw.',
   },
   {
-    kierunek: 'METROPOLITAN RING · HIGH-TICKET SERVICES & CONTRACTORS',
+    kierunek: 'Metropolitan ring · high-ticket services & contractors',
     miasta: 'Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki, Wołomin',
     specyfika: 'Fast-growing commuter counties with strong residential construction, HVAC/heat-pump installers, custom joinery, private healthcare clinics and B2B services competing both locally and across bordering Warsaw districts.',
   },
@@ -209,12 +211,7 @@ const FAQ_EN = [
   },
 ];
 
-const kontener = { maxWidth: '880px', margin: '0 auto' };
-const h2Styl = { fontSize: 'clamp(1.6rem, 3.3vw, 2.2rem)', fontWeight: 500, lineHeight: 1.12, letterSpacing: '-0.03em', color: 'var(--w-tusz)', margin: '0 0 1.15rem', scrollMarginTop: '110px' };
-const h3Styl = { fontSize: 'clamp(1.18rem, 2.2vw, 1.38rem)', fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '0 0 0.5rem' };
-const akapit = { fontSize: '1.06rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' };
-const link = { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', fontWeight: 600 };
-const karta = { background: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', boxShadow: 'none', padding: 'clamp(1.5rem, 4vw, 2.5rem)' };
+const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
 
 export default function MazowszeClient() {
   const lang = useLocale();
@@ -232,78 +229,78 @@ export default function MazowszeClient() {
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
 
   return (
-    <main className="subpage-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
-          <Reveal>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {en ? 'Regional B2B & Maps SEO · Mazovian Voivodeship' : 'Regionalne SEO B2B i Mapy · Województwo Mazowieckie'}
-            </div>
-            <h1 style={{ fontSize: 'clamp(2.15rem, 4.8vw, 3.4rem)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1.35rem', color: 'var(--w-tusz)' }}>
+          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
+          <Reveal className="hero-2kol hero-uklad">
+            <div className="section-tag">{en ? 'Regional B2B & Maps SEO · Mazovian Voivodeship' : 'Regionalne SEO B2B i Mapy · Województwo Mazowieckie'}</div>
+            <h1>
               {en
                 ? 'Regional B2B and local SEO in Mazovia: sub-regional markets around Warsaw'
                 : 'Pozycjonowanie stron na Mazowszu: widoczność B2B i lokalna poza Warszawą'}
             </h1>
+            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
+              <a href={kontakt} className="hero-btn-primary" data-cta="mazowsze_hero" data-plan="standard">
+                {en ? 'Get a regional SEO plan in 24h' : 'Zamów bezpłatną wycenę dla firmy z Mazowsza'}{' '}<span aria-hidden="true">→</span>
+              </a>
+              <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta="mazowsze_wyniki">
+                {en ? 'See verified Search Console results' : 'Zobacz zweryfikowane wyniki z Search Console'}
+              </a>
+            </div>
+            <Byline sciezka={SCIEZKA} takzeEn />
+            <div className="hero-bok">
+              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+                {en
+                  ? `Mazovia outside central Warsaw - from industrial hubs like Radom, Płock and Siedlce to the A2/S7/S8 logistics ring (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Ciechanów and Mińsk Mazowiecki) - offers one of Poland’s strongest SEO arbitrage opportunities: lower competition in Google’s top 3 and Local Pack than downtown Warsaw, paired with direct highway access to serve capital-city and national B2B clients. Our Warsaw team (${BIURO.ulica}) runs regional retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo on a monthly contract.`
+                  : `Rynki powiatowe i subregionalne Mazowsza - od Radomia, Płocka, Siedlec i Ciechanowa po pasmo A2/S7/S8 wokół stolicy (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki) - dają firmom usługowym i produkcyjnym wyraźną przewagę kosztową: próg wejścia do TOP 3 Google i Map jest tu niższy niż w centrum Warszawy, a dobra widoczność pozwala zbierać zlecenia zarówno z własnego powiatu, jak i z całej aglomeracji. Pracujemy z biura przy ${BIURO.ulica} w Warszawie w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}
+              </AnswerBox>
+            </div>
           </Reveal>
-
-          <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-            {en
-              ? `Mazovia outside central Warsaw - from industrial hubs like Radom, Płock and Siedlce to the A2/S7/S8 logistics ring (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Ciechanów and Mińsk Mazowiecki) - offers one of Poland’s strongest SEO arbitrage opportunities: lower competition in Google’s top 3 and Local Pack than downtown Warsaw, paired with direct highway access to serve capital-city and national B2B clients. Our Warsaw team (${BIURO.ulica}) runs regional retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo on a monthly contract.`
-              : `Rynki powiatowe i subregionalne Mazowsza - od Radomia, Płocka, Siedlec i Ciechanowa po pasmo A2/S7/S8 wokół stolicy (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki) - dają firmom usługowym i produkcyjnym wyraźną przewagę kosztową: próg wejścia do TOP 3 Google i Map jest tu niższy niż w centrum Warszawy, a dobra widoczność pozwala zbierać zlecenia zarówno z własnego powiatu, jak i z całej aglomeracji. Pracujemy z biura przy ${BIURO.ulica} w Warszawie w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}
-          </AnswerBox>
-
-          <Byline sciezka={SCIEZKA} takzeEn />
-
-          <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-            <a href={kontakt} className="hero-btn-primary" data-cta="mazowsze_hero" data-plan="standard">
-              {en ? 'Get a regional SEO plan in 24h' : 'Zamów bezpłatną wycenę dla firmy z Mazowsza'}
-            </a>
-            <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta="mazowsze_wyniki">
-              {en ? 'See verified Search Console results' : 'Zobacz zweryfikowane wyniki z Search Console'}
-            </a>
-          </div>
         </div>
       </section>
 
-      <section className="de-abschnitt" id={en ? 'subregions' : 'subregiony-mazowsza'}>
-        <div className="container" style={kontener}>
-          <h2 style={h2Styl}>
-            {en
-              ? 'Three distinct search markets across the Mazovian Voivodeship'
-              : 'Trzy różne rynki wyszukiwania na Mazowszu - jedna szablonowa strategia tu nie zadziała'}
-          </h2>
-          <p style={akapit}>
+      <Pas ton="pomarancz" id={en ? 'subregions' : 'subregiony-mazowsza'}>
+        <Glowa
+          tag={en ? 'Markets' : 'Rynki'}
+          tytul={en
+            ? 'Three distinct search markets across the Mazovian Voivodeship'
+            : 'Trzy różne rynki wyszukiwania na Mazowszu - jedna szablonowa strategia tu nie zadziała'}
+        >
+          <p>
             {en
               ? 'Treating Mazovia as a suburb of Warsaw misses how industrial buyers and local homeowners actually search. We tailor keyword architecture and Google Business Profile territories to three sub-regional patterns:'
               : 'Wrzucanie całego województwa mazowieckiego do jednego worka z Warszawą to błąd w doborze słów kluczowych. Inaczej szuka głównego wykonawcy zakład w Płocku, inaczej logistyk pod Pruszkowem, a inaczej właściciel domu w Piasecznie:'}
           </p>
-          <div style={{ display: 'grid', gap: '1.15rem', marginTop: '1.25rem' }}>
-            {SUBREGIONY.map((s) => (
-              <div key={s.kierunek} style={karta}>
-                <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.4rem' }}>
-                  {s.kierunek}
-                </div>
-                <h3 style={h3Styl}>{s.miasta}</h3>
-                <p style={{ ...akapit, margin: 0 }}>{s.specyfika}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </Glowa>
+        <Mapa>
+          <Wiersze
+            pozycje={SUBREGIONY.map((s) => ({
+              tytul: s.miasta,
+              tresc: (
+                <>
+                  <p><strong>{s.kierunek}</strong></p>
+                  <p>{s.specyfika}</p>
+                </>
+              ),
+            }))}
+          />
+        </Mapa>
+      </Pas>
 
-      <section className="de-abschnitt" id={en ? 'arbitrage' : 'przewaga-powiatow'}>
-        <div className="container" style={kontener}>
-          <div style={karta}>
-            <h2 style={h2Styl}>
-              {en
-                ? 'Why Mazovian county markets reach Google’s TOP 3 faster than central Warsaw'
-                : 'Dlaczego firma z Radomia, Płocka lub Pruszkowa szybciej wchodzi do TOP 3 niż w centrum Warszawy'}
-            </h2>
-            <p style={akapit}>
-              {en
-                ? 'Many Mazovian manufacturers, wholesalers and contractors pay lower rent and labor costs than downtown Warsaw competitors while sitting 20-60 minutes away on the A2, S7 or S8 expressways. Organic search magnifies that advantage:'
-                : 'Firmy zlokalizowane w pasie A2, S7 i S8 mają niższe koszty bazowe niż podmioty z centrum stolicy, a jednocześnie dojeżdżają do klientów biznesowych w całej aglomeracji. W bezpłatnych wynikach Google ta przewaga jest jeszcze wyraźniejsza:'}
-            </p>
+      <Pas id={en ? 'arbitrage' : 'przewaga-powiatow'}>
+        <Glowa
+          tag={en ? 'County advantage' : 'Przewaga powiatów'}
+          tytul={en
+            ? 'Why Mazovian county markets reach Google’s TOP 3 faster than central Warsaw'
+            : 'Dlaczego firma z Radomia, Płocka lub Pruszkowa szybciej wchodzi do TOP 3 niż w centrum Warszawy'}
+        >
+          <p>
+            {en
+              ? 'Many Mazovian manufacturers, wholesalers and contractors pay lower rent and labor costs than downtown Warsaw competitors while sitting 20-60 minutes away on the A2, S7 or S8 expressways. Organic search magnifies that advantage:'
+              : 'Firmy zlokalizowane w pasie A2, S7 i S8 mają niższe koszty bazowe niż podmioty z centrum stolicy, a jednocześnie dojeżdżają do klientów biznesowych w całej aglomeracji. W bezpłatnych wynikach Google ta przewaga jest jeszcze wyraźniejsza:'}
+          </p>
+        </Glowa>
             <CompareTable
               id="tabela-mazowsze-vs-centrum-warszawy"
               caption={en ? 'Search competition & commercial reach: Mazovia sub-regions vs central Warsaw' : 'Specyfika pozycjonowania na rynkach subregionalnych Mazowsza a w samym centrum Warszawy'}
@@ -323,77 +320,80 @@ export default function MazowszeClient() {
                 ? 'If your business operates strictly inside Warsaw districts, see our dedicated Warsaw local SEO page linked below.'
                 : 'Jeśli działasz wyłącznie stacjonarnie wewnątrz dzielnic samej stolicy, zobacz naszą osobną usługę dedykowaną dla Warszawy.'}
             />
-            <p style={{ ...akapit, marginTop: '1.1rem', marginBottom: 0 }}>
+            <p className="lb-tekst">
               {en ? (
                 <>
                   <strong>Zero doorway-page spam:</strong> we never clone thin city-swap pages that violate Google’s spam policies. Instead we combine deep trade service pages, documented regional project case studies, and 49-point grid tracking on your{' '}
-                  {hrefWizytowka ? <Link href="/pozycjonowanie-wizytowki-google" style={link}>Google Business Profile</Link> : 'Google Business Profile'}.{' '}
-                  {hrefWarszawa && <>Operating strictly inside Warsaw city limits? Visit <Link href="/seo-lokalne-warszawa" style={link}>Local SEO Warsaw</Link>.</>}
+                  {hrefWizytowka ? <Link href="/pozycjonowanie-wizytowki-google">Google Business Profile</Link> : 'Google Business Profile'}.{' '}
+                  {hrefWarszawa && <>Operating strictly inside Warsaw city limits? Visit <Link href="/seo-lokalne-warszawa">Local SEO Warsaw</Link>.</>}
                 </>
               ) : (
                 <>
                   <strong>Zero spamu podstronami miejskimi (doorway pages):</strong> nie generujemy masowych kopii tego samego tekstu z podmienioną nazwą gminy, za które Google nakłada filtry. Budujemy merytoryczne podstrony usług, opisy prawdziwych wdrożeń z regionu oraz prowadzimy{' '}
-                  {hrefWizytowka ? <Link href="/pozycjonowanie-wizytowki-google" style={link}>Profil Firmy w Google mierzony siatką 49 punktów</Link> : 'Profil Firmy w Google mierzony siatką 49 punktów'}.{' '}
-                  {hrefWarszawa && <>Jeżeli działasz wyłącznie w granicach samej stolicy, przejdź na osobną stronę <Link href="/seo-lokalne-warszawa" style={link}>SEO lokalne w Warszawie</Link>.</>}
+                  {hrefWizytowka ? <Link href="/pozycjonowanie-wizytowki-google">Profil Firmy w Google mierzony siatką 49 punktów</Link> : 'Profil Firmy w Google mierzony siatką 49 punktów'}.{' '}
+                  {hrefWarszawa && <>Jeżeli działasz wyłącznie w granicach samej stolicy, przejdź na osobną stronę <Link href="/seo-lokalne-warszawa">SEO lokalne w Warszawie</Link>.</>}
                 </>
               )}
             </p>
-          </div>
-        </div>
-      </section>
+      </Pas>
 
-      <section className="de-abschnitt w-szklo-otoczenie" id={en ? 'verified-results' : 'wyniki-gsc'}>
-        <div className="container" style={kontener}>
-          <div className="w-tafla-szklo" style={{ borderRadius: '24px', padding: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
-            <h2 style={h2Styl}>
-              {en
-                ? 'Verified Google Search Console results from industrial & contracting clients'
-                : 'Zweryfikowane liczby z Google Search Console naszych klientów B2B i wykonawczych'}
-            </h2>
-            <p style={akapit}>
-              {en
-                ? 'We never publish invented "+400% traffic" badges. Every figure below comes straight from verified Google Search Console properties synced to our repository (window ending November 20, 2026):'
-                : 'Nie publikujemy zmyślonych wykresów bez źródła. Poniższe liczby pochodzą bezpośrednio ze zweryfikowanych usług Google Search Console naszych klientów produkcyjnych i budowlano-usługowych (stan synchronizacji danych: 20.11.2026):'}
-            </p>
-            <CompareTable
-              id="tabela-wyniki-gsc-mazowsze"
-              caption={en ? 'Live Google Search Console metrics (industrial & contracting projects, Nov 20, 2026)' : 'Rzeczywiste wyniki w Google Search Console (projekty przemysłowe i wykonawcze, stan 20.11.2026)'}
-              columns={en
-                ? [
-                    { key: 'klient', label: 'Client & sector' },
-                    { key: 'okres', label: 'Verified GSC window' },
-                    { key: 'liczby', label: 'Measured GSC performance' },
-                    { key: 'wniosek', label: 'What drove the result' },
-                  ]
-                : [
-                    { key: 'klient', label: 'Klient i profil działalności' },
-                    { key: 'okres', label: 'Okres pomiaru w GSC' },
-                    { key: 'liczby', label: 'Zmierzony wynik z Search Console' },
-                    { key: 'wniosek', label: 'Zakres wykonanych prac' },
-                  ]}
-              rows={WYNIKI}
-              przypis={en
-                ? 'Source: Google Search Console API sync (public/dane/realizacje-gsc.json, generated Nov 21, 2026 for window through Nov 20, 2026).'
-                : 'Źródło: bezpośrednia synchronizacja z API Google Search Console (public/dane/realizacje-gsc.json, okno danych do 20.11.2026).'}
-            />
-            <p style={{ ...akapit, marginTop: '1.1rem', marginBottom: 0 }}>
+      <Pas ton="noc" id={en ? 'verified-results' : 'wyniki-gsc'}>
+        <Glowa
+          tag={en ? 'Client results' : 'Wyniki klientów'}
+          tytul={en
+            ? 'Verified Google Search Console results from industrial & contracting clients'
+            : 'Zweryfikowane liczby z Google Search Console naszych klientów B2B i wykonawczych'}
+        >
+          <p>
+            {en
+              ? 'We never publish invented "+400% traffic" badges. Every figure below comes straight from verified Google Search Console properties synced to our repository (window ending November 20, 2026):'
+              : 'Nie publikujemy zmyślonych wykresów bez źródła. Poniższe liczby pochodzą bezpośrednio ze zweryfikowanych usług Google Search Console naszych klientów produkcyjnych i budowlano-usługowych (stan synchronizacji danych: 20.11.2026):'}
+          </p>
+        </Glowa>
+        <table className="lb-wyniki" id="tabela-wyniki-gsc-mazowsze">
+          <caption>{en ? 'Live Google Search Console metrics (industrial & contracting projects, Nov 20, 2026)' : 'Rzeczywiste wyniki w Google Search Console (projekty przemysłowe i wykonawcze, stan 20.11.2026)'}</caption>
+          <thead>
+            <tr>
+              {(en
+                ? ['Client & sector', 'Verified GSC window', 'Measured GSC performance', 'What drove the result']
+                : ['Klient i profil działalności', 'Okres pomiaru w GSC', 'Zmierzony wynik z Search Console', 'Zakres wykonanych prac']
+              ).map((n) => <th key={n} scope="col">{n}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {WYNIKI.map((w) => (
+              <tr key={w.id}>
+                <th scope="row">{w.klient}</th>
+                <td>{w.okres}</td>
+                <td className="lb-wyniki-liczby">{w.liczby}</td>
+                <td>{w.wniosek}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="lb-wyniki-przypis">
+          {en
+            ? 'Source: Google Search Console API sync (public/dane/realizacje-gsc.json, generated Nov 21, 2026 for window through Nov 20, 2026).'
+            : 'Źródło: bezpośrednia synchronizacja z API Google Search Console (public/dane/realizacje-gsc.json, okno danych do 20.11.2026).'}
+        </p>
+        <div className="lb-cta">
+            <p className="lb-tekst">
               {en ? (
                 <>
                   <strong>Work with a local team at {adresLinia(BIURO, 'en')}:</strong> we are based right in central Warsaw, minutes from Central Station and the Rondo ONZ metro. Check your current website score free in 60 seconds with our{' '}
-                  {hrefAudytNarz ? <Link href="/narzedzia/audyt-seo" style={link}>free {AUDYT.regul}-rule SEO audit</Link> : 'free SEO audit'}, or review our{' '}
-                  {hrefCennik ? <Link href="/cennik-pozycjonowania" style={link}>open monthly SEO packages from €{fmtEn(CENY.seoStandard.eur)} net</Link> : `open monthly packages from €${fmtEn(CENY.seoStandard.eur)} net`}.
+                  {hrefAudytNarz ? <Link href="/narzedzia/audyt-seo">free {AUDYT.regul}-rule SEO audit</Link> : 'free SEO audit'}, or review our{' '}
+                  {hrefCennik ? <Link href="/cennik-pozycjonowania">open monthly SEO packages from €{fmtEn(CENY.seoStandard.eur)} net</Link> : `open monthly packages from €${fmtEn(CENY.seoStandard.eur)} net`}.
                 </>
               ) : (
                 <>
                   <strong>Zespół na miejscu w regionie ({adresLinia(BIURO, 'pl')}):</strong> nie jesteś zdany na anonimową infolinię z drugiego końca kraju - w każdej chwili możesz spotkać się z nami przy ul. Grzybowskiej 5A albo śledzić postęp 24/7 w panelu klienta. Przed rozmową możesz bezpłatnie przetestować swoją obecną stronę w{' '}
-                  {hrefAudytNarz ? <Link href="/narzedzia/audyt-seo" style={link}>darmowym audycie SEO ({AUDYT.regul} reguł)</Link> : 'darmowym audycie SEO'} oraz sprawdzić pełny{' '}
-                  {hrefCennik ? <Link href="/cennik-pozycjonowania" style={link}>cennik pakietów od {fmtPl(CENY.seoStandard.pln)} zł netto/mies.</Link> : `cennik pakietów od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}.
+                  {hrefAudytNarz ? <Link href="/narzedzia/audyt-seo">darmowym audycie SEO ({AUDYT.regul} reguł)</Link> : 'darmowym audycie SEO'} oraz sprawdzić pełny{' '}
+                  {hrefCennik ? <Link href="/cennik-pozycjonowania">cennik pakietów od {fmtPl(CENY.seoStandard.pln)} zł netto/mies.</Link> : `cennik pakietów od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}.
                 </>
               )}
             </p>
-          </div>
         </div>
-      </section>
+      </Pas>
 
       <AppleFaq
         faqData={FAQ}

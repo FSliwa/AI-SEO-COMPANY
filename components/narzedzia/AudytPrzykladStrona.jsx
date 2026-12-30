@@ -10,6 +10,7 @@ import '@/app/ruch.css';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Byline from '@/components/Byline';
 import AnswerBox from '@/components/AnswerBox';
@@ -265,11 +266,12 @@ export default function AudytPrzykladStrona() {
           </div>
 
           <div className="sz-faq">
-            <AppleFaq faqData={FAQ.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Frequently asked questions" sectionId="faq" />
+            <AppleFaq waska faqData={FAQ.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Frequently asked questions" sectionId="faq" />
             <Zrodla zrodla={ZRODLA} en />
           </div>
         </div>
       </div>
+      <Contact isMainContent />
       <Footer />
     </main>
   );

@@ -17,7 +17,7 @@
     "tag": "Unsere Kunden & Partner"
   },
   "services": {
-    "tag": "UNSERE LEISTUNGEN",
+    "tag": "Unsere Leistungen",
     "title": "SEO-Strategien, die Marken in Google und in KI-Antworten sichtbar machen",
     "subtitle": "Wir verbinden Markenstrategie, Webdesign und SEO-Architektur zu einem Fundament für nachhaltiges Wachstum.",
     "pillars": [
@@ -39,7 +39,7 @@
     ]
   },
   "results": {
-    "tag": "UNSERE ERGEBNISSE",
+    "tag": "Unsere Ergebnisse",
     "title": "Projekte: Websites mit messbarer Wirkung",
     "subtitle": "Wachstumskennzahlen aus unseren Projekten, belegt durch Analysedaten.",
     "btnView": "Projekt ansehen →"
@@ -59,7 +59,7 @@
     "boosterTitle": "Booster Pack",
     "boosterPrice": "590 €",
     "boosterPeriod": "netto / Monat",
-    "boosterBadge": "NEUE WEBSITE IM PAKET INKLUSIVE",
+    "boosterBadge": "Neue Website im Paket inklusive",
     "boosterDesc": "Neue Website im Paket bei einer Laufzeit von 3 Monaten, kombiniert mit vollständiger SEO-Betreuung.",
     "btnChoose": "Paket wählen",
     "note": "Alle Preise netto (zzgl. MwSt.). Flexible Abos ohne lange Bindung (Ausnahme: Booster Pack, mindestens 3 Monate)."
@@ -82,7 +82,7 @@
     "title": "Kundenerfahrungen und Empfehlungen"
   },
   "blog": {
-    "tag": "BLOG & ARTIKEL",
+    "tag": "Blog & Artikel",
     "title": "Trends und Einblicke",
     "subtitle": "Fachartikel, mit denen Sie die Konkurrenz in der organischen Suche überholen.",
     "btnRead": "Artikel lesen →"

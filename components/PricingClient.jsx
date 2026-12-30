@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
 import Pricing from '@/components/Pricing';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
-import { Reveal } from '@/components/ScrollReveal';
 import { useLocale } from 'next-intl';
 import EntryOffer from '@/components/EntryOffer';
 import FairDeal from '@/components/FairDeal';
@@ -16,6 +15,10 @@ import Byline from '@/components/Byline';
 import { Link } from '@/i18n/routing';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
+import CenaWHero from '@/components/CenaWHero';
+import Figura from '@/components/Figura';
+import Opcje from '@/components/cennik/Opcje';
+import '@/components/cennik/Cennik.css';
 
 // 5.11.2026 (C2; PLAN-v2 6.18, OP-01, OP-04, MSA-18, CB-04, AV-12) - strona chroniona (strażnik fraz):
 // tylko DODAWANIE treści w wersji PL. Title, meta, H1 i istniejące zdania bez zmian; nowe pytania FAQ
@@ -27,11 +30,43 @@ const HREF_A6 = hrefJesliOpublikowana('/pozycjonowanie-w-ai/cennik');
 // Audyt 3 (BR-04): link kontekstowy do porównania agencji z freelancerem (po publikacji strony).
 const HREF_FREELANCER = hrefJesliOpublikowana('/porownania/agencja-seo-czy-freelancer');
 
+// 25.12.2026 (runda 7): etykiety przyklejonego paska wyniku w konfiguratorze (telefon).
+const PASEK_WYNIKU = {
+  pl: { opis: 'Rekomendowany pakiet', link: 'Zobacz zakres' },
+  en: { opis: 'Recommended package', link: 'See details' },
+  de: { opis: 'Empfohlenes Paket', link: 'Umfang ansehen' },
+};
+
 export default function PricingClient() {
   const lang = useLocale();
   const [typStrony, setTypStrony] = useState('lokalna');
   const [zasieg, setZasieg] = useState('lokalny');
   const [widocznoscAi, setWidocznoscAi] = useState('ai');
+
+  // Pasek wyniku na telefonie: po dotknięciu opcji karta z pakietem i ceną była ok. 500 px niżej, poza ekranem.
+  // Pasek pokazuje pakiet i cenę przy dolnej krawędzi, gdy pytania są na ekranie, a karty wyniku jeszcze nie widać
+  // (potem znika, żeby nie powtarzać tej samej treści). Wybór opcji i wyliczenie pakietu zostają bez zmian.
+  // Bez IntersectionObserver pasek się nie pokazuje i strona działa jak wcześniej.
+  const pytaniaRef = useRef(null);
+  const wynikRef = useRef(null);
+  const [pasekWidoczny, setPasekWidoczny] = useState(false);
+  useEffect(() => {
+    const pytania = pytaniaRef.current;
+    const wynik = wynikRef.current;
+    if (!pytania || !wynik || typeof IntersectionObserver === 'undefined') return undefined;
+    const stan = { pytania: false, wynik: false };
+    const obserwator = new IntersectionObserver((wpisy) => {
+      for (const wpis of wpisy) {
+        if (wpis.target === pytania) stan.pytania = wpis.isIntersecting;
+        if (wpis.target === wynik) stan.wynik = wpis.isIntersecting;
+      }
+      setPasekWidoczny(stan.pytania && !stan.wynik);
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+    obserwator.observe(pytania);
+    obserwator.observe(wynik);
+    return () => obserwator.disconnect();
+  }, []);
+  const pasek = PASEK_WYNIKU[lang] ?? PASEK_WYNIKU.en;
 
   const rekomendacja = (() => {
     if (typStrony === 'nowa-strona') {
@@ -233,50 +268,6 @@ export default function PricingClient() {
   // FAQPage = pytania widoczne na stronie: PL 14 (bez tylkoEn), EN 13 (bez tylkoPl).
   const faqWidoczne = lang === 'pl' ? faqData.filter((f) => !f.tylkoEn) : faqData.filter((f) => !f.tylkoPl);
 
-  const kartaStyl = {
-    background: 'var(--w-karta)',
-    border: '1px solid var(--w-linia)',
-    borderRadius: '24px',
-    boxShadow: 'none',
-    padding: 'clamp(1rem, 4.5vw, 3rem)',
-    minWidth: 0,
-    maxWidth: '100%',
-  };
-
-  const h2Styl = {
-    fontSize: 'clamp(1.75rem, 1rem + 2vw, 2.5rem)',
-    fontWeight: 500,
-    lineHeight: 1.1,
-    letterSpacing: '-0.035em',
-    marginBottom: '1.25rem',
-    color: 'var(--w-tusz)',
-  };
-
-  const h3Styl = {
-    fontSize: '1.35rem',
-    fontWeight: 600,
-    lineHeight: 1.2,
-    letterSpacing: '-0.02em',
-    marginBottom: '0.9rem',
-    marginTop: '2rem',
-    color: 'var(--w-tusz)',
-  };
-
-  const pillStyl = (aktywna) => ({
-    display: 'inline-flex',
-    alignItems: 'center',
-    minHeight: '40px',
-    padding: '0.45rem 0.95rem',
-    borderRadius: '999px',
-    border: aktywna ? '1.5px solid var(--w-pomarancz)' : '1px solid var(--w-linia)',
-    background: aktywna ? 'var(--w-brzoskwinia-tlo)' : 'var(--w-karta)',
-    color: aktywna ? 'var(--w-pomarancz-gleboki)' : 'var(--w-tusz)',
-    fontSize: '0.9rem',
-    fontWeight: aktywna ? 600 : 500,
-    cursor: 'pointer',
-    transition: 'border-color 0.18s ease, background-color 0.18s ease',
-  });
-
   const wierszeTabeli = lang === 'pl'
     ? [
         {
@@ -349,42 +340,39 @@ export default function PricingClient() {
       <Breadcrumbs pl="Cennik Pozycjonowania" en="SEO Pricing" />
       
       {/* Hero Banner */}
-      <section className="sekcja-po-okruszkach" style={{ position: 'relative' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <Reveal className="section-header" style={{ margin: '0 auto', maxWidth: '850px' }}>
-            <div className="section-tag" style={{ color: 'var(--w-pomarancz-tekst)', justifyContent: 'center', fontFamily: 'var(--w-mono)', fontWeight: 500, fontSize: '0.82rem', letterSpacing: '0.14em' }}>
-              <span className="asterisk" style={{ color: 'var(--w-pomarancz)' }}>✳</span> {lang === 'pl' ? 'Cennik SEO. Jawny. Bez ściemy.' : 'TRANSPARENT PRICING'}
+      <section className="sekcja-po-okruszkach cn-hero">
+        <div className="container">
+          <div className="hero-2kol hero-uklad">
+            <div className="section-tag">
+              {lang === 'pl' ? 'Cennik SEO. Jawny. Bez ściemy.' : 'Transparent pricing'}
             </div>
-            
-            <h1 style={{ 
-              fontSize: 'clamp(2.25rem, 5vw, 4.25rem)', 
-              fontWeight: 500, 
-              lineHeight: 1.06, 
-              color: 'var(--w-tusz)', 
-              marginBottom: '1.5rem', 
-              letterSpacing: '-0.04em'
-            }}>
+
+            <h1>
               {lang === 'pl' ? 'Ile kosztuje pozycjonowanie?' : 'How Much Does SEO Cost?'} <br />
-              <span style={{ color: 'var(--w-pomarancz-tekst)' }}>{lang === 'pl' ? 'Cennik pozycjonowania stron 2026' : 'SEO Pricing 2026'}</span>
+              <span>{lang === 'pl' ? 'Cennik pozycjonowania stron 2026' : 'SEO Pricing 2026'}</span>
             </h1>
-            <p className="hero-lead" style={{ fontSize: '1.2rem', color: 'var(--w-tusz-2)', maxWidth: '750px', margin: '0 auto 2rem auto', lineHeight: 1.65 }}>
+            <p className="hero-wstep">
               {lang === 'pl' 
                 ? 'Pozycjonowanie od 1 900 zł netto/mies. (SEO Standard) lub 2 500 zł netto/mies. (SEO Premium z CRO albo Booster Pack z nową stroną WWW). Umowa na miesiąc w SEO Standard i Premium (Booster Pack: min. 3 miesiące), bez ukrytych opłat - poniżej pełny cennik pozycjonowania stron 2026.' 
                 : 'Discover our SEO Pricing 2026. No hidden fees or complicated contracts. Check our packages and costs and pay for measurable search visibility growth.'}
             </p>
             {/* Przycisk i telefon w hero: 59% kliknięć z Google Ads trafia na ten landing,
                 a pierwszy przycisk był wcześniej na 4. ekranie telefonu (pomiar 24.09.2026). */}
-            <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="hero-cta-row">
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_cennik">
-                {lang === 'pl' ? 'Zamów wycenę - odpowiedź w\u00a024\u00a0h' : 'Get a quote - reply within 24\u00a0h'}
+                {lang === 'pl' ? 'Zamów wycenę - odpowiedź w\u00a024\u00a0h' : 'Get a quote - reply within 24\u00a0h'}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_cennik_tel">
                 {lang === 'pl' ? 'Zadzwoń: 518 815 055' : 'Call: +48 518 815 055'}
               </a>
             </div>
             {/* OP-14: autor i data (LASTMOD) pod leadem; na /en Byline nic nie renderuje. */}
-            <Byline sciezka="/cennik-pozycjonowania" style={{ margin: '2rem auto 0', order: 6 }} />
-          </Reveal>
+            <Byline sciezka="/cennik-pozycjonowania" />
+            <CenaWHero
+              locale={lang === 'pl' ? 'pl' : 'en'}
+              pozycje={[{ klucz: 'seoStandard', nazwa: 'SEO Standard' }, { klucz: 'seoPremium', nazwa: 'SEO Premium' }, { klucz: 'boosterPack', nazwa: 'Booster Pack' }]}
+            />
+          </div>
         </div>
       </section>
 
@@ -396,250 +384,193 @@ export default function PricingClient() {
 
       <Pricing isMainContent={true} />
 
-      {/* Interaktywny dobór pakietu w 15 sekund (Wariant C - karta robocza bez fałszywego hover-liftu) */}
-      <section className="sekcja-kompakt" aria-labelledby="dobor-pakietu-naglowek">
-        <div className="container" style={{ maxWidth: '1040px', margin: '0 auto' }}>
-          <Reveal>
-            <div className="w-karta w-karta--konwersja" style={kartaStyl}>
-              <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.76rem', fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.55rem' }}>
-                {lang === 'pl' ? 'KONFIGURATOR PAKIETU' : 'PACKAGE MATCHER'}
-              </div>
-              <h2 id="dobor-pakietu-naglowek" style={{ ...h2Styl, marginBottom: '0.5rem' }}>
-                {lang === 'pl' ? 'Szybki dobór pakietu i wycena w 15 sekund' : '15-second package & quote matcher'}
-              </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.6, color: 'var(--w-tusz-2)', marginBottom: '1.75rem', maxWidth: '64ch' }}>
-                {lang === 'pl'
-                  ? 'Zaznacz 3 parametry swojego serwisu, aby sprawdzić rekomendowany pakiet, dokładną stawkę miesięczną netto i miesięczny zakres prac.'
-                  : 'Select 3 parameters for your website to see the recommended package, exact monthly net fee and monthly deliverables.'}
+      {/* Interaktywny dobór pakietu: wybór przesuwa zaznaczenie, kwota przenika się w tym samym miejscu. */}
+      <section className="cn-sekcja cn-dobor" aria-labelledby="dobor-pakietu-naglowek">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">{lang === 'pl' ? 'Konfigurator pakietu' : 'Package matcher'}</div>
+            <h2 id="dobor-pakietu-naglowek">
+              {lang === 'pl' ? 'Szybki dobór pakietu i wycena w 15 sekund' : '15-second package & quote matcher'}
+            </h2>
+            <p>
+              {lang === 'pl'
+                ? 'Zaznacz 3 parametry swojego serwisu, aby sprawdzić rekomendowany pakiet, dokładną stawkę miesięczną netto i miesięczny zakres prac.'
+                : 'Select 3 parameters for your website to see the recommended package, exact monthly net fee and monthly deliverables.'}
+            </p>
+          </div>
+
+          <div className="cn-pytania" ref={pytaniaRef}>
+            <Opcje
+              etykieta={lang === 'pl' ? '1. Typ strony' : '1. Website type'}
+              opis={lang === 'pl' ? 'Typ strony' : 'Website type'}
+              wybor={typStrony}
+              onZmiana={setTypStrony}
+              opcje={[
+                { id: 'lokalna', nazwa: lang === 'pl' ? 'Lokalna firma usługowa' : 'Local service business' },
+                { id: 'b2b', nazwa: lang === 'pl' ? 'Firma B2B lub SaaS' : 'B2B or SaaS company' },
+                { id: 'sklep', nazwa: lang === 'pl' ? 'Sklep internetowy' : 'Online store (e-commerce)' },
+                { id: 'nowa-strona', nazwa: lang === 'pl' ? 'Potrzebuję nowej strony WWW' : 'I need a new website' },
+              ]}
+            />
+            <Opcje
+              etykieta={lang === 'pl' ? '2. Zasięg geograficzny' : '2. Geographic reach'}
+              opis={lang === 'pl' ? 'Zasięg geograficzny' : 'Geographic reach'}
+              wybor={zasieg}
+              onZmiana={setZasieg}
+              opcje={[
+                { id: 'lokalny', nazwa: lang === 'pl' ? 'Jedno miasto / region' : 'Single city / region' },
+                { id: 'polska', nazwa: lang === 'pl' ? 'Cała Polska' : 'Nationwide' },
+                { id: 'zagranica', nazwa: lang === 'pl' ? 'Rynki zagraniczne' : 'International markets' },
+              ]}
+            />
+            <Opcje
+              etykieta={lang === 'pl' ? '3. Widoczność w AI (ChatGPT, Gemini, Google AI)' : '3. AI search visibility (ChatGPT, Gemini, Google AI)'}
+              opis={lang === 'pl' ? 'Widoczność w AI' : 'AI search visibility'}
+              wybor={widocznoscAi}
+              onZmiana={setWidocznoscAi}
+              opcje={[
+                { id: 'google', nazwa: lang === 'pl' ? 'Standardowe SEO w Google' : 'Google SEO only' },
+                { id: 'ai', nazwa: lang === 'pl' ? 'SEO + widoczność w ChatGPT i AI' : 'SEO + ChatGPT & AI visibility' },
+              ]}
+            />
+          </div>
+
+          <div id="dobor-wynik" ref={wynikRef} className="cn-wynik" aria-live="polite">
+            <div className="cn-wynik-cena">
+              <p className="cn-wynik-etykieta">{lang === 'pl' ? 'Rekomendowany pakiet' : 'Recommended package'}</p>
+              <p className="cn-wynik-nazwa"><span key={rekomendacja.nazwa} className="cn-przenika">{rekomendacja.nazwa}</span></p>
+              <p className="cn-kwota">
+                {(() => {
+                  const [kwota, okres] = String(rekomendacja.cena).split(/ (?=(?:netto|net) ?\/)/);
+                  const od = kwota.match(/^(od|from) /)?.[1];
+                  return (
+                    <span key={rekomendacja.cena} className="cn-przenika cn-kwota-wiersz">
+                      {od && <span className="cn-od">{od} </span>}
+                      <span className="cn-liczba">{od ? kwota.slice(od.length + 1) : kwota}</span>{' '}
+                      <span className="cn-okres">{okres}</span>
+                    </span>
+                  );
+                })()}
               </p>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem', alignItems: 'start' }}>
-                <div style={{ display: 'grid', gap: '1.25rem' }}>
-                  <div>
-                    <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--w-tusz-2)', marginBottom: '0.55rem' }}>
-                      {lang === 'pl' ? '1. Typ strony' : '1. Website type'}
-                    </div>
-                    <div role="group" aria-label={lang === 'pl' ? 'Typ strony' : 'Website type'} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      {[
-                        { id: 'lokalna', pl: 'Lokalna firma usługowa', en: 'Local service business' },
-                        { id: 'b2b', pl: 'Firma B2B lub SaaS', en: 'B2B or SaaS company' },
-                        { id: 'sklep', pl: 'Sklep internetowy', en: 'Online store (e-commerce)' },
-                        { id: 'nowa-strona', pl: 'Potrzebuję nowej strony WWW', en: 'I need a new website' },
-                      ].map((op) => (
-                        <button
-                          key={op.id}
-                          type="button"
-                          aria-pressed={typStrony === op.id}
-                          onClick={() => setTypStrony(op.id)}
-                          style={pillStyl(typStrony === op.id)}
-                        >
-                          {lang === 'pl' ? op.pl : op.en}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--w-tusz-2)', marginBottom: '0.55rem' }}>
-                      {lang === 'pl' ? '2. Zasięg geograficzny' : '2. Geographic reach'}
-                    </div>
-                    <div role="group" aria-label={lang === 'pl' ? 'Zasięg geograficzny' : 'Geographic reach'} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      {[
-                        { id: 'lokalny', pl: 'Jedno miasto / region', en: 'Single city / region' },
-                        { id: 'polska', pl: 'Cała Polska', en: 'Nationwide' },
-                        { id: 'zagranica', pl: 'Rynki zagraniczne', en: 'International markets' },
-                      ].map((op) => (
-                        <button
-                          key={op.id}
-                          type="button"
-                          aria-pressed={zasieg === op.id}
-                          onClick={() => setZasieg(op.id)}
-                          style={pillStyl(zasieg === op.id)}
-                        >
-                          {lang === 'pl' ? op.pl : op.en}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--w-tusz-2)', marginBottom: '0.55rem' }}>
-                      {lang === 'pl' ? '3. Widoczność w AI (ChatGPT, Gemini, Google AI)' : '3. AI search visibility (ChatGPT, Gemini, Google AI)'}
-                    </div>
-                    <div role="group" aria-label={lang === 'pl' ? 'Widoczność w AI' : 'AI search visibility'} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      {[
-                        { id: 'google', pl: 'Standardowe SEO w Google', en: 'Google SEO only' },
-                        { id: 'ai', pl: 'SEO + widoczność w ChatGPT i AI', en: 'SEO + ChatGPT & AI visibility' },
-                      ].map((op) => (
-                        <button
-                          key={op.id}
-                          type="button"
-                          aria-pressed={widocznoscAi === op.id}
-                          onClick={() => setWidocznoscAi(op.id)}
-                          style={pillStyl(widocznoscAi === op.id)}
-                        >
-                          {lang === 'pl' ? op.pl : op.en}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Karta rekomendacji (promień wewnętrzny 16px = 24px - 8px) */}
-                <div
-                  aria-live="polite"
-                  style={{
-                    background: 'var(--w-papier-2)',
-                    border: '1px solid var(--w-linia)',
-                    borderRadius: '16px',
-                    padding: 'clamp(1.35rem, 2.8vw, 1.85rem)',
-                  }}
-                >
-                  <div style={{ fontFamily: 'var(--w-mono)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.35rem' }}>
-                    {lang === 'pl' ? 'REKOMENDOWANY PAKIET' : 'RECOMMENDED PACKAGE'}
-                  </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 600, letterSpacing: '-0.025em', color: 'var(--w-tusz)', marginBottom: '0.2rem' }}>
-                    {rekomendacja.nazwa}
-                  </div>
-                  <div style={{ fontSize: '1.65rem', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--w-pomarancz-tekst)', marginBottom: '0.35rem' }}>
-                    {rekomendacja.cena}
-                  </div>
-                  <p style={{ fontSize: '0.88rem', lineHeight: 1.5, color: 'var(--w-tusz-2)', margin: '0 0 1rem 0' }}>
-                    {rekomendacja.warunek}
-                  </p>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.35rem 0', display: 'grid', gap: '0.55rem' }}>
-                    {rekomendacja.punkty.map((pkt) => (
-                      <li key={pkt} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.94rem', lineHeight: 1.5, color: 'var(--w-tusz)' }}>
-                        <span aria-hidden="true" style={{ color: 'var(--w-wzrost)', fontWeight: 600, flexShrink: 0 }}>✓</span>
-                        <span>{pkt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-                    <a
-                      href={hash('kontakt', lang)}
-                      data-plan={rekomendacja.plan}
-                      data-cta="pricing_matcher_cta"
-                      onClick={wybierzRekomendacje}
-                      className="btn btn-primary"
-                      style={{ width: '100%', textAlign: 'center', justifyContent: 'center' }}
-                    >
-                      {lang === 'pl' ? `Wybierz ${rekomendacja.nazwa} i zamów wycenę →` : `Select ${rekomendacja.nazwa} & request quote →`}
-                    </a>
-                    <Link
-                      href="/narzedzia/kalkulator-strat-seo"
-                      style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--w-tusz-2)', textAlign: 'center', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                    >
-                      {lang === 'pl' ? 'Oblicz zwrot z inwestycji w kalkulatorze strat SEO' : 'Estimate ROI in the SEO opportunity calculator'}
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              <p className="cn-dopisek"><span key={rekomendacja.warunek} className="cn-przenika">{rekomendacja.warunek}</span></p>
             </div>
-          </Reveal>
+            <div className="cn-wynik-zakres">
+              <ul key={rekomendacja.plan} className="cn-przenika">
+                {rekomendacja.punkty.map((pkt) => <li key={pkt}>{pkt}</li>)}
+              </ul>
+              <a
+                href={hash('kontakt', lang)}
+                data-plan={rekomendacja.plan}
+                data-cta="pricing_matcher_cta"
+                onClick={wybierzRekomendacje}
+                className="btn btn-primary cn-wynik-przycisk"
+              >
+                {lang === 'pl' ? `Wybierz ${rekomendacja.nazwa} i zamów wycenę →` : `Select ${rekomendacja.nazwa} & request quote →`}
+              </a>
+              <Link href="/narzedzia/kalkulator-strat-seo" className="cn-wynik-link">
+                {lang === 'pl' ? 'Oblicz zwrot z inwestycji w kalkulatorze strat SEO' : 'Estimate ROI in the SEO opportunity calculator'}
+              </Link>
+            </div>
+          </div>
         </div>
+        {/* Pasek wyniku (tylko telefon, app/r7-uslugi.css). Stoi poza kartą, bo karta ma transform z animacji
+            wejścia, a position: fixed liczy się wtedy od karty, nie od okna. Cały pasek jest odnośnikiem
+            do karty wyniku (cel dotyku 56 px). */}
+        <a href="#dobor-wynik" className={`dobor-pasek${pasekWidoczny ? ' is-widoczny' : ''}`} data-cta="pricing_matcher_bar" tabIndex={pasekWidoczny ? undefined : -1}>
+          <span className="dobor-pasek-tekst">
+            <span className="sr-only">{pasek.opis}: </span>
+            <span className="dobor-pasek-nazwa">{rekomendacja.nazwa}</span>
+            <span className="dobor-pasek-cena">{rekomendacja.cena}</span>
+          </span>
+          <span className="dobor-pasek-akcja">
+            <span className="dobor-pasek-akcja-tekst">{pasek.link}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </span>
+        </a>
       </section>
 
       {/* Tabela porównawcza cennika według typu strony i usługi */}
-      <section className="de-abschnitt" aria-labelledby="tabela-cennika-naglowek">
-        <div className="container" style={{ maxWidth: '1040px', margin: '0 auto' }}>
-          <Reveal>
-            <div className="w-karta" style={kartaStyl}>
-              <h2 id="tabela-cennika-naglowek" style={h2Styl}>
-                {lang === 'pl' ? 'Cennik SEO według typu strony i usługi' : 'SEO pricing by website type and service'}
-              </h2>
-              <p style={{ fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem', maxWidth: '68ch' }}>
-                {lang === 'pl'
-                  ? 'Zestawienie stawek miesięcznych netto oraz usług jednorazowych w zależności od modelu biznesowego, wielkości serwisu i zakresu widoczności w Google oraz AI.'
-                  : 'Summary of monthly net retainers and standalone fees by business model, website scale, and Google + AI search scope.'}
-              </p>
-              <div className="tabela-przewijana" style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--w-linia)' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '680px', textAlign: 'left', fontSize: '0.95rem' }}>
-                  <caption className="sr-only">
-                    {lang === 'pl' ? 'Cennik SEO według typu strony i usługi w 2026 roku' : 'SEO pricing by website type and service in 2026'}
-                  </caption>
-                  <thead>
-                    <tr style={{ background: 'var(--w-papier-2)', borderBottom: '1px solid var(--w-linia)' }}>
-                      <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--w-tusz)', width: '28%' }}>
-                        {lang === 'pl' ? 'Typ strony / usługa' : 'Website type / service'}
-                      </th>
-                      <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--w-tusz)', width: '18%' }}>
-                        {lang === 'pl' ? 'Rekomendowany pakiet' : 'Package'}
-                      </th>
-                      <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--w-tusz)', width: '22%' }}>
-                        {lang === 'pl' ? 'Koszt netto' : 'Net price'}
-                      </th>
-                      <th scope="col" style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--w-tusz)' }}>
-                        {lang === 'pl' ? 'Co zawiera wycena' : 'Included deliverables'}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {wierszeTabeli.map((w, idx) => (
-                      <tr
-                        key={w.typ}
-                        style={{
-                          borderBottom: idx === wierszeTabeli.length - 1 ? '0' : '1px solid var(--w-linia)',
-                          background: 'var(--w-karta)',
-                        }}
-                      >
-                        <th scope="row" style={{ padding: '15px 16px', fontWeight: 600, color: 'var(--w-tusz)', verticalAlign: 'top' }}>
-                          {w.typ}
-                        </th>
-                        <td style={{ padding: '15px 16px', color: 'var(--w-tusz)', fontWeight: 500, verticalAlign: 'top' }}>
-                          {w.pakiet}
-                        </td>
-                        <td style={{ padding: '15px 16px', color: 'var(--w-pomarancz-tekst)', fontWeight: 600, verticalAlign: 'top' }}>
-                          {w.cena}
-                        </td>
-                        <td style={{ padding: '15px 16px', color: 'var(--w-tusz-2)', lineHeight: 1.55, verticalAlign: 'top' }}>
-                          {w.zakres}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </Reveal>
+      <section className="cn-sekcja cn-tabela" aria-labelledby="tabela-cennika-naglowek">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">{lang === 'pl' ? 'Zestawienie' : 'Overview'}</div>
+            <h2 id="tabela-cennika-naglowek">
+              {lang === 'pl' ? 'Cennik SEO według typu strony i usługi' : 'SEO pricing by website type and service'}
+            </h2>
+            <p>
+              {lang === 'pl'
+                ? 'Zestawienie stawek miesięcznych netto oraz usług jednorazowych w zależności od modelu biznesowego, wielkości serwisu i zakresu widoczności w Google oraz AI.'
+                : 'Summary of monthly net retainers and standalone fees by business model, website scale, and Google + AI search scope.'}
+            </p>
+          </div>
+          <div className="tabela-przewijana tabela-cennik cn-stawki">
+            <table role="table">
+              <caption className="sr-only">
+                {lang === 'pl' ? 'Cennik SEO według typu strony i usługi w 2026 roku' : 'SEO pricing by website type and service in 2026'}
+              </caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">{lang === 'pl' ? 'Typ strony / usługa' : 'Website type / service'}</th>
+                  <th role="columnheader" scope="col">{lang === 'pl' ? 'Rekomendowany pakiet' : 'Package'}</th>
+                  <th role="columnheader" scope="col">{lang === 'pl' ? 'Koszt netto' : 'Net price'}</th>
+                  <th role="columnheader" scope="col">{lang === 'pl' ? 'Co zawiera wycena' : 'Included deliverables'}</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {wierszeTabeli.map((w) => (
+                  <tr role="row" key={w.typ}>
+                    <th role="rowheader" scope="row">{w.typ}</th>
+                    <td role="cell" className="tabela-cennik-pakiet">{w.pakiet}</td>
+                    <td role="cell" className="tabela-cennik-cena">
+                      {/* Kwota duża, „netto / mies.” pod nią mniejszym pismem; wiersz z dwiema kwotami zostaje w całości. */}
+                      {w.cena.includes(' / audyt') || w.cena.includes(' / AI') ? w.cena : w.cena.split(/ (?=(?:netto|net) ?\/)/).map((c, i) => (i ? <span key={c} className="cn-stawki-netto"> {c}</span> : c))}
+                    </td>
+                    <td role="cell" className="tabela-cennik-zakres">{w.zakres}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       {/* SEO Content Section */}
-      <section className="de-abschnitt">
-        <div className="container" style={{ maxWidth: '850px', margin: '0 auto', color: 'var(--w-tusz)' }}>
-          <Reveal>
-            <div className="w-karta" style={kartaStyl}>
-              <h2 style={h2Styl}>
-                {lang === 'pl' ? 'Co obejmuje nasz cennik pozycjonowania stron?' : 'What does our SEO pricing include?'}
-              </h2>
-              <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem' }}>
+      <section className="cn-sekcja cn-zakres">
+        <div className="container cn-zakres-uklad">
+          <div className="cn-zakres-bok z-figura">
+            <div className="section-header">
+              <div className="section-tag">{lang === 'pl' ? 'Zakres' : 'Scope'}</div>
+                <h2>
+                  {lang === 'pl' ? 'Co obejmuje nasz cennik pozycjonowania stron?' : 'What does our SEO pricing include?'}
+                </h2>
+            </div>
+            <Figura nazwa="tekst" />
+          </div>
+          <div className="cn-tekst">
+              <p>
                 {lang === 'pl' 
                   ? 'Wybierając pakiety AI SEO COMPANY, inwestujesz w przewidywalny wzrost. Nasz cennik pozycjonowania stron internetowych został skonstruowany tak, aby zaspokoić potrzeby zarówno lokalnych biznesów B2C, jak i ogólnopolskich firm B2B.' 
                   : 'By choosing AI SEO COMPANY packages, you invest in predictable growth. Our website SEO pricing has been designed to meet the needs of both local B2C businesses and nationwide B2B companies.'}
               </p>
-              <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem' }}>
+              <p>
                 {lang === 'pl'
-                  ? <>Jako nowoczesna agencja marketingowa i SEO, nie ograniczamy się tylko do dodawania linków. Każdy pakiet zawiera audyt techniczny, tworzenie unikalnych treści, strategię link buildingu B2B i optymalizację techniczną w zakresie opisanym przy pakiecie (Standard: podstawowa, Premium: pełna); audyt Core Web Vitals jest w audycie, a wdrożenie poprawek w Premium. Jak wygląda u nas <Link href="/link-building" style={{ textDecoration: 'underline' }}>link building</Link>: 2 linki miesięcznie w Standard i 4 w Premium. Jak powstają teksty, opisujemy na stronie o <Link href="/copywriting-seo" style={{ textDecoration: 'underline' }}>copywritingu SEO</Link>.</>
-                  : <>As a modern marketing and SEO agency, we don&apos;t just build links. Every package includes a technical audit, unique content creation, B2B link building strategy and technical optimization within the scope described for that package (Standard: core, Premium: full); the Core Web Vitals audit is part of the audit, and implementing the fixes is part of Premium. How <Link href="/link-building" style={{ textDecoration: 'underline' }}>link building services</Link> work with us: 2 links a month in Standard and 4 in Premium. How the content is written: <Link href="/copywriting-seo" style={{ textDecoration: 'underline' }}>SEO copywriting</Link>.</>}
+                  ? <>Jako nowoczesna agencja marketingowa i SEO, nie ograniczamy się tylko do dodawania linków. Każdy pakiet zawiera audyt techniczny, tworzenie unikalnych treści, strategię link buildingu B2B i optymalizację techniczną w zakresie opisanym przy pakiecie (Standard: podstawowa, Premium: pełna); audyt Core Web Vitals jest w audycie, a wdrożenie poprawek w Premium. Jak wygląda u nas <Link href="/link-building">link building</Link>: 2 linki miesięcznie w Standard i 4 w Premium. Jak powstają teksty, opisujemy na stronie o <Link href="/copywriting-seo">copywritingu SEO</Link>.</>
+                  : <>As a modern marketing and SEO agency, we don&apos;t just build links. Every package includes a technical audit, unique content creation, B2B link building strategy and technical optimization within the scope described for that package (Standard: core, Premium: full); the Core Web Vitals audit is part of the audit, and implementing the fixes is part of Premium. How <Link href="/link-building">link building services</Link> work with us: 2 links a month in Standard and 4 in Premium. How the content is written: <Link href="/copywriting-seo">SEO copywriting</Link>.</>}
               </p>
-              <h3 style={h3Styl}>
+              <h3>
                 {lang === 'pl' ? 'Dlaczego transparentne pakiety?' : 'Why transparent packages?'}
               </h3>
-              <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' }}>
+              <p>
                 {lang === 'pl'
-                  ? <>Ukryte koszty i umowy na wiele lat to domena przestarzałych firm. Wierzymy, że dobra usługa broni się sama, a jasny i prosty cennik pozycjonowania to podstawa partnerskich relacji i najwyższego zwrotu z inwestycji (ROI).{HREF_FREELANCER && <> Zastanawiasz się, czy zlecić pozycjonowanie agencji, czy freelancerowi? W porównaniu <Link href={HREF_FREELANCER} style={{ textDecoration: 'underline' }}>freelancer SEO czy agencja</Link> zestawiamy koszt miesięczny, godziny pracy i zapisy umowy.</>}</>
-                  : <>Hidden costs and multi-year contracts are the domain of outdated companies. We believe a good service defends itself, and clear, simple SEO pricing is the foundation of partnership and the highest ROI. Not sure whether the budget belongs in search or in ads? Our <Link href="/porownania/seo-czy-google-ads" style={{ textDecoration: 'underline' }}>SEO vs SEM</Link> comparison sets the cost per click from our own campaign against the monthly fee, and the <Link href="/narzedzia/kalkulator-strat-seo" style={{ textDecoration: 'underline' }}>SEO ROI calculator</Link> estimates the payback of a package. {HREF_FREELANCER && <> Weighing a freelancer instead of an agency? The <Link href={HREF_FREELANCER} style={{ textDecoration: 'underline' }}>SEO agency vs freelancer</Link> comparison sets monthly cost, hours of work and contract terms side by side.</>} Other decision guides are collected under <Link href="/porownania" style={{ textDecoration: 'underline' }}>SEO comparisons</Link>.</>}
+                  ? <>Ukryte koszty i umowy na wiele lat to domena przestarzałych firm. Wierzymy, że dobra usługa broni się sama, a jasny i prosty cennik pozycjonowania to podstawa partnerskich relacji i najwyższego zwrotu z inwestycji (ROI).{HREF_FREELANCER && <> Zastanawiasz się, czy zlecić pozycjonowanie agencji, czy freelancerowi? W porównaniu <Link href={HREF_FREELANCER}>freelancer SEO czy agencja</Link> zestawiamy koszt miesięczny, godziny pracy i zapisy umowy.</>}</>
+                  : <>Hidden costs and multi-year contracts are the domain of outdated companies. We believe a good service defends itself, and clear, simple SEO pricing is the foundation of partnership and the highest ROI. Not sure whether the budget belongs in search or in ads? Our <Link href="/porownania/seo-czy-google-ads">SEO vs SEM</Link> comparison sets the cost per click from our own campaign against the monthly fee, and the <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI calculator</Link> estimates the payback of a package. {HREF_FREELANCER && <> Weighing a freelancer instead of an agency? The <Link href={HREF_FREELANCER}>SEO agency vs freelancer</Link> comparison sets monthly cost, hours of work and contract terms side by side.</>} Other decision guides are collected under <Link href="/porownania">SEO comparisons</Link>.</>}
               </p>
-              <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginTop: '1.5rem' }}>
+              <p>
                 {lang === 'pl'
                   ? 'Zdajemy sobie sprawę, że każda branża charakteryzuje się odmienną specyfiką, unikalną grupą docelową oraz specyficznym cyklem decyzyjnym. Z tego powodu podchodzimy z ogromną elastycznością do optymalizacji strategii biznesowej naszych Klientów. Decydując się na inwestycję w profesjonalny marketing internetowy w postaci SEO, wybierasz model trwałego budowania kompetencji własnej marki. Wspólnie identyfikujemy kluczowe cele konwersji i obniżamy długofalowy koszt pozyskania leada poprzez precyzyjne dotarcie z ofertą do właściwych konsumentów w najbardziej sprzyjającym momencie ich procesu zakupowego.'
                   : 'We realize that every industry is characterized by its own specific nature, unique target audience, and specific decision-making cycle. For this reason, we approach the optimization of our Clients business strategies with great flexibility. By deciding to invest in professional internet marketing in the form of SEO, you choose a model of lasting brand competency building. Together, we identify key conversion goals and lower the long-term cost of lead acquisition by precisely reaching out with an offer to the right consumers at the most favorable moment of their purchasing process.'}
               </p>
-            </div>
-          </Reveal>
-          {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+            {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_cennik_1">
               {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w\u00a024\u00a0h' : 'Ask for a quote - reply within 24\u00a0h'}
             </a>
@@ -647,59 +578,73 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* C2 (OP-01, PLAN-v2 6.18): sekcja cenowa tylko PL, po bloku „Co obejmuje…”, przed FairDeal.
+      {/* C2 (OP-01, PLAN-v2 6.18): sekcja cenowa po bloku „Co obejmuje…”, przed FairDeal.
           „pozycjonowanie stron cena” 1 000/mies., „wycena pozycjonowania” 480, „tanie pozycjonowanie
           stron” 170 (DataForSEO i frazy.csv, 4.11.2026). Kwoty i liczby fraz = pakiety z Pricing.jsx
           i FAQ „Czym różnią się pakiety…”. Bez zdań z FAQ i leadu (playbook 5.5). */}
       {lang === 'pl' && (
-        <section className="de-abschnitt">
-          <div className="container" style={{ maxWidth: '850px', margin: '0 auto', color: 'var(--w-tusz)' }}>
-            <Reveal>
-              <div className="w-karta" style={kartaStyl}>
-                <h2 style={h2Styl}>
-                  Pozycjonowanie stron: cena, koszt i wycena w 2026
-                </h2>
-                <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem' }}>
-                  <Link href="/pozycjonowanie-stron-internetowych" style={{ textDecoration: 'underline' }}>Pozycjonowanie stron</Link> kosztuje u nas od 1 900 zł netto miesięcznie - pełny cennik pozycjonowania stron WWW (pozycjonowanie cena i pozycjonowanie stron koszt za miesiąc) widzisz w tabeli wyżej. W SEO Standard dostajesz do 20 fraz, czyli średnio 95 zł netto za frazę, a w SEO Premium za 2 500 zł netto do 50 fraz, czyli 50 zł za frazę. Za samo wejście fraz do TOP 10 nie dopłacasz. Zastanawiasz się, czy zamiast tego wybrać reklamy? Sprawdź, <Link href="/blog/agencja-seo-czy-google-ads" style={{ textDecoration: 'underline' }}>agencja SEO czy Google Ads</Link>.
+        <section className="cn-sekcja cn-budzet">
+          <div className="container">
+            <div className="section-header">
+              <div className="section-tag">Budżet</div>
+              <h2>
+                    Pozycjonowanie stron: cena, koszt i wycena w 2026
+                  </h2>
+            </div>
+            <div className="cn-budzet-wstep">
+
+                <p>
+                  <Link href="/pozycjonowanie-stron-internetowych">Pozycjonowanie stron</Link> kosztuje u nas od 1 900 zł netto miesięcznie - pełny cennik pozycjonowania stron WWW (pozycjonowanie cena i pozycjonowanie stron koszt za miesiąc) widzisz w tabeli wyżej. W SEO Standard dostajesz do 20 fraz, czyli średnio 95 zł netto za frazę, a w SEO Premium za 2 500 zł netto do 50 fraz, czyli 50 zł za frazę. Za samo wejście fraz do TOP 10 nie dopłacasz. Zastanawiasz się, czy zamiast tego wybrać reklamy? Sprawdź, <Link href="/blog/agencja-seo-czy-google-ads">agencja SEO czy Google Ads</Link>.
                 </p>
-                <h3 style={h3Styl}>
+            </div>
+            <div className="kolumny-tekstu">
+              <div>
+                <h3>
                   Tanie pozycjonowanie stron: na czym oszczędzają najtańsze oferty
                 </h3>
-                <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem' }}>
-                  Najtańsze oferty zwykle oszczędzają na tym, czego nie widać w raporcie: treściach, linkach z serwisów z realnym ruchem i poprawkach technicznych. Zanim porównasz ceny, sprawdź <a href="#uczciwa-umowa" style={{ textDecoration: 'underline' }}>w umowie</a> trzy rzeczy: ile fraz i treści dostajesz co miesiąc, czy konta Google są założone na Twoją firmę i ile trwa wypowiedzenie.
+                <p>
+                  Najtańsze oferty zwykle oszczędzają na tym, czego nie widać w raporcie: treściach, linkach z serwisów z realnym ruchem i poprawkach technicznych. Zanim porównasz ceny, sprawdź <a href="#uczciwa-umowa">w umowie</a> trzy rzeczy: ile fraz i treści dostajesz co miesiąc, czy konta Google są założone na Twoją firmę i ile trwa wypowiedzenie.
                 </p>
-                <h3 style={h3Styl}>
+              </div>
+              <div>
+                <h3>
                   Wycena pozycjonowania: czego potrzebujemy
                 </h3>
                 {/* Do potwierdzenia przez Filipa (OP-01): czy te trzy dane wystarczają do wyceny. */}
-                <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' }}>
-                  Do wyceny pozycjonowania wystarczą adres strony, lista usług albo kategorii, które chcesz promować, i obszar działania: miasto (np. <Link href="/seo-lokalne-warszawa" style={{ textDecoration: 'underline' }}>SEO lokalne Warszawa</Link>), region albo cała Polska. Na tej podstawie dobieramy pakiet i liczbę fraz. Jeśli strona ma problemy techniczne, zaczynamy od <Link href="/audyt-seo" style={{ textDecoration: 'underline' }}>audytu SEO</Link>, który w każdym pakiecie jest w cenie (wstępny skan wykonasz też od ręki w <Link href="/narzedzia/audyt-seo" style={{ textDecoration: 'underline' }}>darmowym audycie SEO</Link>).
+                <p>
+                  Do wyceny pozycjonowania wystarczą adres strony, lista usług albo kategorii, które chcesz promować, i obszar działania: miasto (np. <Link href="/seo-lokalne-warszawa">SEO lokalne Warszawa</Link>), region albo cała Polska. Na tej podstawie dobieramy pakiet i liczbę fraz. Jeśli strona ma problemy techniczne, zaczynamy od <Link href="/audyt-seo">audytu SEO</Link>, który w każdym pakiecie jest w cenie (wstępny skan wykonasz też od ręki w <Link href="/narzedzia/audyt-seo">darmowym audycie SEO</Link>).
                 </p>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       )}
 
       {lang !== 'pl' && (
-        <section className="de-abschnitt">
-          <div className="container" style={{ maxWidth: '850px', margin: '0 auto', color: 'var(--w-tusz)' }}>
-            <Reveal>
-              <div className="w-karta" style={kartaStyl}>
-                <h2 style={h2Styl}>
-                  SEO price per month: rates, fees and packages
-                </h2>
-                <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)', marginBottom: '1.5rem' }}>
-                  Our monthly <Link href="/pozycjonowanie-stron-internetowych" style={{ textDecoration: 'underline' }}>SEO services</Link> start at €450 net per month in SEO Standard (up to 20 keywords, 2 content pieces and 2 editorial links, or €22.50 net per keyword) and €590 net per month in SEO Premium (up to 50 keywords, 4 content pieces and 4 links, or €11.80 net per keyword). The Booster Pack is also €590 net per month on a minimum 3-month contract and includes building a new Next.js website. We charge no onboarding fees, activation charges or extra fees when keywords enter the top 10.
+        <section className="cn-sekcja cn-budzet">
+          <div className="container">
+            <div className="section-header">
+              <div className="section-tag">Budget</div>
+              <h2>
+                    SEO price per month: rates, fees and packages
+                  </h2>
+            </div>
+            <div className="cn-budzet-wstep">
+
+                <p>
+                  Our monthly <Link href="/pozycjonowanie-stron-internetowych">SEO services</Link> start at €450 net per month in SEO Standard (up to 20 keywords, 2 content pieces and 2 editorial links, or €22.50 net per keyword) and €590 net per month in SEO Premium (up to 50 keywords, 4 content pieces and 4 links, or €11.80 net per keyword). The Booster Pack is also €590 net per month on a minimum 3-month contract and includes building a new Next.js website. We charge no onboarding fees, activation charges or extra fees when keywords enter the top 10.
                 </p>
-                <h3 style={h3Styl}>
+            </div>
+            <div className="kolumny-tekstu cn-jedna">
+              <div>
+                <h3>
                   What to check before comparing SEO rates and quotes
                 </h3>
-                <p style={{ fontSize: '1.1rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' }}>
-                  Low-fee SEO retainers usually cut what does not show on a summary slide: original content, links from sites with real search traffic and developer-ready technical fixes. Before comparing charges, verify three things <a href="#uczciwa-umowa" style={{ textDecoration: 'underline' }}>in the contract</a>: how many keywords, articles and links are delivered each month, whether Google Search Console and Analytics stay under your company account, and how long the notice period is. Every package starts with a <Link href="/audyt-seo" style={{ textDecoration: 'underline' }}>technical SEO audit</Link> included in the monthly fee.
+                <p>
+                  Low-fee SEO retainers usually cut what does not show on a summary slide: original content, links from sites with real search traffic and developer-ready technical fixes. Before comparing charges, verify three things <a href="#uczciwa-umowa">in the contract</a>: how many keywords, articles and links are delivered each month, whether Google Search Console and Analytics stay under your company account, and how long the notice period is. Every package starts with a <Link href="/audyt-seo">technical SEO audit</Link> included in the monthly fee.
                 </p>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       )}

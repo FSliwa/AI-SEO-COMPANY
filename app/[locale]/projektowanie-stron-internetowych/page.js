@@ -60,8 +60,8 @@ const faqWebDesign = [
 
 const webDesignPortfolioCases = [
   {
-    tag: 'SZYBKOŚĆ I WYDAJNOŚĆ',
-    tagEn: 'SPEED & PERFORMANCE',
+    tag: 'Szybkość i wydajność',
+    tagEn: 'Speed & performance',
     title: 'Błyskawiczne Ładowanie Strony',
     titleEn: 'Lightning Fast Page Loading',
     description: 'Każda sekunda ładowania to utrata klientów. Projektujemy strony, które ładują się natychmiastowo, co drastycznie zmniejsza współczynnik odrzuceń i buduje',
@@ -69,7 +69,7 @@ const webDesignPortfolioCases = [
     image: '/images/projektowanie-stron-internetowych-wydajnosc.jpg',
     imgAlt: 'Projektowanie stron internetowych - szybkość',
     imgTitle: 'Projektowanie stron internetowych - szybkość',
-    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #1E1B4B 50%, #312E81 100%)',
+    gradient: 'linear-gradient(135deg, var(--w-tusz) 0%, #111111 50%, #E1532C 100%)',
     metric: '≤ 0,8 s',
     metricEn: '≤ 0.8 s',
     metricLabel: 'Dobry czas odpowiedzi serwera (TTFB) wg web.dev',
@@ -80,14 +80,14 @@ const webDesignPortfolioCases = [
     metric2LabelEn: 'Google threshold for a good result (field data)'
   },
   {
-    tag: 'SPÓJNY WIZERUNEK MARKI',
-    tagEn: 'CONSISTENT BRAND IMAGE',
+    tag: 'Spójny wizerunek marki',
+    tagEn: 'Consistent brand image',
     title: 'Skalowalny System Projektowy',
     titleEn: 'Scalable Design System',
     description: 'Nie tworzymy przypadkowych układów. Budujemy spójny system wizualny (Design System), dzięki któremu Twoja marka wygląda niezwykle profesjonalnie i wzbudza',
     descriptionEn: 'We don\'t create random layouts. We build a cohesive visual system (Design System) that makes your brand look highly professional and builds authority in your industry - in both B2B and B2C e-commerce.',
     image: '/images/unsplash-1566410824233-a8011929225c.jpg',
-    gradient: 'linear-gradient(135deg, #064E3B 0%, #047857 50%, #059669 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
     metric: 'System',
     metricEn: 'System',
     metricLabel: 'Spójne komponenty i style w całym serwisie',
@@ -98,15 +98,17 @@ const webDesignPortfolioCases = [
     metric2LabelEn: 'Brand Perception'
   },
   {
-    tag: 'BEZPIECZEŃSTWO',
-    tagEn: 'SECURITY',
+    tag: 'Bezpieczeństwo',
+    tagEn: 'Security',
     title: 'Niezawodna Architektura Bez Wtyczek',
     titleEn: 'Reliable Architecture Without Plugins',
     description: 'Zapomnij o dziurawych systemach, ciągłych aktualizacjach i awariach. Nasze nowoczesne podejście oddziela treść od kodu, zmniejszając powierzchnię ataku. Stronę monitorujemy, a dostępność raportujemy z pomiaru.',
     descriptionEn: 'Forget about leaky systems, constant updates, and failures. Our modern approach separates content from code, which reduces the attack surface. We monitor the site and report measured uptime.',
     image: '/images/unsplash-1678366633407-7f49da199a42.jpg',
-    gradient: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #7C3AED 100%)',
-    metric: '99.99%',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #E1532C 100%)',
+    // Liczba bez zmian (decyzja właściciela); w polskiej wersji zapis dziesiętny z przecinkiem.
+    metric: '99,99%',
+    metricEn: '99.99%',
     metricLabel: 'Dostępność 24/7',
     metricLabelEn: 'Uptime 24/7',
     metric2: '0',
@@ -114,14 +116,14 @@ const webDesignPortfolioCases = [
     metric2LabelEn: 'Plugins to update'
   },
   {
-    tag: 'DOSTĘPNOŚĆ',
-    tagEn: 'ACCESSIBILITY',
+    tag: 'Dostępność',
+    tagEn: 'Accessibility',
     title: 'Zgodność ze Standardami WCAG',
     titleEn: 'WCAG Standard Compliance',
     description: 'Twoja strona będzie przyjazna dla każdego. Tworzymy serwisy, które są czytelne, responsywne i projektujemy zgodnie z WCAG 2.2 AA, a dostępność sprawdzamy audytem przed odbiorem; wymogi prawne zależą od rodzaju usługi',
     descriptionEn: 'Your site will be friendly to everyone. We create services that are legible, responsive, and designed to WCAG 2.2 AA, verified with an accessibility audit before handover; legal requirements depend on the type of service.',
     image: '/images/unsplash-1709377058964-929af7f2d02f.jpg',
-    gradient: 'linear-gradient(135deg, #7C2D12 0%, #C2410C 50%, #EA580C 100%)',
+    gradient: 'linear-gradient(135deg, #5B5B5B 0%, #B63A18 50%, #E1532C 100%)',
     metric: 'WCAG 2.2',
     metricLabel: 'Poziom AA (cel projektu)',
     metricLabelEn: 'Level AA (design target)',
@@ -131,14 +133,14 @@ const webDesignPortfolioCases = [
     metric2LabelEn: 'Accessibility check before handover'
   },
   {
-    tag: 'ANIMACJE',
-    tagEn: 'ANIMATIONS',
+    tag: 'Animacje',
+    tagEn: 'Animations',
     title: 'Płynne i Nowoczesne Interakcje',
     titleEn: 'Fluid and Modern Interactions',
     description: 'Przykuwamy uwagę użytkowników subtelnymi, prestiżowymi animacjami, które ułatwiają nawigację i prowadzą klienta prosto do celu, bez zbędnego obciążania',
     descriptionEn: 'We grab users\' attention with subtle, prestigious animations that facilitate navigation and guide the customer straight to the goal, without unnecessarily burdening data transfer.',
     image: '/images/unsplash-1578662996442-48f60103fc96.jpg',
-    gradient: 'linear-gradient(135deg, #1E293B 0%, #334155 50%, var(--w-tusz) 100%)',
+    gradient: 'linear-gradient(135deg, #111111 0%, #333333 50%, var(--w-tusz) 100%)',
     metric: 'Czas na stronie',
     metricEn: 'Time on site',
     metricLabel: 'Co mierzymy w Google Analytics',
@@ -149,14 +151,14 @@ const webDesignPortfolioCases = [
     metric2LabelEn: 'UX Experience'
   },
   {
-    tag: 'OPTYMALIZACJA KONWERSJI (CRO)',
-    tagEn: 'CONVERSION OPTIMIZATION (CRO)',
+    tag: 'Optymalizacja konwersji (CRO)',
+    tagEn: 'Conversion optimization (CRO)',
     title: 'Architektura Nakierowana na Sprzedaż',
     titleEn: 'Sales-Oriented Architecture',
     description: 'Projektowanie stron internetowych to dla nas inżynieria sprzedaży. Precyzyjnie planujemy układ elementów i wezwania do akcji (CTA), aby zminimalizować',
     descriptionEn: 'Website design is sales engineering for us. We precisely plan the layout of elements and calls to action (CTA) to minimize abandonment and maximize sales and inquiries.',
     image: '/images/unsplash-1585314062340-f1a5a7c9328d.jpg',
-    gradient: 'linear-gradient(135deg, #311B92 0%, #4A148C 50%, #880E4F 100%)',
+    gradient: 'linear-gradient(135deg, #E1532C 0%, #E1532C 50%, #111111 100%)',
     metric: 'Zapytania',
     metricEn: 'Enquiries',
     metricLabel: 'Co mierzymy: zgłoszenia z formularza',
@@ -170,49 +172,47 @@ const webDesignPortfolioCases = [
 
 const webDesignCarouselItems = [
   {
-    number: '01 / WYDAJNOŚĆ',
-    numberEn: '01 / PERFORMANCE',
+    figura: 'predkosc',
     metric: 'LCP ≤ 2,5 s',
     metricEn: 'LCP ≤ 2.5 s',
+    number: 'Wydajność',
+    numberEn: 'Performance',
     title: 'Błyskawiczne Ładowanie',
     titleEn: 'Lightning Fast Loading',
     description: 'Szybkość mierzymy na danych polowych (progi Google: LCP do 2,5 s, INP do 200 ms, CLS do 0,1). Test laboratoryjny Lighthouse na telefonie z 19.11.2026 (mediana z trzech pomiarów): 83/100 dla tej strony.',
-    descriptionEn: 'We measure speed on field data (Google thresholds: LCP up to 2.5 s, INP up to 200 ms, CLS up to 0.1). Lab test with Lighthouse on a phone, 19 November 2026 (median of three runs): 83/100 for this page.',
-    width: 'min(85vw, 470px)',
-    minHeight: '370px'
+    descriptionEn: 'We measure speed on field data (Google thresholds: LCP up to 2.5 s, INP up to 200 ms, CLS up to 0.1). Lab test with Lighthouse on a phone, 19 November 2026 (median of three runs): 83/100 for this page.'
   },
   {
-    number: '02 / UŻYTKOWNIK',
-    numberEn: '02 / USER',
+    figura: 'marka',
     metric: 'UX Premium',
+    number: 'Użytkownik',
+    numberEn: 'User',
     title: 'Zaufanie i Autorytet',
     titleEn: 'Trust and Authority',
     description: 'Projektujemy przejrzyste strony B2B, w których profesjonalny układ buduje wizerunek niezawodnego partnera biznesowego.',
-    descriptionEn: 'We design clear B2B websites where professional layout builds the image of a reliable business partner.',
-    width: 'min(75vw, 360px)'
+    descriptionEn: 'We design clear B2B websites where professional layout builds the image of a reliable business partner.'
   },
   {
-    number: '03 / BEZPIECZEŃSTWO',
-    numberEn: '03 / SECURITY',
+    figura: 'lista',
     metric: '0 wtyczek',
     metricEn: '0 plugins',
+    number: 'Bezpieczeństwo',
+    numberEn: 'Security',
     title: 'Mniej Awarii',
     titleEn: 'Fewer Crashes',
     description: 'Technologia bez wtyczek i bez publicznej bazy danych ogranicza ryzyko włamań znane z przestarzałych systemów szablonowych.',
-    descriptionEn: 'Technology with no plugins and no public database reduces the risk of hacks known from outdated template systems.',
-    width: 'min(80vw, 430px)',
-    minHeight: '380px'
+    descriptionEn: 'Technology with no plugins and no public database reduces the risk of hacks known from outdated template systems.'
   },
   {
-    number: '04 / SEO READY',
-    numberEn: '04 / SEO READY',
+    figura: 'zapytania',
     metric: 'Zysk',
     metricEn: 'Profit',
+    number: 'SEO ready',
+    numberEn: 'SEO ready',
     title: 'Więcej Zapytań',
     titleEn: 'More Inquiries',
     description: 'Gotowa technicznie infrastruktura pozycjonująca, która generuje organiczne zapytania do Twojej firmy.',
-    descriptionEn: 'Technically ready SEO infrastructure that generates organic inquiries for your company.',
-    width: 'min(75vw, 370px)'
+    descriptionEn: 'Technically ready SEO infrastructure that generates organic inquiries for your company.'
   }
 ];
 
