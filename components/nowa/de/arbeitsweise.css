@@ -1,4 +1,5 @@
 @layer sekcje {
+  .d-ar.sekcja { padding-top: clamp(24px, 3.4vw, 56px); } /* nad nim też białe pole */
   .d-ar-uklad { display: grid; gap: 48px; }
   .d-ar .naglowek-sekcji { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
   .d-ar-nw { white-space: nowrap; }

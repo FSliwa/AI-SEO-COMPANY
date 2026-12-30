@@ -45,10 +45,10 @@
   .na-akcent { color: var(--pomarancz); }
   .na-opis { max-width: 44ch; margin-top: 20px; font-size: var(--t-wstep); line-height: 1.5; color: var(--drugi); }
   .na-warstwy ul { margin-top: clamp(32px, 3.4vw, 52px); }
-  .na-warstwy li { padding-block: 22px; border-top: 1.5px solid var(--kreska); }
+  .na-warstwy li { padding-block: 30px; border-top: 1.5px solid var(--kreska); }
   .na-warstwy li:last-child { padding-bottom: 0; }
   .na-warstwy h4 { font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
-  .na-warstwy li p { max-width: 52ch; margin-top: 6px; color: var(--drugi); }
+  .na-warstwy li p { max-width: 52ch; margin-top: 4px; color: var(--drugi); }
 
   /* Tarcza jest większa niż jej połowa: prawy brzeg wychodzi poza ekran. */
   .na-tarcza { --d: min(62vw, 1020px); min-width: 0; view-timeline: --na-tarcza block; }

@@ -264,12 +264,11 @@ export default function AudytPrzykladStrona() {
             <p>Enter your website address and get the same kind of report in 20 to 90 seconds: a 1-100 score, four category scores and the top issues with fixes. No sign-up; up to {AUDYT.limitIp} audits per day from one IP address.</p>
             <Link href="/narzedzia/audyt-seo" className="btn btn-primary" data-cta="audyt_przyklad_koniec">Run the free SEO audit</Link>
           </div>
-
-          <div className="sz-faq">
-            <AppleFaq waska faqData={FAQ.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Frequently asked questions" sectionId="faq" />
-            <Zrodla zrodla={ZRODLA} en />
-          </div>
         </div>
+      </div>
+      <div className="sz-faq">
+        <AppleFaq waska faqData={FAQ.map((f) => ({ ...f, questionEn: f.question, answerEn: f.answer }))} title="Frequently asked questions" sectionId="faq" />
+        <Zrodla zrodla={ZRODLA} en />
       </div>
       <Contact isMainContent />
       <Footer />

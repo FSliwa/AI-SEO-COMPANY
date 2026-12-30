@@ -3,6 +3,8 @@ import { getLocale } from 'next-intl/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from '@/i18n/routing';
+import Rysunek404 from '@/components/Rysunek404';
+import '@/components/Strona404.css';
 
 // 5.11.2026 (PLAN-v2 rozdz. 7, „404”; lataka T6 - tylko ten plik, bez [...rest]; BL-05, TS-12):
 // UI dla notFound() wywolanego w istniejacej trasie [locale] - np. /en/sprawdz-widocznosc-w-ai
@@ -37,13 +39,18 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="subpage-main" style={{ paddingTop: '140px', minHeight: '70vh' }}>
-        <div className="container">
-          <h1>{de ? 'Seite nicht gefunden (404)' : pl ? 'Nie ma takiej strony (404)' : 'Page not found (404)'}</h1>
-          <p>{de ? 'Die Adresse hat sich möglicherweise geändert. Diese Seiten werden am häufigsten besucht:' : pl ? 'Adres mógł się zmienić. Zobacz najczęściej odwiedzane strony:' : 'The address may have changed. Try one of these pages:'}</p>
-          <ul className="nf-linki">
+      <main className="subpage-main n404 n404--uklad">
+        <div className="n404-pole">
+          <div className="n404-tekst">
+            <h1>{de ? 'Seite nicht gefunden (404)' : pl ? 'Nie ma takiej strony (404)' : 'Page not found (404)'}</h1>
+            <p className="n404-lead">{de ? 'Die Adresse hat sich möglicherweise geändert. Diese Seiten werden am häufigsten besucht:' : pl ? 'Adres mógł się zmienić. Zobacz najczęściej odwiedzane strony:' : 'The address may have changed. Try one of these pages:'}</p>
+          </div>
+          <Rysunek404 />
+        </div>
+        <div className="container n404-dol">
+          <ul className="n404-lista">
             {linki.map(([href, label]) => (
-              <li key={href}><Link href={href}>{label}</Link></li>
+              <li key={href}><Link href={href} className="n404-wiersz"><span>{label}</span><span aria-hidden="true">→</span></Link></li>
             ))}
           </ul>
         </div>

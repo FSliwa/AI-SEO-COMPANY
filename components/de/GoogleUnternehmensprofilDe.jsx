@@ -155,11 +155,7 @@ export default function GoogleUnternehmensprofilDe() {
 
         <Faq eintraege={GBP_FAQ} titel="Häufige Fragen zum Google Unternehmensprofil" />
 
-        <section style={{ padding: '0 0 3.5rem' }}>
-          <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
-            <ZrodlaDe zrodla={GBP_QUELLEN} />
-          </div>
-        </section>
+        <div className="um-srodek um-zrodla"><ZrodlaDe zrodla={GBP_QUELLEN} /></div>
       </Seite>
     </>
   );

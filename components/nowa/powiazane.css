@@ -1,7 +1,9 @@
 /* Powiązane: trzy wielkie odnośniki na całą szerokość. Przedrostek pw-. */
 @layer sekcje {
   .pw { padding-block: var(--rytm); }
-  .pw-gora { margin-bottom: clamp(32px, 4vw, 56px); }
+  .pw-gora { margin-bottom: clamp(36px, 4.45vw, 64px); }
+  /* Cennik wyżej też jest na białym: jedna przerwa, nie dwie. */
+  .nc + .pw { padding-top: 0; }
   .pw-lista { border-bottom: 2px solid var(--czarny); }
   .pw-lista li { border-top: 2px solid var(--czarny); }
   .pw-link { position: relative; display: block; isolation: isolate; }

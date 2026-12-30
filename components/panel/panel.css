@@ -103,10 +103,10 @@ main .hero-2kol.hero-uklad.panel-hero > .answer-box { max-width: 60ch !important
   0%, 4%, 96%, 100% { transform: translateX(0); }
   26%, 74% { transform: translateX(calc((var(--i) - 1.5) * -8px)); }
 }
-/* Podpis chowa się pod własną warstwą (opacity tylko po to, żeby nie wystawał spod niej). */
+/* Podpis pojawia się dopiero, gdy warstwy są rozsunięte (30.12.2026: wcześniej w połowie przewijania był ucięty przez warstwę). */
 @media (min-width: 1000px) {
   @keyframes rz-podpis {
-    0%, 4%, 96%, 100% { transform: translateX(120px); opacity: 0; }
+    0%, 16%, 84%, 100% { transform: translateX(16px); opacity: 0; }
     26%, 74% { transform: translateX(0); opacity: 1; }
   }
 }

@@ -39,11 +39,26 @@ Krzywa pojawia się tylko tam, gdzie są dane albo gdzie pokazuje drogę (proces
 
 ## Ruch
 
-- Rusza się to, czego dotyczy treść: krzywa, telefon, liczba, okno. Tekst nie wjeżdża.
+- Rusza się to, czego dotyczy treść: krzywa, telefon, liczba, okno. Do tego każda sekcja ma jedno krótkie wejście (niżej: „Wejścia sekcji”); akapity w tekście do czytania stoją.
 - Jedna krzywa `--luk`, trzy czasy: `--szybko` 160 ms, `--norma` 280 ms, `--dlugo` 700 ms. Tylko `transform`, `translate`, `scale`, `rotate`, `opacity`, `clip-path`, kolor.
 - Ruch od przewijania przez `animation-timeline: view()` w `@supports ((animation-timeline: view()) and (animation-range: 0% 100%))` i w `@media (prefers-reduced-motion: no-preference)`. Bez wsparcia element stoi w stanie końcowym.
 - Nic na pierwszym ekranie nie zaczyna od `opacity: 0`. Żadna treść nie jest niewidoczna bez JavaScriptu.
 - Zakazane: liczniki od zera, samoprzewijanie, przejmowanie przewijania, nowe biblioteki.
+
+### Wejścia sekcji (runda 11)
+Każdy element sekcji wchodzi raz, a ruch zależy od jego roli. Działa sam na każdej podstronie: `components/Wejscia.jsx` w obu układach, logika w `lib/wejscia.js`, style w `app/wejscia.css`.
+
+| Rola | Co to jest | Ruch | Czas |
+|---|---|---|---|
+| tytul | H2 | odsłania się od góry, 16 px | 760 ms |
+| lead | zdanie pod nagłówkiem | dochodzi 12 px | 620 ms, 100 ms później |
+| karta | karty, wiersze, pozycje list, tabele | dochodzą 16 px, jedna po drugiej co 60 ms (najwyżej 5 kroków) | 620 ms |
+| obraz | zdjęcie, rysunek, okno panelu | odsłania się od lewej | 900 ms |
+
+- Krzywa `cubic-bezier(0.16, 1, 0.3, 1)`, bez odbijania. Start, gdy element jest 12% nad dolną krawędzią okna. Wcześniejsze wejścia kończyły się na pierwszych 140 px od dołu i nikt ich nie widział.
+- Nic nie jest chowane, dopóki użytkownik nie zacznie przewijać. Roboty, wydruk i pierwszy ekran widzą całą treść. Po skoku do sekcji treść jest od razu gotowa.
+- Element z własną animacją (krzywa, linie wierszy, słupki) nie dostaje roli. Nie chcesz wejścia w jakimś miejscu: dodaj `data-bez-wejscia`.
+- Nie dokładaj ogólnych wejść przez `animation-timeline: view()`. Tam zostają tylko ruchy treści: linie, słupki, krzywe, kolumny tabel.
 
 ## Telefon
 
@@ -65,3 +80,19 @@ Jedna kolumna, margines 20 px, cele dotyku od 44 px, bez przewijania w bok. Pola
 - Hero stron usługowych rysuje `components/TloGory.jsx` (krzywa i karta połączenia; nazwa pliku jest historyczna).
 - Rysunki zamiast zdjęć stockowych: `components/Figura.jsx`. Scenariusze używają ich jako plików z opisem `alt`: po zmianie rysunku uruchom `node scripts/figury-svg.mjs`.
 - Odnośniki w nowych częściach bierz z `components/nowa/Lacze.jsx`. W nowym układzie nie pobierają podstron z wyprzedzeniem.
+
+## Odstępy (runda 11)
+Zasada: **przerwa między grupami jest co najmniej 2 razy większa niż przerwa w środku grupy**. Etykieta, H2 i wprowadzenie to jedna grupa.
+
+| Miara | Zmienna | 1440 px | telefon |
+|---|---|---|---|
+| Zapas w polu koloru i przerwa między sekcjami na tym samym tle (łącznie, nie podwójnie) | `--o-pole` | 128 | 72 |
+| Nagłówek sekcji i jej treść | `--o-glowa` | 64 | 36 |
+| Między grupami w jednej sekcji | `--o-grupa` | 48 | 28 |
+| Etykieta i H2 | `--o-etykieta` | 14 | 14 |
+| H2 i wprowadzenie | `--o-wstep` | 24 | 24 |
+| Margines strony, jedna lewa krawędź | `--margines` | 72 | 20 |
+
+- Zmienne i wspólne reguły: `app/odstepy.css`. Poprawki grup podstron: `app/r11/<grupa>.css` (uslugi, um, sprzedaz, ai, narzedzia, tresc). Nowe reguły dopisuj do arkusza grupy, nie do starych plików.
+- Tekst ciągły: H2 88 px nad i 24 pod, H3 52 nad i 14 pod, interlinia 1,65, wiersz najwyżej 75 znaków. Akapity mają `text-wrap: pretty`, nagłówki `balance`.
+- Nie stawiaj dwóch pomarańczowych pól obok siebie. Pod formularzem kontaktowym zawsze stoi inne pole.

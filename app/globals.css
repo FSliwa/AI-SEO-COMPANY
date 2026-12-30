@@ -425,14 +425,6 @@ section, aside.pricing, aside.contact, aside.why-us {
   margin-right: auto;
 }
 
-/* Merge About Values and Contact sections globally */
-#about-values {
-  padding-bottom: 1.5rem !important;
-}
-#kontakt,
-#contact {
-  padding-top: 1.5rem !important;
-}
 
 .hero-proof {
   display: flex;
@@ -820,14 +812,6 @@ body.has-cookie-banner .kota-floating-cta {
     padding-bottom: 3rem !important;
   }
 
-  /* Merge About Values and Contact sections on mobile */
-  #about-values {
-    padding-bottom: 1rem !important;
-  }
-  #kontakt,
-#contact {
-    padding-top: 1rem !important;
-  }
 
   /* Modal & Contact Form Mobile Responsiveness */
   .kota-floating-cta {

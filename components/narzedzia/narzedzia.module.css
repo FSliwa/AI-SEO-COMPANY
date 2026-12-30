@@ -724,7 +724,6 @@
 @keyframes nw-luk { from { stroke-dashoffset: 327; } }
 @keyframes nw-skala-x { from { transform: scaleX(0); } }
 @keyframes nw-wznies { from { translate: 0 var(--r-dy-m); } }
-@keyframes nw-wej-scroll { from { opacity: 0; translate: 0 var(--r-dy-m); } } /* lustro .r-wej z app/ruch.css (moduł CSS nie widzi globalnych nazw klatek) */
 @keyframes nw-blysk { to { background-position: -200% 0; } }
 @keyframes nw-niedokl { 0% { transform: translateX(-100%) scaleX(0.4); } 100% { transform: translateX(260%) scaleX(0.4); } }
 @keyframes nw-sylwetka { from { opacity: 0; translate: 0 24px; rotate: 0deg; } }
@@ -765,18 +764,6 @@
   @starting-style { .nawSpis { opacity: 0; translate: 0 var(--r-dy-s); } }
   /* pasek na telefonie: wjazd 240 ms (opacity + visibility, bez zmiany układu) */
   @media (max-width: 1023.98px) { .nawBok { transition: opacity var(--nw-krotki) var(--nw-ease), visibility var(--nw-krotki) var(--nw-ease); } }
-
-  /* Wejście przy przewijaniu: tak samo jak .r-wej z app/ruch.css (12 px, zakres entry 0-35%); selektory z haszem modułu i
-     lokalne klatki (moduł CSS nie widzi globalnych nazw klatek), dlatego tutaj, a nie przez klasę w JSX. Bez wsparcia przeglądarki treść jest widoczna od razu. */
-  @supports ((animation-timeline: view()) and (animation-range: entry 0% entry 35%)) {
-    .kolumna, .kafel, .kartaHuba, .trescGlowna .sekcja > h2 {
-      animation: nw-wej-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-    .kolumna:nth-child(2), .kafelHub, .siatkaHub > :nth-child(2n), .siatkaSzablonow > :nth-child(3n + 2), .siatka > li:nth-child(2n) .kafel { animation-range: entry 3% entry 38%; }
-    .siatkaSzablonow > :nth-child(3n), .siatka > li:nth-child(3n) .kafel { animation-range: entry 6% entry 41%; }
-  }
 
   /* Hover: tylko tam, gdzie jest myszka */
   @media (hover: hover) {

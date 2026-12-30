@@ -21,7 +21,7 @@ export default function MakietaPrzyklady({ klienci, locale = 'pl' }) {
         const t = k.tekst[locale];
         return (
           <article className={`${st.kafel} mak-kafel`} key={k.id} aria-labelledby={`naglowek-${k.id}${en ? '-en' : ''}`}>
-            <header className={`${st.naglowek} r-wej`}>
+            <header className={st.naglowek}>
               <h3 className={st.nazwa} id={`naglowek-${k.id}${en ? '-en' : ''}`}>{k.nazwa}</h3>
               <p className={st.meta}>
                 {T.strona}: <a href={k.url} rel="noopener noreferrer" target="_blank">{k.domena}</a>

@@ -25,13 +25,13 @@ export function UmHero({ tag, h1, lead, przyciski, stopka, scena, tlo = 'brzoskw
 }
 
 /** Nagłówek sekcji: tytuł po lewej, wstęp po prawej. */
-export function UmGlowa({ tag, h2, id, children, lang }) {
+export function UmGlowa({ tag, h2, id, children, lang, poziom: Poziom = 'h2' }) {
   const kropka = typeof h2 === 'string' && !/[?.!]$/.test(h2);
   return (
     <div className="um-glowa">
       <div>
         {tag && <div className="section-tag">{tag}</div>}
-        <h2 id={id} lang={lang} className={kropka ? 'um-h2 um-h2--kropka' : 'um-h2'}>{h2}</h2>
+        <Poziom id={id} lang={lang} className={kropka ? 'um-h2 um-h2--kropka' : 'um-h2'}>{h2}</Poziom>
       </div>
       {children && <div className="um-glowa-obok">{children}</div>}
     </div>

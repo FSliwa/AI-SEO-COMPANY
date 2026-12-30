@@ -74,7 +74,7 @@ export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl
       {/* Karta zamykająca (runda 7, 25.12.2026): tytuł, zdanie i jeden pomarańczowy przycisk, wszystko do lewej.
           Tytuł zostaje akapitem (hierarchia nagłówków artykułu bez zmian). Wygląd: .blog-cta w app/r7-tresc.css. */}
       <div className="blog-cta">
-        <Figura className="blog-cta-figura" nazwa={currentSlug ? figuraWpisu(currentSlug) : 'cel'} motyw="pomarancz" />
+        <Figura className="blog-cta-figura" nazwa={currentSlug ? figuraWpisu(currentSlug) : 'cel'} motyw="noc" />
         <p className="blog-cta-tytul">
           {cta ? cta.title : lang === 'en' 
             ? (customCtaTitleEn || 'Dominate your market') 

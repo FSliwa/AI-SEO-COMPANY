@@ -13,23 +13,12 @@
 /* ---------- 1. Tokeny ruchu są w app/wyglad.css (:root), wspólne dla całej strony. ---------- */
 
 /* ---------- 2. Klatki kluczowe (nazwy globalne, do użycia też z modułów przez :global(nazwa)) ---------- */
-@keyframes r-wej { from { opacity: 0; translate: 0 var(--r-dy-m); } }
 @keyframes r-stan { from { opacity: 0; translate: 0 var(--r-dy-m); } }
 @keyframes r-stan-blad { from { opacity: 0; translate: 0 var(--r-dy-s); } }
 @keyframes r-wznies { from { translate: 0 var(--r-dy-m); } }
 
-/* ---------- 3. .r-wej: reveal przy przewijaniu (bloki POZA pierwszym ekranem) ----------
-   Bez wsparcia animation-timeline treść jest od razu widoczna (stan statyczny). Nie używać na H1,
-   leadzie ani innych kandydatach na LCP. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 35%) {
-    .r-wej { animation: r-wej linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    .r-wej:nth-child(2n) { animation-range: entry 3% entry 38%; }
-    .r-wej:nth-child(3n) { animation-range: entry 6% entry 41%; }
-    /* Reveal / RevealItem (components/ScrollReveal.jsx): stałe 140 px, niezależnie od wysokości bloku. */
-    .r-odsl { animation: r-wej linear both; animation-timeline: view(); animation-range: entry 0px entry 140px; }
-  }
-}
+/* ---------- 3. Wejścia przy przewijaniu: app/wejscia.css + lib/wejscia.js (30.12.2026, runda 11) ----------
+   Dawne .r-wej, .r-odsl i nw-wej-scroll kończyły ruch na pierwszych 140 px od dołu ekranu, więc nikt go nie widział. */
 
 /* ---------- 4. .r-stan / .r-stan--blad / .r-stan--ok: wejście nowo zamontowanego bloku ----------
    animation (nie transition), więc działa na świeżo zamontowanym elemencie bez JS. Wiersz listy:

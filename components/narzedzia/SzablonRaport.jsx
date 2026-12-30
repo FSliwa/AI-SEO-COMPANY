@@ -361,7 +361,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
               <h2 id="powiazane-h" className="sz-h2">Powiązane szablony i narzędzia</h2>
               <ul className="sz-powiazane">
                 {powiazane.map((p) => (
-                  <li key={p.href}><Link href={p.cel} className="sz-link">{p.pl}</Link>: {p.opisPl}</li>
+                  <li key={p.href}><Link href={p.cel} className="sz-link">{p.pl}</Link><span className="sz-dwukropek">: </span>{p.opisPl}</li>
                 ))}
               </ul>
             </section>
@@ -673,7 +673,7 @@ function RaportEn() {
               <h2 id="powiazane-h" className="sz-h2">Related templates and tools</h2>
               <ul className="sz-powiazane">
                 {powiazane.map((p) => (
-                  <li key={p.href}><Link href={p.cel} className="sz-link">{p.en}</Link>: {p.opisEn}</li>
+                  <li key={p.href}><Link href={p.cel} className="sz-link">{p.en}</Link><span className="sz-dwukropek">: </span>{p.opisEn}</li>
                 ))}
               </ul>
             </section>

@@ -1,7 +1,7 @@
 @layer sekcje {
   .pk { padding-block: var(--rytm); overflow: clip; }
   .pk h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
-  .pk-opis { max-width: 42ch; margin-top: 14px; color: var(--drugi); }
+  .pk-opis { max-width: 42ch; margin-top: 8px; color: var(--drugi); }
   .pk-opis a { color: var(--bialy); text-decoration-color: var(--pomarancz); text-decoration-thickness: 2px; }
 
   /* Telefon i tablet: linia w dół z kropkami. */

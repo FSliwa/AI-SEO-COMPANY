@@ -32,7 +32,7 @@ export default function Portfolio({ lang }) {
 
       <p className="szer przypis pf-podpis"><strong>{t.podpis[0]}</strong> {t.podpis[1]}</p>
 
-      <div className="pf-rzedy" role="group" aria-label={t.zrzuty}>
+      <div className="pf-rzedy" data-bez-wejscia="" role="group" aria-label={t.zrzuty}>
         {RZEDY.map((rzad) => (
           <div className="pf-rzad" key={rzad[0]}>
             <ul className="pf-tor">

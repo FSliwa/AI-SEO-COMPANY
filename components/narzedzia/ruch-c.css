@@ -1,6 +1,6 @@
 /* ==========================================================================
    RUCH pakiet C (18.11.2026, anim-narzedzia-c): makieta redesignu, generator llms.txt, widoczność AI.
-   Tokeny i klatki z app/ruch.css (--r-*, r-stan, r-wej). Import w MakietaClient, LlmsTxtClient i
+   Tokeny i klatki z app/ruch.css (--r-*, r-stan). Import w MakietaClient, LlmsTxtClient i
    WidocznoscAiClient. Cały ruch nieistotny w prefers-reduced-motion: no-preference (opt-in): pod
    reduce stan końcowy pojawia się od razu. Tylko transform/translate/scale/opacity (wyjątki opisane).
    ========================================================================== */

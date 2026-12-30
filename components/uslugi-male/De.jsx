@@ -33,11 +33,11 @@ export function DeSek({ id, klasa = '', children }) {
 }
 
 /** Sekcja „tytuł stoi, treść płynie obok”. */
-export function DeBoki({ id, klasa, tag, titel, children }) {
+export function DeBoki({ id, klasa, tag, titel, poziom, children }) {
   return (
     <section id={id} className={`um-sek ${klasa || ''}`.trim()} lang="de">
       <div className="um-srodek um-boki">
-        <UmGlowa tag={tag} h2={titel} />
+        <UmGlowa tag={tag} h2={titel} poziom={poziom} />
         <div>{children}</div>
       </div>
     </section>

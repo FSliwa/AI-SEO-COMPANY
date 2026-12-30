@@ -177,7 +177,7 @@ export default function LinkbuildingAgenturDe() {
 </div>
 </div>
 </DeSek>
-<DeBoki klasa="um-sek--noc um-pomiar-lb" titel="Drei Kennzahlen, an denen wir Linkbuilding messen">
+<DeBoki klasa="um-sek--noc um-pomiar-lb" poziom="h3" titel="Drei Kennzahlen, an denen wir Linkbuilding messen">
 <ul className="um-wielkie">
 {[
               'Neue verweisende Domains aus thematisch passenden Fachmedien, Verbänden und Partnerseiten (keine Mehrfachzählung von Unterseiten).',

@@ -232,12 +232,7 @@ ol.sz-lista > li::marker, .szablon-tresc ol > li::marker { color: var(--w-tusz-2
   .sz-pobierz__form { transition: border-color var(--r-d-std) var(--sz-ease), box-shadow var(--r-d-std) var(--sz-ease); }
   .sz-pobierz__form:focus-within { border-color: var(--w-pomarancz); }
 
-  /* Wejścia sterowane przewijaniem: klatki r-wej z app/ruch.css (opacity 0, 12 px, zakres entry 0-35%).
-     Ulepszenie: bez wsparcia treść jest od razu widoczna. Pozostałe wpisy listy powiązanych z krokiem 8%. */
   @supports ((animation-timeline: view()) and (animation-range: entry 0% cover 30%)) {
-    .sz-sekcja, .sz-faq, .sz-aside, .sz-powiazane > li { animation: r-wej linear both; animation-timeline: view(); animation-range: entry 0px entry 140px; }
-    .sz-powiazane > li:nth-child(2n) { animation-range: entry 8% entry 43%; }
-    .sz-powiazane > li:nth-child(3n) { animation-range: entry 16% entry 51%; }
     .sz-nav__postep { display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--w-pomarancz); transform-origin: left; animation: sz-postep linear both; animation-timeline: scroll(root); }
   }
   @media (min-width: 1100px) {

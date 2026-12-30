@@ -29,7 +29,7 @@
   .d-fi-slupki li:nth-child(3) { --i: 2; }
   .d-fi-slupki li:nth-child(4) { --i: 3; }
   .d-fi-nad { font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
-  .d-fi h3 { margin-top: 10px; font-size: clamp(1.5rem, 1rem + 0.9vw, 1.875rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.04em; overflow-wrap: break-word; }
+  .d-fi h3 { margin-top: 8px; font-size: clamp(1.5rem, 1rem + 0.9vw, 1.875rem); font-weight: 700; line-height: 1.14; letter-spacing: -0.04em; overflow-wrap: break-word; }
   .d-fi-tekst { margin-top: 16px; line-height: 1.55; }
 
   @media (min-width: 640px) and (max-width: 1099.98px) {

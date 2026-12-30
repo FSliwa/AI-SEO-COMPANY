@@ -3,7 +3,7 @@
 // podpis w <figcaption>. Plik źródłowy: public/narzedzia/<narzędzie>-wynik.webp, szerokość 1200 px, ≤ 150 KB,
 // wynik dla ai-seo-company.pl (nasza domena), bez ręcznych poprawek; data w podpisie = data przebiegu.
 //   <ZrzutWyniku src="/narzedzia/audyt-seo-wynik.webp" width={1200} height={900} alt="…" podpis="Wynik audytu naszej strony z 12.11.2026." />
-// 18.11.2026 (anim-system): poniżej pierwszego ekranu figura wchodzi klasą .r-wej (app/ruch.css); z priorytet (kandydat na LCP) bez ruchu.
+// Wejście przy przewijaniu daje wspólny system (lib/wejscia.js).
 // Ten sam obraz do schema: <Uklad schema={{ …, screenshot: { url: src, width, height } }} /> (WebAppSchema).
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
@@ -16,7 +16,7 @@ export default function ZrzutWyniku({ src, alt, width, height, podpis, priorytet
   const locale = useLocale();
   if (!src || !width || !height) return null;
   return (
-    <figure className={`${st.zrzut}${priorytet ? '' : ' r-wej'}`}>
+    <figure className={st.zrzut}>
       <a href={src} target="_blank" rel="noopener" className="zrzut-link">
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} loading={priorytet ? 'eager' : 'lazy'} {...(priorytet ? { fetchPriority: 'high' } : {})} />
       <span className="zrzut-powieksz">{POWIEKSZ[locale] ?? POWIEKSZ.pl}</span>

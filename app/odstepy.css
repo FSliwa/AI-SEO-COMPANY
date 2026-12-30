@@ -1,0 +1,51 @@
+/* Odstępy podstron: jeden system (30.12.2026, runda 11). Ładuje się po most-tresc.css.
+   Skąd zasady: nagranie „Never space everything evenly” (bliskość: przerwa między grupami co najmniej 2 razy większa niż w środku
+   grupy), „10 underrated tips to unslop your website” (otwarta interlinia i odstępy) i „Never leave one word alone on a line”.
+   Opis i wartości: DESIGN-NOWA.md, rozdział „Odstępy”. !important, bo stare arkusze mają je w regułach ogólnych (globals.css: section). */
+
+/* ---------- 1. Miary ---------- */
+html.stary-uklad {
+  --margines: clamp(20px, 5vw, 80px);
+  --container-width: calc(1440px + 2 * var(--margines)); /* ta sama lewa krawędź co nagłówek, pytania, kontakt i stopka */
+  --o-pole: clamp(72px, 8.9vw, 136px);   /* zapas w polu koloru i przerwa między sekcjami na tym samym tle: 128 px przy 1440 */
+  --o-glowa: clamp(36px, 4.45vw, 64px);  /* nagłówek sekcji -> jej treść */
+  --o-grupa: clamp(28px, 3.3vw, 48px);   /* między grupami w jednej sekcji */
+  --o-etykieta: 14px;                    /* etykieta -> H2 */
+  --o-wstep: 24px;                       /* H2 -> wprowadzenie */
+  --w-odstep: var(--o-pole);
+  --w-odstep-tekst: var(--o-pole);
+  --sz-bok: var(--margines);
+}
+
+/* ---------- 2. Jedna lewa krawędź ---------- */
+html.stary-uklad :is(.container, .breadcrumbs, .naprzeciw):not(.strefa-nowa *) { padding-inline: var(--margines) !important; }
+html.stary-uklad main :is(.om-szer, .ai-szer, .um-srodek):not(.strefa-nowa *) { padding-inline: var(--margines); }
+html.stary-uklad main:is(.sz, :has(.sz)) { --sz-bok: var(--margines); }
+
+/* ---------- 3. Pola koloru wspólnych części ---------- */
+html.stary-uklad .strefa-nowa > :is(.py, .nc) { padding-block: var(--o-pole) !important; }
+html.stary-uklad .strefa-nowa > .nk { padding-block: var(--o-pole) clamp(40px, 4vw, 56px) !important; }
+
+/* ---------- 4. Nagłówek sekcji to jedna grupa ---------- */
+html.stary-uklad main .section-header:not(.strefa-nowa *) { margin-bottom: var(--o-glowa) !important; }
+html.stary-uklad main :is(.section-header, .kolumna-tytul, .lb-glowa, .lb-bok-glowa, .um-glowa, .ai-glowa, .om-glowa, .cn-glowa) .section-tag:not(.strefa-nowa *) { margin: 0 0 var(--o-etykieta) !important; line-height: 1.25 !important; }
+html.stary-uklad main .section-header > h2:not(.strefa-nowa *) { margin: 0 !important; }
+html.stary-uklad main .section-header > h2 + p:not(.strefa-nowa *) { margin: var(--o-wstep) 0 0 !important; }
+html.stary-uklad main .section-header p:not(.strefa-nowa *) { line-height: 1.6 !important; }
+
+/* ---------- 5. Tekst ciągły: artykuły, opisy błędów, szablony, porównania, regulaminy ---------- */
+html.stary-uklad main .article-content > :is(p, ul, ol), html.stary-uklad main .article-content > section > :is(p, ul, ol) { margin-block: 0 22px; }
+html.stary-uklad main .article-content :is(p, li):not(.strefa-nowa *) { line-height: 1.65; }
+html.stary-uklad main .article-content :is(ul, ol) > li { margin-bottom: 12px !important; }
+html.stary-uklad main .article-content :is(ul, ol) > li:last-child { margin-bottom: 0 !important; }
+html.stary-uklad main .article-content > h2, html.stary-uklad main .article-content > section > h2 { margin-block: 88px 24px !important; }
+html.stary-uklad main .article-content > h3, html.stary-uklad main .article-content > section > h3 { margin-block: 52px 14px !important; font-size: 1.375rem !important; line-height: 1.3 !important; }
+html.stary-uklad main .article-content > h2 + h3, html.stary-uklad main .article-content > section > h2 + h3 { margin-top: 32px !important; }
+html.stary-uklad main .article-content > :is(h2, h3):first-child { margin-top: 0 !important; }
+html.stary-uklad main .article-content > :is(h2, h3) + :is(div, table, .table-container, .tabela-artykulu) { margin-top: 24px !important; }
+html.stary-uklad main .article-content > :is(div, table, blockquote, figure, .pro-tip, .table-container):not(.strefa-nowa, .answer-box, .byline) { margin-block: 40px !important; }
+html.stary-uklad main .article-content > section { padding-block: 0 !important; }
+
+/* ---------- 6. Sieroty i interlinia ---------- */
+html.stary-uklad main :is(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
+html.stary-uklad main :is(h1, h2, h3, h4) { text-wrap: balance; }

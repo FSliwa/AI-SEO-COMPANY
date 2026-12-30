@@ -1,0 +1,166 @@
+/* Runda 11: odstępy i ruch, grupa „um”. Miary: app/odstepy.css. */
+
+/* ---------- 1. Styki sekcji: na tym samym białym tle jeden zapas, nie dwa ----------
+   Białe: odpowiedź, hero, źródła i .um-sek bez koloru. Druga z pary oddaje górny zapas. */
+html.stary-uklad main :is(.um-hero, .um-odpowiedz, .um-sek:not(.um-sek--papier, .um-sek--brzoskwinia, .um-sek--noc, .um-sek--pomarancz))
+  + :is(.um-sek:not(.um-sek--papier, .um-sek--brzoskwinia, .um-sek--noc, .um-sek--pomarancz), .um-zrodla) { padding-top: 0 !important; }
+html.stary-uklad main .um-odpowiedz { padding-bottom: var(--o-pole); }
+/* Dwie sekcje w tym samym kolorze: tak samo jeden zapas. */
+html.stary-uklad main :is(.um-sek--papier + .um-sek--papier, .um-sek--brzoskwinia + .um-sek--brzoskwinia) { padding-top: 0 !important; }
+/* Przycisk pod sekcją (DE) należy do niej: 48 px pod treścią, na tym samym tle. */
+html.stary-uklad main .um-sek:has(+ .cta-zeile) { padding-bottom: 0 !important; }
+html.stary-uklad main .um > .cta-zeile.cta-zeile { margin-block: 0 !important; padding-block: var(--o-grupa) var(--o-pole) !important; }
+html.stary-uklad main .um > .um-sek--papier + .cta-zeile { background: #FDF3EE; box-shadow: 0 0 0 100vmax #FDF3EE; clip-path: inset(0 -100vmax); }
+html.stary-uklad main .um > .um-sek:not(.um-sek--papier, .um-sek--brzoskwinia, .um-sek--noc) + .cta-zeile + .um-sek:not(.um-sek--papier, .um-sek--brzoskwinia, .um-sek--noc) { padding-top: 0 !important; }
+
+/* ---------- 2. Jedna siatka 2:3 i wspólna górna linia ---------- */
+html.stary-uklad main .um-glowa { margin-bottom: var(--o-glowa); gap: var(--o-wstep); }
+html.stary-uklad main .um-boki .um-glowa, html.stary-uklad main .um-pisanie .um-glowa { margin-bottom: 0; }
+html.stary-uklad main .um-boki { gap: var(--o-glowa); }
+@media (min-width: 960px) {
+  html.stary-uklad main :is(.um-glowa:has(> .um-glowa-obok), .um-boki, .um-pisanie) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; align-items: start; }
+  html.stary-uklad main .um-boki .um-glowa { display: block; }
+  /* Wąska kolumna: długie tytuły w 3-4 wierszach, bez łamania słów w środku. */
+  html.stary-uklad main :is(.um-glowa:has(> .um-glowa-obok), .um-boki > .um-glowa) .um-h2 { font-size: clamp(2rem, 2.9vw, 2.625rem); }
+  html.stary-uklad main .um .um-odpowiedz .answer-box, html.stary-uklad main.um .um-odpowiedz .answer-box { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; }
+  /* Pierwszy wiersz prawej kolumny stoi na wysokości H2, nie etykiety (etykieta 30 + 14). */
+  html.stary-uklad main .um-srodek:not(.um-boki) > .um-glowa:has(.section-tag) > .um-glowa-obok { padding-top: 44px; }
+  html.stary-uklad main .um-boki:has(> .um-glowa .section-tag) > :not(.um-glowa) { margin-top: 44px; }
+  /* Tekst i przycisk obok nagłówka bez wstępu: przycisk po prawej, przy dolnej linii. */
+  html.stary-uklad main .um-koniec .um-srodek { grid-template-columns: minmax(0, 1fr) auto; column-gap: 80px; align-items: end; }
+  html.stary-uklad main .um-koniec .um-srodek > :not(p) { justify-self: end; }
+}
+
+/* ---------- 3. Grupy w sekcji ---------- */
+html.stary-uklad main .um .um-po, html.stary-uklad main.um .um-po { margin-top: var(--o-grupa); }
+html.stary-uklad main .um ol.um-kroki + *, html.stary-uklad main.um ol.um-kroki + * { margin-top: var(--o-grupa); }
+html.stary-uklad main .um-przed-krokami { margin-bottom: var(--o-grupa) !important; }
+html.stary-uklad main :is(.um-przycisk, .um-przyciski) { margin-top: 36px; }
+html.stary-uklad main .um-formularz { margin-top: var(--o-grupa); }
+html.stary-uklad main .um-zrzut { margin-top: var(--o-grupa); }
+html.stary-uklad main :is(.hero-btn-primary, .hero-btn-secondary, .btn) { text-wrap: balance; }
+
+/* Tabela: podpis nad i przypis pod dostają powietrze. */
+html.stary-uklad main .um-sek .porown-podpis { margin-bottom: 20px !important; }
+html.stary-uklad main .um-sek :is(.porown-przypis, .um-podpis, .ub-tabela > p:last-child) { margin-top: 20px !important; line-height: 1.55; }
+
+/* Kolumny: nad H3 dwa razy tyle co pod nim. */
+html.stary-uklad main .um-kolumny > * { padding-top: 48px; }
+html.stary-uklad main .um-kolumny h3 { margin-bottom: 16px !important; }
+html.stary-uklad main .um-uwagi > p { padding-top: 24px; }
+/* Pod tabelą tekst i przycisk: bez dwóch linii obok siebie, przycisk w jednym wierszu. */
+html.stary-uklad main .um-kolumny:has(.btn) { margin-top: var(--o-grupa); row-gap: 36px; align-items: start; }
+html.stary-uklad main .um-kolumny:has(.btn) > * { padding-top: 0; border-top: 0; }
+html.stary-uklad main .um-kolumny:has(.btn) > *::before { content: none; }
+html.stary-uklad main .um-kolumny:has(.btn) :is(.um-przycisk, .btn) { margin-top: 0; }
+@media (min-width: 900px) { html.stary-uklad main .um-kolumny:has(.btn) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 80px; } }
+
+/* Grupy checklisty. */
+html.stary-uklad main .um-grupa { margin-bottom: 56px; padding-top: 32px; }
+html.stary-uklad main .um-grupa h3 { margin: 0 0 8px !important; }
+
+/* DE: nagłówek grupy po dużej przerwie, blisko swojej treści. */
+html.stary-uklad main .um-grupa-de { margin-top: 72px; }
+html.stary-uklad main .um-grupa-de > h3.um-po { margin: 0 0 16px !important; }
+html.stary-uklad main .um-tekst > h3.um-po { margin: 72px 0 16px !important; }
+@media (min-width: 700px) {
+  /* Numer punktu nie łamie się na dwie cyfry. */
+  html.stary-uklad main .um-grupa-de table :is(th, td):first-child { width: 1%; white-space: nowrap; overflow-wrap: normal; hyphens: manual; }
+}
+
+/* Źródła: tytuł po lewej, lista po prawej (ta sama siatka). */
+@media (min-width: 960px) {
+  html.stary-uklad main .um-zrodla .zrodla-sekcja { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; align-items: start; max-width: none !important; }
+  html.stary-uklad main .um-zrodla .zrodla-sekcja > * { max-width: none; margin-block: 0 !important; }
+  html.stary-uklad main .um-zrodla .zrodla-sekcja > :not(h2) { grid-column: 2; }
+}
+
+/* ---------- 4. Kroki: cyfry 700, kropka na osi linii i na wysokości cyfry ---------- */
+html.stary-uklad main ol.um-kroki > li { --um-cyfra: clamp(3rem, 2rem + 3vw, 5rem); }
+html.stary-uklad main ol.um-kroki > li::before { font-size: var(--um-cyfra); font-weight: 700; }
+/* Kropka jest „dziurką” w kolorze tła: widać ją tylko tam, gdzie linia już dobiegła. */
+html.stary-uklad main ol.um-kroki > li::after { left: 2px; top: calc(var(--um-cyfra) * 0.45 - 4px); background: #FFFFFF; }
+html.stary-uklad main .um-sek--noc ol.um-kroki > li::after { background: #111111; }
+html.stary-uklad main .um-sek--papier ol.um-kroki > li::after { background: #FDF3EE; }
+html.stary-uklad main .um-sek--brzoskwinia ol.um-kroki > li::after { background: #FBE6DD; }
+
+/* ---------- 5. Ostatnia sekcja: czarna, bo pod nią jest pomarańczowy kontakt ---------- */
+html.stary-uklad main .um-koniec { background: #111111; color: #FFFFFF; }
+html.stary-uklad main .um-koniec p { color: #FFFFFF !important; font-weight: 700; }
+html.stary-uklad main .um-koniec .btn { background: #FFFFFF !important; border-color: #FFFFFF !important; color: #111111 !important; }
+html.stary-uklad main .um-koniec .btn * { color: inherit; }
+
+/* ---------- 6. DE, wizytówka (klasy lb-*, zawężone do tej strony) ---------- */
+html.stary-uklad main:has(#rankingfaktoren) h3.ub-h3 { margin-top: 56px !important; margin-bottom: 16px !important; }
+html.stary-uklad main:has(#rankingfaktoren) > .cta-zeile { margin-block: 0 !important; padding-block: var(--o-grupa) !important; }
+
+/* ---------- 7. Telefon ---------- */
+@media (max-width: 699.98px) {
+  html.stary-uklad main .um-kolumny > * { padding-top: 32px; }
+  html.stary-uklad main .um-kolumny h3 { margin-bottom: 12px !important; }
+  html.stary-uklad main .um .wiersz, html.stary-uklad main.um .wiersz { gap: 10px; }
+  html.stary-uklad main .um .wiersz-figura, html.stary-uklad main.um .wiersz-figura { margin-bottom: 20px; }
+  html.stary-uklad main .um-grupa { margin-bottom: 40px; padding-top: 28px; }
+  html.stary-uklad main .um-grupa-de { margin-top: 48px; }
+  html.stary-uklad main .um-tekst > h3.um-po { margin-top: 48px !important; }
+}
+
+/* ---------- 8. Ruch ---------- */
+/* Linie nad kolumnami, grupami i wierszami jako osobne kreski, żeby mogły się narysować. */
+html.stary-uklad main :is(.um-kolumny > *, .um-grupa, ul.um-wielkie > li) { position: relative; border-top: 0; }
+html.stary-uklad main :is(.um-kolumny > *, .um-grupa, ul.um-wielkie > li)::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: currentColor; transform-origin: 0 50%; }
+html.stary-uklad main .um-uwagi > p::before { height: 1px; background: #CAC6C3; }
+html.stary-uklad main .um-grupa::before { background: #111111; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main ol.um-kroki .um-kroki-tytul { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @media (hover: hover) { html.stary-uklad main ol.um-kroki > li:hover .um-kroki-tytul { translate: 10px 0; } }
+
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    /* Linia wyprzedza czytanie, kropki wyskakują za nią. */
+    html.stary-uklad main :is(.um-boki, .um-srodek) > ol.um-kroki:not(.um-kroki--2)::before,
+    html.stary-uklad main .um-boki > div > ol.um-kroki::before { animation-range: cover 4% cover 52%; }
+    html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li::after { animation: um11-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 100% cover 34%; }
+    html.stary-uklad main ol.um-kroki.um-kroki--2 > li::before { animation: um11-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+    /* Linie rysują się od lewej. */
+    html.stary-uklad main :is(.um-kolumny > *, .um-grupa, ul.um-wielkie > li)::before { animation: um11-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 24%; }
+
+    /* Punkty listy. */
+    html.stary-uklad main ul.um-lista > li::before { animation: um11-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 100% cover 30%; }
+
+    /* Wyróżniona kolumna tabeli wsuwa się wiersz po wierszu. */
+    @media (min-width: 700px) {
+      html.stary-uklad main .um-tabela-mocna .tabela-przewijana tbody td:last-child,
+      html.stary-uklad main .um-filtr .tabela-przewijana tbody td:nth-of-type(1) { animation: um11-kolumna linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    }
+
+    /* Zrzut panelu odsłania się od góry. */
+    html.stary-uklad main .um-zrzut img { animation: um11-zrzut linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+
+    /* Ostatnie wezwanie: zdanie, potem przycisk. */
+    html.stary-uklad main .um-koniec p { animation: um11-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    html.stary-uklad main .um-koniec .um-srodek > :not(p) { animation: um11-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes um11-kropka { from { scale: 0; } }
+@keyframes um11-linia { from { transform: scaleX(0); } }
+@keyframes um11-kolumna { from { clip-path: inset(0 100% 0 0); } }
+@keyframes um11-zrzut { from { clip-path: inset(0 0 55% 0); } }
+@keyframes um11-wjazd { from { translate: 0 16px; } }
+
+/* Sam tekst z nagłówkiem (DE, darmowe szablony): tytuł po lewej, tekst po prawej, bez pustej połowy. */
+@media (min-width: 960px) {
+  html.stary-uklad main .um-sek > .um-srodek > .um-tekst:only-child:has(> h3) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; max-width: var(--container-width); align-items: start; }
+  html.stary-uklad main .um-sek > .um-srodek > .um-tekst:only-child:has(> h3) > h3 { grid-row: span 4; margin: 0; }
+  html.stary-uklad main .um-sek > .um-srodek > .um-tekst:only-child:has(> h3) > :not(h3) { grid-column: 2; }
+}
+
+/* Telefon: tabela o dwóch kolumnach (DE, umowa) ma szerszą pierwszą kolumnę, słowa nie rozpadają się na sylaby. */
+@media (max-width: 699.98px) {
+  html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table { table-layout: fixed; width: 100%; min-width: 0 !important; }
+  html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table :is(th, td) { padding-inline: 6px !important; overflow-wrap: break-word; hyphens: auto; }
+  html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table :is(th, td):first-child { width: 42%; padding-left: 0 !important; font-size: 0.875rem; }
+}
+/* Strona niemieckiej wizytówki Google korzysta ze źródeł um-*, ale nie ma klasy .um. */
+html.stary-uklad main:not(.um):not(:has(.um)) .um-zrodla { padding-block: var(--o-pole); }

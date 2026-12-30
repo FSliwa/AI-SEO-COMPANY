@@ -5,7 +5,7 @@
   .d-vo-pas { position: relative; background: var(--pomarancz); color: var(--czarny); margin-top: 24px; padding-block: 40px clamp(48px, 6vw, 88px); }
   .d-vo-fala { display: none; }
   .d-vo-kroki { display: grid; padding-inline: var(--margines); }
-  .d-vo-kroki li { position: relative; padding: 0 0 40px 44px; }
+  .d-vo-kroki li { position: relative; padding: 0 0 48px 44px; }
   /* Telefon: kropki na jednej pionowej linii. */
   .d-vo-kroki li::before { content: ''; position: absolute; left: 11px; top: 26px; bottom: -2px; width: 4px; background: var(--czarny); }
   .d-vo-kroki li:last-child { padding-bottom: 0; }
@@ -13,7 +13,7 @@
   .d-vo-kropka { position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-width: 6px; }
   .d-vo-kiedy { font-size: var(--t-przypis); font-weight: 600; }
   .d-vo h3 { margin-top: 4px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; hyphens: auto; overflow-wrap: break-word; }
-  .d-vo-tekst { max-width: 40ch; margin-top: 12px; line-height: 1.55; }
+  .d-vo-tekst { max-width: 40ch; margin-top: 8px; line-height: 1.55; }
   .d-vo-dol { margin-top: 48px; }
 
   @media (min-width: 900px) {

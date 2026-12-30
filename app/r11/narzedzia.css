@@ -1,0 +1,237 @@
+/* Runda 11: odstępy, układ i ruch, grupa „narzedzia”. Miary: app/odstepy.css. */
+
+/* ================= SZABLONY ================= */
+
+/* main.sz sam jest <main>, więc selektor „main .sz” w odstepy.css go nie łapie: treść stała 24 px od krawędzi zamiast 72. */
+html.stary-uklad main.sz { --sz-bok: var(--margines); }
+
+/* Hero: od okruszków 64 px, pod treścią pełny zapas pola (128, telefon 72), także przy wysokim stosie kartek. */
+html.stary-uklad main.sz .sz-hero { padding: var(--o-glowa) 0 var(--o-pole) !important; }
+html.stary-uklad main.sz .sz-hero .sz-hero__tekst > :last-child,
+html.stary-uklad main.sz .sz-hero .answer-box { margin-bottom: 0 !important; }
+html.stary-uklad main.sz .sz-hero .section-tag { margin: 0 0 var(--o-etykieta); line-height: 1.25; }
+html.stary-uklad main.sz .sz-hero h1 { margin: 0 0 24px; }
+html.stary-uklad main.sz .sz-hero .sz-cta { margin: 32px 0; }
+html.stary-uklad main.sz .sz-hero .byline + .answer-box { margin-top: 32px !important; }
+@media (min-width: 1100px) { html.stary-uklad main.sz .sz-podglad { width: min(100%, 360px); } }
+
+/* Spis po lewej i treść po prawej zaczynają się na jednej linii. */
+html.stary-uklad main.sz .sz-uklad { padding-top: var(--o-pole); padding-bottom: var(--o-pole); }
+html.stary-uklad main.sz .sz-tresc > :first-child { margin-top: 0 !important; }
+@media (min-width: 1100px) {
+  html.stary-uklad main.sz .sz-nav__lista li:first-child a { padding-top: 0 !important; }
+  html.stary-uklad main.sz .sz-nav { margin-top: 3px; }
+}
+
+/* Nagłówek sekcji i śródtytuły: nad co najmniej 2 razy tyle co pod. */
+html.stary-uklad main.sz .sz-h2 { margin-bottom: 24px; }
+html.stary-uklad main.sz .sz-h3 { margin: 48px 0 12px; }
+html.stary-uklad main.sz .szablon-tresc h3 { margin: 56px 0 12px; }
+/* Pierwszy śródtytuł w kartce i po nagłówku sekcji: bez kreski i pustego pola nad nią. */
+html.stary-uklad main.sz .szablon-tresc > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+html.stary-uklad main.sz .sz-kartka__tresc { padding-top: 32px; }
+
+/* Tabele: overflow hidden robił z karty pudełko przewijania i przyklejony nagłówek (top 84 px) zasłaniał pierwsze wiersze. */
+html.stary-uklad main.sz .sz-tabela { overflow: clip; margin: 40px 0; }
+html.stary-uklad main.sz .sz-tabela .porown-podpis,
+html.stary-uklad main.sz .sz-tabela caption { padding: 0 0 16px !important; margin: 0 !important; }
+
+/* Przycisk pod akapitem, ramki i rysunki. */
+html.stary-uklad main.sz .sz-sekcja > a.btn { margin-top: 16px; }
+html.stary-uklad main.sz .sz-aside { padding: clamp(24px, 3.3vw, 48px); border-radius: 28px; }
+html.stary-uklad main.sz .sz-figura { margin: 40px 0; }
+html.stary-uklad main.sz .sz-figura figcaption { margin-top: 12px; }
+
+/* Czarne pole pobrania: zapas 64 px, tytuł 24 px od opisu. */
+html.stary-uklad main.sz .sz-pobierz { padding: var(--o-glowa) clamp(20px, 4.45vw, 64px) !important; gap: var(--o-grupa); }
+html.stary-uklad main.sz .sz-pobierz .sz-h2 { margin: 0 0 18px; }
+
+/* Powiązane: wiersze na całą szerokość kolumny (tekst i strzałka kończyły się na 576 z 800 px). */
+html.stary-uklad main.sz .sz-powiazane > li { max-width: none; padding: 32px 56px 32px 0; }
+html.stary-uklad main.sz .sz-powiazane > li::after { top: 36px; }
+
+/* ================= HUB ================= */
+
+/* Sekcje huba miały 128 marginesu i po 128 zapasu: między nimi było 384 px. Teraz 128 łącznie. */
+html.stary-uklad main [class*='hub-module'][class*='__blok']:not([class*='__noc']):not([class*='__dalej']) { padding-block: 0 !important; }
+html.stary-uklad main [class*='hub-module'][class*='__blok'] > h2 { margin: 0 0 24px !important; }
+html.stary-uklad main [class*='hub-module'][class*='__grupa'] { margin-top: 64px; margin-bottom: 24px; }
+
+/* Duże narzędzia: zapas równy, tytuł blisko opisu. */
+html.stary-uklad main [class*='hub-module'][class*='__duze'] { padding: clamp(24px, 4.45vw, 64px); row-gap: 20px; }
+
+/* Wiersze narzędzi: 32 px od linii z każdej strony, tytuł blisko opisu. */
+html.stary-uklad main [class*='hub-module'][class$='__wiersz'] { padding-block: 32px; }
+@media (max-width: 999.98px) {
+  html.stary-uklad main [class*='hub-module'][class$='__wiersz'] [class*='__opis'] p { margin-top: 12px; line-height: 1.6; }
+}
+
+/* 4 kroki: więcej powietrza w kolumnach. */
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] { margin: var(--o-glowa) 0 var(--o-grupa); row-gap: 56px; column-gap: 48px; }
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] li::before { margin-bottom: 20px; }
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > a:first-child { margin-bottom: 12px; }
+/* DE: krok zaczyna się od tytułu w <strong>, a odnośniki stoją w zdaniu; bez tego każdy łamał się do osobnego wiersza. */
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > strong:first-child { display: block; margin-bottom: 12px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.025em; color: var(--w-tusz); }
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > strong ~ a { display: inline; margin: 0; font-size: inherit; line-height: inherit; letter-spacing: 0; font-weight: 600 !important; }
+@media (min-width: 1000px) { html.stary-uklad main [class*='hub-module'][class*='__kroki'] { padding-top: 48px; } }
+
+/* Czarny blok o danych i brzoskwiniowy „co dalej”: oddech w środku. */
+html.stary-uklad main [class*='hub-module'][class*='__noc'],
+html.stary-uklad main [class*='hub-module'][class*='__dalej'] { padding: clamp(48px, 6.7vw, 96px) clamp(24px, 5vw, 72px) !important; }
+html.stary-uklad main [class*='hub-module'][class*='__dane'] { margin-top: var(--o-glowa); column-gap: 80px; }
+html.stary-uklad main [class*='hub-module'][class*='__dane'] li { margin: 0 0 40px; line-height: 1.65; }
+html.stary-uklad main [class*='hub-module'][class*='__dane'] strong { margin-bottom: 8px; }
+
+/* Szablony PDF: więcej miejsca i czytelna okładka (góra 1. strony w powiększeniu, czarny obrys). */
+html.stary-uklad main [class*='hub-module'][class*='__szablony'] { column-gap: 48px; margin-top: var(--o-grupa); }
+html.stary-uklad main [class*='hub-module'][class$='__szablon'] { padding: 40px 0; gap: 28px; }
+html.stary-uklad main [class*='hub-module'][class$='__szablon']:has(> [aria-hidden='true']) { grid-template-columns: 128px minmax(0, 1fr); }
+html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 128px; height: 176px; border-color: #111111; box-shadow: 8px 8px 0 var(--w-brzoskwinia); }
+html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] img { scale: 1.45; transform-origin: 0 0; translate: -8px -6px; }
+html.stary-uklad main [class*='hub-module'][class*='__szablonNazwa'] { margin-bottom: 8px !important; }
+html.stary-uklad main [class*='hub-module'][class$='__szablon'] p { line-height: 1.6; }
+@media (max-width: 479.98px) {
+  html.stary-uklad main [class*='hub-module'][class$='__szablon'] { padding: 32px 0; gap: 20px; }
+  html.stary-uklad main [class*='hub-module'][class$='__szablon']:has(> [aria-hidden='true']) { grid-template-columns: 96px minmax(0, 1fr); }
+  html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 96px; height: 132px; box-shadow: 6px 6px 0 var(--w-brzoskwinia); }
+}
+@media (hover: hover) {
+  html.stary-uklad main [class*='hub-module'][class$='__szablon']:hover > div[aria-hidden='true'] { box-shadow: 14px 14px 0 var(--w-pomarancz); }
+}
+
+/* ================= NARZĘDZIA ================= */
+
+/* Hero: etykieta, H1 i wprowadzenie to jedna grupa (było 28 nad i 40 pod H1). */
+html.stary-uklad main [class*='narzedzia-module'][class*='__hero'] .section-header > h1 { margin-bottom: 24px !important; }
+
+/* „Od razu / po e-mailu”: śródtytuł blisko swojej listy. */
+html.stary-uklad main [class*='narzedzia-module'][class*='__dwieKolumny'] { column-gap: 56px; row-gap: 48px; }
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna'] { padding-top: 40px; }
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna'] h3 { margin: 0 0 8px !important; }
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna'] ul { margin-top: 0; }
+
+/* Wynik (także DEMO): przycisk wyceny nie przykleja się do tekstu nad nim i do pierścieni pod nim. */
+html.stary-uklad main .narz-app .narz-wynik .narz-wycen { margin-block: 32px 24px; }
+html.stary-uklad main .narz-wynik .sp2-bofu { padding-top: 48px; }
+html.stary-uklad main .narz-wynik .sp2-sekcja-wyniku > h2 { margin-top: 24px; }
+
+/* Czarny indeks „Inne narzędzia”: zapas w polu i wyższe wiersze. */
+html.stary-uklad main [class*='narzedzia-module'][class*='__sekcja']:has(> [class*='__siatka']) { padding: var(--o-glowa) clamp(20px, 3.3vw, 48px) !important; }
+html.stary-uklad main [class*='narzedzia-module'][class*='__siatka'] a[class*='__kafel'][class] { padding-block: 24px; }
+
+/* Poradniki: wiersze z zapasem. */
+html.stary-uklad main [class*='narzedzia-module'][class*='__poradniki'] li { padding: 24px 0; }
+
+/* Pod narzędziem i jego czarnym indeksem pełny zapas przed źródłami (było 75, na telefonie 42). */
+html.stary-uklad main > section[class*='narzedzia-module'][class*='__hero']:not([class*='hub-module']) { padding-bottom: var(--o-grupa) !important; }
+
+/* Telefon: liczba w pierścieniu oceny nie nachodzi na podpis (64 px w kole 140 px). */
+@media (max-width: 600px) {
+  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-liczba { font-size: 3rem !important; line-height: 1 !important; translate: 0 -8px; }
+  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-podpis { bottom: 27px; font-size: 0.75rem !important; }
+}
+
+/* Karta z propozycją (generator llms.txt): tytuł nie dotyka górnej krawędzi. */
+html.stary-uklad main [class*='narzedzia-module'][class*='__trescGlowna'] > [class*='__sekcjaKarta'] { padding: var(--o-grupa) clamp(20px, 3.3vw, 40px) !important; }
+
+/* Małe karty kreatorów i ramki w przykładzie audytu: zapas z góry jak z boku. */
+html.stary-uklad main.sz :is(.cpg-karta, .jlk-karta, .cas-karta) { padding-top: 32px; }
+html.stary-uklad main.sz .ap-cta { padding: 32px; }
+html.stary-uklad main.sz .ap-problem { padding-top: 32px; }
+
+/* ================= TELEFON ================= */
+@media (max-width: 699.98px) {
+  html.stary-uklad main.sz .sz-hero { padding: 40px 0 var(--o-pole) !important; }
+  html.stary-uklad main.sz .sz-hero .sz-cta { margin: 28px 0; }
+  html.stary-uklad main.sz .sz-h3,
+  html.stary-uklad main.sz .szablon-tresc h3 { margin-top: 40px; }
+  html.stary-uklad main.sz .sz-powiazane > li { padding: 24px 40px 24px 0; }
+  html.stary-uklad main.sz .sz-powiazane > li::after { top: 28px; }
+  html.stary-uklad main.sz .sz-pobierz { padding: 56px 20px 40px !important; border-radius: 24px; }
+  html.stary-uklad main.sz .sz-pobierz .sz-h2 { margin-bottom: 16px; }
+  /* Wiersze tabel jako karty: tekst w jednej linii z akapitami. */
+  html.stary-uklad main.sz .sz-tabela .tabela-karty tbody tr { padding-inline: 0; }
+  html.stary-uklad main [class*='hub-module'][class*='__grupa'] { margin-top: 48px; }
+  html.stary-uklad main [class*='hub-module'][class*='__duze'] { padding: 28px 20px; }
+  html.stary-uklad main [class*='hub-module'][class*='__noc'] { padding: 56px 24px !important; }
+  html.stary-uklad main [class*='hub-module'][class*='__noc'] > h2 { margin-bottom: 16px !important; }
+  html.stary-uklad main.sz .ap-cta { padding: 28px 20px; }
+  html.stary-uklad main [class*='hub-module'][class*='__kroki'] { row-gap: 48px; }
+  html.stary-uklad main [class*='hub-module'][class*='__dane'] li { margin-bottom: 32px; }
+  html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna'] { padding-top: 28px; }
+}
+
+/* ================= RUCH ================= */
+/* Linie wierszy rysują się od lewej: ramka znika, kreskę stawia pseudoelement (bez wsparcia stoi cała). */
+html.stary-uklad main [class*='hub-module'][class$='__wiersz'] { border-top-color: transparent; }
+html.stary-uklad main [class*='hub-module'][class$='__wiersz']::before,
+html.stary-uklad main [class*='narzedzia-module'][class*='__poradniki'] li::before,
+html.stary-uklad main.sz .sz-powiazane > li::before {
+  content: ''; position: absolute; z-index: 0; inset: -1px 0 auto 0; height: 1px; border-radius: 0; background: #111111; transform-origin: left; pointer-events: none;
+}
+html.stary-uklad main [class*='narzedzia-module'][class*='__poradniki'] li { position: relative; border-top-color: transparent; }
+html.stary-uklad main.sz .sz-powiazane > li { border-top: 1px solid transparent; }
+/* Kreski nad kolumnami tak samo. */
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna'] { position: relative; border-top-color: transparent !important; }
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna']::before {
+  content: ''; position: absolute; inset: -4px 0 auto 0; height: 4px; background: #111111; transform-origin: left;
+}
+html.stary-uklad main [class*='narzedzia-module'][class*='__kolumnaZaEmailem']::before { background: #E1532C; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main [class*='hub-module'][class$='__wiersz'] [class*='__nazwa'] { transition: translate var(--r-d-std) var(--r-ease); }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    html.stary-uklad main [class*='hub-module'][class$='__wiersz']::before,
+    html.stary-uklad main [class*='narzedzia-module'][class*='__poradniki'] li::before,
+    html.stary-uklad main.sz .sz-powiazane > li::before,
+    html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna']::before {
+      animation: r11n-kreska linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 30%;
+    }
+    html.stary-uklad main [class*='narzedzia-module'][class*='__kolumnaZaEmailem']::before { animation-range: entry 40% cover 38%; }
+
+    /* Okładki szablonów i zrzuty odsłaniają się, punkty o danych dojeżdżają od dołu. */
+    html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] img,
+    html.stary-uklad main.sz .sz-figura img {
+      animation: r11n-odslon linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 35%;
+    }
+    html.stary-uklad main [class*='hub-module'][class*='__dane'] li,
+    html.stary-uklad main [class*='hub-module'][class*='__kroki'] li {
+      animation: r11n-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 26%;
+    }
+    /* Kroki po kolei. */
+    html.stary-uklad main [class*='hub-module'][class*='__kroki'] li:nth-child(2) { animation-range: entry 10% cover 29%; }
+    html.stary-uklad main [class*='hub-module'][class*='__kroki'] li:nth-child(3) { animation-range: entry 20% cover 33%; }
+    html.stary-uklad main [class*='hub-module'][class*='__kroki'] li:nth-child(4) { animation-range: entry 30% cover 37%; }
+
+    /* Treść narzędzi: punkty dojeżdżają, kolumna nazw w tabeli i podgląd wyniku się odsłaniają, wiersze indeksu dochodzą od dołu. */
+    html.stary-uklad main [class*='narzedzia-module'][class*='__trescGlowna'] > [class*='__sekcja'] > ul:not([class*='__siatka']):not([class*='__poradniki']) > li,
+    html.stary-uklad main [class*='narzedzia-module'][class*='__siatka'] > li {
+      animation: r11n-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    html.stary-uklad main [class*='narzedzia-module'][class*='__trescGlowna'] tbody th,
+    html.stary-uklad main [class*='narzedzia-module'][class*='__trescGlowna'] [class*='__zrzut'] img {
+      animation: r11n-odslon linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+
+    /* Śródtytuły z grubą kreską wysuwają się razem z nią; w tabeli szablonu wysuwa się kolumna nazw. */
+    html.stary-uklad main [class*='narzedzia-module'][class*='__trescGlowna'] [class*='__sekcja'] > h3,
+    html.stary-uklad main.sz .sz-sekcja > .szablon-tresc > h3:not(:first-child),
+    html.stary-uklad main.sz .sz-tabela tbody th {
+      animation: r11n-odslon linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media (hover: hover) {
+  html.stary-uklad main [class*='hub-module'][class$='__wiersz']:hover [class*='__nazwa'] { translate: 8px 0; }
+}
+@keyframes r11n-kreska { from { scale: 0 1; } }
+@keyframes r11n-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes r11n-wjazd { from { translate: 0 16px; } }
+
+/* ---------- Odbiór (30.12.2026) ---------- */
+html.stary-uklad main.sz .sz-tresc > .sz-aside + .sz-sekcja { margin-top: 88px; }
+html.stary-uklad main [class*='hub-module'][class*='__grupa'] { margin-top: 96px; }
+@media (max-width: 700px) {
+  html.stary-uklad main.sz .sz-tresc > .sz-aside + .sz-sekcja { margin-top: 56px; }
+  html.stary-uklad main [class*='hub-module'][class*='__grupa'] { margin-top: 64px; }
+}

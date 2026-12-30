@@ -13,6 +13,14 @@ import '../r9.css';
 import '../r9-glowna.css';
 import '../nowa-most.css';
 import '../most-tresc.css';
+import '../odstepy.css';
+import '../r11/uslugi.css';
+import '../r11/um.css';
+import '../r11/sprzedaz.css';
+import '../r11/ai.css';
+import '../r11/narzedzia.css';
+import '../r11/tresc.css';
+import '../wejscia.css';
 import '@/components/nowa/zgody.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -47,6 +55,7 @@ export { metadaneUkladu as generateMetadata } from '@/lib/uklad';
 import KursorWgTla from '@/components/KursorWgTla';
 import PetleWidoczne from '@/components/PetleWidoczne';
 import RuchStrony from '@/components/RuchStrony';
+import Wejscia from '@/components/Wejscia';
 import Typografia from '@/components/Typografia';
 
 import { DM_Mono, Montserrat } from 'next/font/google';
@@ -79,6 +88,7 @@ export default async function RootLayout({ children, params }) {
           <KursorWgTla />
           <PetleWidoczne />
           <RuchStrony />
+          <Wejscia />
           <Typografia />
           {/* Baner zgody pierwszy w DOM (05.10.2026). Stal za <main> i <footer>,
               wiec z klawiatury "Odrzuc opcjonalne" wypadalo dopiero po 62-64 Tab

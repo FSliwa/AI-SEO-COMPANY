@@ -142,7 +142,7 @@ function VorherNachherDe() {
         const nazwaGrupy = `widok-${k.id}-de`;
         return (
           <article className={`${stPrzyklady.kafel} mak-kafel`} key={k.id} aria-labelledby={`naglowek-${k.id}-de`}>
-            <header className={`${stPrzyklady.naglowek} r-wej`}>
+            <header className={stPrzyklady.naglowek}>
               <h3 className={stPrzyklady.nazwa} id={`naglowek-${k.id}-de`}>{k.nazwa}</h3>
               <p className={stPrzyklady.meta}>
                 Website: <a href={k.url} rel="noopener noreferrer" target="_blank">{k.domena}</a>

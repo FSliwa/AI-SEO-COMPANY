@@ -1,4 +1,5 @@
 import '../nowa.css';
+import '@/app/wejscia.css';
 import '@/components/nowa/zgody.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -11,6 +12,7 @@ import AttributionCapture from '@/components/AttributionCapture';
 import WebVitals from '@/components/WebVitals';
 import NewsletterPopupLoader from '@/components/NewsletterPopupLoader';
 import Typografia from '@/components/Typografia';
+import Wejscia from '@/components/Wejscia';
 
 // Nowa strona (30.12.2026): osobny główny układ, żeby stare arkusze (app/[locale]/layout.js) w ogóle tu nie trafiały.
 // Zasady wyglądu: DESIGN-NOWA.md. Przejście między starym a nowym układem to pełne wczytanie strony.
@@ -37,6 +39,7 @@ export default async function UkladNowy({ children, params }) {
       <body>
         <NextIntlClientProvider messages={messages}>
           <Typografia />
+          <Wejscia />
           <CookiesBanner />
           <NowyUkladProvider>{children}</NowyUkladProvider>
           <AnalyticsEvents />

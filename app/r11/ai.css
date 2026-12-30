@@ -1,0 +1,175 @@
+/* Runda 11: odstępy i ruch, grupa „ai”. Miary: app/odstepy.css. */
+
+/* ---------- 1. Styki sekcji: na tym samym tle jeden zapas, nie dwa ---------- */
+html.stary-uklad main section.ai-sek:not(.ai-papier, .ai-noc, .ai-pomarancz) + section.ai-sek:not(.ai-papier, .ai-noc, .ai-pomarancz) { padding-top: 0 !important; }
+
+/* ---------- 2. Nagłówki i tekst sekcji ---------- */
+html.stary-uklad main .ai-glowa.ai-glowa { margin-bottom: var(--o-glowa) !important; }
+html.stary-uklad main .ai-dwie .ai-glowa.ai-glowa { margin-bottom: 0 !important; }
+html.stary-uklad main .ai-tekst > h3 { margin: 52px 0 14px; line-height: 1.3; }
+html.stary-uklad main .ai-tekst > p + h3:first-of-type { margin-top: 48px; }
+html.stary-uklad main .ai-tekst > :last-child { margin-bottom: 0; }
+html.stary-uklad main .ai-tekst > ul.ai-zdania { gap: 0; }
+@media (min-width: 960px) {
+  html.stary-uklad main .ai-dwie { column-gap: 72px; }
+}
+
+/* Dwie kolumny z własnymi H2: więcej powietrza pod kreską niż pod tytułem */
+html.stary-uklad main .ai-para { row-gap: var(--o-glowa); }
+html.stary-uklad main .ai-para > div { padding-top: 56px; }
+html.stary-uklad main .ai-para h2 { margin: 0 0 14px; }
+
+/* ---------- 3. Wiersze pytań: ta sama siatka co reszta strony ---------- */
+html.stary-uklad main .ai-pytania .wiersz { padding-block: 36px; }
+html.stary-uklad main .ai-pytania .wiersz-tytul { font-size: clamp(1.5rem, 2.1vw, 1.875rem); line-height: 1.18; }
+html.stary-uklad main .ai-pytania .wiersz-tresc { max-width: 680px; line-height: 1.65; }
+html.stary-uklad main .ai-pytania .wiersz-tresc .ai-zrodlo { margin-top: 16px; line-height: 1.5; }
+html.stary-uklad main .ai-pytania .wiersz-tresc .ai-wiecej { margin-top: 8px; }
+@media (min-width: 960px) {
+  html.stary-uklad main .ai-pytania .wiersz { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 72px; }
+  /* Kadr panelu zaczyna się na tej samej linii co pierwszy wiersz */
+  html.stary-uklad main .ai-pomiar { align-items: start; column-gap: 72px; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+}
+
+/* ---------- 4. Ceny ---------- */
+html.stary-uklad main .ai-cena { padding: clamp(28px, 3.3vw, 48px); }
+html.stary-uklad main .ai-cena h3 { margin-bottom: 10px; }
+html.stary-uklad main .ai-ceny-pod { margin-top: 20px; }
+html.stary-uklad main .ai-ceny-pod p { margin-top: 8px; }
+html.stary-uklad main .ai-ceny-pod + p { margin-top: 36px !important; }
+
+/* ---------- 5. Ma sens / jeszcze nie ---------- */
+html.stary-uklad main .ai-tak-nie > div { padding: clamp(28px, 3.9vw, 56px) clamp(24px, 3.3vw, 48px); }
+html.stary-uklad main .ai-tak-nie h3 { margin-bottom: 24px; }
+
+/* ---------- 6. Tabela pomiaru, przypisy, harmonogram ---------- */
+html.stary-uklad main .ai-sek .porown-podpis { margin: 0 0 16px; }
+html.stary-uklad main .ai-sek .porown-przypis { margin-top: 20px; max-width: 90ch; }
+html.stary-uklad main .ai-sek .porown-tabela { margin-bottom: var(--o-grupa); }
+html.stary-uklad main .ai-przypis { margin-top: var(--o-grupa); }
+html.stary-uklad main .ai-noc .ai-dopisek { margin-top: var(--o-grupa); }
+html.stary-uklad main .ai-technika { row-gap: 8px; }
+
+/* ---------- 7. Zakres i uczciwe ograniczenia: mniejsze pismo, ten sam rytm ---------- */
+html.stary-uklad main .ai-zdania:not(.ai-zdania--male) li { padding-block: 28px; font-size: clamp(1.1875rem, 1.53vw, 1.375rem); line-height: 1.5; }
+html.stary-uklad main .ai-uczciwie { max-width: 680px; font-size: clamp(1.1875rem, 1.53vw, 1.375rem); line-height: 1.6; letter-spacing: -0.015em; }
+
+/* Kroki przy linii */
+html.stary-uklad main .ai-linia li { padding-bottom: 44px; }
+html.stary-uklad main .ai-linia li:last-child { padding-bottom: 8px; }
+html.stary-uklad main .ai-linia h3 { margin-bottom: 10px; }
+
+/* ---------- 8. Hub raportów ---------- */
+html.stary-uklad main .ai-raporty li { padding: 40px 0; }
+html.stary-uklad main .ai-raporty h2 { margin-bottom: 10px; }
+html.stary-uklad main .ai-raporty .ai-proba { margin-top: 14px; }
+html.stary-uklad main .ai-raporty .ai-otworz { margin-top: 12px; }
+
+/* ---------- 9. Spoke'i: lewa krawędź 72 px i siatka jak na stronie głównej tematu ---------- */
+html.stary-uklad main.spoke-strona.spoke-strona.spoke-strona > :is(article, div) > .container.container.container,
+html.stary-uklad main.spoke-strona.spoke-strona.spoke-strona > .spis-kontener.spis-kontener { padding-inline: var(--margines) !important; }
+html.stary-uklad main.spoke-strona .spis-kontener.spis-kontener { padding-bottom: 0 !important; }
+html.stary-uklad main.spoke-strona section.spoke-sekcja { margin-block: 0 !important; }
+/* Po polu koloru biała sekcja dostaje własny zapas u góry */
+html.stary-uklad main.spoke-strona section.spoke-sekcja:is([data-sekcja='mapy-katalogi-bing'], [data-sekcja='maps-directories-bing'], [data-sekcja='monitoring'], [data-sekcja='czego-nie-obiecujemy'], [data-sekcja='what-you-cant-buy']) + section.spoke-sekcja { padding-top: var(--o-pole) !important; }
+@media (min-width: 1100px) {
+  html.stary-uklad main.spoke-strona section.spoke-sekcja:has(> .kolumna-tytul) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 72px; }
+  html.stary-uklad main.spoke-strona .container:has(> .spoke-sekcja) > :not(section) { margin-left: calc((100% - 72px) * 0.4 + 72px) !important; max-width: calc((100% - 72px) * 0.6) !important; }
+}
+html.stary-uklad main.spoke-strona .spoke-pod + .spoke-pod > h3 { margin-top: 24px !important; }
+html.stary-uklad main.spoke-strona .spoke-sekcja:is([data-sekcja='kroki'], [data-sekcja='steps']) .spoke-pod { padding-bottom: 48px; }
+html.stary-uklad main.spoke-strona .spoke-sekcja:is([data-sekcja='kroki'], [data-sekcja='steps']) .spoke-pod + .spoke-pod > h3 { margin-top: 0 !important; }
+html.stary-uklad main.spoke-strona .spoke-pod h3 { margin-bottom: 14px !important; }
+html.stary-uklad main.spoke-strona :is(.spoke-wykres, .spoke-obraz) { margin-block: var(--o-grupa) !important; }
+
+/* Karta końcowa spoke'a: czarna, bo niżej stoi pomarańczowy formularz */
+html.stary-uklad main section.spoke-cta { padding-block: var(--o-pole); background: #111111; color: #FFFFFF; }
+html.stary-uklad main .spoke-cta p.spoke-cta-tytul { font-weight: 700 !important; font-size: clamp(2rem, 3.2vw, 2.75rem); color: #FFFFFF !important; }
+html.stary-uklad main .spoke-cta p.spoke-cta-tekst { margin-bottom: 36px; color: #CAC6C3 !important; }
+html.stary-uklad main .spoke-cta .btn-primary.btn-primary { background: #FFFFFF !important; border-color: #FFFFFF !important; color: #111111 !important; }
+html.stary-uklad main .spoke-cta .btn-secondary.btn-secondary { background: transparent !important; border-color: #FFFFFF !important; color: #FFFFFF !important; }
+html.stary-uklad main .spoke-cta .btn-secondary.btn-secondary:hover { background: #FFFFFF !important; color: #111111 !important; }
+@media (min-width: 960px) {
+  html.stary-uklad main .spoke-cta .ai-szer { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+}
+
+/* ---------- 10. Sprawdzarka: kroki jeden pod drugim, skala z szerszym opisem ---------- */
+@media (min-width: 900px) {
+  html.stary-uklad main .ai-chk-kroki .proces { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 0; }
+  html.stary-uklad main .ai-chk-kroki .proces::before { left: 0; right: auto; top: 6px; bottom: 0; width: 14px; height: auto; transform-origin: 50% 0; animation-name: none; }
+  html.stary-uklad main .ai-chk-kroki .proces-krok { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 24px; align-content: start; padding-left: 48px; }
+  html.stary-uklad main .ai-chk-kroki .proces-punkt { left: 3px; top: 16px; }
+  html.stary-uklad main .ai-chk-kroki .proces-nr { grid-row: 1 / span 2; font-size: 4.5rem; }
+  html.stary-uklad main .ai-chk-kroki .proces-tytul { margin: 4px 0 10px; }
+  html.stary-uklad main .ai-chk-kroki .proces-tresc { grid-column: 2; max-width: 62ch; }
+  html.stary-uklad main .ai-skala li { grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; }
+}
+html.stary-uklad main .ai-skala h3 { font-size: clamp(3.25rem, 4.6vw, 4.25rem) !important; }
+html.stary-uklad main .ai-skala li { padding-block: 32px; }
+html.stary-uklad main .ai-zdania--male li { padding-block: 24px; }
+
+/* ---------- 11. Ruch ---------- */
+/* Harmonogram: kroki są czytelne od razu po wejściu (były blade do połowy ekranu) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    /* Linie wierszy rysują się od lewej: zakres, ma sens, technika, skala, raporty */
+    html.stary-uklad main :is(.ai-zdania li, .ai-tak-nie li, .ai-technika li, .ai-skala li, .ai-raporty li) { position: relative; border-top-color: transparent !important; }
+    html.stary-uklad main :is(.ai-zdania li, .ai-tak-nie li, .ai-technika li, .ai-skala li, .ai-raporty li)::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: currentColor; transform-origin: 0 50%; animation: r11ai-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 16%; }
+    html.stary-uklad main :is(.ai-skala li, .ai-raporty li)::before { top: -2px; height: 2px; background: #111111; }
+    html.stary-uklad main .ai-technika li::before { top: -2px; height: 2px; background: #E1532C; }
+    html.stary-uklad main .ai-zdania { border-bottom-color: currentColor; }
+
+    /* Kwoty w cenniku odsłaniają się od lewej, zrzut panelu od dołu */
+    html.stary-uklad main :is(.ai-kadr, .spoke-obraz) img { animation: r11ai-zdol linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+
+    /* Pomiar i tabele spoke'ów: wiersze wchodzą po kolei z przewijaniem */
+    html.stary-uklad main :is(.ai-sek, .spoke-sekcja) .porown-tabela tbody tr > * { animation: r11ai-wiersz linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+
+    /* Liczby raportów */
+  }
+}
+/* Osobno od reguły wyżej: na telefonie kroki mają już własną, krótką oś (Proces.css) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    @media (min-width: 900px) {
+      html.stary-uklad main .proces-krok, html.stary-uklad main .proces-punkt { animation-range: entry calc(10% + var(--nr) * 10%) entry calc(36% + var(--nr) * 10%); }
+      html.stary-uklad main .ai-chk-kroki :is(.proces-krok, .proces-punkt) { animation-timeline: view(); animation-range: entry 0px entry 160px; }
+    }
+  }
+}
+@keyframes r11ai-linia { from { transform: scaleX(0); } }
+@keyframes r11ai-zdol { from { clip-path: inset(40% 0 0 0 round 16px); translate: 0 16px; } to { clip-path: inset(0 0 0 0 round 16px); } }
+@keyframes r11ai-wiersz { from { translate: 0 14px; } }
+
+/* Najechanie: tytuł wiersza i liczba skali przesuwają się, wiersz stoi */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main :is(.ai-pytania, .ai-pomiar) .wiersz-tytul, html.stary-uklad main .ai-skala h3 { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main :is(.ai-pytania, .ai-pomiar) .wiersz:hover .wiersz-tytul, html.stary-uklad main .ai-skala li:hover h3 { translate: 10px 0; }
+}
+
+/* ---------- 12. Telefon i węższe ekrany ---------- */
+@media (max-width: 899.98px) {
+  html.stary-uklad main .ai-cena h3 { margin-bottom: 8px; }
+  html.stary-uklad main .ai-skala li { row-gap: 4px; }
+  html.stary-uklad main .ai-raporty li { row-gap: 28px; }
+  html.stary-uklad main .ai-raporty h2 { margin-bottom: 8px; }
+}
+@media (max-width: 959.98px) {
+  html.stary-uklad main .ai-para h2 { margin-bottom: 14px; }
+  html.stary-uklad main .ai-para > div { padding-top: 36px; }
+  html.stary-uklad main .ai-pytania .wiersz { padding-block: 32px; }
+  html.stary-uklad main .ai-tekst > h3 { margin-top: 44px; }
+  html.stary-uklad main.spoke-strona .spoke-pod + .spoke-pod > h3 { margin-top: 36px !important; }
+  html.stary-uklad main.spoke-strona .spoke-pod h3 { margin-bottom: 12px !important; }
+  html.stary-uklad main.spoke-strona .spoke-sekcja:is([data-sekcja='kroki'], [data-sekcja='steps']) .spoke-pod + .spoke-pod > h3 { margin-top: 0 !important; }
+  html.stary-uklad main.spoke-strona .spoke-sekcja:is([data-sekcja='kroki'], [data-sekcja='steps']) .spoke-pod { padding-bottom: 36px; }
+}
+
+/* 900-1099 px: tekst zostaje w 720 px, tabele, wykres i zrzut biorą całą szerokość */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  html.stary-uklad main.spoke-strona .spis-kontener > .spoke-sekcja > :is(.porown-tabela, .spoke-wykres, .spoke-obraz) { max-width: 100% !important; }
+}
+
+/* Zaznaczona nazwa firmy: bez przerwy przed kropką */
+html.stary-uklad main .ro .ro-firma { display: inline; margin: 0 -2px; padding: 0 4px; }
+html.stary-uklad main .ro .ro-firma::before { inset: -1px 1px; }
