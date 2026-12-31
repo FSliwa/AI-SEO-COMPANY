@@ -123,7 +123,7 @@ Nowe klasy i `@keyframes` mają przedrostek sekcji. Zderzenia nazw były najczę
 | Stopka | `logo-na-ciemne.svg` | szerokość 212-560 px |
 | Okno panelu, „Misja” na blogu, 404 | `logo-na-ciemne.svg` | od 120 px szerokości |
 | Obrazy do udostępniania (`public/og`) | `logo-pelna-nazwa-na-jasne.svg` | 392 px |
-| Karta przeglądarki | `przycisk.svg`, `favicon.ico` | od 16 px |
+| Karta przeglądarki | `favicon.svg` (awatar „AI i słuchawka”), `favicon.ico`, `apple-touch-icon.png` | od 16 px; decyzja właściciela z 31.12.2026, brandbook (str. 6) podaje sam przycisk. Przy zmianie podbić `?v=` w `lib/uklad.js` |
 | Ikona na ekranie telefonu | `apple-touch-icon.png` (awatar) | 180 px |
 | Dane strukturalne | `ai-seo-company-logotyp-v3.png` i `-v3-kwadrat.png` | 1420 i 1200 px |
 
