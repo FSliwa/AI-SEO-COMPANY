@@ -194,7 +194,7 @@ Krótka wersja wytycznych, według których sprawdzamy każdą stronę. Test w n
 ## Decyzje właściciela z 31.12.2026 (runda 15)
 
 - **Pierwszy ekran.** Pod przyciskiem i dopiskiem o wycenie stoi wiersz „dla kogo i od ilu” (`dlaKogo` w `lib/heroNarzedzia.js`), cena z `lib/narzedziaLiczby.js`. Komputer PL i EN: jeden wiersz. Telefon i cały DE: dwa wiersze, żeby cena nie łamała się w połowie i nie wchodziła na krzywą.
-- **„O nas”.** Filip Śliwa = prezes (`REJESTR` w `lib/firma.js`), jego zdjęcie i opis stoją przed zespołem. Zespół opisany czterema dziedzinami (`AboutTeam.jsx`, `TEAM` w `lib/de/ueberUns.js`), bez nazwisk i liczby osób. Nazwisko dopisujemy dopiero po zgodzie tej osoby.
+- **„O nas”.** Filip Śliwa = prezes (`REJESTR` w `lib/firma.js`), jego zdjęcie i opis stoją przed zespołem. Zespół to konkretne osoby z `lib/zespol.js`: zdjęcie albo inicjały, nazwisko, rola, jedno zdanie. Na produkcji widać tylko osoby z `zgoda: true`; zgodę czterech osób potwierdził właściciel 31.12.2026; podgląd osoby bez zgody: `NEXT_PUBLIC_PODGLAD_ZESPOLU=1 npm run build` (nigdy na Vercel). Sekcja jest serwerowa, żeby nazwisko bez zgody nie trafiło do plików JS.
 - **Booster Pack.** Treść jak pierwotnie. Tabela pod cenami porównuje tylko SEO Standard i SEO Premium. Zakres Booster Pack opisuje jego pole w cenniku, resztę Filip wyjaśnia w rozmowie. Nie dopisywać „do ustalenia w wycenie”.
 - **Etykieta nad nagłówkiem** wnosi coś, czego w nagłówku nie ma. Nie powtarza jego słów, także odmienionych („Cennik / Ile kosztuje… cennik”). Kontrola: reguła „N04 etykieta powtarza nagłówek” w audycie. Zostają trzy kafle narzędzi i jedna pigułka, bo to nazwy, nie etykiety.
 - **Podpis pod tabelą lub wykresem** podaje źródło i datę, nigdy ścieżkę pliku z kodu.

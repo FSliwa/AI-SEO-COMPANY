@@ -2,11 +2,12 @@ import Image from 'next/image';
 import { Seite, Hero, Abschnitt, Absatz, Tabelle } from './UslugiBausteine';
 import PortretPole from '@/components/about/PortretPole';
 import Zasady from '@/components/about/Zasady';
-import ZespolFilary from '@/components/about/ZespolFilary';
+import ZespolOsoby from '@/components/about/ZespolOsoby';
+import { zespol } from '@/lib/zespol';
 import R12Droga from '@/components/about/R12Droga';
 import R12Wartosci from '@/components/about/R12Wartosci';
 import '@/components/about/om.css';
-import { ENTITAET, GRUNDSAETZE, METHODE, TEAM, WERTE } from '@/lib/de/ueberUns';
+import { ENTITAET, GRUNDSAETZE, METHODE, WERTE } from '@/lib/de/ueberUns';
 import { FIRMA, KONTAKT } from '@/lib/de/uslugiGemeinsam';
 import { wpisDe, maWersjeDe } from '@/lib/stronyDe';
 import { Link } from '@/i18n/routing';
@@ -89,16 +90,18 @@ export default function UeberUnsDe() {
         </div>
       </section>
 
+      {zespol('de').osoby.length > 0 && (
       <section className="om-sekcja">
         <div className="om-szer" lang="de">
           <div className="section-header om-glowa">
             <div className="section-tag">Unser Team</div>
             <h2>Die Menschen hinter Ihrem SEO</h2>
-            <p>Filip leitet das Projekt und beantwortet Ihre Nachrichten. Mit ihm arbeitet ein Team aus Technik, Gestaltung, Optimierung und Inhalten an Ihrer Website.</p>
+            <p>Filip leitet das Projekt und beantwortet Ihre Nachrichten. Diese Menschen arbeiten mit ihm an Ihrer Website. Bei jedem Namen steht, was die Person in Ihrem Projekt macht.</p>
           </div>
-          <ZespolFilary naglowek="In Ihrem Projekt" osoby={TEAM} />
+          <ZespolOsoby lang="de" />
         </div>
       </section>
+      )}
 
       <section className="om-sekcja om-wartosci-pole">
         <div className="om-szer r12-wartosci-uklad" lang="de">

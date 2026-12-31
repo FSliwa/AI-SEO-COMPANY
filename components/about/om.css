@@ -47,38 +47,37 @@ main .om-sekcja.om-sekcja--zasady { padding-top: 0; }
 .om-noc .om-glowa > p { color: var(--w-noc-tekst); }
 .om-figura { max-width: 300px; margin-top: 32px; }
 
-/* Zespół: cztery równe pola, treść ułożona tak samo w każdym */
+/* Zespół: osoba = zdjęcie albo inicjały, nazwisko, rola i jedno zdanie. Pod nimi czarny pas z drogą tekstu. */
 .om-zespol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-html.stary-uklad main .om-dzial { display: grid; grid-template-rows: auto auto 1fr auto; gap: 24px; min-width: 0; max-width: none; margin: 0; padding: 28px 24px 32px; overflow: hidden; border-radius: 28px; background: var(--d-tlo); color: var(--d-tekst); }
-.om-dzial--noc { --d-tlo: #111111; --d-tekst: #FFFFFF; --d-linia: #5B5B5B; }
-.om-dzial--brzoskwinia { --d-tlo: #FBE6DD; --d-tekst: #111111; --d-linia: #111111; }
-.om-dzial--pomarancz { --d-tlo: #E1532C; --d-tekst: #111111; --d-linia: #111111; }
-.om-dzial--papier { --d-tlo: #FDF3EE; --d-tekst: #111111; --d-linia: #111111; }
-.om-dzial-glowa { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 20px; }
-html.stary-uklad main .om-dzial-glowa > .figura { width: 112px; max-width: none; margin: 0; }
-html.stary-uklad main .om-dzial h3 { margin: 0 0 8px; font-size: var(--t-h3); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; color: inherit; }
-html.stary-uklad main .om-dzial p { margin: 0; color: inherit; font-size: var(--t-tekst); line-height: 1.6; }
-html.stary-uklad main .om-dzial .om-dzial-rola { font-size: var(--t-przypis); line-height: 1.45; }
-html.stary-uklad main .om-dzial .om-dzial-opis { max-width: 60ch; }
-.om-dzial-zadania { align-self: start; }
-html.stary-uklad main .om-dzial .om-dzial-zadania > p { font-size: var(--t-przypis); font-weight: 600; }
-html.stary-uklad main .om-dzial-zadania ul { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
-html.stary-uklad main .om-dzial-zadania li { max-width: none; margin: 0; padding: 12px 0; border-top: 1px solid var(--d-linia); color: inherit; font-size: var(--t-tekst); font-weight: 600; line-height: 1.4; }
-html.stary-uklad main .om-dzial .om-dzial-cel { font-size: var(--t-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; text-wrap: balance; }
+html.stary-uklad main .om-osoba { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; max-width: none; margin: 0; padding: 22px 20px; border-radius: 28px; background: var(--o-tlo); color: var(--o-tekst); }
+.om-osoba--noc { --o-tlo: #111111; --o-tekst: #FFFFFF; --o-kolo: #E1532C; --o-litery: #111111; }
+.om-osoba--brzoskwinia { --o-tlo: #FBE6DD; --o-tekst: #111111; --o-kolo: #111111; --o-litery: #FFFFFF; }
+.om-osoba--pomarancz { --o-tlo: #E1532C; --o-tekst: #111111; --o-kolo: #111111; --o-litery: #FFFFFF; }
+.om-osoba--papier { --o-tlo: #FDF3EE; --o-tekst: #111111; --o-kolo: #E1532C; --o-litery: #111111; }
+.om-osoba-foto { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--o-kolo); color: var(--o-litery); font-size: var(--t-h3); font-weight: 700; letter-spacing: -0.04em; }
+html.stary-uklad main .om-osoba h3 { margin: 0 0 4px; font-size: var(--t-h3); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; color: inherit; }
+html.stary-uklad main .om-osoba p { max-width: 46ch; margin: 0; font-size: var(--t-tekst); line-height: 1.5; color: inherit; }
+html.stary-uklad main .om-osoba .om-osoba-rola { margin-bottom: 12px; font-weight: 600; }
+.om-droga-tekstu { display: grid; gap: 24px; margin-top: 16px; padding: 28px 20px; border-radius: 28px; background: #111111; color: #FFFFFF; }
+html.stary-uklad main .om-droga-tekstu h3 { margin: 0; font-size: var(--t-h3); line-height: 1.12; font-weight: 700; letter-spacing: -0.04em; color: #FFFFFF; text-wrap: balance; }
+html.stary-uklad main .om-droga-tekstu ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin: 0; padding: 0; list-style: none; }
+html.stary-uklad main .om-droga-tekstu li { display: grid; align-content: start; gap: 10px; max-width: none; margin: 0; padding: 0; font-size: var(--t-tekst); font-weight: 600; line-height: 1.25; color: #FFFFFF; }
+.om-droga-tekstu b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #E1532C; color: #111111; }
+.om-droga-tekstu small { display: block; margin-top: 4px; font-size: var(--t-przypis); font-weight: 500; color: #CAC6C3; }
+/* Telefon: jedna wielkość dla wszystkich nazwisk, żeby najdłuższe („Gołębiewski”) nie łamało się w środku słowa. */
 @media (max-width: 599.98px) {
-  .om-dzial-glowa { grid-template-columns: minmax(0, 1fr) 88px; gap: 12px; }
-  html.stary-uklad main .om-dzial-glowa > .figura { width: 88px; }
+  html.stary-uklad main .om-osoba h3 { font-size: var(--t-h4); line-height: 1.2; hyphens: none; }
 }
-/* Najwęższe telefony: rysunek nad nazwą, żeby „Programowanie” nie łamało się w środku słowa. */
 @media (max-width: 379.98px) {
-  .om-dzial-glowa { grid-template-columns: minmax(0, 1fr); }
-  .om-dzial-glowa > .figura { order: -1; }
+  html.stary-uklad main .om-osoba { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .om-osoba-foto { font-size: var(--t-h4); }
 }
 @media (min-width: 960px) {
   .om-zespol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.stary-uklad main .om-dzial { padding: 40px; grid-template-rows: subgrid; grid-row: span 4; }
-  .om-dzial-glowa { grid-template-columns: minmax(0, 1fr) 144px; }
-  html.stary-uklad main .om-dzial-glowa > .figura { width: 144px; }
+  html.stary-uklad main .om-osoba { grid-template-columns: 160px minmax(0, 1fr); gap: 28px; align-items: center; padding: 32px; }
+  .om-osoba-foto { font-size: var(--t-h2); }
+  .om-droga-tekstu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px; align-items: center; padding: 32px 36px; }
+  html.stary-uklad main .om-droga-tekstu ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Autor: mały portret przy nazwisku, tekst w dwóch kolumnach */
