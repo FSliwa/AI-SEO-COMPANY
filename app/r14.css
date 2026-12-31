@@ -83,8 +83,9 @@ html.stary-uklad main > .container:has(> .r12-raporty-hero) { padding-bottom: va
 .stary-uklad .narz-app .narz-kalkulator .kalk-akcja:has(.kalk-biezacy--pusty) { position: static; }
 
 @media (max-width: 767.98px) {
-  /* Pionowy przełącznik kolumn ma 3 wiersze i przyklejony zasłaniał tytuły kart. */
-  html.stary-uklad main .porown-tabela.r12-przel.r12-pion .r12-przelacznik.r12-przelacznik { position: static; }
+  /* Pionowy przełącznik kolumn ma 3 wiersze i przyklejony zasłaniał tytuły kart. Musi zostać punktem odniesienia (relative, nie static):
+     jego czarny znacznik jest absolutny i przy static zasłaniał nagłówek strony. top: 0, bo porownania.css nadaje mu top do przyklejania. */
+  html.stary-uklad main .porown-tabela.r12-przel.r12-pion .r12-przelacznik.r12-przelacznik { position: relative; top: 0; }
   /* Nagłówki kolumn jadą razem z tabelą, więc przy „nie” i „rzadko” wiadomo, o którą kolumnę chodzi. */
   html.stary-uklad main .panel-porownanie .rn-p table thead { position: sticky; top: 64px; z-index: 2; background: #FFFFFF; }
 }
