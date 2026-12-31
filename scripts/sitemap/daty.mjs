@@ -68,9 +68,12 @@ export function policzDaty({ dzis, manifest, lokalne, bazaWpisy, bazaOdciski, tr
   }
 
   const usuniete = [...bazaWpisy.keys()].filter((u) => !lokalne.has(u)).sort();
-  const lista = zmienione.map((z) => z.url).sort();
-  const wydanie = lista.length || usuniete.length
-    ? { data: dzis, zmienione: lista, usuniete }
+  // Kolejne wydanie tego samego dnia: cron IndexNow jeszcze nie zgłosił poprzedniego, więc listy się łączą.
+  const wczesniej = manifest?._wydanie?.data === dzis ? manifest._wydanie : { zmienione: [], usuniete: [] };
+  const lista = [...new Set([...wczesniej.zmienione.filter((u) => lokalne.has(u)), ...zmienione.map((z) => z.url)])].sort();
+  const usunieteRazem = [...new Set([...wczesniej.usuniete.filter((u) => !lokalne.has(u)), ...usuniete])].sort();
+  const wydanie = lista.length || usunieteRazem.length
+    ? { data: dzis, zmienione: lista, usuniete: usunieteRazem }
     : (manifest?._wydanie || { data: null, zmienione: [], usuniete: [] });
 
   return { adresy: posortuj(adresy), zmienione, usuniete, korekty, bezZmian, wydanie };

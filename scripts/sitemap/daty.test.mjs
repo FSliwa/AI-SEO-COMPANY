@@ -82,6 +82,14 @@ test('data starsza niż baza przy równym odcisku zostaje (korekta wsteczna z mi
   assert.equal(policzDaty({ dzis: '2026-11-12', ...s, lokalne }).adresy[U('/b')].lastmod, '2026-11-01');
 });
 
+test('drugie wydanie tego samego dnia łączy listę zmienionych adresów', () => {
+  const s = scenariusz();
+  s.manifest._wydanie = { data: '2026-11-12', zmienione: [U('/a')], usuniete: [] };
+  const lokalne = new Map([[U('/a'), o('a1', 'ta')], [U('/c'), o('c2', 'tc2')]]);
+  assert.deepEqual(policzDaty({ dzis: '2026-11-12', ...s, lokalne }).wydanie.zmienione, [U('/a'), U('/c')]);
+  assert.deepEqual(policzDaty({ dzis: '2026-11-13', ...s, lokalne }).wydanie.zmienione, [U('/c')]);
+});
+
 test('zmiana samego układu: nowe lastmod, tresc zostaje', () => {
   const s = scenariusz();
   s.manifest.adresy[U('/c')] = { lastmod: '2026-11-04', tresc: '2026-11-04' };
