@@ -10,19 +10,19 @@
 const pudelko = {
   background: 'var(--w-papier-2)',
   border: 0,
-  borderRadius: '24px',
+  borderRadius: '28px',
   padding: 'clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem)',
   boxShadow: 'none',
   margin: '0 0 2rem',
   textAlign: 'left',
   color: 'var(--w-tusz)',
-  fontSize: '1rem',
+  fontSize: 'var(--t-tekst)',
   lineHeight: 1.65,
 };
 
 const etykietaStyl = {
   margin: '0 0 0.45rem',
-  fontSize: '1rem',
+  fontSize: 'var(--t-tekst)',
   fontWeight: 600,
   color: 'var(--w-tusz)',
 };

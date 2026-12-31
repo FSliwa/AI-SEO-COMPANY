@@ -9,18 +9,29 @@ import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import st from './narzedzia.module.css';
 import * as s from './styl';
+import R12Przyklad from './R12Przyklad';
 
 const POWIEKSZ = { pl: 'Powiększ przykład', en: 'Enlarge the example', de: 'Beispiel vergrößern' };
 
-export default function ZrzutWyniku({ src, alt, width, height, podpis, priorytet = false, sizes = '(max-width: 900px) 100vw, 860px' }) {
+export default function ZrzutWyniku({ src, alt, width, height, podpis, priorytet = false, przyklad, sizes = '(max-width: 900px) 100vw, 860px' }) {
   const locale = useLocale();
   if (!src || !width || !height) return null;
   return (
     <figure className={st.zrzut}>
-      <a href={src} target="_blank" rel="noopener" className="zrzut-link">
-      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} loading={priorytet ? 'eager' : 'lazy'} {...(priorytet ? { fetchPriority: 'high' } : {})} />
-      <span className="zrzut-powieksz">{POWIEKSZ[locale] ?? POWIEKSZ.pl}</span>
-      </a>
+      {przyklad ? <R12Przyklad rodzaj={przyklad} locale={locale} /> : null}
+      {przyklad ? (
+        <details className="r12w-pelny">
+          <summary>{POWIEKSZ[locale] ?? POWIEKSZ.pl}</summary>
+          <a href={src} target="_blank" rel="noopener">
+            <Image src={src} alt={alt} width={width} height={height} sizes={sizes} loading="lazy" />
+          </a>
+        </details>
+      ) : (
+        <a href={src} target="_blank" rel="noopener" className="zrzut-link">
+          <Image src={src} alt={alt} width={width} height={height} sizes={sizes} loading={priorytet ? 'eager' : 'lazy'} {...(priorytet ? { fetchPriority: 'high' } : {})} />
+          <span className="zrzut-powieksz">{POWIEKSZ[locale] ?? POWIEKSZ.pl}</span>
+        </a>
+      )}
       {podpis ? <figcaption style={s.podpis}>{podpis}</figcaption> : null}
     </figure>
   );

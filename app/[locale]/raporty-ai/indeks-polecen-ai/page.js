@@ -264,7 +264,7 @@ export default async function IndeksPolecenAiPage({ params }) {
             <div className="section-tag">
               {de ? 'Empirische Zitierstudie · CC BY 4.0' : en ? 'Empirical citation study · CC BY 4.0' : 'Badanie źródeł cytowań AI · CC BY 4.0'}
             </div>
-            <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
+            <h1 className={'h-dlugi'} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
               {de
                 ? 'KI-Empfehlungs-Index: Welche Quellen ChatGPT, Perplexity und AI Overviews zitieren'
                 : en
@@ -332,7 +332,7 @@ export default async function IndeksPolecenAiPage({ params }) {
 
           <div id="kategorie-zrodel" className={`${styles.karta} karta-tresci`}>
             <div className="kolumna-tytul">
-              <div className="section-tag">{de ? 'Quellen' : en ? 'Sources' : 'Źródła'}</div>
+              <div className="section-tag">{de ? 'Was zählt' : en ? 'What counts' : 'Co się liczy'}</div>
             <h2 className={styles.h2}>
               {de ? '2. Fünf Quellenkategorien, die B2B-Empfehlungen in KI steuern' : en ? '2. Five source categories that shape B2B AI recommendations' : '2. Pięć kategorii źródeł decydujących o poleceniu firmy B2B'}
             </h2>

@@ -138,7 +138,7 @@ export default async function ArticleContentGapAnalysis({ params }) {
               Content strategy
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Content Gap Analysis: A Practical Guide for Marketing Teams
           </h1>
           <Byline sciezka="/blog/content-gap-analysis" takzeEn />
@@ -275,7 +275,7 @@ export default async function ArticleContentGapAnalysis({ params }) {
 
               <h3>Step 3: Build your content inventory</h3>
 
-              <p>Crawl your site with a desktop crawler such as Screaming Frog or Sitebulb. Export every indexable URL with its title, meta description, word count, canonical tag, and HTTP status. Then pull your Google Search Console data: clicks, impressions, average position, and CTR for every URL over the past 16 months - that is the full window Search Console retains, and you need more than twelve to compare a period against the same period last year. Merge the two exports in a spreadsheet, adding columns for organic sessions from Google Analytics and conversion data.</p>
+              <p>Crawl your site with a desktop crawler such as <Link href="/porownania/screaming-frog-vs-sitebulb">Screaming Frog or Sitebulb</Link>. Export every indexable URL with its title, meta description, word count, canonical tag, and HTTP status. Then pull your Google Search Console data: clicks, impressions, average position, and CTR for every URL over the past 16 months - that is the full window Search Console retains, and you need more than twelve to compare a period against the same period last year. Merge the two exports in a spreadsheet, adding columns for organic sessions from Google Analytics and conversion data.</p>
 
               <p>This merged inventory is the foundation. Content audit techniques differ in the details, but all of them start in the same place: inventory, performance review, and ROT analysis, which together tell you which pages to update, merge, or retire.</p>
 
@@ -610,7 +610,7 @@ function ArticleAnalizaLukContentowych({ locale }) {
               Strategia treści
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className="h-dlugi-tel" style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Analiza luk contentowych: przewodnik praktyczny
           </h1>
           <Byline sciezka="/blog/analiza-luk-contentowych" />

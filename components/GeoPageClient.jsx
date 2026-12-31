@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { klasaH1, klasaH2 } from '@/lib/klasaH1';
 import { useLocale } from 'next-intl';
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -14,6 +15,12 @@ import CompareTable from '@/components/CompareTable';
 import { Reveal } from '@/components/ScrollReveal';
 import Proces from '@/components/service/Proces';
 import Rozmowa from '@/components/ai/Rozmowa';
+import { Pomiar } from '@/components/ai/R12Geo';
+import AgencjaPytania from '@/components/ai/r13-rg-Agencja';
+import NazwyWybor from '@/components/ai/r13-rg-Nazwy';
+import PytaniaPole from '@/components/ai/r13-rg-Pytania';
+import ZrodlaOdpowiedzi from '@/components/ai/r13-rg-Zrodla';
+import TydzienOdpowiedzi from '@/components/ai/r13-rg-Tydzien';
 import './Wiersze.css';
 import './ai/ai.css';
 import NextLink from 'next/link';
@@ -23,6 +30,7 @@ import { hrefJesliOpublikowana, SPRAWDZARKA_DZIALA } from '@/lib/publikacja';
 import { PANEL_DEMO_URL, panelDemoUrl } from '@/lib/panel';
 import { BIURO, adresLinia } from '@/lib/firma';
 import { GODZINY_TEKST } from '@/lib/godziny';
+import '@/app/r13/ai.css';
 
 // Oferta GEO dla małych firm (zadanie 2.2 planu przewagi, decyzja D6: audyt 990 zł zaliczany
 // na abonament, monitoring w Premium, dopłata 490 zł do Standard). Wolumeny fraz (DataForSEO,
@@ -114,7 +122,8 @@ const T = {
     ],
     honestTitle: 'Czego nie obiecujemy',
     // OP-04 link 24: „SEO lokalnym” -> /seo-lokalne-warszawa (ten sam tekst co wcześniej).
-    honest: <>Nie gwarantujemy, że model poleci Twoją firmę: odpowiedzi zmieniają się z tygodnia na tydzień, a odpowiedzi z API mogą różnić się od tego, co ktoś zobaczy w aplikacji. Obiecujemy pomiar co tydzień, jawną metodę i pracę nad źródłami, z których modele korzystają. W <Link href="/seo-lokalne-warszawa" style={{ textDecoration: 'underline' }}>SEO lokalnym</Link> przeglądy AI w Google pojawiają się rzadko, więc Mapy i strona nadal przynoszą większość zapytań.</>,
+    honestA: 'Nie gwarantujemy, że model poleci Twoją firmę:',
+    honest: <>odpowiedzi zmieniają się z tygodnia na tydzień, a odpowiedzi z API mogą różnić się od tego, co ktoś zobaczy w aplikacji. Obiecujemy pomiar co tydzień, jawną metodę i pracę nad źródłami, z których modele korzystają. W <Link href="/seo-lokalne-warszawa" style={{ textDecoration: 'underline' }}>SEO lokalnym</Link> przeglądy AI w Google pojawiają się rzadko, więc Mapy i strona nadal przynoszą większość zapytań.</>,
     shotAlt: 'Zakładka Widoczność w AI w panelu klienta (dane przykładowe)',
     demo: 'Zobacz tę zakładkę w demo panelu',
   },
@@ -149,7 +158,8 @@ const T = {
       'A fast site AI bots can read without JavaScript, and a managed Google Business Profile with reviews.',
     ],
     honestTitle: 'What we do not promise',
-    honest: 'We do not guarantee that a model will recommend your company: answers change week to week, and API answers can differ from what someone sees in the app. We promise weekly measurement, a transparent method and work on the sources the models use.',
+    honestA: 'We do not guarantee that a model will recommend your company:',
+    honest: 'answers change week to week, and API answers can differ from what someone sees in the app. We promise weekly measurement, a transparent method and work on the sources the models use.',
     shotAlt: 'The AI visibility tab in the client portal (sample data)',
     demo: 'See this tab in the portal demo',
   },
@@ -334,31 +344,47 @@ function Glowa({ tag, title, children }) {
   return (
     <div className="section-header ai-glowa">
       {tag && <div className="section-tag">{tag}</div>}
-      <h2 className="w-kropka">{title}</h2>
+      <h2 className={['w-kropka', klasaH2(title)].filter(Boolean).join(' ')}>{title}</h2>
       {children}
     </div>
   );
 }
 
-function PytanieWiersz({ k }) {
-  return (
-    <li id={k.id} className="wiersz" data-w-oknie="">
-      <h3 className="wiersz-tytul">{k.pytanie}</h3>
-      <div className="wiersz-tresc">
-        <p>{k.odpowiedz}</p>
-        {k.zrodlo && (
-          <p className="ai-zrodlo">
-            Źródło: {k.zrodlo.url ? <a href={k.zrodlo.url} rel="noopener" style={linkStyl}>{k.zrodlo.tekst}</a> : k.zrodlo.tekst}
-            {k.zrodlo.data ? `, ${k.zrodlo.data}.` : ''}
-          </p>
-        )}
-        {k.href && (
-          <p className="ai-wiecej"><Link href={k.href}>{k.anchor} →</Link></p>
-        )}
-      </div>
-    </li>
-  );
-}
+const PYTANIA_DO_AGENCJI = [
+  'Ile pytań mierzycie i czy ustalamy je razem?',
+  'W których modelach i z jakiej lokalizacji sprawdzacie odpowiedzi?',
+  'Jak często dostanę wynik i czy zobaczę pełne odpowiedzi modeli?',
+  'Z jakich stron modele biorą informacje w mojej branży?',
+  'Co dokładnie zrobicie w pierwszym miesiącu?',
+  'Czy gwarantujecie wzmianki w ChatGPT? Uczciwa odpowiedź brzmi: nie.',
+  'Jaki jest okres wypowiedzenia i czy są kary za wyjście?',
+  'Czy treści, linki i konta zostaną po mojej stronie po zakończeniu umowy?',
+];
+
+// Schemat w polu odpowiedzi: pary ze słów samej odpowiedzi (bez liczb z testu).
+const SCHEMATY = {
+  'jak-sprawic-zeby-chatgpt-polecal-firme': [['wizytówka Google', 'źródła modelu'], ['dane w katalogach', 'te same wszędzie'], ['strona', 'usługa, cena, obszar']],
+  'skad-chatgpt-bierze-firmy': [['prośba o polecenie firmy', 'Mapy Google'], ['pytania o ceny i rankingi', 'strony www'], ['Perplexity', 'artykuły i opisy usług']],
+  'seo-a-geo': [['SEO', 'miejsce na liście wyników'], ['GEO', 'wzmianka w odpowiedzi']],
+  'geo-aeo-aio-llmo': [['GEO i LLMO', 'ChatGPT, Gemini, Perplexity'], ['AIO', 'przeglądy AI w Google'], ['AEO', 'wyszukiwarki odpowiedzi']],
+  'llms-txt': [['llms.txt', 'propozycja, nie wymóg'], ['robots.txt', 'dostęp dla botów AI']],
+  'przeglad-ai-w-google': [['krótka odpowiedź pod nagłówkiem', 'łatwiej zacytować'], ['pisanie pod AI', 'Google tego nie wymaga']],
+  'jak-sprawdzic-czy-chatgpt-poleca': [['pytania klientów', 'ChatGPT z wyszukiwaniem'], ['odpowiedź', 'czy pada nazwa firmy'], ['odpowiedź', 'jakie są źródła']],
+  'reklama-w-chatgpt': [['reklama', 'działa, dopóki płacisz'], ['wzmianki w źródłach', 'zostają po kampanii']],
+};
+const KARTY_WIDOK = KARTY.map((k) => ({
+  id: k.id,
+  pytanie: k.pytanie,
+  odpowiedz: k.odpowiedz,
+  schemat: SCHEMATY[k.id],
+  zrodlo: k.zrodlo ? (
+    <p className="ai-zrodlo">
+      Źródło: {k.zrodlo.url ? <a href={k.zrodlo.url} rel="noopener" style={linkStyl}>{k.zrodlo.tekst}</a> : k.zrodlo.tekst}
+      {k.zrodlo.data ? `, ${k.zrodlo.data}.` : ''}
+    </p>
+  ) : null,
+  wiecej: k.href ? <p className="ai-wiecej"><Link href={k.href}>{k.anchor} →</Link></p> : null,
+}));
 
 // Sekcje tylko PL, między cenami a „Co robimy” (konspekt PLAN-v2 6.16, pkt 4-10).
 function SekcjePl() {
@@ -368,22 +394,20 @@ function SekcjePl() {
       <section className="ai-sek">
         <div className="ai-szer">
           <Glowa tag="Pytania klientów" title="Pytania o widoczność w AI, na które odpowiadamy" />
-          <ul className="wiersze ai-pytania">
-            {KARTY.map((k) => <PytanieWiersz key={k.id} k={k} />)}
-          </ul>
+          <PytaniaPole karty={KARTY_WIDOK} />
         </div>
       </section>
 
       <section className="ai-sek ai-papier">
         <div className="ai-szer">
-          <Glowa tag="Pomiar" title="Co modele polecają dziś: pomiar z listopada 2026">
+          <Glowa tag="Dane własne" title="Co modele polecają dziś: pomiar z listopada 2026">
             <p>Zadajemy modelom pytania, jakie zadają klienci, i sprawdzamy, kogo polecają i skąd biorą informacje. Poniżej wynik z 4 i 5 listopada 2026 roku. Pokazujemy źródła, a nie nazwy polecanych firm.</p>
           </Glowa>
-        <CompareTable
-          caption="Pomiar odpowiedzi AI, 4-5 listopada 2026"
-          columns={POMIAR_KOLUMNY}
-          rows={POMIAR_WIERSZE}
-          przypis="Metoda: odpowiedzi pobrane przez API DataForSEO z ChatGPT (gpt-4.1-mini z wyszukiwaniem w sieci, lokalizacja wyszukiwania Warszawa, także dla pytań o Kraków i Poznań) i z Perplexity (sonar), jedna odpowiedź na pytanie. Pytanie o naszą markę (5 linków, 0 do Map) i porady bez wyszukiwania liczymy osobno. Przegląd AI: wyniki Google PL na komputerze, 4.11.2026."
+        <Pomiar
+          podpis="Pomiar odpowiedzi AI, 4-5 listopada 2026"
+          kolumny={POMIAR_KOLUMNY}
+          wiersze={POMIAR_WIERSZE}
+          metoda="Metoda: odpowiedzi pobrane przez API DataForSEO z ChatGPT (gpt-4.1-mini z wyszukiwaniem w sieci, lokalizacja wyszukiwania Warszawa, także dla pytań o Kraków i Poznań) i z Perplexity (sonar), jedna odpowiedź na pytanie. Pytanie o naszą markę (5 linków, 0 do Map) i porady bez wyszukiwania liczymy osobno. Przegląd AI: wyniki Google PL na komputerze, 4.11.2026."
         />
           <div className="ai-tekst ai-wniosek">
         <p>Wniosek: ChatGPT przy poleceniu podaje zwykle adres i godziny otwarcia, a link prowadzi do Map Google, gdzie klient widzi wizytówkę. Dla firmy usługowej pierwszym krokiem jest więc zadbana wizytówka, a dla agencji i firm B2B profile w katalogach i treści odpowiadające wprost na pytania, z których korzysta Perplexity. Strona z jawnym cennikiem bywa cytowana przy pytaniach o ceny.</p>
@@ -393,7 +417,7 @@ function SekcjePl() {
 
       <section className="ai-sek">
         <div className="ai-szer">
-          <Glowa tag="Dla kogo" title="Dla kogo jest pozycjonowanie w AI, a kiedy jeszcze nie">
+          <Glowa tag="Dopasowanie" title="Dla kogo jest pozycjonowanie w AI, a kiedy jeszcze nie">
             <p>Pozycjonowanie w AI to warstwa nad podstawami, a nie skrót do klientów. Najwięcej daje firmom, o które ludzie pytają przed zakupem, a najmniej tym, których strony Google jeszcze nie zna.</p>
           </Glowa>
           <div className="ai-tak-nie">
@@ -418,54 +442,56 @@ function SekcjePl() {
         </div>
       </section>
 
-      {/* CS-02, OP-05: 180-250 słów, „agencja GEO” 2×, adres jak w LocalBusiness (layout.js). */}
-      <section className="ai-sek ai-sek--bez-gory">
-        <div className="ai-szer ai-dwie">
-          <Glowa tag="Agencja" title="Agencja GEO i SEO AI: jak wybrać i co robimy" />
-          <div className="ai-tekst">
-        <p>AI SEO COMPANY to agencja SEO AI z Warszawy ({adresLinia(BIURO, 'pl')}). Łączymy pozycjonowanie stron z pracą nad widocznością w ChatGPT, Gemini i przeglądach AI, czyli z tym, czym zajmuje się agencja GEO. Pracujemy z firmami z Warszawy i całej Polski na umowie miesięcznej. Zobacz <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link> i <a href={PANEL_DEMO_URL} data-cta="geo_agencja_demo">demo panelu</a> bez logowania.</p>
-        <h3>Co robi agencja GEO co miesiąc</h3>
-        <p>Rzetelna agencja GEO co miesiąc powtarza pomiar na tych samych pytaniach, poprawia profile firmy w katalogach i w Mapach, dopisuje treści z odpowiedziami na pytania klientów i pilnuje danych strukturalnych. U nas w SEO Premium to 2 działania miesięcznie pod AI i pomiar 30 pytań co tydzień.</p>
-        <h3>8 pytań do agencji GEO przed podpisaniem umowy</h3>
-        <ol>
-          <li>Ile pytań mierzycie i czy ustalamy je razem?</li>
-          <li>W których modelach i z jakiej lokalizacji sprawdzacie odpowiedzi?</li>
-          <li>Jak często dostanę wynik i czy zobaczę pełne odpowiedzi modeli?</li>
-          <li>Z jakich stron modele biorą informacje w mojej branży?</li>
-          <li>Co dokładnie zrobicie w pierwszym miesiącu?</li>
-          <li>Czy gwarantujecie wzmianki w ChatGPT? Uczciwa odpowiedź brzmi: nie.</li>
-          <li>Jaki jest okres wypowiedzenia i czy są kary za wyjście?</li>
-          <li>Czy treści, linki i konta zostaną po mojej stronie po zakończeniu umowy?</li>
-        </ol>
-        {/* CS-02 (6.11.2026, publikacja P6): zdanie o zmianie agencji zostaje (strona chroniona -
-            tylko dodawanie), link do P6 dochodzi obok. */}
-        <p>Jak przejąć konta, treści i linki od obecnej agencji, opisujemy w poradniku „<Link href="/zmiana-agencji-seo">zmiana agencji SEO bez utraty pozycji</Link>”.</p>
-        {HREF.p6 && (
-          <p>Dobre odpowiedzi i czerwone flagi do 12 pytań opisujemy w poradniku <Link href={HREF.p6}>jak wybrać agencję SEO</Link>.</p>
-        )}
-        <h3>Jak mierzymy efekt GEO</h3>
-        <p>
-          Efekt liczymy jako odsetek odpowiedzi, w których pada nazwa firmy albo adres jej strony, na tych samych 30 pytaniach co tydzień. Porównujemy go z pomiarem bazowym z pierwszego tygodnia i pokazujemy, które źródła modele zaczęły cytować.
-          {HREF.sprawdzarka && <> Szybki test bez umowy: <Link href={HREF.sprawdzarka}>sprawdź widoczność w AI</Link>.</>}
-        </p>
-          </div>
+      {/* CS-02, OP-05: 180-250 słów, „agencja GEO” 2×, adres jak w LocalBusiness (layout.js).
+          CS-02 (6.11.2026, publikacja P6): zdanie o zmianie agencji zostaje, link do P6 obok. */}
+      <section className="ai-sek rg-agencja">
+        <div className="ai-szer">
+          <Glowa tag="Wybór wykonawcy" title="Agencja GEO i SEO AI: jak wybrać i co robimy" />
+          <AgencjaPytania
+            mapa={['m2', 'i2', 'b1', 'b2', 'm1', HREF.p6 ? 'p2' : 'b1', 'i3', 'p1']}
+            lead={[
+              { n: `AI SEO COMPANY to agencja SEO AI z Warszawy (${adresLinia(BIURO, 'pl')}).` },
+              { id: 'i2', n: 'Łączymy pozycjonowanie stron z pracą nad widocznością w ChatGPT, Gemini i przeglądach AI, czyli z tym, czym zajmuje się agencja GEO.' },
+              { id: 'i3', n: 'Pracujemy z firmami z Warszawy i całej Polski na umowie miesięcznej.' },
+              { n: <>Zobacz <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link> i <a href={PANEL_DEMO_URL} data-cta="geo_agencja_demo">demo panelu</a> bez logowania.</> },
+            ]}
+            tytulMiesiac="Co robi agencja GEO co miesiąc"
+            miesiac={[
+              { id: 'm1', n: 'Rzetelna agencja GEO co miesiąc powtarza pomiar na tych samych pytaniach, poprawia profile firmy w katalogach i w Mapach, dopisuje treści z odpowiedziami na pytania klientów i pilnuje danych strukturalnych.' },
+              { id: 'm2', n: 'U nas w SEO Premium to 2 działania miesięcznie pod AI i pomiar 30 pytań co tydzień.' },
+            ]}
+            tytulLista="8 pytań do agencji GEO przed podpisaniem umowy"
+            pytania={PYTANIA_DO_AGENCJI}
+            po={[
+              [{ id: 'p1', n: <>Jak przejąć konta, treści i linki od obecnej agencji, opisujemy w poradniku „<Link href="/zmiana-agencji-seo">zmiana agencji SEO bez utraty pozycji</Link>”.</> }],
+              ...(HREF.p6 ? [[{ id: 'p2', n: <>Dobre odpowiedzi i czerwone flagi do 12 pytań opisujemy w poradniku <Link href={HREF.p6}>jak wybrać agencję SEO</Link>.</> }]] : []),
+            ]}
+            tytulPomiar="Jak mierzymy efekt GEO"
+            pomiar={[
+              { id: 'b1', n: 'Efekt liczymy jako odsetek odpowiedzi, w których pada nazwa firmy albo adres jej strony, na tych samych 30 pytaniach co tydzień.' },
+              { id: 'b2', n: 'Porównujemy go z pomiarem bazowym z pierwszego tygodnia i pokazujemy, które źródła modele zaczęły cytować.' },
+              ...(HREF.sprawdzarka ? [{ n: <>Szybki test bez umowy: <Link href={HREF.sprawdzarka}>sprawdź widoczność w AI</Link>.</> }] : []),
+            ]}
+          />
         </div>
       </section>
 
       {/* 18.11.2026 (partia 2, poz. 10): GEO / geo seo (390), AI SEO (720), LLM SEO (110) jako nazwy tej samej usługi.
           „AEO” celowo pominięte: po polsku to status celny (patrz karta o skrótach). Źródło: poradnik Google, odczyt 18.11.2026. */}
       {/* Spacje nierozdzielające: „AI SEO” i „LLM SEO” nie łamią się między wierszami wąskiej kolumny nagłówka. */}
-      <section className="ai-sek ai-sek--bez-gory">
+      <section className="ai-sek rg-nazwy">
         <div className="ai-szer ai-para">
           <div className="ai-tekst">
             <div className="section-tag">Nazewnictwo</div>
             <h2>{'GEO, AI\u00a0SEO i LLM\u00a0SEO: różne nazwy tej samej usługi'}</h2>
+            <NazwyWybor />
         <p>Na rynku pozycjonowanie w AI ma kilka nazw. GEO, zapisywane też jako „geo seo”, AI SEO i LLM SEO są w praktyce synonimami: chodzi o to, żeby modele językowe i przeglądy AI wymieniały firmę i cytowały jej stronę. Różnią się głównie nazwą i tym, które odpowiedzi mierzymy: Google AI Overview, ChatGPT, Gemini czy Perplexity.</p>
         <p>Google w <a href={ZRODLO.googleGuide} rel="noopener">poradniku o generatywnych funkcjach AI w Wyszukiwarce</a> (odczyt 18.11.2026) traktuje optymalizację pod AI jako część SEO, więc fundamentem zostaje strona, którą roboty czytają i która odpowiada wprost na pytania klientów.</p>
           </div>
           <div className="ai-tekst" id="agencja-ai-seo-warszawa">
-            <div className="section-tag">Warszawa</div>
+            <div className="section-tag">Współpraca</div>
             <h2>Agencja AI SEO w Warszawie: jak pracujemy</h2>
+            <p className="r12a" aria-hidden="true"><strong>{BIURO.ulica}</strong><span>{GODZINY_TEKST.pl}</span></p>
         <p>AI SEO COMPANY to agencja AI SEO z biurem w Warszawie ({adresLinia(BIURO, 'pl')}). Z firmami spoza Warszawy pracujemy zdalnie, w tych samych cenach.</p>
         <ul>
           <li>Godziny kontaktu: {GODZINY_TEKST.pl}. Na zapytania odpowiadamy w 24 h w dni robocze.</li>
@@ -480,23 +506,26 @@ function SekcjePl() {
       {/* MSA-05; dowody z naszej domeny: PLAN-v2 3.2 i AV-14 (botcheck 4.11 20:26 i 5.11 01:16). */}
       <section className="ai-sek ai-noc w-ciemne">
         <div className="ai-szer">
-          <Glowa tag="Technika" title="Co wdrażamy technicznie" />
+          <Glowa tag="Prace na stronie" title="Co wdrażamy technicznie" />
           <ul className="ai-technika">
-          <li>Dostęp dla botów AI: sprawdzamy, czy robots.txt i zapora serwera nie blokują GPTBot, OAI-SearchBot, PerplexityBot ani ClaudeBot.</li>
-          <li>Opcjonalnie plik llms.txt z krótkim opisem firmy i listą kluczowych adresów. Google go nie używa i nie wymaga go do przeglądu AI (<a href={ZRODLO.googleGuide} rel="noopener">poradnik Google Search Central</a>, odczyt 18.11.2026), więc robimy go tylko tam, gdzie korzystają z niego inne narzędzia.</li>
-          <li>Dane strukturalne zgodne z tym, co widać na stronie: firma z adresem, usługi z cenami, pytania z odpowiedziami i okruszki. Nie są wymagane do przeglądu AI, ale pomagają w wynikach rozszerzonych.</li>
-          <li>
+          <li><b aria-hidden="true">robots.txt</b>Dostęp dla botów AI: sprawdzamy, czy robots.txt i zapora serwera nie blokują GPTBot, OAI-SearchBot, PerplexityBot ani ClaudeBot.</li>
+          <li><b aria-hidden="true">llms.txt</b>Opcjonalnie plik llms.txt z krótkim opisem firmy i listą kluczowych adresów. Google go nie używa i nie wymaga go do przeglądu AI (<a href={ZRODLO.googleGuide} rel="noopener">poradnik Google Search Central</a>, odczyt 18.11.2026), więc robimy go tylko tam, gdzie korzystają z niego inne narzędzia.</li>
+          <li><b aria-hidden="true">JSON-LD</b>Dane strukturalne zgodne z tym, co widać na stronie: firma z adresem, usługi z cenami, pytania z odpowiedziami i okruszki. Nie są wymagane do przeglądu AI, ale pomagają w wynikach rozszerzonych.</li>
+          <li><b aria-hidden="true">IndexNow</b>
             Bing Webmaster Tools i IndexNow, żeby nowe i zmienione podstrony szybciej trafiały do indeksu Bing.
             {HREF.b1 && <> Jak to ustawić: <Link href={HREF.b1}>konfiguracja Bing Webmaster Tools i IndexNow</Link>.</>}
           </li>
         </ul>
+          <div className="r12t-dowod">
+          <p className="r12t-liczby" aria-hidden="true"><span><b>16</b>robotów</span><span><b>200</b>kod</span><span><b>7</b>adresów</span></p>
           <p className="ai-dopisek">Na naszej domenie robots.txt blokuje tylko katalog /api/. W teście z 4 i 5 listopada 2026 16 robotów, m.in. GPTBot, OAI-SearchBot, PerplexityBot i ClaudeBot, dostało na 7 sprawdzonych adresach kod 200 i tę samą treść co przeglądarka Chrome. Plik <a href="/llms.txt">llms.txt</a> jest publiczny, a zmienione adresy po każdym wydaniu zgłaszamy przez IndexNow.</p>
+          </div>
         </div>
       </section>
 
       <section className="ai-sek">
         <div className="ai-szer">
-          <Glowa tag="Harmonogram" title="Pierwsze 90 dni: harmonogram pozycjonowania w AI" />
+          <Glowa tag="Plan pracy" title="Pierwsze 90 dni: harmonogram pozycjonowania w AI" />
           <p className="ai-podpis-tab">Harmonogram pierwszych 90 dni</p>
           <Proces
             etykieta="Okres"
@@ -533,8 +562,8 @@ export default function GeoPageClient() {
         <div className="container">
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{t.tag}</div>
-            <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>{t.h1}</h1>
-            {!pl && <p className="hero-wstep" style={{ fontSize: '1.25rem', color: 'var(--color-text-muted)', maxWidth: '740px', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>}
+            <h1 className={klasaH1(t.h1)} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>{t.h1}</h1>
+            {!pl && <p className="hero-wstep" style={{ fontSize: 'var(--t-wstep)', color: 'var(--color-text-muted)', maxWidth: '740px', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>}
             <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               {pl ? (
                 <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{t.ctaCheck}{' '}<span aria-hidden="true">→</span></Link>
@@ -582,7 +611,7 @@ export default function GeoPageClient() {
               ))}
             </ul>
             <div className="ai-kadr" data-wskaznik="">
-              <Image src={pl ? '/images/panel/ai.webp' : '/images/panel/en/ai.webp'} alt={t.shotAlt} width={1600} height={1025} sizes="(max-width: 960px) 100vw, 700px" />
+              <Image src={pl ? '/images/panel/ai-bez-menu.webp' : '/images/panel/en/ai-bez-menu.webp'} alt={t.shotAlt} width={1269} height={1025} sizes="(max-width: 960px) 100vw, 700px" />
               <a href={panelDemoUrl(lang)} data-cta="geo_demo">{t.demo} →</a>
             </div>
           </div>
@@ -592,7 +621,7 @@ export default function GeoPageClient() {
       {/* id tylko w PL (CB-04/CB-20): cel linków z cennika (A4), A2 i frazy.csv. */}
       <section id={sectionId('ileKosztuje', pl ? 'pl' : 'en')} className="ai-sek ai-sek--bez-gory">
         <div className="ai-szer">
-          <Glowa tag={pl ? 'Ceny' : 'Pricing'} title={t.offerTitle}>
+          <Glowa tag={pl ? 'Dwa sposoby rozliczenia' : 'Two ways to pay'} title={t.offerTitle}>
             {/* OP-06: jedno zdanie bez kwot; OP-04 link 23. */}
             {pl && <p>Pozycjonowanie AI rozliczamy na dwa sposoby: jednorazowym audytem albo stałym pomiarem i działaniami w miesięcznym <Link href="/cennik-pozycjonowania" className="ai-link">abonamencie SEO</Link>.</p>}
           </Glowa>
@@ -639,16 +668,18 @@ export default function GeoPageClient() {
       {pl && <SekcjePl />}
 
       <section className="ai-sek">
-        <div className="ai-szer ai-dwie">
-          <Glowa tag={pl ? 'Zakres' : 'Scope'} title={t.doTitle} />
-          <ul className="ai-zdania">{t.do.map((d) => <li key={d}>{d}</li>)}</ul>
+        <div className="ai-szer">
+          <ZrodlaOdpowiedzi punkty={t.do} lang={lang}>
+            <Glowa tag={pl ? 'Zakres' : 'Scope'} title={t.doTitle} />
+          </ZrodlaOdpowiedzi>
         </div>
       </section>
 
       <section className="ai-sek ai-pomarancz">
-        <div className="ai-szer ai-dwie">
+        <div className="ai-szer rg-nie">
           <Glowa tag={pl ? 'Uczciwie' : 'Limits'} title={t.honestTitle} />
-          <p className="ai-uczciwie">{t.honest}</p>
+          <p className="ai-uczciwie"><span className="rg-nie-duze">{t.honestA}</span>{' '}<span className="rg-nie-reszta">{t.honest}</span></p>
+          <TydzienOdpowiedzi lang={lang} />
         </div>
       </section>
 

@@ -9,7 +9,7 @@ import ServiceCarousel from '@/components/service/ServiceCarousel';
 import AppleFaq from '@/components/service/AppleFaq';
 import SubpagePortfolio from '@/components/service/SubpagePortfolio';
 import { Reveal } from '@/components/ScrollReveal';
-import Wiersze from '@/components/Wiersze';
+import R12Obszary from '@/components/R12Obszary';
 import OknoBudowa from '@/components/OknoBudowa';
 import './Projektowanie.css';
 import { hash } from '@/lib/anchors';
@@ -34,7 +34,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
               {lang === 'pl' ? 'Webdesign & development' : 'Webdesign & development'}
             </div>
             
-            <h1 className="hu-h1" style={{ fontWeight: 500, color: 'var(--w-tusz)', letterSpacing: '-0.04em' }}>
+            <h1 className={['hu-h1', lang === 'pl' ? undefined : 'h-dlugi-tel'].filter(Boolean).join(' ')} style={{ fontWeight: 500, color: 'var(--w-tusz)', letterSpacing: '-0.04em' }}>
               {lang === 'pl' ? 'Tworzenie i projektowanie stron internetowych' : 'Web design agency: web design and development for B2B companies'}
             </h1>
 
@@ -55,7 +55,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
             <div className="hero-cta-row">
               {/* Jak na /pozycjonowanie-stron-internetowych (22.10.2026). */}
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_webdesign">
-                {lang === 'pl' ? 'Odbierz bezpłatną wycenę' : 'Get my free quote'} 
+                {lang === 'pl' ? 'Wyceń projekt' : 'Get Proposal'} 
                 <span aria-hidden="true">→</span>
               </a>
               <a href={lang === 'pl' ? '/#portfolio' : '/en#portfolio'} className="hero-btn-secondary">
@@ -80,15 +80,16 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
         items={carouselItems}
       />
 
-      <section className="pr-standardy">
+      <section className="pr-standardy obsz-jasne">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">{lang === 'pl' ? 'Filary' : 'Pillars'}</div>
             <h2>{lang === 'pl' ? 'Standardy: projektowanie stron internetowych' : 'Web Engineering Standards'}</h2>
             <p>{lang === 'pl' ? 'Czym wyróżniają się interfejsy i architektura kodowana przez AI SEO COMPANY.' : 'What makes the interfaces and architecture coded by AI SEO COMPANY stand out.'}</p>
           </div>
-          <Wiersze Tytul="div" pozycje={[
+          <R12Obszary Tytul="div" pozycje={[
             {
+              rodzaj: 'headless',
               tytul: lang === 'pl' ? 'Niezawodność i Bezpieczeństwo' : 'Reliability & Security',
               tresc: (
                 <>
@@ -98,6 +99,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
               ),
             },
             {
+              rodzaj: 'zapytania',
               tytul: lang === 'pl' ? 'Wzrost Konwersji i Leady' : 'Conversion Growth & Leads',
               tresc: (
                 <>
@@ -107,6 +109,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
               ),
             },
             {
+              rodzaj: 'warstwy',
               tytul: lang === 'pl' ? 'Fundament pod SEO' : 'SEO Foundation',
               tresc: (
                 <>

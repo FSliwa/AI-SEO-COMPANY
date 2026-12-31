@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
+import R12SpisPrawny from '@/components/R12SpisPrawny';
 import { Link } from '@/i18n/routing';
 import { wpisDe, urlDe } from '@/lib/stronyDe';
 import { STAND_ANZEIGE, STAND_ISO } from '@/lib/de/rechtsstand';
@@ -63,11 +64,12 @@ export default function RechtstextDe({ schluessel, brotkrumen, daten, children }
       <Breadcrumbs pl={brotkrumen} en={brotkrumen} de={brotkrumen} />
       <main className="subpage-main prawo-main" style={{ paddingTop: '96px', minHeight: '80vh', background: 'var(--w-papier)' }}>
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
-        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
+        <div className="container r12-prawo" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
           <h1 className="prawo-h1">
             {w ? w.h1 : brotkrumen}
           </h1>
           <p className="prawo-stand">Stand: {daten?.stand || STAND_ANZEIGE}</p>
+          <R12SpisPrawny />
           <div className="prawo-tekst">{children}</div>
         </div>
       </main>

@@ -7,6 +7,7 @@ import { PAKIETY, W_CENIE, ZAKRES, TEKSTY_DE } from '@/lib/nowa/cennik';
 import Tytul from './Tytul';
 import Guzik from './Guzik';
 import Zwin from './Zwin';
+import Obietnica from './Obietnica';
 
 // Cennik: trzy pola od krawędzi do krawędzi zamiast trzech kart. Premium wystaje w górę o pas z plakietką.
 // naPodstronie: cennik powtórzony na stronie usługi stoi w <aside data-nosnippet> (jak dotąd), z linkami do pełnego cennika i panelu.
@@ -52,6 +53,7 @@ export default function Cennik({ lang, naPodstronie = false }) {
         })}
       </div>
       <div className="szer nc-dolem">
+        {!naPodstronie && <Obietnica lang={lang} />}
         <p className="przypis nc-nota">{t('note')}</p>
         {aside && (
           <p className="nc-linki">

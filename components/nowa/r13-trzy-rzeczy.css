@@ -1,0 +1,65 @@
+/* Trzy rzeczy, które razem dają telefon (runda 13). Przedrostek tr3-. */
+@layer sekcje {
+  .tr3 { display: grid; min-width: 0; }
+  .tr3-rzeczy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+  .tr3-rzecz { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2vw, 28px); min-width: 0; padding: clamp(12px, 1.7vw, 24px); border-radius: 28px; text-align: left; cursor: pointer; transition: translate var(--norma) var(--luk), scale var(--szybko) var(--luk), opacity var(--norma), filter var(--norma); }
+  .tr3-rzecz svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tr3-rzecz--strona { background: var(--czarny); color: var(--bialy); }
+  .tr3-rzecz--tresci { background: var(--pomarancz); color: var(--czarny); }
+  .tr3-rzecz--linki { background: var(--bialy); color: var(--czarny); }
+  .tr3-nazwa { font-size: var(--t-h3); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
+  .tr3-rzecz[aria-pressed='false'] { opacity: 0.42; filter: grayscale(1); translate: 0 -10px; }
+  .tr3-rzecz:active { scale: 0.97; }
+  .tr3-rzecz:focus-visible { outline: 3px solid var(--czarny); outline-offset: 4px; }
+
+  .tr3-strumienie { display: block; width: 100%; height: clamp(110px, 13vw, 190px); margin-block: -28px -34px; }
+  .tr3-pasmo { clip-path: inset(0 0 100% 0); transition: clip-path var(--dlugo) var(--luk); }
+  .tr3-pasmo[data-wl] { clip-path: inset(0); }
+  .tr3-pasmo--strona { fill: var(--czarny); }
+  .tr3-pasmo--tresci { fill: var(--pomarancz); }
+  .tr3-pasmo--linki { fill: var(--bialy); }
+
+  .tr3-telefon { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px clamp(22px, 2.6vw, 38px); border-radius: 999px; background: var(--czarny); color: var(--bialy); font-size: var(--t-h3); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
+  .tr3-telefon i { display: grid; flex: none; place-items: center; width: clamp(64px, 6.4vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--szary); color: var(--czarny); transition: background-color var(--norma), color var(--norma); }
+  .tr3-telefon svg { width: 46%; height: 46%; }
+  .tr3[data-dzwoni] .tr3-telefon i { background: var(--pomarancz); color: var(--bialy); }
+  .tr3-podpis { margin-top: 14px; font-size: var(--t-przypis); color: var(--drugi); }
+
+  /* Kafel i jego fragment zdania wskazują na siebie nawzajem. */
+  .tu-cz { padding: 0.04em 0.18em 0.1em; margin-inline: -0.18em; border-radius: 0.3em; background: linear-gradient(var(--znak), var(--znak)) 0 0 / 0% 100% no-repeat; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size var(--norma) var(--luk), color var(--szybko); }
+  .tu-cz--1 { --znak: var(--czarny); }
+  .tu-cz--2 { --znak: var(--pomarancz); }
+  .tu-cz--3 { --znak: var(--bialy); }
+  @media (hover: hover) and (pointer: fine) {
+    .tr3-rzecz[aria-pressed='true']:hover { translate: 0 -10px; }
+    .tu-gora:has(.tr3-rzecz--strona:hover) .tu-cz--1, .tu-gora:has(.tr3-rzecz--tresci:hover) .tu-cz--2, .tu-gora:has(.tr3-rzecz--linki:hover) .tu-cz--3, .tu-cz:hover { background-size: 100% 100%; }
+    .tu-gora:has(.tr3-rzecz--strona:hover) .tu-cz--1, .tu-cz--1:hover { color: var(--bialy); }
+    .tu-gora:has(.tu-cz--1:hover) .tr3-rzecz--strona, .tu-gora:has(.tu-cz--2:hover) .tr3-rzecz--tresci, .tu-gora:has(.tu-cz--3:hover) .tr3-rzecz--linki { translate: 0 -10px; }
+  }
+  .tu-gora:has(.tr3-rzecz--strona:focus-visible) .tu-cz--1, .tu-gora:has(.tr3-rzecz--tresci:focus-visible) .tu-cz--2, .tu-gora:has(.tr3-rzecz--linki:focus-visible) .tu-cz--3 { background-size: 100% 100%; }
+  .tu-gora:has(.tr3-rzecz--strona:focus-visible) .tu-cz--1 { color: var(--bialy); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tr3-lupa, .tr3-pyt, .tr3-odp, .tr3-wezly circle { transition: translate var(--norma) var(--luk), scale var(--norma) var(--luk); transform-box: fill-box; transform-origin: center; }
+    .tr3-rzecz--strona:is(:hover, :focus-visible) .tr3-lupa { translate: -34px -14px; }
+    .tr3-rzecz--tresci:is(:hover, :focus-visible) .tr3-pyt { translate: 4px 6px; }
+    .tr3-rzecz--tresci:is(:hover, :focus-visible) .tr3-odp { translate: -6px -8px; }
+    .tr3-rzecz--linki:is(:hover, :focus-visible) .tr3-wezly circle { scale: 1.24; }
+    /* Wejście: kafle spadają na miejsca, strumienie spływają po kolei, na końcu dzwoni telefon. */
+    .tr3[data-faza='czeka'] .tr3-rzecz { translate: 0 -56px; opacity: 0; }
+    .tr3[data-faza='czeka'] .tr3-pasmo { clip-path: inset(0 0 100% 0); transition: none; }
+    .tr3[data-faza='czeka'] .tr3-telefon i { background: var(--szary); }
+    .tr3[data-faza='gra'] .tr3-rzecz { animation: tr3-spada var(--dlugo) var(--luk) backwards; }
+    .tr3[data-faza='gra'] .tr3-rzecz:nth-child(2) { animation-delay: 110ms; }
+    .tr3[data-faza='gra'] .tr3-rzecz:nth-child(3) { animation-delay: 220ms; }
+    .tr3[data-faza='gra'] .tr3-pasmo[data-wl] { animation: tr3-splywa 800ms var(--luk) 380ms backwards; }
+    .tr3[data-faza='gra'] .tr3-pasmo[data-wl]:nth-child(2) { animation-delay: 540ms; }
+    .tr3[data-faza='gra'] .tr3-pasmo[data-wl]:nth-child(3) { animation-delay: 700ms; }
+    .tr3[data-dzwoni] .tr3-telefon svg { animation: tr3-dzwoni 900ms var(--luk) 2; }
+    .tr3[data-faza='czeka'] .tr3-telefon svg { animation: none; }
+    .tr3[data-faza='gra'][data-dzwoni] .tr3-telefon svg { animation-delay: 1300ms; }
+  }
+  @keyframes tr3-spada { from { translate: 0 -56px; opacity: 0; } }
+  @keyframes tr3-splywa { from { clip-path: inset(0 0 100% 0); } }
+  @keyframes tr3-dzwoni { 0%, 100% { rotate: 0deg; } 15%, 45%, 75% { rotate: -16deg; } 30%, 60% { rotate: 16deg; } }
+}

@@ -65,7 +65,7 @@
 
 /* Telefon: H2 ma 12 słów i przy 32 px zajmował 8 wierszy na 320 px. Rozmiar dalej idzie z --w-h2, tu z niższą wartością. */
 @media (max-width: 479.98px) {
-  .glowna #why-us { --w-h2: clamp(1.625rem, 7vw, 1.75rem); }
+  .glowna #why-us { --w-h2: var(--t-h2); }
   .glowna #why-us .section-header.section-header > h2 { line-height: 1.12 !important; }
 }
 

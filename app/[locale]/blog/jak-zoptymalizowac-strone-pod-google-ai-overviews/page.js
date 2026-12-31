@@ -7,6 +7,7 @@
 // Recenzja 18.11.2026: fakty sprawdzone u źródeł pierwotnych (daty odczytu w ZRODLA), AnswerBox 48 słów,
 // FAQ 43-62 słowa, H1 bez „GEO/AEO” (intencja huba i porównania SEO vs GEO), dopisane linki do narzędzi.
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { metadataDe } from '@/lib/stronyDe';
 import BlogArtikelDe from '@/components/de/BlogArtikelDe';
 import { BLOG_AI_OVERVIEWS_DE } from '@/lib/de/blogAiOverviewsDe';
@@ -211,7 +212,7 @@ export default async function ArtykulAiOverviews({ params }) {
               Pozycjonowanie w AI
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
           <Byline sciezka={SCIEZKA} />

@@ -22,8 +22,8 @@ import '@/components/narzedzia/ruch-c.css';
 const API = '/api/llms-txt';
 const KOLOR = { ok: '#047857', uwaga: '#B45309', blad: '#b3261e' };
 const OCENA = { ok: 'OK', uwaga: 'Achtung', blad: 'Problem' };
-const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '52px', borderRadius: '12px', border: '1px solid #8B8B8B', fontSize: '1rem', background: '#FDF3EE', color: 'var(--w-tusz)' };
-const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: '1rem' };
+const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '52px', borderRadius: '12px', border: '1px solid #8B8B8B', fontSize: 'var(--t-tekst)', background: '#FDF3EE', color: 'var(--w-tusz)' };
+const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: 'var(--t-tekst)' };
 
 const adressen = (n) => `${liczba(n, 'de')} ${n === 1 ? 'Adresse' : 'Adressen'}`;
 const links = (n) => `${n} ${n === 1 ? 'Link' : 'Links'}`;
@@ -162,7 +162,7 @@ function ListaAdresow({ id, tytul, opis, elementy }) {
   return (
     <div style={{ marginTop: '1.5rem' }}>
       <h3 id={id} style={{ ...s.h3, marginTop: 0 }}>{tytul}</h3>
-      {opis && <p style={{ ...s.akapit, fontSize: '1rem' }}>{opis}</p>}
+      {opis && <p style={{ ...s.akapit, fontSize: 'var(--t-tekst)' }}>{opis}</p>}
       <ul style={{ ...s.lista, fontSize: '0.875rem', gap: '0.35rem' }}>
         {elementy.map((e) => (
           <li key={e.url} style={{ overflowWrap: 'anywhere' }}>
@@ -359,7 +359,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
             </p>
 
             {obecny && (
-              <p style={{ ...s.akapit, fontSize: '1rem' }}>
+              <p style={{ ...s.akapit, fontSize: 'var(--t-tekst)' }}>
                 <span style={{ fontWeight: 700, color: KOLOR[obecny.ocena] }}>{OCENA[obecny.ocena]}:</span> {obecny.tekst}
               </p>
             )}
@@ -379,7 +379,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
                 bot: (
                   <>
                     {b.nazwa}
-                    <span style={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>{b.firma}: {b.rola}</span>
+                    <span style={{ display: 'block', fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)' }}>{b.firma}: {b.rola}</span>
                   </>
                 ),
                 robots: komorkaRobots(b, sprawdzone),
@@ -394,11 +394,11 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
             />
 
             <h3 style={s.h3}>Ihre Datei llms.txt</h3>
-            <p style={{ ...s.akapit, fontSize: '1rem' }}>
+            <p style={{ ...s.akapit, fontSize: 'var(--t-tekst)' }}>
               {`Sehen Sie die Datei durch, bevor Sie sie hochladen.${maOptional ? ' AGB und Richtlinien stehen im Abschnitt „## Optional“, den ein Modell überspringen darf, wenn der Platz knapp ist.' : ''} ${edycja.model ? 'Im Editor unten deaktivieren Sie' : 'Entfernen Sie'} Unterseiten ohne Wert für Kunden (Login, Tags), ${maOpis ? 'prüfen Sie den Satz unter der Überschrift dazu, was das Unternehmen tut' : 'ergänzen Sie unter der Überschrift einen Satz dazu, was das Unternehmen tut (im Format „> Ein Satz“)'}, und laden Sie die Datei als /llms.txt hoch.`}
             </p>
             {edycja.model && (
-              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
+              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
                 <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                   Datei vor dem Download bearbeiten
                   <span style={{ display: 'block', fontWeight: 400, fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
@@ -425,7 +425,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
                   /llms-full.txt (erweiterter RAG-Kontext)
                 </button>
               </div>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--w-tusz-2)', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', fontVariantNumeric: 'tabular-nums' }}>
                 {`${kbPliku} KB · ~${liczba(szacowaneTokeny, 'de')} Tokens (${tekstOkna128k} des 128k-Fensters von GPT-4o / Claude)`}
               </span>
             </div>
@@ -471,10 +471,10 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
               </span>
             </div>
 
-            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
+            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                 Einrichtung in 60 Sekunden (Anleitung)
-                <span style={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)' }}>
+                <span style={{ display: 'block', fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)' }}>
                   Fertige 1-Klick-Befehle und Konfigurationen für Next.js, WordPress / SFTP sowie Cloudflare / Nginx.
                 </span>
               </summary>
@@ -523,7 +523,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
                     Snippet kopieren
                   </button>
                   {skopiowanoSnippet && (
-                    <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.8125rem', fontWeight: 600 }}>
+                    <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: 'var(--t-przypis)', fontWeight: 600 }}>
                       <svg className="r-ok-znak" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       Snippet kopiert
                     </span>

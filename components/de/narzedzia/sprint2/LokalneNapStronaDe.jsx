@@ -1,6 +1,7 @@
 // Deutsche Werkzeugseite D5: /de/tools/lokales-seo-nap-qr-generator
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -112,7 +113,7 @@ export function LokalneNapStronaDe() {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> Kostenloses Local-SEO- &amp; Maps-Tool
             </div>
-            <h1 style={s.h1}>{h1}</h1>
+            <h1 className={klasaH1(h1)} style={s.h1}>{h1}</h1>
           </div>
 
           <p className={st.lead} style={s.lead}>

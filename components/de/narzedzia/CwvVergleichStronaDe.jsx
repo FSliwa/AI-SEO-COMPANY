@@ -2,6 +2,7 @@
 // Serverkomponente fuer den Live-Core-Web-Vitals-Vergleich (CrUX) & Conversion-Verlust-Rechner.
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -118,7 +119,7 @@ export function CwvVergleichStronaDe() {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> Kostenloser CrUX-Live-Vergleich
             </div>
-            <h1 style={s.h1}>{h1}</h1>
+            <h1 className={klasaH1(h1)} style={s.h1}>{h1}</h1>
           </div>
 
           <p className={st.lead} style={s.lead}>

@@ -4,10 +4,12 @@
 // Aufbau analog zu components/de/WordpressSeoDe.jsx; echte Google-Search-Console-Messungen unserer Kundenprojekte in Polen.
 
 import { Fragment } from 'react';
+import { klasaH2 } from '@/lib/klasaH1';
 import { Seite, Hero, Absatz, Unterueberschrift, Tabelle, CtaZeile, Faq, LINK, fest } from './UslugiBausteine';
 import { Pas, Glowa, Liczby, FIGURY_BRANZ } from '@/components/lokalne/Klocki';
 import Wiersze from '@/components/Wiersze';
-import AnswerBox from '@/components/AnswerBox';
+import Odpowiedz from '@/components/r13-rs-Odpowiedz';
+import Tabela from '@/components/r13-rs-Tabela';
 import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
@@ -15,6 +17,9 @@ import { wpisDe, urlDe, maWersjeDe } from '@/lib/stronyDe';
 import { PREISE, PREIS_HINWEIS } from '@/lib/de/uslugiGemeinsam';
 import { BRANZE_SEO } from '@/lib/branzeSeo';
 import { glownyKpi } from '@/lib/glownyKpi';
+import '@/app/r13/uslugi.css';
+
+const nDe = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 export default function BrancheSeoDe({ kluczBranzy }) {
   const d = BRANZE_SEO[kluczBranzy];
@@ -95,9 +100,20 @@ export default function BrancheSeoDe({ kluczBranzy }) {
           <div className="lb-bok">
             <div className="lb-bok-glowa"><h2 lang="de">{`Kurzantwort: ${d.breadcrumbs.de}`}</h2></div>
             <div>
-          <AnswerBox etykieta="Kurzantwort">
-            <p lang="de" style={{ margin: 0 }}>{de.kurzantwort}</p>
-          </AnswerBox>
+          <div lang="de">
+            <Odpowiedz
+              tekst={de.kurzantwort}
+              etykieta="Kurzantwort"
+              pokaz="Im Text zeigen"
+              liczby={[
+                ['8,8x', 'mehr Klicks pro Woche'], ['14,5x', 'mehr Klicks pro Woche'],
+                [String(d.gscMetryki.position).replace('.', ','), 'Position im Schnitt'],
+                [nDe(d.gscMetryki.totalImpr), 'Impressionen'],
+                [nDe(d.gscMetryki.totalClicks), 'Klicks'],
+                [`${PREISE.standard} €`, 'netto/Monat, ab'], [`€${PREISE.standard}`, 'netto/Monat, ab'],
+              ]}
+            />
+          </div>
             </div>
           </div>
         </Pas>
@@ -130,13 +146,15 @@ export default function BrancheSeoDe({ kluczBranzy }) {
           <SeriaTygodniowaGsc jezyk="de" seria={d.gscSeria} klientNazwa={d.gscMetryki.nazwa} />
         </Pas>
 
-        <Pas>
+        <Pas className="rs-gsc">
+          <Tabela tryb="tygodnie" start={de.caseStudy.zeilen.length - 1}>
           <Tabelle
             beschriftung={de.caseStudy.beschriftung}
             spalten={de.caseStudy.spalten}
             zeilen={de.caseStudy.zeilen}
             fussnote={de.caseStudy.fussnote}
           />
+          </Tabela>
         </Pas>
 
         <CtaZeile text={de.ctaMid} />
@@ -144,12 +162,14 @@ export default function BrancheSeoDe({ kluczBranzy }) {
         <Pas ton="brzoskwinia" id="branchenvergleich">
           <Glowa lang="de" tag="Vergleich" tytul={de.vergleich.titel} />
           <Absatz>{de.vergleich.einleitung}</Absatz>
+          <Tabela tryb="porownanie">
           <Tabelle
             beschriftung={de.vergleich.beschriftung}
             spalten={de.vergleich.spalten}
             zeilen={de.vergleich.zeilen}
             fussnote={de.vergleich.fussnote}
           />
+          </Tabela>
           <Unterueberschrift>{de.vergleich.vorabTitel}</Unterueberschrift>
           {toolsDe.length > 0 && (
             <Absatz>
@@ -178,20 +198,22 @@ export default function BrancheSeoDe({ kluczBranzy }) {
           )}
         </Pas>
 
-        <Pas id="preise">
+        <Pas id="preise" className="rs-cennik">
           <div className="lb-bok">
             <div className="lb-bok-glowa">
               <div className="section-tag">Preise</div>
-              <h2 lang="de">{de.preise.titel}</h2>
+              <h2 className={klasaH2(de.preise.titel)} lang="de">{de.preise.titel}</h2>
             </div>
             <div>
           <Absatz>{de.preise.einleitung}</Absatz>
+          <Tabela tryb="ceny" start={1}>
           <Tabelle
             beschriftung={de.preise.beschriftung}
             spalten={['Leistung / Paket', 'Preis (netto)', 'Vertragslaufzeit', 'Enthaltener Branchen-Umfang']}
             zeilen={de.preise.zeilen}
             fussnote={PREIS_HINWEIS}
           />
+          </Tabela>
           <Absatz style={{ marginTop: '1rem', marginBottom: 0 }}>
             {maWersjeDe('/cennik-pozycjonowania') && <>Alle Paketdetails im Direktvergleich finden Sie unter <Link href="/cennik-pozycjonowania" style={LINK}>SEO Kosten</Link>. </>}
             {maWersjeDe('/narzedzia/kalkulator-strat-seo') && <>Den voraussichtlichen Amortisationsmonat berechnen Sie im <Link href="/narzedzia/kalkulator-strat-seo" style={LINK}>SEO-Verlust- &amp; ROI-Rechner</Link>.</>}

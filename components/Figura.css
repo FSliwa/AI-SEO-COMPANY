@@ -4,8 +4,8 @@
 [data-motyw='noc'] .figura, .figura[data-motyw='noc'] { --f1: #FFFFFF; --f3: rgba(255, 255, 255, 0.18); --f4: #111111; --f5: #CAC6C3; }
 [data-motyw='pomarancz'] .figura, .figura[data-motyw='pomarancz'] { --f2: #FFFFFF; --f3: #F06A45; --f5: #F06A45; }
 [data-motyw='brzoskwinia'] .figura, .figura[data-motyw='brzoskwinia'] { --f3: #FFFFFF; }
-.fg-liczba { font: 600 36px/1 var(--w-sans); letter-spacing: -0.04em; text-anchor: middle; }
-.fg-liczba--d { font-size: 56px; }
+.fg-liczba { font: 600 var(--t-h3)/1 var(--w-sans); letter-spacing: -0.04em; text-anchor: middle; }
+.fg-liczba--d { font-size: var(--t-h2); }
 
 /* Składanie: stan początkowy obowiązuje tylko od chwili, gdy RuchStrony oznaczy figurę poza ekranem jako „czeka”.
    Przejścia, nie klatki, więc ruch da się przerwać w każdej chwili. */

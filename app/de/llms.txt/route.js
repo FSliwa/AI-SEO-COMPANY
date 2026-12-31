@@ -39,6 +39,7 @@ function inhalt() {
     ...(PROFILE_FIRMY.githubAutor ? [`- [GitHub (Filip Śliwa)](${PROFILE_FIRMY.githubAutor}): Autorenprofil und Open-Source-Projekte.`] : []),
     ...(PROFILE_FIRMY.githubFirma ? [`- [GitHub (AI Crawler Presets)](${PROFILE_FIRMY.githubFirma}): Open-Source-Vorlagen für robots.txt und llms.txt.`] : []),
     ...(PROFILE_FIRMY.linkedinFirma ? [`- [LinkedIn](${PROFILE_FIRMY.linkedinFirma}): Unternehmensprofil von AI SEO COMPANY.`] : []),
+    ...(PROFILE_FIRMY.facebook ? [`- [Facebook](${PROFILE_FIRMY.facebook}): Seite von AI SEO COMPANY.`] : []),
   ].join('\n');
   return `# AI SEO COMPANY (Deutsch)
 

@@ -1,0 +1,98 @@
+/* Trzy filary i jedna scena (runda 13). Przedrostek fs-.
+   25 tych samych elementów układa się w trzy obrazy: marka w tłumie, projekt strony, wzrost kliknięć.
+   Każdy element ma rozmiar całej sceny, a kształt i miejsce nadaje mu clip-path. Kształty z ~/Projekty/ai-seo-prace
+   (sceny liczone skryptem); słupki to 25 równo odległych dni z sumy 28 dni Madame Thai w lib/nowa/odZera.js. */
+@layer sekcje {
+  .fs-el:nth-child(1) { --i: 0; --x: inset(43% 43% 43% 43% round 7cqi); --a: inset(29% 29% 29% 29% round 21cqi); --b: inset(9% 6% 31% 6% round 4.5cqi); --c: inset(41.62% 4% 5% 93% round 1.1cqi); }
+  .fs-el:nth-child(2) { --i: 1; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(57.04% 14.57% 32.16% 74.63% round 5.4cqi); --b: inset(79% 81.5% 9% 6.5% round 6cqi); --c: inset(93.8% 93% 5% 4% round 1.1cqi); }
+  .fs-el:nth-child(3) { --i: 2; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(74.63% 32.16% 14.57% 57.04% round 5.4cqi); --b: inset(79% 66.5% 9% 21.5% round 6cqi); --c: inset(93.19% 89.29% 5% 7.71% round 1.1cqi); }
+  .fs-el:nth-child(4) { --i: 3; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(74.63% 57.04% 14.57% 32.16% round 5.4cqi); --b: inset(79% 51.5% 9% 36.5% round 6cqi); --c: inset(88.08% 85.58% 5% 11.42% round 1.1cqi); }
+  .fs-el:nth-child(5) { --i: 4; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(57.04% 74.63% 32.16% 14.57% round 5.4cqi); --b: inset(79% 36.5% 9% 51.5% round 6cqi); --c: inset(80.95% 81.88% 5% 15.12% round 1.1cqi); }
+  .fs-el:nth-child(6) { --i: 5; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(32.16% 74.63% 57.04% 14.57% round 5.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(76.24% 78.17% 5% 18.83% round 1.1cqi); }
+  .fs-el:nth-child(7) { --i: 6; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(14.57% 57.04% 74.63% 32.16% round 5.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(69.21% 74.46% 5% 22.54% round 1.1cqi); }
+  .fs-el:nth-child(8) { --i: 7; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(14.57% 32.16% 74.63% 57.04% round 5.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(64.6% 70.75% 5% 26.25% round 1.1cqi); }
+  .fs-el:nth-child(9) { --i: 8; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(32.16% 14.57% 57.04% 74.63% round 5.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(62.09% 67.04% 5% 29.96% round 1.1cqi); }
+  .fs-el:nth-child(10) { --i: 9; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(46.6% 1.6% 46.6% 91.6% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(61.19% 63.33% 5% 33.67% round 1.1cqi); }
+  .fs-el:nth-child(11) { --i: 10; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(63.82% 5.03% 29.38% 88.17% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(58.48% 59.62% 5% 37.38% round 1.1cqi); }
+  .fs-el:nth-child(12) { --i: 11; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(78.42% 14.78% 14.78% 78.42% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(58.48% 55.92% 5% 41.08% round 1.1cqi); }
+  .fs-el:nth-child(13) { --i: 12; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(88.17% 29.38% 5.03% 63.82% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(56.17% 52.21% 5% 44.79% round 1.1cqi); }
+  .fs-el:nth-child(14) { --i: 13; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(91.6% 46.6% 1.6% 46.6% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(55.17% 48.5% 5% 48.5% round 1.1cqi); }
+  .fs-el:nth-child(15) { --i: 14; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(88.17% 63.82% 5.03% 29.38% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(50.45% 44.79% 5% 52.21% round 1.1cqi); }
+  .fs-el:nth-child(16) { --i: 15; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(78.42% 78.42% 14.78% 14.78% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(49.35% 41.08% 5% 55.92% round 1.1cqi); }
+  .fs-el:nth-child(17) { --i: 16; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(63.82% 88.17% 29.38% 5.03% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(45.23% 37.38% 5% 59.62% round 1.1cqi); }
+  .fs-el:nth-child(18) { --i: 17; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(46.6% 91.6% 46.6% 1.6% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(42.53% 33.67% 5% 63.33% round 1.1cqi); }
+  .fs-el:nth-child(19) { --i: 18; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(29.38% 88.17% 63.82% 5.03% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(43.93% 29.96% 5% 67.04% round 1.1cqi); }
+  .fs-el:nth-child(20) { --i: 19; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(14.78% 78.42% 78.42% 14.78% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(42.02% 26.25% 5% 70.75% round 1.1cqi); }
+  .fs-el:nth-child(21) { --i: 20; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(5.03% 63.82% 88.17% 29.38% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(38.01% 22.54% 5% 74.46% round 1.1cqi); }
+  .fs-el:nth-child(22) { --i: 21; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(1.6% 46.6% 91.6% 46.6% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(40.22% 18.83% 5% 78.17% round 1.1cqi); }
+  .fs-el:nth-child(23) { --i: 22; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(5.03% 29.38% 88.17% 63.82% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(39.82% 15.12% 5% 81.88% round 1.1cqi); }
+  .fs-el:nth-child(24) { --i: 23; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(14.78% 14.78% 78.42% 78.42% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(35.2% 11.42% 5% 85.58% round 1.1cqi); }
+  .fs-el:nth-child(25) { --i: 24; --x: inset(49.99% 49.99% 49.99% 49.99% round 0.01cqi); --a: inset(29.38% 5.03% 63.82% 88.17% round 3.4cqi); --b: inset(38.99% 49.99% 60.99% 49.99% round 0.01cqi); --c: inset(37.61% 7.71% 5% 89.29% round 1.1cqi); }
+
+  .fs { position: relative; overflow: clip; width: 100%; aspect-ratio: 1; border-radius: var(--promien); background: var(--czarny); color: var(--bialy); container-type: inline-size; }
+  .fs-el { position: absolute; inset: 0; background: var(--bialy); clip-path: var(--a); }
+  .fs-el:nth-child(1) { background: var(--pomarancz); }
+  .fs[data-scena='x'] .fs-el { clip-path: var(--x); }
+  .fs[data-scena='1'] .fs-el { clip-path: var(--b); }
+  .fs[data-scena='2'] .fs-el { clip-path: var(--c); }
+  /* Druga scena: krążki to próbki kolorów. */
+  .fs[data-scena='1'] .fs-el:nth-child(3) { background: var(--pomarancz); }
+  .fs[data-scena='1'] .fs-el:nth-child(4) { background: var(--brzoskwinia); }
+  .fs[data-scena='1'] .fs-el:nth-child(5) { background: var(--szary-jasny); }
+
+  .fs-znak, .fs-strona, .fs-telefon, .fs-liczba { position: absolute; opacity: 0; }
+  .fs-znak { inset: 38%; display: grid; place-items: center; color: var(--bialy); }
+  .fs-znak svg { width: 74%; height: 74%; }
+  .fs[data-scena='0'] .fs-znak { opacity: 1; }
+  .fs-strona { left: 8%; top: 11%; width: 84%; height: 56%; overflow: clip; border-radius: 3cqi; clip-path: inset(0 100% 0 0); }
+  .fs-strona img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+  .fs[data-scena='1'] .fs-strona { opacity: 1; clip-path: inset(0); }
+  .fs-telefon { right: 7%; bottom: -8%; width: 25%; aspect-ratio: 9 / 18.5; overflow: clip; border: 1.4cqi solid var(--pomarancz); border-radius: 5cqi; background: var(--pomarancz); translate: 0 60%; }
+  .fs-telefon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 3.6cqi; }
+  .fs[data-scena='1'] .fs-telefon { opacity: 1; translate: 0 0; }
+  .fs-liczba { left: 5%; top: 6%; display: grid; gap: 1.6cqi; translate: -6% 0; }
+  .fs-liczba b { font-size: var(--t-h3); font-weight: 700; line-height: 1; letter-spacing: -0.07em; white-space: nowrap; }
+  .fs-liczba b svg { display: inline-block; width: 0.5em; height: 0.5em; margin-inline: 0.08em; vertical-align: 0.06em; color: var(--pomarancz); }
+  .fs-liczba span { max-width: 62cqi; font-size: var(--t-przypis); font-weight: 600; line-height: 1.35; color: var(--szary-jasny); }
+  .fs[data-scena='2'] .fs-liczba { opacity: 1; translate: 0 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fs-el { transition: clip-path 800ms var(--luk) calc(var(--i) * 13ms), background-color var(--norma); }
+    .fs-znak { transition: opacity var(--szybko), scale var(--dlugo) var(--luk); scale: 0.6; }
+    .fs[data-scena='0'] .fs-znak { scale: 1; transition-delay: 260ms; }
+    .fs-strona { transition: clip-path var(--dlugo) var(--luk), opacity var(--szybko); }
+    .fs[data-scena='1'] .fs-strona { transition-delay: 380ms; }
+    .fs-telefon { transition: translate var(--dlugo) var(--luk), opacity var(--szybko); }
+    .fs[data-scena='1'] .fs-telefon { transition-delay: 560ms; }
+    .fs-liczba { transition: translate var(--dlugo) var(--luk), opacity var(--norma); }
+    .fs[data-scena='2'] .fs-liczba { transition-delay: 360ms; }
+  }
+
+  /* ---------- Lista filarów ---------- */
+  .ff { position: relative; display: grid; gap: 32px; }
+  .ff-poz { min-width: 0; }
+  .ff .nu-nazwa { animation: none; }
+  .ff .nu-nazwa button { font: inherit; letter-spacing: inherit; min-height: 44px; text-align: left; cursor: pointer; }
+  .ff .nu-nazwa button:focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 6px; border-radius: 6px; }
+  .ff .nu-filar-tekst { margin-top: 2px; }
+  /* Telefon: jedna scena, przy ostatnim filarze. */
+  .ff-poz .fs { width: min(100%, 300px); margin-top: 16px; }
+  .ff-poz:not(:last-child) .fs { display: none; }
+  .ff-scena { display: none; }
+  @media (min-width: 1000px) {
+    .ff-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(48px, 6vw, 104px); align-items: center; }
+    .ff-poz .fs { display: none; }
+    .ff-scena { display: block; }
+    .ff { gap: 0; }
+    .ff-poz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0 32px; padding: 18px 0 18px 28px; }
+    .ff .nu-filar-tekst { margin-top: 10px; }
+    .ff-znacznik { position: absolute; left: 0; top: 0; width: 8px; height: var(--h, 33%); border-radius: 999px; background: var(--pomarancz); translate: 0 var(--y, 0); }
+  }
+  @media (max-width: 999.98px) { .ff-znacznik { display: none; } }
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    .ff-znacznik { transition: translate 480ms var(--luk), height 480ms var(--luk); }
+    .ff-poz :is(.nu-nazwa, .nu-haslo, .nu-filar-tekst, .nu-filar-tekst span) { transition: color var(--norma); }
+    .ff .nu-nazwa { transition: translate var(--norma) var(--luk), color var(--norma); }
+    .ff-poz[data-czynny] .nu-nazwa { translate: 6px 0; }
+  }
+}

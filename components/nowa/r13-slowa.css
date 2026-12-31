@@ -1,0 +1,12 @@
+@layer sekcje {
+  .slo { display: grid; min-width: 0; border-radius: var(--promien); overflow: clip; container-type: inline-size; }
+  .slo li { padding: 0.42em 0.6em 0.5em; font-size: clamp(1.75rem, 11cqi, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.055em; background: var(--pomarancz); color: var(--czarny); }
+  .slo li:nth-child(even) { background: var(--czarny); color: var(--bialy); }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .slo li { animation: slo-wjazd 480ms var(--luk) backwards; }
+    details[open] .slo li:nth-child(2) { animation-delay: 80ms; }
+    details[open] .slo li:nth-child(3) { animation-delay: 160ms; }
+    details[open] .slo li:nth-child(4) { animation-delay: 240ms; }
+  }
+  @keyframes slo-wjazd { from { translate: -100% 0; } }
+}

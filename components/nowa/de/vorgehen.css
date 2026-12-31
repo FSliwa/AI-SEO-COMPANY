@@ -12,7 +12,7 @@
   .d-vo-kroki li:last-child::before { display: none; }
   .d-vo-kropka { position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-width: 6px; }
   .d-vo-kiedy { font-size: var(--t-przypis); font-weight: 600; }
-  .d-vo h3 { margin-top: 4px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; hyphens: auto; overflow-wrap: break-word; }
+  .d-vo h3 { margin-top: 4px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; hyphens: auto; hyphenate-limit-chars: var(--dziel); overflow-wrap: break-word; }
   .d-vo-tekst { max-width: 40ch; margin-top: 8px; line-height: 1.55; }
   .d-vo-dol { margin-top: 48px; }
 
@@ -28,7 +28,7 @@
     .d-vo-kroki li { padding: calc(var(--amp) * (1 - var(--v)) + 34px) 28px 0 0; }
     .d-vo-kroki li::before { display: none; }
     .d-vo-kropka { left: -13px; top: calc(var(--amp) * (1 - var(--v)) - 13px); }
-    .d-vo h3 { font-size: clamp(1.25rem, 0.6rem + 1.2vw, 1.75rem); }
+    .d-vo h3 { font-size: var(--t-h4); }
   }
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     @media (prefers-reduced-motion: no-preference) {

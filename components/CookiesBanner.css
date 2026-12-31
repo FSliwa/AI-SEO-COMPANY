@@ -12,12 +12,10 @@
   bottom: 0;
   z-index: 100000;
   background: rgba(17, 17, 17, 0.97);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
   color: #FFFFFF;
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px 16px 0 0;
+  border-radius: 12px 12px 0 0;
   padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
   font-family: var(--font-geist), sans-serif;
 }
@@ -32,7 +30,7 @@
 
 .cookie-banner__tekst {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--t-przypis);
   line-height: 1.4;
   color: #E2E2E2;
   font-weight: 400;
@@ -82,7 +80,7 @@ button.cookie-banner__link {
   color: #111111;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -110,7 +108,7 @@ button.cookie-banner__link {
 
   .cookie-banner__tekst {
     flex: 1 1 auto;
-    font-size: 0.875rem;
+    font-size: var(--t-przypis);
   }
 
   .cookie-banner__przyciski {

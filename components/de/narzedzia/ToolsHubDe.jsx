@@ -4,6 +4,7 @@
 // 2 Hauptbereiche (13 interaktive Online-Tools + 16 praxisnahe Checklisten & PDF-Vorlagen), FAQ, Quellen, Contact & Footer.
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import NextLink from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -13,6 +14,7 @@ import AnswerBox from '@/components/AnswerBox';
 import { CollectionPageSchema } from '@/components/WebAppSchema';
 import AppleFaq from '@/components/service/AppleFaq';
 import { HubNarzedzie, HubSzablon } from '@/components/narzedzia/HubKarty';
+import Spis from '@/components/narzedzia/r13-rn-Spis';
 import h from '@/components/narzedzia/hub.module.css';
 import { Link } from '@/i18n/routing';
 import PodpisPortret from '@/components/PodpisPortret';
@@ -285,9 +287,9 @@ const ZRODLA_HUB_DE = [
   { url: 'https://commoncrawl.org/web-graphs', nazwa: 'Common Crawl: Öffentliche Host- und Domain-Linkgraphen (Englisch)', data: '2026-11-18' },
 ];
 
-function KartaToolDe({ karta, duze, ciemne }) {
+function KartaToolDe({ karta }) {
   return (
-    <HubNarzedzie duze={duze} ciemne={ciemne} Naglowek="h3" href={karta.href} cta={`tools_de_${karta.id}`} nazwa={karta.nazwa} opis={karta.opis} obraz={obrazKarty(karta.id, 'de')} etykieta="Das bekommen Sie">
+    <HubNarzedzie Naglowek="h3" href={karta.href} cta={`tools_de_${karta.id}`} nazwa={karta.nazwa} opis={karta.opis} obraz={obrazKarty(karta.id, 'de')} etykieta="Das bekommen Sie">
       <p>
         <strong>Sofort im Browser:</strong> {karta.sofort}
       </p>
@@ -339,7 +341,7 @@ export function ToolsHubDe() {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> Kostenlos &amp; ohne Registrierung
             </div>
-            <h1 style={s.h1}>{h1}</h1>
+            <h1 className={klasaH1(h1)} style={s.h1}>{h1}</h1>
           </div>
 
           <p className={st.lead} style={{ ...s.lead, margin: '0 0 1.1rem' }}>
@@ -387,10 +389,9 @@ export function ToolsHubDe() {
               Unsere Werkzeuge ergänzen Google Search Console und Analytics genau dort, wo Standardberichte im Alltag Lücken lassen: beim Live-Test von KI-Crawlern und Server-Firewalls, beim direkten Geschwindigkeits- und CMS-Vergleich mit Wettbewerbern sowie bei der kaufmännischen Berechnung des SEO-ROI in Euro.
             </p>
             <div style={{ marginTop: 32 }}>
-              <KartaToolDe karta={INTERAKTIVE_TOOLS[0]} duze ciemne />
-              <div className={h.wiersze}>
-                {INTERAKTIVE_TOOLS.slice(1).map((karta) => <KartaToolDe key={karta.id} karta={karta} />)}
-              </div>
+              <Spis obrazy={INTERAKTIVE_TOOLS.map((k) => obrazKarty(k.id, 'de'))}>
+                {INTERAKTIVE_TOOLS.map((karta) => <KartaToolDe key={karta.id} karta={karta} />)}
+              </Spis>
             </div>
           </section>
 
@@ -402,7 +403,7 @@ export function ToolsHubDe() {
             <p style={s.akapit}>
               Jede Vorlage enthält auf ihrer Seite eine vollständige Anleitung mit ausgefüllten Praxisbeispielen sowie ein druckfertiges PDF-Arbeitsblatt für Ihr Marketing-Team oder die Steuerung externer Dienstleister.
             </p>
-            <div className={h.szablony}>
+            <div className={h.polka}>
               {VORLAGEN_DE.map((karta) => (
                 <HubSzablon key={karta.id} href={karta.href} cta={`tools_de_${karta.id}`} nazwa={karta.nazwa} opis={karta.opis} slug={String(karta.href ?? '').split('/').pop()} jezyk="de" />
               ))}

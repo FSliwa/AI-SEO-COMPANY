@@ -537,7 +537,7 @@ export default function AudytSeoClientDe() {
             </p>
           )}
           {cruxPole && (cruxPole.lcpMs != null || cruxPole.inpMs != null || cruxPole.cls != null) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: '0.8125rem', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: 'var(--t-przypis)', fontVariantNumeric: 'tabular-nums' }}>
               <strong style={{ color: 'var(--w-tusz)' }}>Chrome-CrUX-Felddaten (28 Tage):</strong>
               {cruxPole.lcpMs != null && (
                 <span style={{ padding: '0.12rem 0.5rem', borderRadius: '999px', fontWeight: 600, background: cruxPole.lcpMs <= 2500 ? 'rgba(4,120,87,0.12)' : cruxPole.lcpMs <= 4000 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.lcpMs <= 2500 ? '#047857' : cruxPole.lcpMs <= 4000 ? '#b45309' : '#b3261e' }}>
@@ -682,7 +682,7 @@ export default function AudytSeoClientDe() {
               </div>
 
               {fixPack && (
-                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
+                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--w-tusz)' }}>
                     Copy-Paste Fix Pack (fertige Code-Blöcke zur Umsetzung)
                   </summary>
@@ -763,7 +763,7 @@ export default function AudytSeoClientDe() {
                 )}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', marginTop: '0.55rem', minWidth: 0, maxWidth: '100%' }}>
-                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '8px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '6px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
                   {kodHtmlBadge}
                 </code>
                 <button
@@ -784,7 +784,7 @@ export default function AudytSeoClientDe() {
                   {skopiowanoBadge ? 'Kopiert!' : 'Siegel-Code kopieren'}
                 </button>
               </div>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={badgeNofollow}

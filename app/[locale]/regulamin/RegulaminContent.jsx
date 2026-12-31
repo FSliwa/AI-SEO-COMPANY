@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl';
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
+import R12SpisPrawny from '@/components/R12SpisPrawny';
 import { Link } from '@/i18n/routing';
 import { SIEDZIBA, REJESTR, adresLinia } from '@/lib/firma';
 import {
@@ -45,12 +46,13 @@ export default function RegulaminContent() {
           Title i meta strony bez zmian (SA-10). */}
       <Breadcrumbs pl="Regulamin" en="Terms" />
       <main className="subpage-main prawo-main" style={{ paddingTop: '96px', minHeight: '80vh', background: 'var(--w-papier)' }}>
-        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
+        <div className="container r12-prawo" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
           {/* 5.11.2026 (PLAN-v2 6.25 ANK pkt 6, SA-13): zapis marki wielkimi literami („AI SEO COMPANY”), jak w całym serwisie. */}
           <h1 style={{ fontSize: 'var(--w-h1)', color: 'var(--w-tusz)', marginBottom: '2rem', letterSpacing: '-0.03em' }}>
             {lang === 'pl' ? 'Regulamin świadczenia usług drogą elektroniczną' : 'Terms of Service for AI SEO COMPANY Clients'}
           </h1>
 
+          <R12SpisPrawny />
           <div className="prawo-tekst">
             {lang === 'pl' ? (
               <>
@@ -92,7 +94,7 @@ export default function RegulaminContent() {
                 <h2>§ 5. Zakaz dostarczania treści bezprawnych</h2>
                 <p>Usługobiorcę obowiązuje zakaz dostarczania treści o charakterze bezprawnym, w szczególności treści naruszających prawa osób trzecich, wzywających do nienawiści, obraźliwych, a także treści zawierających złośliwe oprogramowanie. Usługodawca może odmówić realizacji zapytania naruszającego ten zakaz.</p>
 
-                <h2>§ 6. Zawarcie i rozwiązanie umowy o świadczenie usług elektronicznych</h2>
+                <h2 className="h-dlugi">§ 6. Zawarcie i rozwiązanie umowy o świadczenie usług elektronicznych</h2>
                 <p>Umowa o świadczenie usługi dostępu do treści Serwisu zostaje zawarta z chwilą wejścia na stronę i rozwiązana z chwilą jej opuszczenia - bez składania dodatkowych oświadczeń.</p>
                 <p>Umowa o świadczenie usługi formularza kontaktowego zostaje zawarta z chwilą rozpoczęcia wypełniania formularza i rozwiązana z chwilą wysłania wiadomości albo zaprzestania jej wypełniania. Umowy o świadczenie darmowych narzędzi, wysyłki wyniku e-mailem i pobrania szablonu zostają zawarte z chwilą uruchomienia narzędzia lub wysłania formularza z adresem e-mail i rozwiązane z chwilą wyświetlenia wyniku albo wysłania wiadomości. Umowa o świadczenie newslettera i comiesięcznego audytu zostaje zawarta z chwilą potwierdzenia zapisu linkiem z wiadomości i rozwiązana z chwilą wypisania się (jednym kliknięciem w wiadomości) albo wycofania zgody. Korzystanie ze wszystkich usług jest w każdej chwili dobrowolne i może zostać przerwane bez podania przyczyny.</p>
 

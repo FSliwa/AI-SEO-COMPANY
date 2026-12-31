@@ -4,13 +4,18 @@
 // ein FAQPage mit 7 FAQ und 8 Karten (AppleFaq extraSchema), Brotkrumen.
 // Links nur zu deutschen Seiten (maWersjeDe / hrefDe): ohne Zielseite bleibt reiner Text.
 import Header from '@/components/Header';
+import { klasaH1, klasaH2 } from '@/lib/klasaH1';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
 import ServiceSchema from '@/components/ServiceSchema';
 import AnswerBox from '@/components/AnswerBox';
-import CompareTable from '@/components/CompareTable';
+import { Pomiar } from '@/components/ai/R12Geo';
+import AgencjaPytania from '@/components/ai/r13-rg-Agencja';
+import PytaniaPole from '@/components/ai/r13-rg-Pytania';
+import ZrodlaOdpowiedzi from '@/components/ai/r13-rg-Zrodla';
+import TydzienOdpowiedzi from '@/components/ai/r13-rg-Tydzien';
 import { Reveal } from '@/components/ScrollReveal';
 import Proces from '@/components/service/Proces';
 import Rozmowa from '@/components/ai/Rozmowa';
@@ -18,8 +23,9 @@ import '@/components/Wiersze.css';
 import '@/components/ai/ai.css';
 import { Link } from '@/i18n/routing';
 import { hrefDe, maWersjeDe, STRONY_DE } from '@/lib/stronyDe';
-import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
+import { BylineDe, faqFuerAppleFaq, SCHEMATA } from '@/components/de/GeoBausteineDe';
 import { KOPF, MESSUNG_KARTEN, ANGEBOT, MASSNAHMEN, FAQ, KARTEN, KARTEN_SCHEMA, MESSUNG, FUER_WEN, AGENTUR, TECHNIK, PLAN, STAND } from '@/lib/de/geo';
+import '@/app/r13/ai.css';
 
 const SCHLUESSEL = '/pozycjonowanie-w-ai';
 const linkStyl = { textDecoration: 'underline' };
@@ -28,28 +34,55 @@ function Verweis({ schluessel, children }) {
   return maWersjeDe(schluessel) ? <Link href={schluessel} style={linkStyl}>{children}</Link> : <>{children}</>;
 }
 
-function Karte({ k }) {
+const KARTY_WIDOK = KARTEN.map((k) => {
   const hatLink = k.schluessel && maWersjeDe(k.schluessel);
+  return {
+    id: k.id,
+    pytanie: k.frage,
+    odpowiedz: k.antwort,
+    schemat: SCHEMATA[k.id],
+    zrodlo: k.quelle ? (
+      <p className="ai-zrodlo">
+        Quelle: {k.quelle.url ? <a href={k.quelle.url} rel="noopener" style={linkStyl}>{k.quelle.text}</a> : k.quelle.text}
+        {k.quelle.data ? `, ${k.quelle.data}.` : ''}
+      </p>
+    ) : null,
+    wiecej: hatLink ? (
+      <p className="ai-wiecej">
+        {k.kotwica
+          ? <a href={`${hrefDe(k.schluessel)}${k.kotwica}`}>{k.ankertext} →</a>
+          : <Link href={k.schluessel}>{k.ankertext} →</Link>}
+      </p>
+    ) : null,
+  };
+});
+
+// Zdania tekstu osobno, żeby pytanie mogło zapalić właściwe.
+const saetze = (t) => t.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/);
+
+function AgenturBlock() {
+  const intro = saetze(AGENTUR.intro);
+  const rest = intro.pop();
+  const monat = saetze(AGENTUR.monat);
+  const mess = saetze(AGENTUR.mess);
+  const link = maWersjeDe(AGENTUR.messLink.schluessel);
   return (
-    <li id={k.id} className="wiersz" data-w-oknie="">
-      <h3 lang="de" className="wiersz-tytul">{k.frage}</h3>
-      <div className="wiersz-tresc">
-        <p lang="de">{k.antwort}</p>
-        {k.quelle && (
-          <p lang="de" className="ai-zrodlo">
-            Quelle: {k.quelle.url ? <a href={k.quelle.url} rel="noopener" style={linkStyl}>{k.quelle.text}</a> : k.quelle.text}
-            {k.quelle.data ? `, ${k.quelle.data}.` : ''}
-          </p>
-        )}
-        {hatLink && (
-          <p className="ai-wiecej">
-            {k.kotwica
-              ? <a href={`${hrefDe(k.schluessel)}${k.kotwica}`}>{k.ankertext} →</a>
-              : <Link href={k.schluessel}>{k.ankertext} →</Link>}
-          </p>
-        )}
-      </div>
-    </li>
+    <AgencjaPytania
+      mapa={['m2', 'i2', 'b1', 'b2', 'm1', 'b1', 'i3', 'b2']}
+      lead={[
+        ...intro.map((n, i) => ({ id: i ? `i${i + 1}` : undefined, n })),
+        { n: <>{rest} <Verweis schluessel={AGENTUR.introLink.schluessel}>{AGENTUR.introLink.text}</Verweis>.</> },
+      ]}
+      tytulMiesiac={AGENTUR.monatTitel}
+      miesiac={monat.map((n, i) => ({ id: `m${i + 1}`, n }))}
+      tytulLista={AGENTUR.fragenTitel}
+      pytania={AGENTUR.fragen}
+      tytulPomiar={AGENTUR.messTitel}
+      pomiar={[
+        ...mess.map((n, i) => ({ id: `b${i + 1}`, n })),
+        ...(link ? [{ n: <><Verweis schluessel={AGENTUR.messLink.schluessel}>{AGENTUR.messLink.text}</Verweis>.</> }] : []),
+      ]}
+    />
   );
 }
 
@@ -57,7 +90,7 @@ function Glowa({ tag, titel, children }) {
   return (
     <div className="section-header ai-glowa">
       {tag && <div className="section-tag">{tag}</div>}
-      <h2 lang="de" className="w-kropka">{titel}</h2>
+      <h2 lang="de" className={['w-kropka', klasaH2(titel)].filter(Boolean).join(' ')}>{titel}</h2>
       {children}
     </div>
   );
@@ -74,7 +107,7 @@ export default function GeoSeiteDe() {
         <div className="container">
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{KOPF.tag}</div>
-            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.25rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>{reg.h1}</h1>
+            <h1 className={klasaH1(reg.h1)} lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.25rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>{reg.h1}</h1>
             <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               {maWersjeDe('/sprawdz-widocznosc-w-ai') && (
                 <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{KOPF.ctaPruefen}{' '}<span aria-hidden="true">→</span></Link>
@@ -144,17 +177,15 @@ export default function GeoSeiteDe() {
       <section className="ai-sek" lang="de">
         <div className="ai-szer">
           <Glowa tag="Kundenfragen" titel="Fragen zur KI-Sichtbarkeit, die wir beantworten" />
-          <ul className="wiersze ai-pytania">
-            {KARTEN.map((k) => <Karte key={k.id} k={k} />)}
-          </ul>
+          <PytaniaPole karty={KARTY_WIDOK} etykieta="Fragenübersicht" />
         </div>
       </section>
 
       <section className="ai-sek ai-papier" lang="de">
         <div className="ai-szer">
-          <Glowa tag="Messung" titel={MESSUNG.titel}><p lang="de">{MESSUNG.einleitung}</p></Glowa>
-          <CompareTable caption={MESSUNG.caption} columns={MESSUNG.spalten} rows={MESSUNG.zeilen} przypis={MESSUNG.fussnote} />
-          <div className="ai-tekst"><p lang="de">{MESSUNG.fazit}</p></div>
+          <Glowa tag="Eigene Daten" titel={MESSUNG.titel}><p lang="de">{MESSUNG.einleitung}</p></Glowa>
+          <Pomiar podpis={MESSUNG.caption} kolumny={MESSUNG.spalten} wiersze={MESSUNG.zeilen} metoda={MESSUNG.fussnote} metodaTytul="Messmethode" />
+          <div className="ai-tekst ai-wniosek"><p lang="de">{MESSUNG.fazit}</p></div>
         </div>
       </section>
 
@@ -181,42 +212,32 @@ export default function GeoSeiteDe() {
         </div>
       </section>
 
-      <section className="ai-sek ai-sek--bez-gory" lang="de">
-        <div className="ai-szer ai-dwie">
-          <Glowa tag="Agentur" titel={AGENTUR.titel} />
-          <div className="ai-tekst">
-            <p lang="de">
-              {AGENTUR.intro} <Verweis schluessel={AGENTUR.introLink.schluessel}>{AGENTUR.introLink.text}</Verweis>.
-            </p>
-            <h3 lang="de">{AGENTUR.monatTitel}</h3>
-            <p lang="de">{AGENTUR.monat}</p>
-            <h3 lang="de">{AGENTUR.fragenTitel}</h3>
-            <ol lang="de">{AGENTUR.fragen.map((f) => <li key={f}>{f}</li>)}</ol>
-            <h3 lang="de">{AGENTUR.messTitel}</h3>
-            <p lang="de">
-              {AGENTUR.mess}{' '}
-              {maWersjeDe(AGENTUR.messLink.schluessel) ? <Verweis schluessel={AGENTUR.messLink.schluessel}>{AGENTUR.messLink.text}</Verweis> : null}
-              {maWersjeDe(AGENTUR.messLink.schluessel) ? '.' : ''}
-            </p>
-          </div>
+      <section className="ai-sek rg-agencja" lang="de">
+        <div className="ai-szer">
+          <Glowa tag="Auswahl" titel={AGENTUR.titel} />
+          <AgenturBlock />
         </div>
       </section>
 
       <section className="ai-sek ai-noc w-ciemne" lang="de">
         <div className="ai-szer">
-          <Glowa tag="Technik" titel={TECHNIK.titel} />
+          <Glowa tag="Arbeiten an der Website" titel={TECHNIK.titel} />
           <ul lang="de" className="ai-technika">
-            {TECHNIK.punkte.map((p) => (
+            {TECHNIK.punkte.map((p, i) => (
               <li key={p.text}>
+                <b aria-hidden="true">{['robots.txt', 'llms.txt', 'JSON-LD', 'IndexNow'][i]}</b>
                 {p.text}
                 {p.extern && <a href={p.extern.url} rel="noopener" style={linkStyl}>{p.extern.text}</a>}
                 {p.nach}
               </li>
             ))}
           </ul>
+          <div className="r12t-dowod">
+          <p className="r12t-liczby" aria-hidden="true"><span><b>16</b>Bots</span><span><b>200</b>Code</span><span><b>7</b>Adressen</span></p>
           <p lang="de" className="ai-dopisek">
             {TECHNIK.nachweis} <a href="/de/llms.txt" style={linkStyl}>{TECHNIK.nachweisLinkText}</a> {TECHNIK.nachweisSchluss}
           </p>
+          </div>
         </div>
       </section>
 
@@ -241,16 +262,21 @@ export default function GeoSeiteDe() {
       </section>
 
       <section className="ai-sek ai-sek--bez-gory" lang="de">
-        <div className="ai-szer ai-dwie">
-          <Glowa tag="Leistungen" titel={MASSNAHMEN.titel} />
-          <ul lang="de" className="ai-zdania">{MASSNAHMEN.punkte.map((d) => <li key={d}>{d}</li>)}</ul>
+        <div className="ai-szer">
+          <ZrodlaOdpowiedzi punkty={MASSNAHMEN.punkte} lang="de">
+            <Glowa tag="Leistungen" titel={MASSNAHMEN.titel} />
+          </ZrodlaOdpowiedzi>
         </div>
       </section>
 
       <section className="ai-sek ai-pomarancz" lang="de">
-        <div className="ai-szer ai-dwie">
+        <div className="ai-szer rg-nie">
           <Glowa tag="Grenzen" titel={MASSNAHMEN.ehrlichTitel} />
-          <p lang="de" className="ai-uczciwie">{MASSNAHMEN.ehrlich}</p>
+          <p lang="de" className="ai-uczciwie">
+            <span className="rg-nie-duze">{MASSNAHMEN.ehrlich.slice(0, MASSNAHMEN.ehrlich.indexOf(':') + 1)}</span>{' '}
+            <span className="rg-nie-reszta">{MASSNAHMEN.ehrlich.slice(MASSNAHMEN.ehrlich.indexOf(':') + 2)}</span>
+          </p>
+          <TydzienOdpowiedzi lang="de" />
         </div>
       </section>
 

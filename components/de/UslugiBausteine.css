@@ -8,7 +8,7 @@ section.ub-abschnitt:not(.ub-abschnitt--ton) + section.ub-abschnitt:not(.ub-absc
 .ub-glowa, .ub-tresc { min-width: 0; }
 .ub-glowa .section-tag { margin: 0 0 12px !important; }
 .ub-glowa h2 { margin: 0 !important; font-size: var(--w-h2-sub) !important; line-height: 1.06 !important; font-weight: 500; letter-spacing: -0.045em; color: #111111; hyphens: manual; overflow-wrap: break-word; text-wrap: balance; }
-html[lang="de"] .ub-glowa h2 { hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+html[lang="de"] .ub-glowa h2 { hyphens: auto; hyphenate-limit-chars: var(--dziel); }
 .ub-figura { display: none; max-width: 300px; margin-top: 32px; }
 .ub-tresc > :last-child { margin-bottom: 0 !important; }
 .ub-tresc > p { max-width: 68ch; }
@@ -19,18 +19,18 @@ html[lang="de"] .ub-glowa h2 { hyphens: auto; hyphenate-limit-chars: 14 6 6; }
   .ub-uklad--voll .ub-glowa { max-width: 760px; }
 }
 
-.ub-h3 { margin: 32px 0 12px; font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: inherit; hyphens: manual; overflow-wrap: break-word; }
+.ub-h3 { margin: 32px 0 12px; font-size: var(--t-h4); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: inherit; hyphens: manual; overflow-wrap: break-word; }
 .ub-liste { margin: 0 0 1.25rem; padding: 0; list-style: none; overflow-wrap: break-word; }
-.ub-liste li { position: relative; max-width: 68ch; margin: 0; padding: 14px 0 14px 28px; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: 1.0625rem; line-height: 1.6; }
-.ub-liste li::before { content: ''; position: absolute; left: 0; top: 23px; width: 10px; height: 10px; border-radius: 3px; background: #E1532C; }
+.ub-liste li { position: relative; max-width: 68ch; margin: 0; padding: 14px 0 14px 28px; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: var(--t-tekst); line-height: 1.6; }
+.ub-liste li::before { content: ''; position: absolute; left: 0; top: 23px; width: 10px; height: 10px; border-radius: 6px; background: #E1532C; }
 .ub-liste--num { counter-reset: ub-nr; }
 .ub-liste--num li { counter-increment: ub-nr; padding-left: 56px; }
-.ub-liste--num li::before { content: counter(ub-nr); top: 8px; width: auto; height: auto; background: none; font-size: 2rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.04em; color: #111111; }
+.ub-liste--num li::before { content: counter(ub-nr); top: 8px; width: auto; height: auto; background: none; font-size: var(--t-h3); line-height: 1.2; font-weight: 500; letter-spacing: -0.04em; color: #111111; }
 
 /* Zwei Seiten einer Entscheidung: gefüllte Flächen, weil sie voneinander trennen. */
 .ub-dwa { display: grid; gap: 16px; }
-.ub-strona { padding: clamp(24px, 3.2vw, 44px); border-radius: 24px; }
-.ub-strona .ub-h3 { margin-top: 0; font-size: clamp(1.5rem, 2.5vw, 2.25rem); font-weight: 500; letter-spacing: -0.04em; }
+.ub-strona { padding: clamp(24px, 3.2vw, 44px); border-radius: 28px; }
+.ub-strona .ub-h3 { margin-top: 0; font-size: var(--t-h3); font-weight: 500; letter-spacing: -0.04em; }
 .ub-strona .ub-liste { margin: 0; }
 .ub-strona--tak { background: #FBE6DD; color: #111111; }
 .ub-strona--nie { background: #111111; color: #FFFFFF; }
@@ -48,9 +48,9 @@ section.ub-sek.ub-sek { padding-block: var(--w-odstep) !important; scroll-margin
 .ub-sek--noc .de-karte-link { color: #F06A45; }
 .ub-sek--okno { overflow: visible; }
 .ub-sek .wiersz-tytul, .ub-sek .ob-tytul, .ub-proces .proces-tytul { hyphens: manual; overflow-wrap: break-word; min-width: 0; }
-.ub-kicker { margin: 0 0 8px; font-size: 0.875rem; line-height: 1.4; font-weight: 500; color: #B63A18; }
+.ub-kicker { margin: 0 0 8px; font-size: var(--t-przypis); line-height: 1.4; font-weight: 500; color: #B63A18; }
 .ub-sek--noc .ub-kicker { color: #F06A45; }
-.ub-lieferung { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.5; font-weight: 500; }
+.ub-lieferung { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: var(--t-przypis); line-height: 1.5; font-weight: 500; }
 .ub-lieferung li { display: flex; align-items: center; gap: 8px; margin: 0; }
 .ub-lieferung li::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: #E1532C; }
 .ub-nachsatz { margin-top: 32px; }
@@ -62,10 +62,10 @@ section.ub-sek.ub-sek { padding-block: var(--w-odstep) !important; scroll-margin
 }
 body:has(.ub-obok) { overflow-x: clip; }
 
-/* Filary: lange deutsche Wörter in der grossen Zeile und auf dem Rücken. */
+/* Filary: lange deutsche Wörter. */
 .ub-filary .section-header h2 { hyphens: manual; overflow-wrap: break-word; }
-.ub-filary .filar-metryka { font-size: clamp(2rem, 3.5vw, 3.25rem); hyphens: auto; }
-.ub-filary .filar h3 { hyphens: auto; overflow-wrap: break-word; }
+.ub-filary .fl-metryka { font-size: var(--t-h3); hyphens: auto; hyphenate-limit-chars: var(--dziel); }
+.ub-sek--noc .obsz-tresc { color: #CAC6C3; }
 
 /* Vier Schritte: erst ab 1100 px nebeneinander, darunter untereinander. */
 .ub-proces .proces-tresc { overflow-wrap: break-word; }
@@ -73,10 +73,6 @@ body:has(.ub-obok) { overflow-x: clip; }
   .ub-proces .proces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ub-proces .proces-krok:nth-child(n + 3) .proces-punkt { display: none; }
 }
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-  .ub-filary .filar-metryka { font-size: 1.875rem; }
-}
-
 /* Tabellen: Preis gross, Text ruhig. */
 .ub-tabela { min-width: 0; max-width: 100%; margin: 0 0 1.25rem; }
 .ub-abschnitt .ub-tabela .tabela-przewijana { background: none !important; box-shadow: none !important; }
@@ -84,7 +80,7 @@ body:has(.ub-obok) { overflow-x: clip; }
 .ub-abschnitt .ub-tabela :is(table, thead th, tbody th) { background: transparent !important; }
 @media (min-width: 641px) {
   .ub-abschnitt .ub-tabela tbody :is(th, td) { padding-block: 20px !important; border-bottom-color: #CAC6C3 !important; }
-  .ub-tabela--preis td[data-preis] { min-width: 9ch; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; }
+  .ub-tabela--preis td[data-preis] { min-width: 9ch; font-size: var(--t-h3); line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; }
 }
 
 /* Zeile mit Schaltfläche nach einer getönten oder schwarzen Fläche: nicht hineinziehen. */

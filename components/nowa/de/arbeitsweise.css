@@ -1,20 +1,61 @@
+/* Arbeitsweise (DE): siatka pól, pierwsze podwójne. Przedrostek d-ar-. */
 @layer sekcje {
   .d-ar.sekcja { padding-top: clamp(24px, 3.4vw, 56px); } /* nad nim też białe pole */
-  .d-ar-uklad { display: grid; gap: 48px; }
-  .d-ar .naglowek-sekcji { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
   .d-ar-nw { white-space: nowrap; }
-  .d-ar-lista { display: grid; gap: clamp(40px, 5vw, 72px); }
-  .d-ar-lista li { position: relative; padding-top: 30px; font-size: clamp(1.3125rem, 1rem + 1.2vw, 2rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.03em; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
-  .d-ar-lista li::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: var(--czarny); transform-origin: left; }
+  .d-ar-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .d-ar-pole { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; padding: 24px; border-radius: var(--promien); container-type: inline-size; }
+  .d-ar-zdanie { max-width: 52ch; font-size: var(--t-tekst); font-weight: 600; line-height: 1.55; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+  .d-ar-obj { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; }
+  .d-ar-wielkie { font-size: var(--t-h3); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; white-space: nowrap; transform-origin: left bottom; transition: scale var(--norma) var(--luk); }
+  .d-ar-wielkie span { display: block; margin-top: 6px; font-size: var(--t-tekst); line-height: 1.3; letter-spacing: -0.02em; white-space: normal; }
+  .pole-czarne .d-ar-wielkie { color: var(--pomarancz); }
+  .pole-czarne .d-ar-wielkie span { color: var(--bialy); }
 
+  .d-ar-okno { display: grid; gap: 6px; padding: 12px; border-radius: 28px; background: var(--bialy); color: var(--czarny); }
+  .d-ar-okno li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: var(--t-tekst); font-weight: 700; line-height: 1.3; transition: background-color var(--szybko); }
+  .d-ar-okno li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--pomarancz); }
+  .d-ar-okno li:first-child { background: var(--brzoskwinia); }
+  .d-ar-konta { display: grid; gap: 8px; }
+  .d-ar-konta li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 18px; border-radius: 999px; background: var(--bialy); color: var(--czarny); font-weight: 700; line-height: 1.3; transition: translate var(--norma) var(--luk) calc(var(--i) * 50ms), background-color var(--szybko) calc(var(--i) * 50ms); }
+  .d-ar-konta svg { flex: none; width: 20px; height: 20px; color: var(--pomarancz); }
+  .d-ar-przyklad { font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
+  .d-ar-wykres svg { width: 100%; max-height: 170px; margin-top: 12px; overflow: visible; }
+  .d-ar-wykres path { fill: none; stroke: var(--pomarancz); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .d-ar-wykres circle { fill: var(--czarny); stroke: var(--bialy); stroke-width: 3.5; }
+  .d-ar-daty { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.02em; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .d-ar-pole:hover .d-ar-wielkie { scale: 1.07; }
+    .d-ar-okno li:hover { background: var(--pomarancz); }
+    .d-ar-okno li:hover::before { background: var(--czarny); }
+    .d-ar-pole--konta:hover li { translate: 10px 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Elementy układają się razem z wejściem pola (lib/wejscia.js). */
+    .d-ar-pole[data-wej='karta'] :is(.d-ar-okno li, .d-ar-konta li) { animation: d-ar-wchodzi 360ms var(--luk) calc(var(--i) * 80ms) backwards; }
+    .d-ar-pole[data-wej='karta'] .d-ar-wykres path { stroke-dasharray: 1; animation: d-ar-rysuj 600ms var(--luk) backwards; }
+    .d-ar-pole--dane:hover .d-ar-wykres path { stroke-dasharray: 1; animation: d-ar-rysuj var(--dlugo) var(--luk); }
+  }
+  @keyframes d-ar-wchodzi { from { opacity: 0; translate: -18px 0; } }
+  @keyframes d-ar-rysuj { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  @media (min-width: 640px) {
+    .d-ar-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .d-ar-pole { padding: 28px; }
+    .d-ar-pole--portal { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+    .d-ar-pole--portal .d-ar-obj { display: contents; }
+    .d-ar-pole--portal .d-ar-wielkie { grid-column: 1; grid-row: 1; align-self: start; }
+    .d-ar-pole--portal .d-ar-okno { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .d-ar-pole--portal .d-ar-zdanie { grid-column: 1; grid-row: 2; }
+  }
   @media (min-width: 1000px) {
-    .d-ar-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(48px, 7vw, 120px); }
-    .d-ar-przyklejone { position: sticky; top: calc(var(--naglowek) + 48px); }
+    .d-ar-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .d-ar-pole--portal { grid-column: span 2; }
+    .d-ar-pole { padding: clamp(24px, 2.6vw, 40px); }
   }
-  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
-    @media (prefers-reduced-motion: no-preference) {
-      .d-ar-lista li::before { animation: d-ar-linia linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    }
+  @media (max-width: 599.98px) {
+    .d-ar-pole { gap: 16px; padding: 20px; }
+    .d-ar-okno li { min-height: 36px; padding-block: 6px; }
+    .d-ar-konta li { min-height: 40px; padding-block: 6px; }
   }
-  @keyframes d-ar-linia { from { transform: scaleX(0.12); } }
 }

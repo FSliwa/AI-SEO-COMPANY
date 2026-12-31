@@ -265,24 +265,25 @@ export default function WebflowSeoClient() {
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
 
   return (
-    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
+    <main className="subpage-main lb-main r12-cms" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
           {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{en ? 'Webflow CMS, Localization & GEO' : 'Webflow CMS · Localization · AI SEO'}</div>
-            <h1>
+            <h1 className={'h-dlugi'}>
               {en
                 ? 'Webflow SEO services: CMS structure, international hreflang and AI search visibility'
                 : 'Pozycjonowanie Webflow: architektura kolekcji CMS, hreflang i widoczność w AI'}
             </h1>
             <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
               <a href={kontakt} className="hero-btn-primary" data-cta="wf_seo_hero" data-plan="standard">
-                {en ? 'Request a Webflow SEO quote in 24h' : 'Zamów wycenę pozycjonowania Webflow w 24 h'}{' '}<span aria-hidden="true">→</span>
+                {en ? 'Get Proposal' : 'Wyceń projekt'}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wf_seo_cennik">
                 {en ? 'See Webflow SEO plans & rates' : 'Sprawdź stawki i warunki współpracy'}
               </a>
+              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a Webflow SEO quote in 24h' : 'Zamów wycenę pozycjonowania Webflow w 24 h'}</p>
             </div>
             <Byline sciezka={SCIEZKA} takzeEn />
             <div className="hero-bok">
@@ -389,8 +390,8 @@ export default function WebflowSeoClient() {
                   ]}
               rows={CENNIK}
               przypis={en
-                ? 'Source: AI SEO COMPANY published pricing (lib/narzedziaLiczby.js, November 2026). Prices exclude VAT.'
-                : 'Źródło: publiczny cennik AI SEO COMPANY (lib/narzedziaLiczby.js, stan: listopad 2026). Kwoty netto (+ 23% VAT).'}
+                ? 'Source: AI SEO COMPANY published pricing (November 2026). Prices exclude VAT.'
+                : 'Źródło: publiczny cennik AI SEO COMPANY (stan: listopad 2026). Kwoty netto (+ 23% VAT).'}
             />
             {hrefCennik && (
               <p className="lb-tekst">

@@ -2,7 +2,6 @@ import { setRequestLocale } from 'next-intl/server';
 import { metadataDe, hreflangDe } from '@/lib/stronyDe';
 import Naglowek from '@/components/nowa/Naglowek';
 import Hero from '@/components/nowa/Hero';
-import Kafle from '@/components/nowa/Kafle';
 import Uslugi from '@/components/nowa/Uslugi';
 import Dlaczego from '@/components/nowa/Dlaczego';
 import Portfolio from '@/components/nowa/Portfolio';
@@ -12,6 +11,7 @@ import Panel from '@/components/nowa/Panel';
 import Narzedzia from '@/components/nowa/Narzedzia';
 import BlogGlowna from '@/components/nowa/BlogGlowna';
 import PytaniaGlowna from '@/components/nowa/PytaniaGlowna';
+import Kafle from '@/components/nowa/Kafle';
 import Kontakt from '@/components/nowa/Kontakt';
 import Stopka from '@/components/nowa/Stopka';
 import PasekTel from '@/components/nowa/PasekTel';
@@ -44,19 +44,19 @@ export default async function StronaGlowna({ params }) {
       <Naglowek />
       <main>
         <Hero lang={lang} />
-        <Kafle lang={lang} />
-        {de ? <Leistungen /> : <Uslugi lang={lang} />}
-        <Dlaczego lang={lang} />
-        {de ? <><Arbeitsweise /><Referenzen /></> : <Portfolio lang={lang} />}
-        <Audyt lang={lang} />
-        <Cennik lang={lang} />
         <Panel lang={lang} />
+        {de ? <Referenzen /> : <Portfolio lang={lang} />}
+        <Dlaczego lang={lang} />
+        {de ? <><Leistungen /><Arbeitsweise /></> : <Uslugi lang={lang} />}
+        <Cennik lang={lang} />
+        <Audyt lang={lang} />
+        <Kafle lang={lang} />
         <Narzedzia lang={lang} />
         {de
-          ? <Vorgehen nad="Ablauf" tytul="Unser Vorgehen" wstep="Von der Analyse bis zur Messung in Google und in KI-Antworten." kroki={HOME_SCHRITTE} />
+          ? <Vorgehen pole="biale" nad="Ablauf" tytul="Unser Vorgehen" wstep="Von der Analyse bis zur Messung in Google und in KI-Antworten." kroki={HOME_SCHRITTE} />
           : <BlogGlowna lang={lang} />}
         <PytaniaGlowna lang={lang} />
-        <Kontakt lang={lang} isMainContent />
+        <Kontakt lang={lang} isMainContent dane={false} />
       </main>
       <Stopka />
       <PasekTel />

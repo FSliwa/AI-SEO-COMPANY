@@ -44,8 +44,8 @@ export default async function ONasPage({ params }) {
       <main className="subpage-main" style={{ paddingTop: '76px', backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
         <AboutMission />
         <AboutMethodology />
-        <AboutTeam />
         <AboutAuthor />
+        <AboutTeam />
         <AboutContent />
         <AboutValues />
         <Contact />

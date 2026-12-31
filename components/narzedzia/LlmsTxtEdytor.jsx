@@ -77,11 +77,11 @@ const T = {
   },
 };
 
-const pole = { width: '100%', padding: '0.55rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(17, 17, 17, 0.18)', fontSize: '1rem', lineHeight: 1.45, background: '#FFFFFF', color: 'var(--w-tusz)', fontFamily: 'inherit' };
-const etykieta = { display: 'grid', gap: '0.25rem', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-text-dark)' };
-const maly = { padding: '0.45rem 0.8rem', minHeight: '40px', borderRadius: '10px', border: '1px solid rgba(17, 17, 17, 0.18)', background: '#FFFFFF', color: 'var(--color-text-dark)', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' };
+const pole = { width: '100%', padding: '0.55rem 0.75rem', borderRadius: '12px', border: '1px solid rgba(17, 17, 17, 0.18)', fontSize: 'var(--t-tekst)', lineHeight: 1.45, background: '#FFFFFF', color: 'var(--w-tusz)', fontFamily: 'inherit' };
+const etykieta = { display: 'grid', gap: '0.25rem', fontSize: 'var(--t-przypis)', fontWeight: 600, color: 'var(--color-text-dark)' };
+const maly = { padding: '0.45rem 0.8rem', minHeight: '40px', borderRadius: '12px', border: '1px solid rgba(17, 17, 17, 0.18)', background: '#FFFFFF', color: 'var(--color-text-dark)', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' };
 // Telefon: edytor siedzi w karcie wyniku i w <details>, więc wcięcia są małe (clamp), żeby pola miały szerokość.
-const sekcjaStyl = { border: '1px solid rgba(17, 17, 17, 0.1)', borderRadius: '16px', padding: '0.75rem clamp(0.55rem, 2vw, 0.9rem)', margin: '0 0 1rem', minWidth: 0 };
+const sekcjaStyl = { border: '1px solid rgba(17, 17, 17, 0.1)', borderRadius: '12px', padding: '0.75rem clamp(0.55rem, 2vw, 0.9rem)', margin: '0 0 1rem', minWidth: 0 };
 const wiersz = { display: 'grid', gap: '0.5rem', padding: '0.75rem 0', borderTop: '1px solid rgba(17, 17, 17, 0.08)', minWidth: 0 };
 
 const tytulLinku = (l) => l.tytul.trim() || l.url;
@@ -149,7 +149,7 @@ export default function LlmsTxtEdytor({ model, onZmiana, en = false, de = false 
           const wszystkie = sek.linki.length > 0 && sek.linki.every((l) => l.wPliku);
           return (
             <fieldset key={sek.id} className="r-stan" style={{ ...sekcjaStyl, '--i': Math.min(i, 5) }}>
-              <legend style={{ padding: '0 0.4rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--w-tusz-2)' }}>
+              <legend style={{ padding: '0 0.4rem', fontSize: 'var(--t-przypis)', fontWeight: 700, color: 'var(--w-tusz-2)' }}>
                 {opt ? OPTIONAL : t.sekcja(i + 1, n)}
               </legend>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'end' }}>
@@ -181,7 +181,7 @@ export default function LlmsTxtEdytor({ model, onZmiana, en = false, de = false 
                             <input type="checkbox" checked={l.wPliku} aria-describedby={idUrl} onChange={(e) => onZmiana(zmienLink(model, l.id, { wPliku: e.target.checked }))} style={{ width: '1.15rem', height: '1.15rem' }} />
                             {t.wPliku}
                           </label>
-                          <span id={idUrl} style={{ fontSize: '0.8125rem', lineHeight: 1.45, color: 'var(--w-tusz-2)', overflowWrap: 'anywhere', paddingTop: '0.2rem', minWidth: 0 }}>{l.url}</span>
+                          <span id={idUrl} style={{ fontSize: 'var(--t-przypis)', lineHeight: 1.45, color: 'var(--w-tusz-2)', overflowWrap: 'anywhere', paddingTop: '0.2rem', minWidth: 0 }}>{l.url}</span>
                         </div>
                         <label style={etykieta}>
                           {t.tytul}

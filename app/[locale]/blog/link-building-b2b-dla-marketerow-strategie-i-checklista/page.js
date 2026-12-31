@@ -160,7 +160,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
             </span>
           </div>
 
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
@@ -181,7 +181,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 Effective B2B link building in 2026 rests on three pillars: proprietary-data digital PR, ecosystem partnerships, and bylined industry articles rather than mass directories or PBNs. At AI SEO COMPANY, retainers include 2 links/month in SEO Standard and 4 links/month in SEO Premium, and you can benchmark domain authority across ~135 million Common Crawl domains free.
               </AnswerBox>
 
-              <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+              <p style={{ fontSize: 'var(--t-h4)', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                 An online marketing expert presents a complete guide - B2B link building for marketers: a step-by-step strategy and checklist.
               </p>
 
@@ -189,7 +189,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               
               <p style={{ marginBottom: '1.5rem' }}>Three actions worth starting in the first month:</p>
               <ol>
-                <li><Link href="/audyt-seo">Audit</Link> existing relationships - check if partners, clients, and suppliers link to you correctly and if the links lead to the right pages (not just the homepage).</li>
+                <li><Link href="/audyt-seo">Audit existing relationships</Link> - check if partners, clients, and suppliers link to you correctly and if the links lead to the right pages (not just the homepage).</li>
                 <li>Preparation of one linkable asset - an industry report, ROI calculator, or benchmark based on internal data; this is currency for pitching to the media.</li>
                 <li>Identification of 15-20 industry publications read by your buyers and making initial contact with editors.</li>
               </ol>
@@ -240,7 +240,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               {/* ===== SECTION: Strategie ===== */}
               <h2 id="strategie">Effective B2B link building strategies step-by-step</h2>
               
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>1. Creating and promoting research-driven assets</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>1. Creating and promoting research-driven assets</h3>
               <p style={{ marginBottom: '1.5rem' }}>An industry report, benchmark, or survey is the best currency for pitching. One well-prepared study can bring many natural backlinks from publications that quote your data themselves.</p>
               <p style={{ marginBottom: '0.5rem' }}>How to do it:</p>
               <ul>
@@ -251,13 +251,13 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>After publication, monitor mentions and requests for quotes using <a href="https://ahrefs.com/alerts" target="_blank" rel="noopener noreferrer">Ahrefs Alerts</a> or <a href="https://www.google.com/alerts" target="_blank" rel="noopener noreferrer">Google Alerts</a>.</li>
               </ul>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>2. Digital PR and expert comments</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>2. Digital PR and expert comments</h3>
               <p style={{ marginBottom: '1.5rem' }}>Digital PR in B2B is about providing unique data and practitioner comments. Industry editors are looking for experts with real experience, not PR releases. Practical process: register on platforms connecting journalists with experts (<a href="https://featured.com/" target="_blank" rel="noopener noreferrer">Featured.com (HARO)</a> and <a href="https://muckrack.com/" target="_blank" rel="noopener noreferrer">Muck Rack</a>) and respond to queries within 2-4 hours of their appearance. Speed of response is key here.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>3. Guest articles with a byline</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>3. Guest articles with a byline</h3>
               <p style={{ marginBottom: '1.5rem' }}>Choose 5-10 publications that your buyers actually read. Propose a topic that solves a specific reader problem rather than promoting your company. Editorial boards reject pitches that sound like ads.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>4. Broken link building</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>4. Broken link building</h3>
               <p style={{ marginBottom: '1.5rem' }}>Find pages in your industry with broken links leading to non-existent resources, then propose your own resource as a replacement. Outreach conversion in this tactic is moderate and depends on segment alignment.</p>
               <p style={{ marginBottom: '0.5rem' }}>Broken link building checklist:</p>
               <ul>
@@ -267,13 +267,13 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>Send a personalized message to the webmaster with a specific replacement proposal.</li>
               </ul>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>5. Ecosystem partnerships</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>5. Ecosystem partnerships</h3>
               <p style={{ marginBottom: '1.5rem' }}>Document all technology partners, integrators, and complementary service providers. Each of these partnerships is a potential link to an integration page, case study, or product page.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>6. Thought leadership and conference activity</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>6. Thought leadership and conference activity</h3>
               <p style={{ marginBottom: '1.5rem' }}>Speaking at industry conferences, participating in podcasts, and expert panels generate links from speaker profiles, event pages, and summary articles. In B2B, buyers often trust people more than companies, so building the personal brand of key experts directly supports the link program.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>7. Client case studies</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>7. Client case studies</h3>
               <p style={{ marginBottom: '1.5rem' }}>A joint case study with a client who is a recognizable brand brings a link from their site and simultaneously acts as a powerful sales argument. Propose mutual publication to the client: you describe the results, they link to your case study.</p>
               <p style={{ marginBottom: '1.5rem' }}>Pro tip: Before you start cold outreach, review existing business relationships. Partners, suppliers, and clients who already know you have a much higher response rate than cold contacts. Start with them and gather your first links without outreach costs.</p>
 
@@ -287,7 +287,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <h2 id="jakosc-linku">How to assess link quality before adding it to your profile?</h2>
               <p style={{ marginBottom: '1.5rem' }}>Not every link you can get is worth getting. The matrix below helps you decide quickly. A professional <Link href="/audyt-seo">SEO audit</Link> always includes an analysis of the existing link profile&apos;s quality.</p>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Criterion</th>
@@ -319,7 +319,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>Leads and conversions from organic traffic attributed to supported pages via <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics 4</a> or CRM.</li>
               </ul>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Dimension</th>
@@ -335,7 +335,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                   </tbody>
                 </table>
               </div>
-              <p style={{ marginBottom: '1.5rem' }}>Indicative cost brackets for a link building program: a solid digital PR + outreach program usually costs more than cheap, mass link building, but brings a better return. Check details in our article: <Link href="/blog/ile-kosztuje-seo-w-polsce-cennik-i-pakiety-2026">how much SEO costs</Link> in 2026. Example brackets: PR cost 3-10k PLN/month, guest outreach 2-6k PLN/month, PR + outreach mix 5-15k PLN/month (approximately).</p>
+              <p style={{ marginBottom: '1.5rem' }}>Indicative cost brackets for a link building program: a solid digital PR + outreach program usually costs more than cheap, mass link building, but brings a better return. Check details in our article: <Link href="/blog/ile-kosztuje-seo-w-polsce-cennik-i-pakiety-2026">how much SEO costs in 2026</Link>. Example brackets: PR cost 3-10k PLN/month, guest outreach 2-6k PLN/month, PR + outreach mix 5-15k PLN/month (approximately).</p>
 
               {/* ===== SECTION: Outsourcing ===== */}
               <h2 id="outsourcing">When to outsource link building and how to choose an agency?</h2>
@@ -394,7 +394,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <h2 id="wnioski">Key takeaways</h2>
               <p style={{ marginBottom: '1.5rem' }}>Effective B2B link building requires a system that combines proprietary data, relationships with industry editorial boards, and strategic partnerships, rather than mass outreach to random websites.</p>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Point</th>
@@ -431,7 +431,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <p style={{ marginBottom: '1.5rem' }}>We run link building within our SEO packages (2 links per month in SEO Standard, 4 in SEO Premium); larger digital PR programs are quoted individually. Link profile review is part of the work in the packages.</p>
               <p style={{ marginBottom: '1.5rem' }}>If you want to know which publications your buyers read and how quickly you can get your first editorial links, contact us and schedule an initial consultation. We will prepare a campaign brief tailored to your industry and budget.</p>
 
-              <div style={{ fontSize: "1.25rem", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Useful tools and resources for further reading</div>
+              <div style={{ fontSize: "var(--t-wstep)", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Useful tools and resources for further reading</div>
               <p style={{ marginBottom: '0.5rem' }}>Analysis and monitoring tools:</p>
               <ul>
                 <li><a href="https://ahrefs.com/" target="_blank" rel="noopener noreferrer">Ahrefs</a> - link profile analysis, monitoring new and lost links, identifying targets for broken link building.</li>
@@ -445,7 +445,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
 
               <p style={{ marginBottom: '1.5rem' }}>How to organize a pilot: choose one tactic (e.g., broken link building or partner outreach), define 10-15 targets, run the campaign for 4-6 weeks, and evaluate the response rate and publication conversion. Pilot results provide a real basis for a decision on the program&apos;s scale.</p>
 
-              <div style={{ fontSize: "1.25rem", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Recommendation</div>
+              <div style={{ fontSize: "var(--t-wstep)", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Recommendation</div>
               <p style={{ marginBottom: '1.5rem' }}><Link href="/">SEO Agency</Link> | Branding, Web Design & Positioning - AI SEO COMPANY</p>
           </div>
         </div>
@@ -480,7 +480,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
 
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
@@ -501,7 +501,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 Skuteczny link building B2B w 2026 roku łączy 3 filary: dane własne (digital PR), partnerstwa branżowe i publikacje eksperckie zamiast masowych katalogów czy sieci PBN. W AI SEO COMPANY pakiety obejmują 2 linki miesięcznie w SEO Standard i 4 linki w SEO Premium, a siłę profilu na grafie Common Crawl (ok. 135 mln domen) sprawdzisz za darmo.
               </AnswerBox>
 
-              <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+              <p style={{ fontSize: 'var(--t-h4)', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                 Kompletny przewodnik dla marketerów: strategie linkowania B2B i checklista krok po kroku, także do pobrania w PDF.
               </p>
 
@@ -509,7 +509,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               
               <p style={{ marginBottom: '1.5rem' }}>Trzy działania, które warto uruchomić w pierwszym miesiącu:</p>
               <ol>
-                <li><Link href="/audyt-seo">Audyt</Link> istniejących relacji - sprawdź, czy partnerzy, klienci i dostawcy linkują do Ciebie poprawnie i czy linki prowadzą do właściwych stron (nie tylko do strony głównej).</li>
+                <li><Link href="/audyt-seo">Audyt istniejących relacji</Link> - sprawdź, czy partnerzy, klienci i dostawcy linkują do Ciebie poprawnie i czy linki prowadzą do właściwych stron (nie tylko do strony głównej).</li>
                 <li>Przygotowanie jednego linkable asset - raport branżowy, kalkulator ROI lub benchmark oparty na danych własnych; to waluta do pitchowania mediom.</li>
                 <li>Identyfikacja 15-20 publikacji branżowych czytanych przez Twoich kupujących i nawiązanie pierwszego kontaktu z redaktorami.</li>
               </ol>
@@ -560,7 +560,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               {/* ===== SECTION: Strategie ===== */}
               <h2 id="strategie">Skuteczne strategie pozyskiwania linków B2B krok po kroku</h2>
               
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>1. Tworzenie i promocja research-driven assets</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>1. Tworzenie i promocja research-driven assets</h3>
               <p style={{ marginBottom: '1.5rem' }}>Raport branżowy, benchmark lub badanie ankietowe to najlepsza waluta do pitchowania. Jedno dobrze przygotowane badanie może przynieść wiele naturalnych backlinków z publikacji, które same cytują Twoje dane.</p>
               <p style={{ marginBottom: '0.5rem' }}>Jak to zrobić:</p>
               <ul>
@@ -571,13 +571,13 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>Po publikacji monitoruj wzmianki i prośby o cytowanie przez <a href="https://ahrefs.com/alerts" target="_blank" rel="noopener noreferrer">Ahrefs Alerts</a> lub <a href="https://www.google.com/alerts" target="_blank" rel="noopener noreferrer">Google Alerts</a>.</li>
               </ul>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>2. Digital PR i komentarze eksperckie</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>2. Digital PR i komentarze eksperckie</h3>
               <p style={{ marginBottom: '1.5rem' }}>Digital PR w B2B polega na dostarczaniu unikalnych danych i komentarzy praktyków. Redaktorzy branżowi szukają ekspertów z realnym doświadczeniem, nie PR-owych komunikatów. Praktyczny proces: zarejestruj się w serwisach łączących dziennikarzy z ekspertami (<a href="https://featured.com/" target="_blank" rel="noopener noreferrer">Featured.com (HARO)</a> oraz <a href="https://muckrack.com/" target="_blank" rel="noopener noreferrer">Muck Rack</a>) i odpowiadaj na zapytania w ciągu 2-4 godzin od ich pojawienia się. Szybkość odpowiedzi jest tu kluczowa.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>3. Artykuły gościnne z byline</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>3. Artykuły gościnne z byline</h3>
               <p style={{ marginBottom: '1.5rem' }}>Wybierz 5-10 publikacji, które Twoi kupujący rzeczywiście czytają. Zaproponuj temat, który rozwiązuje konkretny problem czytelnika, a nie promuje Twoją firmę. Redakcje odrzucają pitche, które brzmią jak reklamy.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>4. Broken link building</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>4. Broken link building</h3>
               <p style={{ marginBottom: '1.5rem' }}>Znajdź strony w Twojej branży z uszkodzonymi linkami prowadzącymi do nieistniejących zasobów, a następnie zaproponuj własny zasób jako zamiennik. Konwersja outreachu w tej taktyce jest umiarkowana i zależy od dopasowania segmentu.</p>
               <p style={{ marginBottom: '0.5rem' }}>Checklista broken link building:</p>
               <ul>
@@ -587,13 +587,13 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>Wyślij spersonalizowaną wiadomość do webmastera z konkretną propozycją zamiany.</li>
               </ul>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>5. Partnerstwa ekosystemowe</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>5. Partnerstwa ekosystemowe</h3>
               <p style={{ marginBottom: '1.5rem' }}>Udokumentuj wszystkich partnerów technologicznych, integratorów i dostawców komplementarnych usług. Każde z tych partnerstw to potencjalny link do strony integracji, case study lub strony produktowej.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>6. Thought leadership i aktywność konferencyjna</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>6. Thought leadership i aktywność konferencyjna</h3>
               <p style={{ marginBottom: '1.5rem' }}>Wystąpienia na branżowych konferencjach, udział w podcastach i panelach eksperckich generują linki z profili prelegentów, stron wydarzeń i artykułów podsumowujących. W B2B kupujący często ufają ludziom bardziej niż firmom, więc budowanie marki osobistej kluczowych ekspertów bezpośrednio wspiera program linkowy.</p>
 
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>7. Case studies z klientami</h3>
+              <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 600, color: 'var(--w-tusz)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>7. Case studies z klientami</h3>
               <p style={{ marginBottom: '1.5rem' }}>Wspólne case study z klientem, który jest rozpoznawalną marką, przynosi link z jego strony i jednocześnie działa jako potężny argument sprzedażowy. Zaproponuj klientowi wzajemną publikację: Ty opisujesz wyniki, on linkuje do Twojego case study.</p>
               <p style={{ marginBottom: '1.5rem' }}>Porada profesjonalisty: Zanim zaczniesz cold outreach, przejrzyj istniejące relacje biznesowe. Partnerzy, dostawcy i klienci, którzy już Cię znają, mają znacznie wyższy wskaźnik odpowiedzi niż zimne kontakty. Zacznij od nich i zbierz pierwsze linki bez kosztów outreachu.</p>
 
@@ -607,7 +607,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <h2 id="jakosc-linku">Jak ocenić jakość linku przed przyjęciem go do profilu?</h2>
               <p style={{ marginBottom: '1.5rem' }}>Nie każdy link, który możesz zdobyć, warto zdobywać. Poniższa macierz pomaga szybko zdecydować. Profesjonalny <Link href="/audyt-seo">audyt SEO</Link> zawsze zawiera analizę jakości istniejącego profilu linkowego.</p>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Kryterium</th>
@@ -639,7 +639,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
                 <li>Leady i konwersje z ruchu organicznego przypisane do wspieranych stron przez <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics 4</a> lub CRM.</li>
               </ul>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Wymiar</th>
@@ -743,7 +743,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <h2 id="wnioski">Kluczowe wnioski</h2>
               <p style={{ marginBottom: '1.5rem' }}>Skuteczny link building B2B wymaga systemu łączącego dane własne, relacje z redakcjami branżowymi i strategiczne partnerstwa, a nie masowego outreachu do przypadkowych stron.</p>
               <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '1rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--t-tekst)' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--w-linia)' }}>
                       <th style={{ padding: '0.75rem' }}>Punkt</th>
@@ -782,7 +782,7 @@ export default async function ArticleLinkBuildingB2bPage({ params }) {
               <p style={{ marginBottom: '1.5rem' }}>Link building prowadzimy w ramach pakietów SEO (2 linki miesięcznie w SEO Standard, 4 w SEO Premium); programy digital PR wyceniamy indywidualnie. Przegląd profilu linków jest elementem pracy w pakietach.</p>
               <p style={{ marginBottom: '1.5rem' }}>Jeśli chcesz wiedzieć, które publikacje czytają Twoi kupujący i jak szybko możesz zdobyć pierwsze editorialne linki, skontaktuj się z nami i umów wstępną konsultację. Przygotujemy brief kampanii dopasowany do Twojej branży i budżetu.</p>
 
-              <div style={{ fontSize: "1.25rem", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Przydatne narzędzia i źródła do dalszej lektury</div>
+              <div style={{ fontSize: "var(--t-wstep)", fontWeight: 600, marginTop: "2rem", marginBottom: "1rem", color: "var(--w-tusz)" }}>Przydatne narzędzia i źródła do dalszej lektury</div>
               <p style={{ marginBottom: '0.5rem' }}>Narzędzia do analizy i monitoringu:</p>
               <ul>
                 <li><a href="https://ahrefs.com/" target="_blank" rel="noopener noreferrer">Ahrefs</a> - analiza profilu linkowego, monitoring nowych i utraconych linków, identyfikacja celów do broken link building.</li>

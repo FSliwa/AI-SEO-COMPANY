@@ -5,6 +5,7 @@
 
 import { useLocale } from 'next-intl';
 import { dokladnie, okresGsc, odmianaPl } from '@/lib/formatGsc';
+import { dzien } from '@/lib/nowa/portfolio';
 import { useRealizacjeGsc } from '@/lib/useRealizacjeGsc';
 import './DowodyGsc.css';
 
@@ -26,11 +27,17 @@ export default function DowodyGsc() {
             const m = metryki[id];
             const tygodnie = serie[id];
             const max = Math.max(...tygodnie.map((t) => t[2]), 1);
+            const n = tygodnie.length;
+            // Podpisane są dwa słupki: ostatni i najwyższy (gdy nie stoi tuż obok). Resztę pokazuje dymek pod kursorem.
+            const szczyt = tygodnie.findIndex((t) => t[2] === max);
+            const opisane = szczyt >= 0 && n - 1 - szczyt > 1 ? [szczyt, n - 1] : [n - 1];
             return (
               <li key={id} className="dowody-gsc-karta" data-w-oknie="">
                 <div className="dowody-gsc-slupki" aria-hidden="true">
-                  {tygodnie.map((t, i) => <span key={t[0]} style={{ '--h': `${Math.max(3, Math.round((t[2] / max) * 100))}%`, '--i': i }} />)}
+                  {tygodnie.map((t, i) => <span key={t[0]} style={{ '--h': `${Math.max(3, Math.round((t[2] / max) * 100))}%`, '--i': i }} data-w={`${dzien(t[0], en ? 'en' : 'pl')}-${dzien(t[1], en ? 'en' : 'pl')}: ${dokladnie(t[2], en ? 'en' : 'pl')}`} />)}
+                  {opisane.map((i) => <b key={i} style={{ '--h': `${Math.max(3, Math.round((tygodnie[i][2] / max) * 100))}%`, '--x': `${((i + 0.5) / n) * 100}%` }}>{dokladnie(tygodnie[i][2], en ? 'en' : 'pl')}</b>)}
                 </div>
+                <p className="dowody-gsc-os" aria-hidden="true"><span>{dzien(tygodnie[0][0], en ? 'en' : 'pl')}</span><span>{dzien(tygodnie[n - 1][1], en ? 'en' : 'pl')}</span></p>
                 <span className="dowody-gsc-nazwa">{nazwa}</span>{' '}
                 <strong className="dowody-gsc-liczba">{dokladnie(m.totalClicks, en ? 'en' : 'pl')}</strong>{' '}
                 <span className="dowody-gsc-opis">

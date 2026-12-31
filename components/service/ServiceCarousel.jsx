@@ -1,13 +1,11 @@
-'use client';
-
-// Filary usługi (30.12.2026, runda 9). Do tej pory karuzela białych pudełek uciętych na krawędzi ekranu.
-// Teraz: jeden otwarty panel z rysunkiem, reszta złożona do grzbietów. Najechanie, kliknięcie albo Tab otwiera
-// następny, a sąsiednie robią mu miejsce (nagranie 29, „Accordion”). Panele mają stałą szerokość: zmienia się
-// tylko translate i clip-path, więc układ nie jest przeliczany. Na telefonie i tablecie panele stoją jeden pod
-// drugim z całą treścią. Tekst jest zawsze w HTML. Nazwa pliku została, żeby nie ruszać importów czterech stron.
-import { useRef, useState } from 'react';
+// Filary usługi (runda 12, 30.12.2026). Koniec grzbietów z obróconym napisem: wszystkie filary widać naraz,
+// w siatce 7/5 i 5/7, każdy z metryką, tekstem i przedmiotem „przed i po” z jego własnej treści
+// (R12Przedmiot). Nazwa pliku została, żeby nie ruszać importów.
 import { useLocale } from 'next-intl';
+import { klasaH2 } from '@/lib/klasaH1';
 import Figura from '@/components/Figura';
+import R12Przedmiot from './R12Przedmiot';
+import { rodzajPrzedmiotu } from './R12Rodzaj';
 import './Filary.css';
 
 const MOTYWY = ['noc', 'pomarancz', 'brzoskwinia', 'noc'];
@@ -16,55 +14,34 @@ const razem = (t) => t.split(/(\d+-\d+)/).map((cz, i) => (i % 2 ? <span key={i} 
 const DOMYSLNE = ['wzrost', 'podium', 'klaster', 'linki'];
 
 export default function ServiceCarousel({ tag, title, subtitle, items }) {
-  const jezyk = useLocale();
-  const pl = jezyk === 'pl';
-  const [otwarty, setOtwarty] = useState(0);
-  const zegar = useRef(0);
+  const pl = useLocale() === 'pl';
   const w = (item, pole) => (pl ? item[pole] : (item[`${pole}En`] || item[pole]));
-
-  // Krótka zwłoka: przejazd myszą przez panele nie otwiera każdego po drodze.
-  const zamiar = (i) => (e) => {
-    if (e.pointerType !== 'mouse') return;
-    clearTimeout(zegar.current);
-    zegar.current = setTimeout(() => setOtwarty(i), 90);
-  };
 
   return (
     <section className="filary">
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{tag}</div>
-          <h2>{title}</h2>
+          <h2 className={klasaH2(title)}>{title}</h2>
           {subtitle && <p>{subtitle}</p>}
         </div>
-        <div className="filary-rzad" style={{ '--ile': items.length }} onPointerLeave={() => clearTimeout(zegar.current)}>
-          {items.map((item, i) => (
-            <article
-              key={w(item, 'title')}
-              className="filar"
-              data-motyw={item.motyw || MOTYWY[i % MOTYWY.length]}
-              data-otwarty={otwarty === i ? '' : undefined}
-              data-grzbiet={w(item, 'metric')}
-              style={{ '--nr': i, '--za': i > otwarty ? 1 : 0 }}
-              onPointerEnter={zamiar(i)}
-            >
-              <div className="filar-tresc">
-                {item.number && <p className="filar-etykieta">{w(item, 'number')}</p>}
-                <div className="filar-metryka">{w(item, 'metric')}</div>
-                <h3>{w(item, 'title')}</h3>
-                <p>{razem(w(item, 'description'))}</p>
-              </div>
-              <div className="filar-figura"><Figura nazwa={item.figura || DOMYSLNE[i % DOMYSLNE.length]} /></div>
-              <button
-                type="button"
-                className="filar-przycisk"
-                aria-expanded={otwarty === i}
-                aria-label={`${{ pl: 'Pokaż', de: 'Anzeigen' }[jezyk] || 'Show'}: ${w(item, 'title')}`}
-                onClick={() => setOtwarty(i)}
-                onFocus={() => setOtwarty(i)}
-              />
-            </article>
-          ))}
+        <div className="fl" data-ile={items.length}>
+          {items.map((item, i) => {
+            const rodzaj = rodzajPrzedmiotu(`${w(item, 'title')} ${w(item, 'metric')}`);
+            return (
+              <article key={w(item, 'title')} className="fl-pole" data-motyw={item.motyw || MOTYWY[i % MOTYWY.length]}>
+                <div className="fl-tresc">
+                  {item.number && <p className="fl-etykieta">{w(item, 'number')}</p>}
+                  <div className="fl-metryka">{w(item, 'metric')}</div>
+                  <h3>{w(item, 'title')}</h3>
+                  <p className="fl-opis">{razem(w(item, 'description'))}</p>
+                </div>
+                <div className="fl-przedmiot">
+                  {rodzaj ? <R12Przedmiot rodzaj={rodzaj} /> : <Figura nazwa={item.figura || DOMYSLNE[i % DOMYSLNE.length]} />}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

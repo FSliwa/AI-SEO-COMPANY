@@ -88,7 +88,7 @@ export default async function ArticleTechnicalSeoAuditChecklist({ params }) {
               SEO Analysis
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Technical SEO Audit Checklist for Digital Marketers
           </h1>
           <Byline sciezka="/blog/technical-seo-audit-checklist" takzeEn />
@@ -450,7 +450,7 @@ function ArtykulAudytTechnicznySeo({ locale }) {
               Techniczne SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Audyt techniczny SEO: checklista z progami liczbowymi
           </h1>
           <Byline sciezka="/blog/audyt-techniczny-seo" />

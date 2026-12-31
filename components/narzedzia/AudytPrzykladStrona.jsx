@@ -7,6 +7,7 @@
 // /en/blog/technical-seo-audit-checklist to LISTA kontrolna; ta strona pokazuje GOTOWY raport i jego format.
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -88,7 +89,7 @@ export default function AudytPrzykladStrona() {
             <div className="section-tag sz-tag">
               <span className="asterisk">✳</span> SEO audit example
             </div>
-            <h1 className="sz-h1">{H1}</h1>
+            <h1 className={['sz-h1', klasaH1(H1)].filter(Boolean).join(' ')}>{H1}</h1>
             <Byline data={DATA} takzeEn />
             <AnswerBox etykieta="Short answer">{LEAD}</AnswerBox>
             <p className="sz-cta">

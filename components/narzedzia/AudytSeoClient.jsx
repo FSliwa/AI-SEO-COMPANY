@@ -606,7 +606,7 @@ export default function AudytSeoClient() {
                 : w.psi.przebiegi === 1 ? (en ? ' Performance comes from a single run; a single run can vary by about 10 points.' : ' Wydajność pochodzi z jednego pomiaru; pojedynczy pomiar może się różnić o ok. 10 punktów.') : null}</p>
           )}
           {cruxPole && (cruxPole.lcpMs != null || cruxPole.inpMs != null || cruxPole.cls != null) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: '0.8125rem', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: 'var(--t-przypis)', fontVariantNumeric: 'tabular-nums' }}>
               <strong style={{ color: 'var(--w-tusz)' }}>
                 {en ? 'Chrome CrUX field data (28d):' : 'Dane polowe Chrome CrUX (28 dni):'}
               </strong>
@@ -759,7 +759,7 @@ export default function AudytSeoClient() {
               </div>
 
               {fixPack && (
-                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '16px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
+                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--w-tusz)' }}>
                     {en ? 'Copy-Paste Fix Pack (ready snippets for your site)' : 'Copy-Paste Fix Pack (gotowe bloki kodu do wdrożenia)'}
                   </summary>
@@ -842,7 +842,7 @@ export default function AudytSeoClient() {
                 )}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', marginTop: '0.55rem', minWidth: 0, maxWidth: '100%' }}>
-                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '8px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '6px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
                   {kodHtmlBadge}
                 </code>
                 <button
@@ -863,7 +863,7 @@ export default function AudytSeoClient() {
                   {skopiowanoBadge ? (en ? 'Copied!' : 'Skopiowano!') : (en ? 'Copy badge HTML' : 'Kopiuj kod odznaki')}
                 </button>
               </div>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.45rem', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={badgeNofollow}

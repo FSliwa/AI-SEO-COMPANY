@@ -1,18 +1,21 @@
-// Zasady jako wiersze: duże hasło po lewej, tytuł i opis obok (klasy z components/Wiersze.css).
-import '../Wiersze.css';
+// Zasady jako kafle: dwa duże i trzy mniejsze, hasło jako główny element (runda 12).
 import './om.css';
+
+const MOTYWY = ['noc', 'pomarancz', 'brzoskwinia', 'papier', 'brzoskwinia'];
 
 export default function Zasady({ pozycje, Tytul = 'h3' }) {
   return (
-    <ul className="wiersze wiersze--figury om-zasady">
-      {pozycje.map((p) => (
-        <li key={p.tytul} className="wiersz" data-w-oknie="">
-          <div className="om-haslo">
-            {p.haslo && <span className="om-haslo-duze">{p.haslo}</span>}
-            <span className="om-haslo-opis">{p.etykieta}</span>
+    <ul className="r12-zasady">
+      {pozycje.map((p, i) => (
+        <li key={p.tytul} className="r12s-kafel" data-motyw={MOTYWY[i % 5]}>
+          <p className="r12s-haslo">
+            {p.haslo && <span className="r12-haslo-duze">{p.haslo}</span>}
+            <span className="r12-haslo-opis">{p.etykieta}</span>
+          </p>
+          <div>
+            <Tytul className="r12-kafel-tytul">{p.tytul}</Tytul>
+            <p className="r12-kafel-tresc">{p.tresc}</p>
           </div>
-          <Tytul className="wiersz-tytul">{p.tytul}</Tytul>
-          <div className="wiersz-tresc"><p>{p.tresc}</p></div>
         </li>
       ))}
     </ul>

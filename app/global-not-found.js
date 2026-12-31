@@ -22,6 +22,8 @@
 //   bo tu nie ma NextIntlClientProvider.
 import './globals.css';
 import './wyglad.css';
+// Rozmiary pisma (--t-h2, --t-wstep…) są w :root tego pliku. Bez niego nagłówki 404 miały wielkość tekstu.
+import './nowa-most.css';
 import '@/components/Strona404.css';
 import Link from 'next/link';
 import Rysunek404 from '@/components/Rysunek404';
@@ -53,7 +55,7 @@ export default function GlobalNotFound() {
             <div className="n404-tekst">
               <Link href="/" prefetch={false} className="n404-logo" aria-label="AI SEO COMPANY - strona główna">
                 {/* eslint-disable-next-line @next/next/no-img-element -- statyczny SVG logotypu, bez optymalizacji */}
-                <img src="/nowa/logo-z-napisem-na-ciemne.svg" alt="Logotyp AI SEO COMPANY" width={137} height={42} />
+                <img src="/marka/logo-na-ciemne.svg" alt="Logotyp AI SEO COMPANY" width={165} height={40} />
               </Link>
               <h1>Nie ma takiej strony (404)</h1>
               <p className="n404-podtytul" lang="en">Page not found</p>

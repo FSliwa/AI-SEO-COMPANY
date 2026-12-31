@@ -622,12 +622,12 @@ export function IndexNowBingClient() {
               <div className="sp2-kafel" style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
                 <div style={{ minWidth: 0, maxWidth: '100%' }}>
                   <p className="sp2-kafel-etykieta">{en ? 'Generated 128-bit IndexNow Key' : 'Twój 32-znakowy klucz IndexNow'}</p>
-                  <p className="sp2-kafel-wartosc" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: '1rem' }}>
+                  <p className="sp2-kafel-wartosc" style={{ fontFamily: 'var(--w-mono, monospace)', fontSize: 'var(--t-tekst)' }}>
                     {kluczBazowy}
                   </p>
                   <p className="narz-mikro" style={{ margin: '0.3rem 0 0', overflowWrap: 'anywhere' }}>
                     {en ? 'File:' : 'Plik:'}{' '}
-                    <code style={{ fontSize: '0.8125rem', display: 'inline-block', maxWidth: '100%', overflowX: 'auto', whiteSpace: 'nowrap', verticalAlign: 'bottom' }}>{nazwaPlikuKlucza}</code>
+                    <code style={{ fontSize: 'var(--t-przypis)', display: 'inline-block', maxWidth: '100%', overflowX: 'auto', whiteSpace: 'nowrap', verticalAlign: 'bottom' }}>{nazwaPlikuKlucza}</code>
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', minWidth: 0, maxWidth: '100%' }}>

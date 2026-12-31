@@ -3,6 +3,7 @@
 // vom 04.-05.11.2026, 7 Umsetzungsschritte, AppleFaq (FAQPage JSON-LD), ZrodlaDe, Contact und Footer.
 
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleSchema from '@/components/ArticleSchema';
 import AnswerBox from '@/components/AnswerBox';
@@ -20,7 +21,7 @@ import { maWersjeDe, wpisDe } from '@/lib/stronyDe';
 import { CHATGPT_DE, STAND_CHATGPT_DE } from '@/lib/de/chatgpt';
 
 const KLUCZ = '/pozycjonowanie-w-ai/chatgpt';
-const tekstStyl = { margin: 0, fontSize: '1rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
+const tekstStyl = { margin: 0, fontSize: 'var(--t-tekst)', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
 const linkStyl = { textDecoration: 'underline' };
 
 function Verweis({ schluessel, children }) {
@@ -55,7 +56,7 @@ export default function ChatgptSeiteDe() {
         <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{CHATGPT_DE.tag}</div>
-            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
+            <h1 className={klasaH1(h1)} lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
               {h1}
             </h1>
             <p lang="de" className="hero-wstep" style={tekstStyl}>
@@ -94,7 +95,7 @@ export default function ChatgptSeiteDe() {
         <div className="ai-szer">
           <div className="section-header ai-glowa">
             <div className="section-tag">Datenquellen</div>
-            <h2 lang="de" className="w-kropka">Woher ChatGPT seine Unternehmens-Empfehlungen nimmt: Unsere Messung</h2>
+            <h2 lang="de" className="w-kropka h-dlugi">Woher ChatGPT seine Unternehmens-Empfehlungen nimmt: Unsere Messung</h2>
           </div>
           <div className="ai-tekst ai-tekst--tabela">
             <p lang="de">

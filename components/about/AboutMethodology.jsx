@@ -1,8 +1,7 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import Figura from '../Figura';
-import Proces from '../service/Proces';
+import R12Droga from './R12Droga';
 import './om.css';
 
 const methodologyStages = [
@@ -41,18 +40,10 @@ export default function AboutMethodology() {
           <h2 className="w-kropka">{pl ? 'Trzy etapy do dominacji w Google' : 'Three steps to Google dominance'}</h2>
           <p>{pl ? 'Poznaj proces, dzięki któremu prowadzimy marki do widoczności w wynikach wyszukiwania.' : 'Explore the process we use to build brands\' visibility in search results.'}</p>
         </div>
-        <Proces
+        <R12Droga
           etykieta={pl ? methodologyStages[0].krok : methodologyStages[0].krokEn}
           Tytul="div"
-          kroki={methodologyStages.map((s) => ({
-            tytul: pl ? s.metric : s.metricEn,
-            tresc: (
-              <>
-                <p>{pl ? s.metricSubtitle : s.metricSubtitleEn}</p>
-                <Figura nazwa={s.figura} motyw="noc" className="om-figura" />
-              </>
-            ),
-          }))}
+          kroki={methodologyStages.map((s) => ({ figura: s.figura, tytul: pl ? s.metric : s.metricEn, tresc: pl ? s.metricSubtitle : s.metricSubtitleEn }))}
         />
       </div>
     </section>

@@ -3,7 +3,7 @@
    i linki dostają styl tutaj (moduł zamiast zmian w globals.css). */
 
 .tresc {
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   line-height: 1.7;
   color: var(--w-tusz); /* runda 7: #333333 było spoza palety */
 }
@@ -53,7 +53,7 @@
 }
 
 .h3 {
-  font-size: clamp(1.125rem, 2.4vw, 1.25rem);
+  font-size: var(--t-wstep);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -64,7 +64,7 @@
 
 .uwaga {
   margin: 1rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--t-przypis);
   line-height: 1.55;
   color: var(--w-tusz-2);
 }

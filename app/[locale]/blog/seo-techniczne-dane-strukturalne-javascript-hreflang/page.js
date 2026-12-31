@@ -7,6 +7,7 @@
 // Fakty zewnętrzne: źródła pierwotne z listy ZRODLA. Wycofanie wyników FAQ (7.05.2026) i stanowisko
 // Google wobec llms.txt sprawdzone 23.11.2026.
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { LASTMOD } from '@/lib/lastmod';
 import Header from '@/components/Header';
@@ -32,7 +33,7 @@ const H1 = 'SEO techniczne: dane strukturalne, JavaScript, hreflang i migracje';
 const DATA_PUBLIKACJI = blogPosts.find((p) => p.slug === SCIEZKA)?.date ?? '2026-12-23';
 const DATA_ZMIANY = LASTMOD[URL_STRONY] ?? DATA_PUBLIKACJI;
 
-const PODPIS_TABELI = { captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' };
+const PODPIS_TABELI = { captionSide: 'bottom', textAlign: 'left', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' };
 
 const W_SKROCIE = [
   ['Najpierw dostępność, potem treść', 'Strona musi być możliwa do pobrania, wyrenderowania i zaindeksowania, zanim jej jakość zacznie mieć znaczenie.'],
@@ -73,7 +74,7 @@ const ETAPY_MIGRACJI = [
 const PROGI_CWV = [
   ['LCP', 'Czas wyświetlenia największego elementu treści', 'do 2,5 s', '2,5-4 s', 'powyżej 4 s'],
   ['INP', 'Opóźnienie reakcji na interakcje', 'do 200 ms', '200-500 ms', 'powyżej 500 ms'],
-  ['CLS', 'Nieoczekiwane przesunięcia układu', 'do 0,1', '0,1-0,25', 'powyżej 0,25'],
+  ['CLS', <Link key="cls" href="/bledy-seo/obrazy-bez-wymiarow-cls">Nieoczekiwane przesunięcia układu</Link>, 'do 0,1', '0,1-0,25', 'powyżej 0,25'],
 ];
 
 const OBSZARY_AUDYTU = [
@@ -268,7 +269,7 @@ export default async function ArtykulSeoTechniczne({ params }) {
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
 

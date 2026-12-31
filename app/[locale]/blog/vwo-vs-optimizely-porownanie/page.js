@@ -77,7 +77,7 @@ export default async function ArticleVwoOptimizelyPage({ params }) {
               {locale === 'en' ? 'A/B Testing and CRO' : 'Testy A/B i CRO'}
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={locale === 'en' ? 'h-dlugi' : 'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {locale === 'en' ? 'VWO vs Optimizely: Which A/B Testing Platform Is Better for Most Marketing and E-commerce Teams?' : 'VWO vs Optimizely: porównanie platform do testów A/B'}
           </h1>
           <Byline sciezka="/blog/vwo-vs-optimizely-porownanie" takzeEn />

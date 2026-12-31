@@ -88,7 +88,7 @@ export default function Tarcza({ lang }) {
               return (
                 <g key={id}>
                   <path id={id} d={s.tor} fill="none" />
-                  <text fontSize="33" fontWeight="700" letterSpacing="-0.6" fill="#111111">
+                  <text fontSize="32" fontWeight="700" letterSpacing="-0.6" fill="#111111">
                     <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{s.nazwa}</textPath>
                   </text>
                 </g>

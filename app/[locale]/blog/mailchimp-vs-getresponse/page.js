@@ -80,7 +80,7 @@ export default async function ArticleMailchimpVsGetResponse({ params }) {
           "@id": "https://www.ai-seo-company.pl/o-nas#filip-sliwa",
           "name": "Filip Śliwa",
           "url": "https://www.ai-seo-company.pl/o-nas",
-          "jobTitle": "Specjalista SEO",
+          "jobTitle": "Prezes i specjalista SEO",
           "worksFor": { "@id": "https://www.ai-seo-company.pl/#organization" }
         },
         "publisher": { "@id": "https://www.ai-seo-company.pl/#organization" },
@@ -182,7 +182,7 @@ export default async function ArticleMailchimpVsGetResponse({ params }) {
             </span>
           </div>
 
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 

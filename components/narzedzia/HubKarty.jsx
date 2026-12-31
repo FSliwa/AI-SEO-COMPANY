@@ -1,45 +1,47 @@
-// Pozycje katalogu na hubie (runda 9, 30.12.2026), wspólne dla PL, EN i DE: dwa narzędzia na duży kadr,
-// reszta w wierszach, w których podgląd wyniku odsłania się po najechaniu; szablony z okładką pierwszej strony PDF.
+// Pozycje katalogu na hubie, wspólne dla PL, EN i DE: narzędzia jako spis, szablony z okładką pierwszej strony PDF.
 // Komponenty serwerowe, teksty przychodzą z huba.
 import NextLink from 'next/link';
 import Rozwin from './Rozwin';
 import PodgladPdf from './PodgladPdf';
 import h from './hub.module.css';
 
-const ROZMIARY = { duze: '(max-width: 899px) calc(100vw - 64px), 640px', wiersz: '(max-width: 699px) 120px, 320px' };
-
-export function HubNarzedzie({ duze, ciemne, Naglowek, href, cta, nazwa, opis, obraz, etykieta, children }) {
-  const wariant = duze ? 'duze' : 'wiersz';
+// Runda 13: narzędzie to wiersz spisu; obraz wskazanego pokazuje jeden duży podgląd (r13-rn-Spis.jsx).
+export function HubNarzedzie({ Naglowek, href, cta, nazwa, opis, obraz, etykieta, children }) {
   return (
-    <article className={duze ? `${h.duze}${ciemne ? ` ${h.ciemne}` : ''}` : h.wiersz} data-w-oknie={duze ? '' : undefined}>
+    <article className="rn-w">
       {obraz ? (
-        <figure className={h.kadr}>
+        <figure className="rn-w-kadr">
           {/* eslint-disable-next-line @next/next/no-img-element -- pliki WebP w trzech szerokościach (srcSet), bez optymalizatora */}
-          <img src={obraz.src} srcSet={obraz.srcSet} sizes={ROZMIARY[wariant]} alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
+          <img src={obraz.src} srcSet={obraz.srcSet} sizes="(max-width: 899px) calc(100vw - 40px), 760px" alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
           <figcaption>{obraz.podpis}</figcaption>
         </figure>
       ) : null}
-      <Naglowek className={h.nazwa}>
-        {href ? <NextLink href={href} data-cta={cta} className={h.link}>{nazwa}</NextLink> : nazwa}
+      <Naglowek className="rn-w-nazwa">
+        {href ? <NextLink href={href} data-cta={cta}>{nazwa}</NextLink> : nazwa}
       </Naglowek>
-      <div className={h.opis}>
-        <p>{opis}</p>
-        {children ? <Rozwin wariant={duze ? 'telefon' : 'zawsze'} etykieta={etykieta} className={h.coDostajesz}>{children}</Rozwin> : null}
+      <div className="rn-w-opis">
+        <div>
+          <p>{opis}</p>
+          {children ? <Rozwin etykieta={etykieta}>{children}</Rozwin> : null}
+        </div>
       </div>
-      {href ? <span className={h.strzalka} aria-hidden="true">{'\u2192'}</span> : null}
+      {href ? <span className="rn-w-strzalka" aria-hidden="true">{'\u2192'}</span> : null}
     </article>
   );
 }
 
+const POKAZ_OPIS = { pl: 'Pokaż cały opis', en: 'Show the full description', de: 'Ganze Beschreibung' };
+
 export function HubSzablon({ Naglowek = 'h3', href, cta, nazwa, opis, slug, jezyk }) {
   return (
-    <article className={h.szablon}>
+    <article className={h.teczka}>
       <PodgladPdf slug={slug} jezyk={jezyk} />
       <div>
-        <Naglowek className={h.szablonNazwa}>
+        <Naglowek className={h.teczkaNazwa}>
           {href ? <NextLink href={href} data-cta={cta} className={h.link}>{nazwa}</NextLink> : nazwa}
         </Naglowek>
         <p>{opis}</p>
+        <input type="checkbox" className={h.wiecej} aria-label={`${POKAZ_OPIS[jezyk] ?? POKAZ_OPIS.pl}: ${nazwa}`} />
       </div>
     </article>
   );

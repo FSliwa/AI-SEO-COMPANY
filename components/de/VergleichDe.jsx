@@ -2,6 +2,7 @@
 // components/porownania/PorownanieLayout.jsx, aber mit deutschen Beschriftungen (Kurz gesagt, Quellen, Autorenzeile)
 // und JSON-LD in deutscher Sprache. Serverkomponente: der Text steht im HTML vom Server, ohne Einblendanimation.
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -80,7 +81,7 @@ export default function VergleichDe({ porownanie: p }) {
           <div className="section-tag">
             {p.tag}
           </div>
-          <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)', overflowWrap: 'break-word' }}>
+          <h1 className={klasaH1(p.h1)} lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)', overflowWrap: 'break-word' }}>
             {p.h1}
           </h1>
           <BylineDe stand={p.updated} style={{ margin: '0 0 0.25rem' }} />

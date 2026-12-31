@@ -1,6 +1,7 @@
 // Deutsche Werkzeugseite D4: /de/tools/entity-graph-json-ld-validator
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -113,7 +114,7 @@ export function GrafEncjiStronaDe() {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> Kostenloses Entity-SEO- &amp; Schema-Tool
             </div>
-            <h1 style={s.h1}>{h1}</h1>
+            <h1 className={klasaH1(h1)} style={s.h1}>{h1}</h1>
           </div>
 
           <p className={st.lead} style={s.lead}>

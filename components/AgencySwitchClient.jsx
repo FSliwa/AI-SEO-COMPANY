@@ -12,6 +12,7 @@ import ChecklistForm from '@/components/ChecklistForm';
 import Wiersze from '@/components/Wiersze';
 import { UmHero, UmGlowa, UmKroki } from './uslugi-male/Klocki';
 import { ScenaKlucz } from './uslugi-male/Sceny';
+import R12Checklista from './uslugi-male/R12Checklista';
 import { Link } from '../i18n/routing';
 import { hash } from '@/lib/anchors';
 import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
@@ -116,17 +117,8 @@ export default function AgencySwitchClient() {
           <UmGlowa tag={t('Przekazanie', 'Handover')} h2={en ? <>Checklist: what to take from the agency ({D.CHECKLIST_COUNT} items)</> : <>Checklista: co zabrać od agencji ({D.CHECKLIST_COUNT} punkty)</>}>
 <p>{t('Odhacz na swoich kontach. Wersję PDF do wydruku wyślemy e-mailem (formularz pod listą).', 'Tick each item off on your own accounts. We will email you a printable PDF version (form below the list).')}</p>
 </UmGlowa>
-          <div className="um-grupy">
-            {D.CHECKLIST.map((g) => (
-              <div key={g.title} className="um-grupa">
-                <h3>{g.title}</h3>
-                <ul className="lista-odhacz">
-                  {g.items.map((i) => <li key={i}><label><input type="checkbox" /> <span>{i}</span></label></li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="um-formularz">
+          <R12Checklista grupy={D.CHECKLIST} lang={locale} />
+          <div className="um-formularz r12-formularz">
             <ChecklistForm />
           </div>
         </div>

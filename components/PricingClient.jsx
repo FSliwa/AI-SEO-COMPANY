@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
@@ -16,9 +17,12 @@ import { Link } from '@/i18n/routing';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { track, PRESELECT_PLAN_EVENT } from '@/lib/track';
 import CenaWHero from '@/components/CenaWHero';
-import Figura from '@/components/Figura';
 import Opcje from '@/components/cennik/Opcje';
+import { R12Stawki } from '@/components/cennik/R12Cennik';
+import { RcScena, RcFraza, RcPaczka } from '@/components/cennik/r13-rc-Zakres';
+import TabelaPakietow, { Zwiniete } from '@/components/nowa/r13-tabela-pakietow';
 import '@/components/cennik/Cennik.css';
+import '@/app/r13/cennik.css';
 
 // 5.11.2026 (C2; PLAN-v2 6.18, OP-01, OP-04, MSA-18, CB-04, AV-12) - strona chroniona (strażnik fraz):
 // tylko DODAWANIE treści w wersji PL. Title, meta, H1 i istniejące zdania bez zmian; nowe pytania FAQ
@@ -273,24 +277,28 @@ export default function PricingClient() {
         {
           typ: 'Lokalna firma usługowa + Wizytówka Google',
           pakiet: 'SEO Standard',
+          tor: 0,
           cena: 'od 1 900 zł netto / mies.',
           zakres: 'Do 20 fraz lokalnych, pełna optymalizacja Profilu Firmy w Google, audyt techniczny, 2 treści SEO i 2 linki/mies., cel TOP 3.',
         },
         {
           typ: 'Firma B2B / SaaS + widoczność w AI (GEO)',
           pakiet: 'SEO Premium',
+          tor: 1,
           cena: '2 500 zł netto / mies.',
           zakres: 'Do 50 fraz, 4 treści eksperckie i 4 linki B2B/mies., wdrożenie Core Web Vitals i CRO, cotygodniowy pomiar w ChatGPT i Google AI.',
         },
         {
           typ: 'Sklep internetowy (pozycjonowanie sklepu internetowego - cennik)',
           pakiet: 'SEO Premium / Wycena indywidualna',
+          tor: 1,
           cena: 'od 2 500 zł netto / mies.',
           zakres: 'Architektura drzewa kategorii i filtrów, dane strukturalne Product, opisy kategorii, link building produktowy (wycena wg skali katalogu).',
         },
         {
           typ: 'Booster Pack (strona WWW 0 zł + SEO)',
           pakiet: 'Booster Pack',
+          tor: 2,
           cena: '2 500 zł netto / mies. (min. 3 mies.)',
           zakres: 'Projekt UX/UI i szybka strona w Next.js w cenie abonamentu + pełne pozycjonowanie i analityka od 1. dnia publikacji.',
         },
@@ -305,24 +313,28 @@ export default function PricingClient() {
         {
           typ: 'Local service business + Google Business Profile',
           pakiet: 'SEO Standard',
+          tor: 0,
           cena: 'from €450 net / month',
           zakres: 'Up to 20 local keywords, full Google Business Profile management, technical audit, 2 SEO articles and 2 links/mo, local TOP 3 goal.',
         },
         {
           typ: 'B2B / SaaS company + AI search visibility (GEO)',
           pakiet: 'SEO Premium',
+          tor: 1,
           cena: '€590 net / month',
           zakres: 'Up to 50 keywords, 4 expert content pieces and 4 B2B links/mo, Core Web Vitals fixes, CRO, weekly ChatGPT and Google AI tracking.',
         },
         {
           typ: 'Online store (e-commerce SEO pricing)',
           pakiet: 'SEO Premium / Custom scope',
+          tor: 1,
           cena: 'from €590 net / month',
           zakres: 'Category tree and faceted navigation optimization, Product schema, category copy and editorial links (scoped by catalog size).',
         },
         {
           typ: 'Booster Pack (new website €0 upfront + SEO)',
           pakiet: 'Booster Pack',
+          tor: 2,
           cena: '€590 net / month (min. 3 months)',
           zakres: 'UX/UI design and high-speed Next.js website included in the monthly retainer + full search optimization from day one.',
         },
@@ -360,7 +372,7 @@ export default function PricingClient() {
                 a pierwszy przycisk był wcześniej na 4. ekranie telefonu (pomiar 24.09.2026). */}
             <div className="hero-cta-row">
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_cennik">
-                {lang === 'pl' ? 'Zamów wycenę - odpowiedź w\u00a024\u00a0h' : 'Get a quote - reply within 24\u00a0h'}{' '}<span aria-hidden="true">→</span>
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h')}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_cennik_tel">
                 {lang === 'pl' ? 'Zadzwoń: 518 815 055' : 'Call: +48 518 815 055'}
@@ -384,11 +396,14 @@ export default function PricingClient() {
 
       <Pricing isMainContent={true} />
 
+      {/* SEO Standard i SEO Premium w tych samych wierszach, zaraz pod polami cen. */}
+      <TabelaPakietow lang={lang === 'pl' ? 'pl' : 'en'} />
+
       {/* Interaktywny dobór pakietu: wybór przesuwa zaznaczenie, kwota przenika się w tym samym miejscu. */}
       <section className="cn-sekcja cn-dobor" aria-labelledby="dobor-pakietu-naglowek">
         <div className="container">
           <div className="section-header">
-            <div className="section-tag">{lang === 'pl' ? 'Konfigurator pakietu' : 'Package matcher'}</div>
+            <div className="section-tag">{lang === 'pl' ? 'Konfigurator pakietu' : 'Find your plan'}</div>
             <h2 id="dobor-pakietu-naglowek">
               {lang === 'pl' ? 'Szybki dobór pakietu i wycena w 15 sekund' : '15-second package & quote matcher'}
             </h2>
@@ -490,7 +505,7 @@ export default function PricingClient() {
       </section>
 
       {/* Tabela porównawcza cennika według typu strony i usługi */}
-      <section className="cn-sekcja cn-tabela" aria-labelledby="tabela-cennika-naglowek">
+      <section className="cn-sekcja cn-tabela cfz-sekcja" aria-labelledby="tabela-cennika-naglowek">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">{lang === 'pl' ? 'Zestawienie' : 'Overview'}</div>
@@ -503,7 +518,10 @@ export default function PricingClient() {
                 : 'Summary of monthly net retainers and standalone fees by business model, website scale, and Google + AI search scope.'}
             </p>
           </div>
-          <div className="tabela-przewijana tabela-cennik cn-stawki">
+          {/* Runda 13: cena pierwsza w wierszu, pakiet jako pigułka na swoim torze. Wybór typu strony to radio
+              (bez JS, strzałkami), a pas przesuwa się na pasujący pakiet. */}
+          <Zwiniete lang={lang} napis={lang === 'pl' ? 'Pokaż zestawienie' : 'Show the overview'}>
+          <div className="rc-tabela" data-bez-wejscia="">
             <table role="table">
               <caption className="sr-only">
                 {lang === 'pl' ? 'Cennik SEO według typu strony i usługi w 2026 roku' : 'SEO pricing by website type and service in 2026'}
@@ -517,62 +535,95 @@ export default function PricingClient() {
                 </tr>
               </thead>
               <tbody role="rowgroup">
-                {wierszeTabeli.map((w) => (
-                  <tr role="row" key={w.typ}>
-                    <th role="rowheader" scope="row">{w.typ}</th>
-                    <td role="cell" className="tabela-cennik-pakiet">{w.pakiet}</td>
-                    <td role="cell" className="tabela-cennik-cena">
-                      {/* Kwota duża, „netto / mies.” pod nią mniejszym pismem; wiersz z dwiema kwotami zostaje w całości. */}
-                      {w.cena.includes(' / audyt') || w.cena.includes(' / AI') ? w.cena : w.cena.split(/ (?=(?:netto|net) ?\/)/).map((c, i) => (i ? <span key={c} className="cn-stawki-netto"> {c}</span> : c))}
+                {wierszeTabeli.map((w, n) => (
+                  <tr role="row" key={w.typ} data-tor={w.tor}>
+                    <th role="rowheader" scope="row">
+                      {w.tor === undefined ? <span className="rc-typ">{w.typ}</span> : (
+                        <label className="rc-wyb">
+                          <input type="radio" name="rc-typ" defaultChecked={n === 0} />
+                          <span className="rc-typ">{w.typ}</span>
+                        </label>
+                      )}
+                    </th>
+                    <td role="cell" className="rc-pak"><span className="rc-pigula">{w.pakiet}</span></td>
+                    <td role="cell" className="rc-cena">
+                      {w.tor === undefined
+                        ? w.cena.split(' / ').map((c, i) => <Fragment key={c}>{i > 0 && <span className="rc-ukos"> / </span>}<b className="rc-kwota">{c}</b></Fragment>)
+                        : w.cena.split(/ (?=(?:netto|net) ?\/)/).map((c, i) => (i ? <span key={c} className="rc-netto"> {c}</span> : <b key={c} className="rc-kwota">{c}</b>))}
                     </td>
-                    <td role="cell" className="tabela-cennik-zakres">{w.zakres}</td>
+                    <td role="cell" className="rc-zakres">{w.zakres}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </Zwiniete>
         </div>
       </section>
 
       {/* SEO Content Section */}
-      <section className="cn-sekcja cn-zakres">
-        <div className="container cn-zakres-uklad">
-          <div className="cn-zakres-bok z-figura">
-            <div className="section-header">
-              <div className="section-tag">{lang === 'pl' ? 'Zakres' : 'Scope'}</div>
-                <h2>
-                  {lang === 'pl' ? 'Co obejmuje nasz cennik pozycjonowania stron?' : 'What does our SEO pricing include?'}
-                </h2>
-            </div>
-            <Figura nazwa="tekst" />
+      <section className="cn-sekcja cn-zakres rc-obejmuje">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">{lang === 'pl' ? 'Zakres' : 'Scope'}</div>
+            <h2>
+              {lang === 'pl' ? 'Co obejmuje nasz cennik pozycjonowania stron?' : 'What does our SEO pricing include?'}
+            </h2>
           </div>
-          <div className="cn-tekst">
-              <p>
-                {lang === 'pl' 
-                  ? 'Wybierając pakiety AI SEO COMPANY, inwestujesz w przewidywalny wzrost. Nasz cennik pozycjonowania stron internetowych został skonstruowany tak, aby zaspokoić potrzeby zarówno lokalnych biznesów B2C, jak i ogólnopolskich firm B2B.' 
-                  : 'By choosing AI SEO COMPANY packages, you invest in predictable growth. Our website SEO pricing has been designed to meet the needs of both local B2C businesses and nationwide B2B companies.'}
-              </p>
-              <p>
-                {lang === 'pl'
-                  ? <>Jako nowoczesna agencja marketingowa i SEO, nie ograniczamy się tylko do dodawania linków. Każdy pakiet zawiera audyt techniczny, tworzenie unikalnych treści, strategię link buildingu B2B i optymalizację techniczną w zakresie opisanym przy pakiecie (Standard: podstawowa, Premium: pełna); audyt Core Web Vitals jest w audycie, a wdrożenie poprawek w Premium. Jak wygląda u nas <Link href="/link-building">link building</Link>: 2 linki miesięcznie w Standard i 4 w Premium. Jak powstają teksty, opisujemy na stronie o <Link href="/copywriting-seo">copywritingu SEO</Link>.</>
-                  : <>As a modern marketing and SEO agency, we don&apos;t just build links. Every package includes a technical audit, unique content creation, B2B link building strategy and technical optimization within the scope described for that package (Standard: core, Premium: full); the Core Web Vitals audit is part of the audit, and implementing the fixes is part of Premium. How <Link href="/link-building">link building services</Link> work with us: 2 links a month in Standard and 4 in Premium. How the content is written: <Link href="/copywriting-seo">SEO copywriting</Link>.</>}
-              </p>
-              <h3>
-                {lang === 'pl' ? 'Dlaczego transparentne pakiety?' : 'Why transparent packages?'}
-              </h3>
-              <p>
-                {lang === 'pl'
-                  ? <>Ukryte koszty i umowy na wiele lat to domena przestarzałych firm. Wierzymy, że dobra usługa broni się sama, a jasny i prosty cennik pozycjonowania to podstawa partnerskich relacji i najwyższego zwrotu z inwestycji (ROI).{HREF_FREELANCER && <> Zastanawiasz się, czy zlecić pozycjonowanie agencji, czy freelancerowi? W porównaniu <Link href={HREF_FREELANCER}>freelancer SEO czy agencja</Link> zestawiamy koszt miesięczny, godziny pracy i zapisy umowy.</>}</>
-                  : <>Hidden costs and multi-year contracts are the domain of outdated companies. We believe a good service defends itself, and clear, simple SEO pricing is the foundation of partnership and the highest ROI. Not sure whether the budget belongs in search or in ads? Our <Link href="/porownania/seo-czy-google-ads">SEO vs SEM</Link> comparison sets the cost per click from our own campaign against the monthly fee, and the <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI calculator</Link> estimates the payback of a package. {HREF_FREELANCER && <> Weighing a freelancer instead of an agency? The <Link href={HREF_FREELANCER}>SEO agency vs freelancer</Link> comparison sets monthly cost, hours of work and contract terms side by side.</>} Other decision guides are collected under <Link href="/porownania">SEO comparisons</Link>.</>}
-              </p>
-              <p>
-                {lang === 'pl'
-                  ? 'Zdajemy sobie sprawę, że każda branża charakteryzuje się odmienną specyfiką, unikalną grupą docelową oraz specyficznym cyklem decyzyjnym. Z tego powodu podchodzimy z ogromną elastycznością do optymalizacji strategii biznesowej naszych Klientów. Decydując się na inwestycję w profesjonalny marketing internetowy w postaci SEO, wybierasz model trwałego budowania kompetencji własnej marki. Wspólnie identyfikujemy kluczowe cele konwersji i obniżamy długofalowy koszt pozyskania leada poprzez precyzyjne dotarcie z ofertą do właściwych konsumentów w najbardziej sprzyjającym momencie ich procesu zakupowego.'
-                  : 'We realize that every industry is characterized by its own specific nature, unique target audience, and specific decision-making cycle. For this reason, we approach the optimization of our Clients business strategies with great flexibility. By deciding to invest in professional internet marketing in the form of SEO, you choose a model of lasting brand competency building. Together, we identify key conversion goals and lower the long-term cost of lead acquisition by precisely reaching out with an offer to the right consumers at the most favorable moment of their purchasing process.'}
-              </p>
+          <RcScena>
+            <div className="rc-tekst">
+              <div className="cfz-poz">
+                <p><span className="rc-glowne">{lang === 'pl' ? <>Wybierając pakiety AI SEO COMPANY, inwestujesz w przewidywalny wzrost.</> : <>By choosing AI SEO COMPANY packages, you invest in predictable growth.</>}</span></p>
+                <Zwiniete lang={lang}>
+                  <p>
+                    {lang === 'pl'
+                      ? <>Nasz cennik pozycjonowania stron internetowych został skonstruowany tak, aby zaspokoić potrzeby zarówno lokalnych biznesów B2C, jak i ogólnopolskich firm B2B.</>
+                      : <>Our website SEO pricing has been designed to meet the needs of both local B2C businesses and nationwide B2B companies.</>}
+                  </p>
+                </Zwiniete>
+              </div>
+              <div className="cfz-poz">
+                <p><span className="rc-glowne">{lang === 'pl' ? <>Jako nowoczesna agencja marketingowa i SEO, nie ograniczamy się tylko do dodawania linków.</> : <>As a modern marketing and SEO agency, we don&apos;t just build links.</>}</span></p>
+                <Zwiniete lang={lang}>
+                  <p>
+                    {lang === 'pl'
+                      ? <>Każdy pakiet zawiera <RcFraza cz="audyt">audyt techniczny</RcFraza>, <RcFraza cz="tresci">tworzenie unikalnych treści</RcFraza>, <RcFraza cz="linki">strategię link buildingu B2B</RcFraza> i optymalizację techniczną w zakresie opisanym przy pakiecie (Standard: podstawowa, Premium: pełna); <span data-rc-czyt="audyt">audyt Core Web Vitals jest w audycie, a wdrożenie poprawek w Premium.</span> <span data-rc-czyt="linki">Jak wygląda u nas <Link href="/link-building">link building</Link>: 2 linki miesięcznie w Standard i 4 w Premium.</span> <span data-rc-czyt="tresci">Jak powstają teksty, opisujemy na stronie o <Link href="/copywriting-seo">copywritingu SEO</Link>.</span></>
+                      : <>Every package includes a <RcFraza cz="audyt">technical audit</RcFraza>, <RcFraza cz="tresci">unique content creation</RcFraza>, <RcFraza cz="linki">B2B link building strategy</RcFraza> and technical optimization within the scope described for that package (Standard: core, Premium: full); <span data-rc-czyt="audyt">the Core Web Vitals audit is part of the audit, and implementing the fixes is part of Premium.</span> <span data-rc-czyt="linki">How <Link href="/link-building">link building services</Link> work with us: 2 links a month in Standard and 4 in Premium.</span> <span data-rc-czyt="tresci">How the content is written: <Link href="/copywriting-seo">SEO copywriting</Link>.</span></>}
+                  </p>
+                  <RcPaczka lang={lang} />
+                </Zwiniete>
+              </div>
+            </div>
+          </RcScena>
+          <div className="rc-blok2">
+            <h3>
+              {lang === 'pl' ? 'Dlaczego transparentne pakiety?' : 'Why transparent packages?'}
+            </h3>
+            <div className="rc-para">
+              <div className="cfz-poz">
+                <p><span className="rc-glowne">{lang === 'pl' ? <>Ukryte koszty i umowy na wiele lat to domena przestarzałych firm.</> : <>Hidden costs and multi-year contracts are the domain of outdated companies.</>}</span></p>
+                <Zwiniete lang={lang}>
+                  <p>
+                    {lang === 'pl'
+                      ? <>Wierzymy, że dobra usługa broni się sama, a jasny i prosty cennik pozycjonowania to podstawa partnerskich relacji i najwyższego zwrotu z inwestycji (ROI).{HREF_FREELANCER && <> Zastanawiasz się, czy zlecić pozycjonowanie agencji, czy freelancerowi? W porównaniu <Link href={HREF_FREELANCER}>freelancer SEO czy agencja</Link> zestawiamy koszt miesięczny, godziny pracy i zapisy umowy.</>}</>
+                      : <>We believe a good service defends itself, and clear, simple SEO pricing is the foundation of partnership and the highest ROI. Not sure whether the budget belongs in search or in ads? Our <Link href="/porownania/seo-czy-google-ads">SEO vs SEM</Link> comparison sets the cost per click from our own campaign against the monthly fee, and the <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI calculator</Link> estimates the payback of a package. {HREF_FREELANCER && <> Weighing a freelancer instead of an agency? The <Link href={HREF_FREELANCER}>SEO agency vs freelancer</Link> comparison sets monthly cost, hours of work and contract terms side by side.</>} Other decision guides are collected under <Link href="/porownania">SEO comparisons</Link>.</>}
+                  </p>
+                </Zwiniete>
+              </div>
+              <div className="cfz-poz">
+                <p><span className="rc-glowne">{lang === 'pl' ? <>Zdajemy sobie sprawę, że każda branża charakteryzuje się odmienną specyfiką, unikalną grupą docelową oraz specyficznym cyklem decyzyjnym.</> : <>We realize that every industry is characterized by its own specific nature, unique target audience, and specific decision-making cycle.</>}</span></p>
+                <Zwiniete lang={lang}>
+                  <p>
+                    {lang === 'pl'
+                      ? <>Z tego powodu podchodzimy z ogromną elastycznością do optymalizacji strategii biznesowej naszych Klientów. Decydując się na inwestycję w profesjonalny marketing internetowy w postaci SEO, wybierasz model trwałego budowania kompetencji własnej marki. Wspólnie identyfikujemy kluczowe cele konwersji i obniżamy długofalowy koszt pozyskania leada poprzez precyzyjne dotarcie z ofertą do właściwych konsumentów w najbardziej sprzyjającym momencie ich procesu zakupowego.</>
+                      : <>For this reason, we approach the optimization of our Clients business strategies with great flexibility. By deciding to invest in professional internet marketing in the form of SEO, you choose a model of lasting brand competency building. Together, we identify key conversion goals and lower the long-term cost of lead acquisition by precisely reaching out with an offer to the right consumers at the most favorable moment of their purchasing process.</>}
+                  </p>
+                </Zwiniete>
+              </div>
+            </div>
             {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_cennik_1">
-              {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w\u00a024\u00a0h' : 'Ask for a quote - reply within 24\u00a0h'}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h')}
             </a>
           </div>
         </div>
@@ -583,7 +634,7 @@ export default function PricingClient() {
           stron” 170 (DataForSEO i frazy.csv, 4.11.2026). Kwoty i liczby fraz = pakiety z Pricing.jsx
           i FAQ „Czym różnią się pakiety…”. Bez zdań z FAQ i leadu (playbook 5.5). */}
       {lang === 'pl' && (
-        <section className="cn-sekcja cn-budzet">
+        <section className="cn-sekcja cn-budzet cfz-sekcja">
           <div className="container">
             <div className="section-header">
               <div className="section-tag">Budżet</div>
@@ -592,11 +643,17 @@ export default function PricingClient() {
                   </h2>
             </div>
             <div className="cn-budzet-wstep">
-
                 <p>
-                  <Link href="/pozycjonowanie-stron-internetowych">Pozycjonowanie stron</Link> kosztuje u nas od 1 900 zł netto miesięcznie - pełny cennik pozycjonowania stron WWW (pozycjonowanie cena i pozycjonowanie stron koszt za miesiąc) widzisz w tabeli wyżej. W SEO Standard dostajesz do 20 fraz, czyli średnio 95 zł netto za frazę, a w SEO Premium za 2 500 zł netto do 50 fraz, czyli 50 zł za frazę. Za samo wejście fraz do TOP 10 nie dopłacasz. Zastanawiasz się, czy zamiast tego wybrać reklamy? Sprawdź, <Link href="/blog/agencja-seo-czy-google-ads">agencja SEO czy Google Ads</Link>.
+                  <Link href="/pozycjonowanie-stron-internetowych">Pozycjonowanie stron</Link> kosztuje u nas od 1 900 zł netto miesięcznie - pełny cennik pozycjonowania stron WWW (pozycjonowanie cena i pozycjonowanie stron koszt za miesiąc) widzisz w tabeli wyżej.
                 </p>
             </div>
+            <Zwiniete lang={lang}>
+              <R12Stawki lang="pl" />
+              <div className="cn-budzet-wstep">
+                <p>
+                  W SEO Standard dostajesz do 20 fraz, czyli średnio 95 zł netto za frazę, a w SEO Premium za 2 500 zł netto do 50 fraz, czyli 50 zł za frazę. Za samo wejście fraz do TOP 10 nie dopłacasz. Zastanawiasz się, czy zamiast tego wybrać reklamy? Sprawdź, <Link href="/blog/agencja-seo-czy-google-ads">agencja SEO czy Google Ads</Link>.
+                </p>
+              </div>
             <div className="kolumny-tekstu">
               <div>
                 <h3>
@@ -616,12 +673,13 @@ export default function PricingClient() {
                 </p>
               </div>
             </div>
+            </Zwiniete>
           </div>
         </section>
       )}
 
       {lang !== 'pl' && (
-        <section className="cn-sekcja cn-budzet">
+        <section className="cn-sekcja cn-budzet cfz-sekcja">
           <div className="container">
             <div className="section-header">
               <div className="section-tag">Budget</div>
@@ -630,11 +688,17 @@ export default function PricingClient() {
                   </h2>
             </div>
             <div className="cn-budzet-wstep">
-
                 <p>
-                  Our monthly <Link href="/pozycjonowanie-stron-internetowych">SEO services</Link> start at €450 net per month in SEO Standard (up to 20 keywords, 2 content pieces and 2 editorial links, or €22.50 net per keyword) and €590 net per month in SEO Premium (up to 50 keywords, 4 content pieces and 4 links, or €11.80 net per keyword). The Booster Pack is also €590 net per month on a minimum 3-month contract and includes building a new Next.js website. We charge no onboarding fees, activation charges or extra fees when keywords enter the top 10.
+                  Our monthly <Link href="/pozycjonowanie-stron-internetowych">SEO services</Link> start at €450 net per month in SEO Standard (up to 20 keywords, 2 content pieces and 2 editorial links, or €22.50 net per keyword) and €590 net per month in SEO Premium (up to 50 keywords, 4 content pieces and 4 links, or €11.80 net per keyword).
                 </p>
             </div>
+            <Zwiniete lang={lang}>
+              <R12Stawki lang="en" />
+              <div className="cn-budzet-wstep">
+                <p>
+                  The Booster Pack is also €590 net per month on a minimum 3-month contract and includes building a new Next.js website. We charge no onboarding fees, activation charges or extra fees when keywords enter the top 10.
+                </p>
+              </div>
             <div className="kolumny-tekstu cn-jedna">
               <div>
                 <h3>
@@ -645,6 +709,7 @@ export default function PricingClient() {
                 </p>
               </div>
             </div>
+            </Zwiniete>
           </div>
         </section>
       )}

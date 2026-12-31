@@ -9,7 +9,7 @@
   .pw-link { position: relative; display: block; isolation: isolate; }
   /* Pomarańczowe pole wysuwa się od lewej krawędzi, jak pasek z baneru. */
   .pw-link::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--pomarancz); scale: 0 1; transform-origin: left; transition: scale var(--norma) var(--luk); }
-  .pw-link:focus-visible { outline-offset: -8px; border-radius: 16px; outline-color: var(--czarny); }
+  .pw-link:focus-visible { outline-offset: -8px; border-radius: 12px; outline-color: var(--czarny); }
   .pw-link:focus-visible::before, .pw-link:active::before { scale: 1 1; }
   .pw-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nazwa kolo' 'opis kolo'; align-items: center; column-gap: clamp(20px, 4vw, 64px); row-gap: 10px; padding-block: clamp(28px, 3.4vw, 48px); }
   .pw-nazwa { grid-area: nazwa; font-size: var(--t-h2); font-weight: 700; line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }

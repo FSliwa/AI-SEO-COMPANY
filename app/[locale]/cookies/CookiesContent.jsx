@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
+import R12SpisPrawny from '@/components/R12SpisPrawny';
 import { homeHash } from '@/lib/anchors';
 import { SIEDZIBA, REJESTR, adresLinia } from '@/lib/firma';
 
@@ -29,10 +30,11 @@ export default function CookiesContent() {
           („Polityka prywatności i cookies”) zmienia Integracja w messages/pl.json. */}
       <Breadcrumbs pl="Polityka cookies" en="Cookies policy" />
       <main className="subpage-main prawo-main" style={{ paddingTop: '96px', minHeight: '80vh', background: 'var(--w-papier)' }}>
-        <div className="container" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
+        <div className="container r12-prawo" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
           <h1 style={{ fontSize: 'var(--w-h1)', color: 'var(--w-tusz)', marginBottom: '2rem', letterSpacing: '-0.03em' }}>
             {t('title')}
           </h1>
+          <R12SpisPrawny />
           <div className="prawo-tekst">
             <p>
               {lang === 'pl' 
@@ -61,7 +63,7 @@ export default function CookiesContent() {
                 {/* Art. 13 RODO. Okresy przechowywania i kategorie odbiorców odpowiadają
                     faktycznemu stanowi serwisu (formularz kontaktowy + Google Analytics).
                     Do potwierdzenia przez dział prawny przy zmianie procesów. */}
-                <h2>Polityka prywatności - informacja o przetwarzaniu danych osobowych</h2>
+                <h2 className="h-dlugi">Polityka prywatności - informacja o przetwarzaniu danych osobowych</h2>
 
                 <h3>Administrator danych</h3>
                 <p>Administratorem Twoich danych osobowych jest <strong>AI SIGNALS COMPANY Prosta Spółka Akcyjna</strong> z siedzibą w Warszawie, {adresLinia(SIEDZIBA, 'pl')}, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez {REJESTR.sad.pl} pod numerem KRS {REJESTR.krs}, NIP {REJESTR.nip}, REGON {REJESTR.regon}, o kapitale akcyjnym {REJESTR.kapital.pl}.</p>
@@ -138,7 +140,7 @@ export default function CookiesContent() {
                 <h2>5. Changes to the cookies and privacy policy</h2>
                 <p>We reserve the right to update this cookies and privacy policy in response to changes in web technologies, applicable data protection regulations, or new features on our website. Any updates take effect upon publication on this page, where the current version is always available.</p>
 
-                <h2>Privacy policy - information on the processing of personal data</h2>
+                <h2 className="h-dlugi">Privacy policy - information on the processing of personal data</h2>
 
                 <h3>Data controller</h3>
                 <p>The controller of your personal data is <strong>AI SIGNALS COMPANY Prosta Spółka Akcyjna</strong>, registered office at {SIEDZIBA.ulica}, {SIEDZIBA.kod} Warsaw, Poland, entered in the register of entrepreneurs of the National Court Register kept by the {REJESTR.sad.en} under KRS number {REJESTR.krs}, tax ID (NIP) {REJESTR.nip}, statistical number (REGON) {REJESTR.regon}, with share capital of {REJESTR.kapital.en}.</p>

@@ -521,7 +521,7 @@ export function CytowalnoscGeoClient() {
                   return (
                     <div key={k.klucz} className="sp2-kryterium">
                       <div className="sp2-kryterium-gora">
-                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: '1rem' }}>{k.nazwa}</h3>
+                        <h3 className="sp2-h3" style={{ margin: 0, fontSize: 'var(--t-tekst)' }}>{k.nazwa}</h3>
                         <span style={{ fontWeight: 700, color: kolor, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {pkt}/100
                         </span>

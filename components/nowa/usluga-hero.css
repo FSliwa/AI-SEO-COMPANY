@@ -7,7 +7,7 @@
   .uh-okruszki .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; padding-top: 6px; font-size: var(--t-przypis); font-weight: 600; }
   .uh-okruszki .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
   .uh-zapytanie { display: grid; gap: clamp(12px, 2svh, 20px); margin-block: auto; padding-top: 8px; }
-  .uh-nad { font-size: clamp(1.25rem, 0.9rem + 1.2vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
+  .uh-nad { font-size: var(--t-h3); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
 
   /* Pasek wychodzi od lewej krawędzi ekranu: to pole wyszukiwarki, a H1 jest tym, czego szuka klient. */
   .uh-pole {
@@ -16,8 +16,8 @@
     padding: 24px 32px 24px var(--zew); border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny);
   }
   .uh-lupa { flex: none; width: clamp(36px, 3.2vw, 52px); height: clamp(36px, 3.2vw, 52px); }
-  .uh h1 { flex: 1; min-width: 0; font-size: clamp(2.75rem, 0.6rem + 3.8vw, 4rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.05em; text-wrap: balance; }
-  .uh h1.uh-dlugi { font-size: clamp(2.25rem, 0.5rem + 2.9vw, 3.25rem); }
+  .uh h1 { flex: 1; min-width: 0; font-size: var(--t-h1-pod); font-weight: 700; line-height: 1.06; letter-spacing: -0.05em; text-wrap: balance; }
+  .uh h1.uh-dlugi { font-size: var(--t-h2); }
   .uh-ogon { white-space: nowrap; }
   .uh-kursor { display: inline-block; width: 0.07em; height: 0.92em; margin-left: 0.1em; vertical-align: -0.1em; background: var(--pomarancz); }
   .uh-dzwon { display: block; flex: none; border-radius: 50%; transition: scale var(--szybko) var(--luk); }
@@ -29,14 +29,17 @@
   /* ---------- Czarne pole: obietnica i akcja ---------- */
   .uh-dol { display: flex; flex: 1; align-items: center; padding-block: clamp(28px, 4svh, 64px); }
   .uh-siatka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
-  .uh h2 { max-width: 14ch; font-size: min(var(--t-h2), 9svh); font-weight: 700; line-height: 1.02; letter-spacing: -0.05em; }
+  .uh h2 { max-width: 14ch; font-size: var(--t-h2); font-weight: 700; line-height: 1.02; letter-spacing: -0.05em; }
   .uh-prawo { min-width: 0; --w-tusz-2: var(--drugi); }
   .uh-lead { max-width: 56ch; font-size: var(--t-tekst); line-height: 1.55; color: var(--drugi); }
-  .uh-lead--dlugi { max-width: 66ch; font-size: 1rem; line-height: 1.5; }
+  .uh-lead--dlugi { max-width: 66ch; font-size: var(--t-tekst); line-height: 1.5; }
   .uh-lead b { color: var(--bialy); }
   .uh-lead .uh-akcent { color: var(--pomarancz); }
   .uh-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; }
-  .uh-korzysci { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-block: 18px 16px; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.015em; }
+  .uh-podpis { font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
+  .uh-podpis--szeroki { margin-top: 8px; color: var(--drugi); }
+  .uh-podpis--tel, .uh-dzwon-nazwa { display: none; }
+  .uh-korzysci { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-block: 18px 16px; font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.015em; }
   .uh-korzysci li { display: flex; align-items: center; gap: 7px; }
   .uh-korzysci svg { flex: none; width: 17px; height: 17px; color: var(--pomarancz); stroke-width: 3.4; }
   .uh .byline { color: var(--drugi); }
@@ -53,27 +56,36 @@
     .uh-pole { width: 94%; }
     .uh-dzwon .kolo { width: 96px; height: 96px; }
   }
-  /* Telefon: pasek na prawie całą szerokość, a przycisk słuchawki siedzi na jego dolnym rogu. */
+  /* Telefon: pasek na prawie całą szerokość, a przycisk z nazwą i słuchawką siedzi na jego dolnej krawędzi. */
   @media (max-width: 639.98px) {
     .uh { min-height: 0; }
-    .uh-okruszki .breadcrumbs { flex-wrap: nowrap; column-gap: 8px; font-size: 0.8125rem; line-height: 1.3; }
+    .uh-okruszki .breadcrumbs { flex-wrap: nowrap; column-gap: 8px; font-size: var(--t-przypis); line-height: 1.3; }
     .uh-okruszki .breadcrumbs a { flex: none; }
     .uh-okruszki .breadcrumbs [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .uh-gora { min-height: 0; padding-bottom: 44px; }
+    .uh-gora { min-height: 0; padding-bottom: 20px; }
     .uh-zapytanie { padding-top: 12px; }
-    .uh-pole { position: relative; width: calc(100% - 12px); min-height: 0; padding: 24px 12px 46px var(--margines); border-radius: 0 40px 40px 0; }
-    .uh h1, .uh h1.uh-dlugi { font-size: clamp(1.75rem, 8vw, 2.25rem); line-height: 1.1; text-wrap: wrap; }
-    .uh h1.uh-dlugi { font-size: clamp(1.625rem, 7.6vw, 2rem); }
-    .uh-dzwon { position: absolute; right: 8px; bottom: -32px; }
-    .uh-dzwon .kolo { width: 72px; height: 72px; box-shadow: 0 0 0 6px var(--pomarancz); }
+    .uh-pole { position: relative; width: calc(100% - 12px); min-height: 0; padding: 24px 12px 52px var(--margines); border-radius: 0 28px 28px 0; }
+    .uh h1, .uh h1.uh-dlugi { font-size: var(--t-h3); line-height: 1.1; text-wrap: wrap; }
+    .uh h1.uh-dlugi { font-size: var(--t-h3); }
+    .uh-dzwon { display: flex; position: absolute; left: var(--margines); bottom: -28px; align-items: center; gap: 16px; min-height: 56px; padding: 6px 6px 6px 24px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-size: var(--t-tekst); font-weight: 700; white-space: nowrap; }
+    .uh-pole .uh-dzwon:focus-visible { border-radius: 999px; }
+    .uh-dzwon-nazwa { display: inline; }
+    .uh-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--czarny); width: 44px; height: 44px; }
+    .uh-podpis--tel { display: block; margin-top: 24px; }
+    .uh-podpis--szeroki, .uh-akcje .guzik { display: none; }
     .uh-dol { padding-block: 40px 44px; }
-    .uh-akcje .guzik { width: 100%; }
+  }
+
+  /* Wersja DE (SeoFuerUnternehmen): podpis pod przyciskiem, a na telefonie przycisk przed długim wstępem. */
+  .d-hero-podpis { flex-basis: 100%; margin-top: 8px; font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
+  @media (max-width: 639.98px) {
+    .d-hero .d-hero-uklad > div { order: -1; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .uh-kursor { animation: uh-mruga 1s steps(1, end) 3; }
     .uh-dzwon .kolo svg { animation: dzwoni 900ms var(--luk) 700ms 1; }
-    .uh-dzwon { border-radius: 50%; animation: uh-puls 900ms var(--luk) 700ms 1; }
+    .uh-dzwon { animation: uh-puls 900ms var(--luk) 700ms 1; }
   }
   @keyframes uh-mruga { 50% { opacity: 0; } }
   @keyframes uh-puls { from { box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.4); } to { box-shadow: 0 0 0 26px rgba(17, 17, 17, 0); } }

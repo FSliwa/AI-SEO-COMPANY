@@ -7,6 +7,7 @@
 // dosłownie jak na /seo-lokalne-warszawa (wersja EN FAQ); nie zmieniać.
 // Rejestr (blogPosts, sitemapa, llms.txt, linki wchodzące): ai-seo-prace/airslate/nowa-en/REJESTR.md.
 import { articleLanguages, articleRobots } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { metadataDe } from '@/lib/stronyDe';
 import BlogArtikelDe from '@/components/de/BlogArtikelDe';
 import { BLOG_WIE_LANGE_DE } from '@/lib/de/blogWieLangeDauertSeo';
@@ -139,7 +140,7 @@ export default async function ArticleHowLongDoesSeoTake({ params }) {
               SEO basics
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
           <Byline sciezka={SLUG} takzeEn />

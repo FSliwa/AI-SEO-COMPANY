@@ -68,7 +68,7 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
               Compliance Stron Internetowych
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             RODO na stronie internetowej: co musisz mieć i jak to wdrożyć
           </h1>
           <Byline sciezka="/blog/rodo-na-stronie-internetowej" />
@@ -78,8 +78,8 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
               {/* The disclaimer is the first thing on the page on purpose: this is
                   legal (YMYL) territory written by an SEO team, and the reader has
                   to know that before the first recommendation, not after it. */}
-              <div style={{ padding: '1.25rem 1.5rem', border: '1px solid var(--w-linia)', borderLeft: '4px solid var(--color-cta)', borderRadius: '10px', background: 'var(--w-papier-2)', marginBottom: '2rem' }}>
-                <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.6, color: '#5B5B5B' }}>
+              <div style={{ padding: '1.25rem 1.5rem', border: '1px solid var(--w-linia)', borderLeft: '4px solid var(--color-cta)', borderRadius: '12px', background: 'var(--w-papier-2)', marginBottom: '2rem' }}>
+                <p style={{ margin: 0, fontSize: 'var(--t-tekst)', lineHeight: 1.6, color: '#5B5B5B' }}>
                   <strong>Zastrzeżenie.</strong> Ten artykuł napisał zespół SEO, nie prawnik. Opisujemy stan przepisów i to, na co zwracamy uwagę przy audytach technicznych stron - ale nie jesteśmy kancelarią i nie świadczymy usług prawnych. Treść dokumentów i ocenę podstaw prawnych dla Twojej firmy powierz radcy prawnemu lub adwokatowi. Stan prawny: sierpień 2026; przy każdej rewizji sprawdzaj, czy przywołane przepisy nadal obowiązują.
                 </p>
               </div>

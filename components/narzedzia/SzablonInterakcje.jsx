@@ -14,13 +14,12 @@ const CSS = `
   position: relative;
   margin: 0 0 1.25rem;
   padding: 2.55rem 1.15rem 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(17, 17, 17, 0.14);
+  border-radius: 12px;
   background: #111111;
   color: #FFFFFF;
   overflow-x: auto;
   font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.86rem;
+  font-size: var(--t-przypis);
   line-height: 1.55;
   tab-size: 2;
 }
@@ -48,12 +47,12 @@ const CSS = `
   align-items: center;
   gap: 0.35rem;
   padding: 0.28rem 0.68rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(17, 17, 17, 0.92);
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   line-height: 1.3;
   cursor: pointer;
@@ -73,17 +72,12 @@ const CSS = `
   outline-offset: 2px;
 }
 .sz-chk-pasek {
-  position: sticky;
-  top: 74px;
-  z-index: 4;
+  /* Stoi nad kartką, nie przykleja się: przyklejony zasłaniał nagłówek tabeli. */
+  position: static;
   margin: 0 0 0.9rem;
   padding: 0.65rem 0.95rem;
-  border-radius: 14px;
-  border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12));
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.07);
+  border-radius: 12px;
+  background: #FFFFFF;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -98,7 +92,7 @@ const CSS = `
   min-width: 0;
 }
 .sz-chk-pasek__tekst {
-  font-size: 0.88rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   color: var(--color-text-dark, #111111);
   white-space: nowrap;
@@ -126,12 +120,12 @@ const CSS = `
 }
 .sz-chk-reset {
   padding: 0.25rem 0.65rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid rgba(17, 17, 17, 0.16);
   background: #ffffff;
   color: var(--w-tusz-2, #5B5B5B);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   cursor: pointer;
   min-height: 44px;

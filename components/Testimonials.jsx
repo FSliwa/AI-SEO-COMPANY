@@ -139,7 +139,7 @@ export default function Testimonials() {
               }}>
                 {lang === 'pl' ? 'Doświadczenia i Rekomendacje' : 'Client Endorsements'}
               </h2>
-              <p style={{ color: 'var(--w-tusz-2)', fontSize: '1.25rem', margin: '0 auto', fontWeight: 500, lineHeight: 1.5 }}>
+              <p style={{ color: 'var(--w-tusz-2)', fontSize: 'var(--t-wstep)', margin: '0 auto', fontWeight: 500, lineHeight: 1.5 }}>
                 {lang === 'pl' 
                   ? 'Efekty, które budują zaufanie. Poznaj opinie partnerów i zobacz realne rezultaty.'
                   : 'Impact that builds trust. Explore feedback from our partners and see real results.'}
@@ -230,7 +230,7 @@ export default function Testimonials() {
                   minHeight: '600px',
                   scrollSnapAlign: 'start',
                   background: '#111111', 
-                  borderRadius: '36px',
+                  borderRadius: '28px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
@@ -247,10 +247,10 @@ export default function Testimonials() {
 
                   {/* Top Text */}
                   <div>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF', opacity: 0.9, marginBottom: '0.75rem', letterSpacing: '0.05em' }}>
+                    <div style={{ fontSize: 'var(--t-przypis)', fontWeight: 700, color: '#FFFFFF', opacity: 0.9, marginBottom: '0.75rem', letterSpacing: '0.05em' }}>
                       {lang === 'pl' ? item.tag : (item.tagEn || item.tag)}
                     </div>
-                    <div style={{ color: '#FFFFFF', fontSize: '2rem', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
+                    <div style={{ color: '#FFFFFF', fontSize: 'var(--t-h3)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
                       {lang === 'pl' ? item.leadPl : item.leadEn}
                     </div>
                   </div>
@@ -264,7 +264,7 @@ export default function Testimonials() {
                     transition: 'opacity var(--r-d-std) var(--r-ease), max-height var(--r-d-wej) var(--r-ease)',
                     color: '#FFFFFF'
                   }}>
-                    <p style={{ fontSize: '1rem', lineHeight: 1.6, opacity: 0.9, maxWidth: '500px' }}>
+                    <p style={{ fontSize: 'var(--t-tekst)', lineHeight: 1.6, opacity: 0.9, maxWidth: '500px' }}>
                       {lang === 'pl' ? item.bodyPl : item.bodyEn}
                     </p>
                     
@@ -278,8 +278,8 @@ export default function Testimonials() {
                         {item.initials}
                       </div>
                       <div>
-                        <div style={{ fontSize: '1rem', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>{item.name}</div>
-                        <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
+                        <div style={{ fontSize: 'var(--t-tekst)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>{item.name}</div>
+                        <div style={{ fontSize: 'var(--t-przypis)', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
                           {lang === 'pl' ? item.role : (item.roleEn || item.role)}
                         </div>
                       </div>
@@ -289,10 +289,10 @@ export default function Testimonials() {
                   {/* Bottom Content */}
                   <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
                     <div>
-                      <div style={{ fontSize: '1.125rem', color: '#FFFFFF', opacity: 0.9, fontWeight: 500, marginBottom: '0.25rem' }}>
+                      <div style={{ fontSize: 'var(--t-tekst)', color: '#FFFFFF', opacity: 0.9, fontWeight: 500, marginBottom: '0.25rem' }}>
                         {lang === 'pl' ? item.metricLabel : (item.metricLabelEn || item.metricLabel)}
                       </div>
-                      <div style={{ fontSize: '3rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1 }}>
+                      <div style={{ fontSize: 'var(--t-h2)', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1 }}>
                         {item.metric}
                       </div>
                     </div>

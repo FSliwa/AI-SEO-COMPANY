@@ -1,25 +1,28 @@
-// Zespół: jeden duży i dwa mniejsze pola w różnych barwach, bez karuzeli (30.12.2026, runda 9).
-// osoby = [{ nazwa, rola, cel, lead, tresc, figura, dodatek? }]
+// Zespół: cztery równe pola, po jednym na dziedzinę. Najpierw kto i czym się zajmuje, potem co robi w projekcie klienta.
+// osoby = [{ nazwa, rola, cel, lead?, tresc, zadania, figura }], naglowek = podpis nad listą zadań.
 import Figura from '../Figura';
 import './om.css';
 
-const MOTYWY = ['noc', 'brzoskwinia', 'pomarancz'];
+const MOTYWY = ['noc', 'brzoskwinia', 'pomarancz', 'papier'];
 
-export default function ZespolFilary({ osoby }) {
+export default function ZespolFilary({ osoby, naglowek }) {
   return (
     <ul className="om-zespol">
       {osoby.map((o, i) => (
-        <li key={o.nazwa} className={`om-filar om-filar--${MOTYWY[i % 3]}`} data-motyw={MOTYWY[i % 3]} data-w-oknie="">
-          <div className="om-filar-obraz">
-            <Figura nazwa={o.figura} motyw={MOTYWY[i % 3]} />
+        <li key={o.nazwa} className={`om-dzial om-dzial--${MOTYWY[i % 4]}`} data-motyw={MOTYWY[i % 4]} data-w-oknie="">
+          <div className="om-dzial-glowa">
+            <div>
+              <h3>{o.nazwa}</h3>
+              <p className="om-dzial-rola">{o.rola.replaceAll(' • ', '\u00a0• ')}</p>
+            </div>
+            <Figura nazwa={o.figura} motyw={MOTYWY[i % 4]} />
           </div>
-          <div className="om-filar-tekst">
-            {o.dodatek && <p className="om-filar-dodatek">{o.dodatek}</p>}
-            <h3>{o.nazwa}</h3>
-            <p className="om-filar-rola">{o.rola}</p>
-            <p className="om-filar-opis">{o.lead && <strong>{o.lead} </strong>}{o.tresc}</p>
-            <p className="om-filar-cel">{o.cel}</p>
+          <p className="om-dzial-opis">{o.lead && <strong>{o.lead} </strong>}{o.tresc}</p>
+          <div className="om-dzial-zadania">
+            <p>{naglowek}</p>
+            <ul>{o.zadania.map((z) => <li key={z}>{z}</li>)}</ul>
           </div>
+          <p className="om-dzial-cel">{o.cel}</p>
         </li>
       ))}
     </ul>

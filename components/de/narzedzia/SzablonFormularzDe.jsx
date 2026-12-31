@@ -11,7 +11,7 @@ import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { SIEDZIBA } from '@/lib/firma';
 
-const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '14px', border: '1px solid rgba(17, 17, 17, 0.15)', fontSize: '1rem', background: '#FFFFFF', color: 'var(--w-tusz)' };
+const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1px solid rgba(17, 17, 17, 0.15)', fontSize: 'var(--t-tekst)', background: '#FFFFFF', color: 'var(--w-tusz)' };
 
 export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, idPrefiks, etykieta, przycisk, komunikatOk, przedmiot, cta, kategoria = 'Template' }) {
   const [state, setState] = useState({ status: 'idle', error: null });

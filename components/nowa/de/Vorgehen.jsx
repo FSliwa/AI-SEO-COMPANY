@@ -6,11 +6,11 @@ import { naKrzywej, sciezka } from '../krzywa';
 const WYSOKOSCI = { 3: [0.08, 0.3, 0.62, 1], 4: [0.08, 0.22, 0.44, 0.7, 1] };
 
 // Vorgehen (DE): kroki na jednej rosnącej krzywej; na telefonie pionowo. kroki: [{ kicker, titel, text }].
-export default function Vorgehen({ id = 'vorgehen', nad, tytul, wstep, kroki, dol }) {
+export default function Vorgehen({ id = 'vorgehen', nad, tytul, wstep, kroki, dol, pole = 'czarne' }) {
   const n = kroki.length;
   const w = WYSOKOSCI[n] ?? Array.from({ length: n + 1 }, (_, i) => 0.08 + 0.92 * (i / n) ** 1.6);
   return (
-    <section className="d-vo pole-czarne" id={id} lang="de" style={{ '--n': n, '--od': w[0], '--do': w[n] }}>
+    <section className={`d-vo pole-${pole}`} id={id} lang="de" style={{ '--n': n, '--od': w[0], '--do': w[n] }}>
       <div className="szer d-vo-glowa">
         <Tytul nad={nad} wstep={wstep}>{tytul}</Tytul>
       </div>

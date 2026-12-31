@@ -4,7 +4,7 @@ Stan: 30.12.2026, gałąź `nowa-strona`. Dotyczy stron w `app/(nowa)/`. Pozosta
 
 ## Pomysł
 
-**Szukają cię i dzwonią, a krzywa rośnie.** Strona mówi tym samym językiem co baner i kafelki na LinkedIn oraz logo 68S: płaskie pola, jedna rosnąca krzywa z kropką startu, biały pasek od lewej krawędzi, karta „połączenie przychodzące”, wielkie liczby.
+**Szukają cię i dzwonią, a krzywa rośnie.** Strona mówi tym samym językiem co baner i kafelki na LinkedIn oraz logo „Pasek wyszukiwania”: płaskie pola, jedna rosnąca krzywa z kropką startu, biały pasek od lewej krawędzi, karta „połączenie przychodzące”, wielkie liczby.
 
 Podpis strony to krzywa w hero. Jej kształt to kliknięcia klienta z Google dzień po dniu od pierwszego dnia danych (`lib/nowa/odZera.js`). Kropkę można przesuwać, a na końcu dzwoni nowy klient.
 
@@ -20,8 +20,25 @@ Podpis strony to krzywa w hero. Jej kształt to kliknięcia klienta z Google dzi
 
 ## Pismo
 
-Montserrat, dwie grubości: 700 na nagłówki, liczby i przyciski, 500 na tekst (600 tylko w szarej linii nad nagłówkiem i podpisach). Wielkości: `--t-h1`, `--t-h2`, `--t-h3`, `--t-h4`, `--t-wstep`, `--t-tekst`, `--t-przypis`, `--t-liczba`. Duże napisy mają ciasny rozstrzał (od −0,045 do −0,065 em) i interlinię 1,0-1,05.
+Montserrat, dwie grubości: 700 na nagłówki, liczby i przyciski, 500 na tekst (600 tylko w szarej linii nad nagłówkiem i podpisach). Duże napisy mają ciasny rozstrzał (od −0,045 do −0,065 em) i interlinię 1,0-1,1, tekst ciągły 1,5-1,65.
 
+Rozmiar bierze się tylko ze zmiennej, w obu układach. Innych rozmiarów, `clamp`, `cqi` i `em` na pismo nie używamy.
+
+| Zmienna | Komputer | Telefon | Do czego |
+|---|---|---|---|
+| `--t-przypis` | 14 | 14 | źródła, daty, podpisy, okruszki |
+| `--t-tekst` | 17 | 16 | tekst, przyciski, tabele |
+| `--t-wstep` | 20 | 18 | wstęp pod nagłówkiem, szara linia nad H2 |
+| `--t-h4` | 24 | 20 | tytuł karty, pytania |
+| `--t-h3` | 32 | 26 | H3, liczby pomocnicze |
+| `--t-h2` | 48 | 30 | H2, ceny, jedna liczba w sekcji podstrony |
+| `--t-h1-pod` | 64 | 36 | H1 podstrony |
+| `--t-h1` | 80 | 38 | H1 strony głównej |
+| `--t-liczba` | 120 | 64 | tylko wyniki klientów na stronie głównej: „0 → 230”, „1 692”, „487” |
+
+- **Jeden duży element w sekcji.** Jeśli H2 ma 48 px, liczby w tej samej sekcji mają najwyżej 32 px, chyba że liczba jest wynikiem klienta albo ceną.
+- H2 ma najwyżej 3 wiersze na komputerze i 5 na telefonie. Wiersz tekstu ma najwyżej 75 znaków.
+- Długi opis: `Reszta.jsx` pokazuje pierwsze zdanie, reszta stoi w `<details>`. Cały tekst jest w HTML.
 - Nagłówek sekcji ma dwa tony: szara linia (`.tytul-nad`, zwykłe zdanie, nie wersaliki) i H2 pod nią. Komponent `Tytul`.
 - Zakazane: wersaliki z rozstrzałem, gwiazdka ✳, numerki 01/02/03, krój techniczny jako ozdoba, H2 wyśrodkowane.
 
@@ -45,20 +62,76 @@ Krzywa pojawia się tylko tam, gdzie są dane albo gdzie pokazuje drogę (proces
 - Nic na pierwszym ekranie nie zaczyna od `opacity: 0`. Żadna treść nie jest niewidoczna bez JavaScriptu.
 - Zakazane: liczniki od zera, samoprzewijanie, przejmowanie przewijania, nowe biblioteki.
 
-### Wejścia sekcji (runda 11)
+### Wejścia sekcji (runda 11, mocniejsze od rundy 13)
 Każdy element sekcji wchodzi raz, a ruch zależy od jego roli. Działa sam na każdej podstronie: `components/Wejscia.jsx` w obu układach, logika w `lib/wejscia.js`, style w `app/wejscia.css`.
 
 | Rola | Co to jest | Ruch | Czas |
 |---|---|---|---|
-| tytul | H2 | odsłania się od góry, 16 px | 760 ms |
-| lead | zdanie pod nagłówkiem | dochodzi 12 px | 620 ms, 100 ms później |
-| karta | karty, wiersze, pozycje list, tabele | dochodzą 16 px, jedna po drugiej co 60 ms (najwyżej 5 kroków) | 620 ms |
-| obraz | zdjęcie, rysunek, okno panelu | odsłania się od lewej | 900 ms |
+| tytul | H2 | odsłania się od góry, 44 px | 860 ms |
+| lead | zdanie pod nagłówkiem | dochodzi 28 px | 700 ms, 140 ms później |
+| karta | karty, wiersze, pozycje list, tabele | dochodzą 32 px, jedna po drugiej co 70 ms (najwyżej 5 kroków) | 700 ms |
+| obraz | zdjęcie, rysunek, okno panelu | odsłania się od lewej, skala 1,06 do 1 | 900 ms |
 
-- Krzywa `cubic-bezier(0.16, 1, 0.3, 1)`, bez odbijania. Start, gdy element jest 12% nad dolną krawędzią okna. Wcześniejsze wejścia kończyły się na pierwszych 140 px od dołu i nikt ich nie widział.
+- Krzywa `--luk`, bez odbijania. Start, gdy element jest 18% nad dolną krawędzią okna. Runda 13 powiększyła przesunięcia i złagodziła krzywą, bo przy 16 px i ostrej krzywej właściciel nie widział ruchu.
 - Nic nie jest chowane, dopóki użytkownik nie zacznie przewijać. Roboty, wydruk i pierwszy ekran widzą całą treść. Po skoku do sekcji treść jest od razu gotowa.
 - Element z własną animacją (krzywa, linie wierszy, słupki) nie dostaje roli. Nie chcesz wejścia w jakimś miejscu: dodaj `data-bez-wejscia`.
 - Nie dokładaj ogólnych wejść przez `animation-timeline: view()`. Tam zostają tylko ruchy treści: linie, słupki, krzywe, kolumny tabel.
+
+### Ruch, który coś pokazuje (runda 12)
+
+Wejście sekcji to za mało. Sekcja z danymi, listą albo rysunkiem odpowiada na mysz i dotyk, a odpowiedź mówi coś o treści:
+
+- lista obok rysunku: wskazany wiersz zapala swoją część, reszta przygasa (tarcza audytu, okno panelu),
+- wykres: słupek pod kursorem pokazuje tydzień i wartość (`PoleTygodni.jsx`, `SeriaTygodniowaGsc.jsx`),
+- zakładki: jeden znacznik jedzie do wybranej pozycji (`useZnacznik.js`), strzałki na klawiaturze,
+- rząd zrzutów: wskazany zostaje, pozostałe przygasają, przy kursorze nazwa klienta.
+
+Kreski nad wierszami i znaki list rysują się raz, razem z wejściem wiersza (`app/wejscia.css`). Nigdy nie są przypięte do przewijania, bo zatrzymany ekran pokazywał urwaną kreskę. Do przewijania wolno przypiąć tylko duży rysunek, który w każdym stanie wygląda na skończony.
+
+### Przedmiot, który odpowiada (runda 13)
+
+Każda ważna sekcja ma jeden duży przedmiot, który pokazuje to, o czym mówi tekst, i zmienia się po działaniu użytkownika. Wzory:
+
+- przełącznik przed i po: trzy kafle i telefon (`r13-TrzyRzeczy.jsx`), miesiąc z raportem i z panelem (`r13-Dowody.jsx`),
+- jedna scena, kilka obrazów: te same elementy układają się w następny rysunek przez `clip-path` (`r13-Filary.jsx`, `r13-rt-Misja.jsx`),
+- spis i jedno pole: wybór po lewej, jedna duża odpowiedź po prawej, wszystko w HTML z serwera, radio albo strzałki (`CompareTable.jsx`, układ `pytania`; `ai/r13-rg-Pytania.jsx`),
+- karty leżące na sobie: rozsuwa się wybrana, reszta przesuwa się przez `translate` (`Filary.jsx`),
+- liczba przy swoim wykresie: wskazany tydzień podmienia liczbę, bez liczenia (`PoleTygodni.jsx`).
+
+Rysunek układa się raz, gdy wejdzie w okno: `r13-useWejscie.js` nadaje `data-faza="czeka"`, potem `"gra"`. Bez JavaScriptu i przy „ogranicz ruch” atrybutu nie ma, więc stoi stan końcowy. Taki rysunek dostaje `data-bez-wejscia`.
+Dane przykładowe są podpisane („przykład”). Liczb z testu ChatGPT z listopada nie powiększamy.
+Style sekcji na podstronach leżą w `app/r13/*.css` i importują je komponenty, które ich używają (nie `layout.js`), więc każda strona ładuje tylko swoje.
+Nowe klasy i `@keyframes` mają przedrostek sekcji. Zderzenia nazw były najczęstszym błędem rundy 12.
+
+## Nagłówek i nawigacja (runda 13)
+
+- Nagłówek z menu wrócił (decyzja właściciela z 31.12.2026). Od 1180 px: Usługi, Narzędzia, Wyniki, Cennik, Firma, języki, `Zaloguj się` i biały `Wyceń projekt`. Usługi, Narzędzia i Firma otwierają panel z listą i pomarańczowym kaflem. Poniżej 1180 px: słuchawka i `Menu` na cały ekran.
+- Logo: wersja główna z brandbooka 1.0 (31.12.2026), także na telefonie. Zasady niżej, w sekcji „Logo”. Nazwa firmy zostaje w `alt` i w `title`.
+- Stan menu: `useMenu.js`. Tło pod otwartym menu nie przewija się, zmiana języka prowadzi do tej samej strony, bieżąca strona jest zaznaczona.
+- Pełny spis stron stoi też w stopce: sześć grup, trzy kafle, języki, logowanie i profile firmy. Teksty odnośników liczą się do fraz, więc nie skracamy ich.
+- Pływająca karta `Wyceń projekt` ze słuchawką (`PasekTel.jsx`) działa tylko poniżej 1180 px, więc na ekranie nigdy nie ma dwóch takich przycisków. Chowa się nad cennikiem, tabelami cen, formularzem i stopką.
+- Profile w `lib/firma.js` (`PROFILE_FIRMY`). Dopisujemy tylko konta, które na pewno są nasze: LinkedIn firmy i Facebook. Nie dodawać `instagram.com/aiseocompany` (nie do potwierdzenia) ani `youtube.com/@aiseocompany` (cudza firma).
+- Linki do własnych stron są względne. Pełna domena w treści trafia przez `lib/sciezka.js`.
+
+## Logo (31.12.2026)
+
+Źródło zasad: brandbook 1.0, strony 6-10 i 20-21. Pliki w `public/marka/` robi `~/Projekty/ai-seo-prace/logo-strona/pliki.py` z gotowych plików brandbooka. Kształtu nie rysujemy od nowa.
+
+| Miejsce | Plik | Wielkość |
+|---|---|---|
+| Nagłówek | `logo-na-ciemne.svg` | wysokość 40 px, do 1365 px i na telefonie 34, do 359 px 28 |
+| Stopka | `logo-na-ciemne.svg` | szerokość 212-560 px |
+| Okno panelu, „Misja” na blogu, 404 | `logo-na-ciemne.svg` | od 120 px szerokości |
+| Obrazy do udostępniania (`public/og`) | `logo-pelna-nazwa-na-jasne.svg` | 392 px |
+| Karta przeglądarki | `przycisk.svg`, `favicon.ico` | od 16 px |
+| Ikona na ekranie telefonu | `apple-touch-icon.png` (awatar) | 180 px |
+| Dane strukturalne | `ai-seo-company-logotyp-v3.png` i `-v3-kwadrat.png` | 1420 i 1200 px |
+
+- Na czarnym pasek jest biały, na białym, pomarańczowym i brzoskwiniowym czarny.
+- Wolne pole z każdej strony: 3/8 wysokości logo. Najmniejsza szerokość: główna 100 px, z pełną nazwą 180, awatar 40, przycisk 16.
+- Nie rozciągamy, nie obracamy, bez cienia i obrysu, bez innego napisu w pasku.
+- Zrzuty panelu na podstronach mają w menu bocznym jeszcze stare logo. Do czasu nowego panelu używamy plików `*-bez-menu.webp` (`logo-strona/zrzuty.py`) albo kadru z `components/panel/kadry.js`.
+- Test: `node ~/Projekty/ai-seo-prace/logo-strona/miejsca.mjs` mierzy wielkość i wolne pole, `naglowek.mjs` sprawdza nagłówek w 12 szerokościach i trzech językach.
 
 ## Telefon
 
@@ -96,3 +169,36 @@ Zasada: **przerwa między grupami jest co najmniej 2 razy większa niż przerwa 
 - Zmienne i wspólne reguły: `app/odstepy.css`. Poprawki grup podstron: `app/r11/<grupa>.css` (uslugi, um, sprzedaz, ai, narzedzia, tresc). Nowe reguły dopisuj do arkusza grupy, nie do starych plików.
 - Tekst ciągły: H2 88 px nad i 24 pod, H3 52 nad i 14 pod, interlinia 1,65, wiersz najwyżej 75 znaków. Akapity mają `text-wrap: pretty`, nagłówki `balance`.
 - Nie stawiaj dwóch pomarańczowych pól obok siebie. Pod formularzem kontaktowym zawsze stoi inne pole.
+
+## Szlif: zasady A-L (runda 14)
+
+Krótka wersja wytycznych, według których sprawdzamy każdą stronę. Test w nawiasie, narzędzia w `~/Projekty/ai-seo-prace/runda-14/`.
+
+- **A. Hierarchia.** Na ekranie jest jeden główny element i jeden główny przycisk. Zmruż oczy: widać, co przeczytać najpierw.
+- **B. Pismo.** Tylko rozmiary ze zmiennych. W ostatnim wierszu nagłówka stoją co najmniej dwa słowa, słowo z łącznikiem się nie dzieli. Pilnuje tego `components/Typografia.jsx`: skleja, mierzy, a gdy para się nie mieści, bierze najwyżej jeden stopień niżej. Sklejanie nie może poszerzyć kolumny (`obciete.mjs`).
+- **B. Długie tytuły.** `klasaH1` i `klasaH2` z `lib/klasaH1.js`: H1 powyżej 75 znaków ma 48 px, na telefonie powyżej 45 znaków 30 px. Do 359 px szerokości H1 podstrony ma 30 px.
+- **C. Odstępy.** Sekcja z własnym kolorem ma pełny odstęp z góry i z dołu, także zaraz po białej. Karta nie dotyka następnej sekcji (`styk.mjs`). Tekst zaczyna się na marginesie strony, nigdy bliżej krawędzi.
+- **D. Kolor.** Tylko barwy z tabeli wyżej. Pozycja niewybrana jest czarna, a wybór pokazuje kreska albo pole. Szary oznacza tekst drugiego planu, nie „wyłączone”. Kontrast od 4,5, duże pismo od 3 (`kontrast-piksele.mjs`).
+- **E. Przedmioty.** Zaokrąglenie 28 px albo pigułka. Wyjątki: 12 px mały element wewnątrz, 6 px znacznik, 44-48 px ramka telefonu. Jeden cień `2px 4px 12px rgba(17,17,17,.08)`, nad treścią `2px 4px 16px .16`. Bez szkła, bez ramek 1 px. Pojemnik bez tła i z `overflow` nie ma zaokrąglenia, bo róg ścina litery (`rogi.mjs`).
+- **E. Strzałka** to zawsze `Ikona nazwa="strzalka"`, nie znak „→”.
+- **F. Przyciski.** Każdy przycisk do wyceny nazywa się „Wyceń projekt” / „Get Proposal” / „Angebot anfragen”, a szczegół stoi w drugiej linii (`zPodpisem`). Zostają: „Wybierz pakiet”, wysłanie formularza, zamówienie audytu z ceną. Pole dotyku ma co najmniej 44 px.
+- **F. Odnośnik w zdaniu** to pogrubienie z pomarańczowym podkreśleniem 2 px. Bez tła i bez pigułki.
+- **G. Ruch.** 160, 280 albo 700 ms. Ruchomy element nie może być układem odniesienia dla napisu, który stoi obok (`transform` na rysunku, nie na wierszu). Lista, która powstaje w przeglądarce, ma od początku zarezerwowane miejsce (`cls.mjs`).
+- **H. Dane.** Słupek ma kwotę, liczba ma jednostkę, wykres ma źródło i datę. Cyfry w tabelach mają stałą szerokość.
+- **H. Tabele.** Długie słowa (od 14 liter) mogą się dzielić, więc ostatnia kolumna mieści się w ramce.
+- **I. Telefon.** Przy dolnej krawędzi stoi jeden pasek naraz. Rząd przewijany w bok dochodzi do krawędzi ekranu.
+- **J. Formularze.** Błąd stoi przy polu, przycisk od razu pokazuje wysyłanie, kilka kliknięć daje jedno zgłoszenie, potwierdzenie pojawia się w miejscu formularza (`reka.mjs`, odpowiedź serwera podstawiona).
+- **K. Zaufanie.** Klauzula o danych stoi nad przyciskiem wysłania.
+- **L. Spójność.** Ten sam komponent wygląda tak samo w PL, EN i DE. Poprawka idzie do źródła, nie na jedną stronę.
+
+## Decyzje właściciela z 31.12.2026 (runda 15)
+
+- **Pierwszy ekran.** Pod przyciskiem i dopiskiem o wycenie stoi wiersz „dla kogo i od ilu” (`dlaKogo` w `lib/heroNarzedzia.js`), cena z `lib/narzedziaLiczby.js`. Komputer PL i EN: jeden wiersz. Telefon i cały DE: dwa wiersze, żeby cena nie łamała się w połowie i nie wchodziła na krzywą.
+- **„O nas”.** Filip Śliwa = prezes (`REJESTR` w `lib/firma.js`), jego zdjęcie i opis stoją przed zespołem. Zespół opisany czterema dziedzinami (`AboutTeam.jsx`, `TEAM` w `lib/de/ueberUns.js`), bez nazwisk i liczby osób. Nazwisko dopisujemy dopiero po zgodzie tej osoby.
+- **Booster Pack.** Treść jak pierwotnie. Tabela pod cenami porównuje tylko SEO Standard i SEO Premium. Zakres Booster Pack opisuje jego pole w cenniku, resztę Filip wyjaśnia w rozmowie. Nie dopisywać „do ustalenia w wycenie”.
+- **Etykieta nad nagłówkiem** wnosi coś, czego w nagłówku nie ma. Nie powtarza jego słów, także odmienionych („Cennik / Ile kosztuje… cennik”). Kontrola: reguła „N04 etykieta powtarza nagłówek” w audycie. Zostają trzy kafle narzędzi i jedna pigułka, bo to nazwy, nie etykiety.
+- **Podpis pod tabelą lub wykresem** podaje źródło i datę, nigdy ścieżkę pliku z kodu.
+- **Wykres klienta** ma podpisany najwyższy i ostatni tydzień oraz pierwszą i ostatnią datę. Resztę pokazuje dymek albo suwak.
+- **Rysunek „przed i po”** używa słów z jednego przykładu (stolarnia wymyślona, podpis „przykład”), a nie szarych kresek. Słowa w trzech językach: `SLOWA` w `components/service/R12Przedmiot.jsx`. Rysunek jest `aria-hidden`.
+- **Okruszki na telefonie** zawsze mieszczą się w jednym wierszu. Gdy raz mieściły się w jednym, a raz w dwóch, cała strona podskakiwała po wczytaniu fontu.
+- **Obwódka fokusu** po otwarciu menu telefonu jest tylko dla klawiatury (`data-dotyk` w `Naglowek.jsx`). Safari na iPhonie rysuje ją także po dotknięciu.

@@ -142,7 +142,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = s.split(re);
   if (czesci.length <= 1) return s;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '6px' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -226,7 +226,7 @@ const WIECEJ_POL = {
 };
 
 // Dopisek przy polach opcjonalnych mniejszy niż etykieta: w 2 kolumnach na telefonie etykieta mieści się w 1 wierszu.
-const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
+const OPCJONALNIE = { fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
 
 // 1 firma, 2-4 firmy, 5+ firm (12-14 zawsze „wiele”).
 function odmiana(n, [jeden, kilka, wiele]) {
@@ -746,7 +746,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -817,7 +817,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -832,7 +832,7 @@ export default function WidocznoscAiClient() {
                 <div
                   role="region"
                   aria-labelledby="ai-luka-cytowan"
-                  style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                  style={{ padding: '1.1rem 1.2rem', borderRadius: '28px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                 >
                   <div>
                     <h2 id="ai-luka-cytowan" className="narz-h2" style={{ margin: 0 }}>
@@ -854,7 +854,7 @@ export default function WidocznoscAiClient() {
                         <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                           <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                             <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                            <span style={{ fontSize: '0.8125rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                            <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                               {etykietaKategoriiZrodla(kat, en)}
                             </span>
                             <span>

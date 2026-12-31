@@ -77,7 +77,7 @@ export default function WebdesignAgenturDe() {
 
         <Karten
           uklad="okno"
-          tag="Leistungen" id="leistungen"
+          tag="Ablauf" id="leistungen"
           titel="Leistungen: vom Seitenplan bis zum Relaunch"
           untertitel="Vier Arbeitsschritte, die in jedem Projekt gleich ablaufen. Sie geben jeden Schritt frei, bevor der nächste beginnt."
           items={WD_LEISTUNGEN}
@@ -105,7 +105,7 @@ export default function WebdesignAgenturDe() {
           </Absatz>
         </Abschnitt>
 
-        <Abschnitt tag="Preise" szklo titel="Was kostet eine Website? Preise ohne Anfrageformular" id="preise">
+        <Abschnitt tag="Budget" szklo titel="Was kostet eine Website? Preise ohne Anfrageformular" id="preise">
           <Absatz>
             Den Einstiegspreis nennen wir offen, das genaue Angebot folgt nach einem kurzen Gespräch über Seitenzahl, Texte und Schnittstellen.
           </Absatz>

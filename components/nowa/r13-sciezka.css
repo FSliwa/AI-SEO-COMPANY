@@ -1,0 +1,32 @@
+/* Droga klienta (runda 13). Przedrostek dk-. Słupy to etapy, kula to klient. */
+@layer sekcje {
+  .dk { display: flex; flex-direction: column; min-width: 0; padding: clamp(16px, 1.8vw, 26px); border-radius: var(--promien); background: var(--pomarancz); color: var(--czarny); container-type: inline-size; }
+  .dk--goly { padding: 0; border-radius: 0; background: none; color: inherit; }
+  .dk-pole { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 2cqi; height: clamp(230px, 62cqi, 340px); }
+  .dk-slup { display: grid; place-items: end center; height: calc(26% + var(--i) * 13%); padding-bottom: 4.5cqi; border-radius: 4.5cqi; background: rgba(17, 17, 17, 0.16); color: var(--czarny); transition: background-color var(--norma), color var(--norma); }
+  .dk-slup svg { width: 9cqi; height: 9cqi; }
+  .dk-slup[data-jest] { background: var(--czarny); color: var(--bialy); }
+  .dk-slup:last-of-type svg { fill: currentColor; }
+  .dk--goly .dk-slup { background: rgba(255, 255, 255, 0.16); color: var(--bialy); }
+  .dk--goly .dk-slup[data-jest] { background: var(--bialy); color: var(--czarny); }
+  .dk--goly .dk-slup[data-jest][data-tu] { background: var(--pomarancz); }
+  /* Kula stoi na słupie bieżącego etapu. Wysokość słupa: 26% + etap × 13%. */
+  .dk-kula { position: absolute; left: 0; bottom: 0; width: calc((100% - 6cqi) / 4); height: 100%; translate: calc(var(--e) * (100% + 2cqi)) calc(-1 * (26% + var(--e) * 13%)); }
+  .dk-kula::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 15cqi; height: 15cqi; margin-left: -7.5cqi; border-radius: 50%; background: var(--bialy); }
+  .dk--goly .dk-kula::before { background: var(--pomarancz); }
+  .dk-etapy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqi; margin-top: 10px; }
+  .dk-etapy button { min-height: 44px; text-align: center; border-radius: 999px; font-size: clamp(0.875rem, 3.5cqi, 1.125rem); font-weight: 700; letter-spacing: -0.035em; cursor: pointer; transition: background-color var(--norma), color var(--norma); }
+  .dk-etapy button[aria-pressed='true'] { background: var(--bialy); color: var(--czarny); }
+  .dk-etapy button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dk-kula { transition: translate 480ms var(--luk); }
+    .dk[data-faza='czeka'] .dk-slup { translate: 0 100%; opacity: 0; }
+    .dk[data-faza='gra'] .dk-slup { animation: dk-rosnie var(--dlugo) var(--luk) calc(var(--i) * 80ms) backwards; }
+    .dk[data-koniec] .dk-slup:last-of-type svg { animation: dk-dzwoni 800ms var(--luk) 200ms 2; }
+    .dk[data-koniec] .dk-kula::before { animation: dk-ladowanie var(--norma) var(--luk) 440ms; }
+  }
+  .dk-pole { overflow: clip; }
+  @keyframes dk-rosnie { from { translate: 0 100%; opacity: 0; } }
+  @keyframes dk-dzwoni { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: -16deg; } 40%, 80% { rotate: 16deg; } }
+  @keyframes dk-ladowanie { 50% { scale: 1.12 0.86; } }
+}

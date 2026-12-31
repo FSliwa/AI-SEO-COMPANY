@@ -1,9 +1,9 @@
 /* components/ChecklistForm.jsx: formularz „PDF na e-mail” (także na stronach narzędzi i porównań). */
 .um-form { display: grid; gap: 14px; }
 .um-form-etykieta { font-weight: 600; color: var(--w-tusz); }
-.um-form-pole { width: 100%; min-height: 52px; padding: 12px 18px; border: 1px solid #8B8B8B; border-radius: 16px; background: #FFFFFF; color: var(--w-tusz); font-size: 1rem; }
-.um-form-zgoda { display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; line-height: 1.5; color: var(--w-tusz-2); }
+.um-form-pole { width: 100%; min-height: 52px; padding: 12px 18px; border: 1px solid #8B8B8B; border-radius: 12px; background: #FFFFFF; color: var(--w-tusz); font-size: var(--t-tekst); }
+.um-form-zgoda { display: flex; gap: 10px; align-items: flex-start; font-size: var(--t-przypis); line-height: 1.5; color: var(--w-tusz-2); }
 .um-form-zgoda input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: #E1532C; }
 .um-form-zgoda a { color: inherit; text-decoration: underline; }
 .um-form-dol { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-.um-form-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600; color: var(--w-tusz); text-decoration: underline; }
+.um-form-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-przypis); font-weight: 600; color: var(--w-tusz); text-decoration: underline; }

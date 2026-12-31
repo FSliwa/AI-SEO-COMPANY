@@ -79,7 +79,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
               Web Design & Pricing
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             How Much Does a Website Cost? Business Website Pricing and What’s Included (2026)
           </h1>
           <Byline sciezka="/blog/ile-kosztuje-strona-www-dla-firmy-ceny" takzeEn />
@@ -472,7 +472,7 @@ export default async function ArticleWebsitePricingPage({ params }) {
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Ile kosztuje strona internetowa dla firmy: ceny i co zawierają
           </h1>
           <Byline sciezka="/blog/ile-kosztuje-strona-www-dla-firmy-ceny" takzeEn />

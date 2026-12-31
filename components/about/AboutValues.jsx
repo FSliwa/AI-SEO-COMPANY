@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale } from 'next-intl';
+import R12Wartosci from './R12Wartosci';
 import './om.css';
 
 export default function AboutValues() {
@@ -29,20 +30,13 @@ export default function AboutValues() {
 
   return (
     <section className="om-sekcja om-wartosci-pole" id="about-values">
-      <div className="om-szer">
+      <div className="om-szer r12-wartosci-uklad">
         <div className="section-header om-glowa">
           <div className="section-tag">{lang === 'pl' ? 'Nasze wartości' : 'Our values'}</div>
           <h2 className="w-kropka">{lang === 'pl' ? 'Zasady, w oparciu o które budujemy sukces' : 'The principles upon which we build success'}</h2>
           <p>{lang === 'pl' ? 'Nasz kodeks postępowania, według którego pracujemy.' : 'Our code of conduct, the principles we work by.'}</p>
         </div>
-        <div className="om-wartosci">
-          {valuesData.map((pillar) => (
-            <div key={pillar.title} className="om-wartosc" data-w-oknie="">
-              <h3>{pillar.title}</h3>
-              <p>{pillar.desc}</p>
-            </div>
-          ))}
-        </div>
+        <R12Wartosci pozycje={valuesData.map((p) => ({ tytul: p.title, tresc: p.desc }))} />
       </div>
     </section>
   );

@@ -5,13 +5,13 @@
   .d-re-kafel { --lewa: var(--margines); --prawa: var(--margines); --amp: 150px; display: flex; flex-direction: column; min-width: 0; }
   .d-re-kafel--0 { --gora: var(--czarny); --dol: var(--pomarancz); --na-gorze: var(--bialy); --na-dole: var(--czarny); --cichy: var(--szary-jasny); }
   .d-re-kafel--1 { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
-  .d-re-kafel--2 { --gora: var(--pomarancz); --dol: var(--czarny); --na-gorze: var(--czarny); --na-dole: var(--bialy); --cichy: var(--czarny); }
-  .d-re-kafel--3 { --gora: var(--bialy); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
+  .d-re-kafel--2 { --gora: var(--bialy); --dol: var(--czarny); --na-gorze: var(--czarny); --na-dole: var(--bialy); --cichy: var(--szary); }
+  .d-re-kafel--3 { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
 
   .d-re-gora { padding-top: clamp(40px, 4vw, 64px); background: var(--gora); color: var(--na-gorze); }
-  .d-re-art { padding-inline: var(--lewa) var(--prawa); font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--cichy); }
-  .d-re-liczba { margin-top: 12px; padding-inline: var(--lewa) var(--prawa); font-size: clamp(6.5rem, 2.5rem + 8.6vw, 11.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .d-re-liczba small { font-size: 0.3em; letter-spacing: -0.04em; }
+  .d-re-art { padding-inline: var(--lewa) var(--prawa); font-size: var(--t-h4); font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--cichy); }
+  .d-re-liczba { margin-top: 12px; padding-inline: var(--lewa) var(--prawa); font-size: var(--t-h2); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; font-variant-numeric: proportional-nums; white-space: nowrap; }
+  .d-re-liczba small { font-size: var(--t-tekst); letter-spacing: -0.04em; }
 
   /* Fala: płasko od lewej, potem tygodnie klienta, na szczycie koło z logo. */
   .d-re-fala { --x0: 34%; --xk: calc(100% - var(--prawa) - 44px); position: relative; height: var(--amp); margin-top: 8px; }
@@ -41,4 +41,11 @@
     }
   }
   @keyframes d-re-rosnie { from { transform: scaleY(0.3); } }
+  /* Telefon: niższa krzywa i mniejsze odstępy, cztery pola pod sobą krótsze o ćwierć ekranu. */
+  @media (max-width: 599.98px) {
+    .d-re-kafel { --amp: 104px; }
+    .d-re-gora { padding-top: 28px; }
+    .d-re-dol { padding-block: 24px; }
+    .d-re-tekst { margin-top: 16px; }
+  }
 }

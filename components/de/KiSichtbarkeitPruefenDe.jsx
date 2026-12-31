@@ -10,6 +10,7 @@
 // Texte (Schritte, FAQ, Grenzen) kommen aus lib/de/kiSichtbarkeit.js.
 
 import { useEffect, useRef, useState } from 'react';
+import { klasaH1 } from '@/lib/klasaH1';
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów
 import Header from '@/components/Header';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -129,7 +130,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = txt.split(re);
   if (czesci.length <= 1) return txt;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '4px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '6px' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -179,7 +180,7 @@ async function pobierzPytania(body) {
 }
 
 const ETYKIETA_ZRODLA = { szablon: 'aus Branche und Stadt', strona: 'aus dem Inhalt Ihrer Website', uzytkownik: 'von Ihnen geändert' };
-const OPCJONALNIE = { fontWeight: 400, fontSize: '0.8125rem', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
+const OPCJONALNIE = { fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', whiteSpace: 'nowrap' };
 
 function liniaNaZywo(kraj = 'DE') {
   const fuer = FUER_KRAJ_DE[kraj] || 'Deutschland';
@@ -730,7 +731,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -793,7 +794,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: '0.8125rem', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -813,10 +814,10 @@ function PruefTool() {
                   <div
                     role="region"
                     aria-labelledby="ai-luka-cytowan-de"
-                    style={{ padding: '1.1rem 1.2rem', borderRadius: '18px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                    style={{ padding: '1.1rem 1.2rem', borderRadius: '28px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                   >
                     <div>
-                      <h2 id="ai-luka-cytowan-de" className="narz-h2" style={{ margin: 0 }}>
+                      <h2 id="ai-luka-cytowan-de" className="narz-h2 h-dlugi" style={{ margin: 0 }}>
                         Citation-Gap-Playbook: Wo Wettbewerber zitiert werden und Ihr Unternehmen fehlt
                       </h2>
                       <p className="narz-mikro" style={{ margin: '0.25rem 0 0' }}>
@@ -831,7 +832,7 @@ function PruefTool() {
                           <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                             <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                               <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                              <span style={{ fontSize: '0.8125rem', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                              <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                                 {etykietaKategoriiDe(kat)}
                               </span>
                               <span>{`zitiert in ${ile} ${ile === 1 ? 'Antwort' : 'Antworten'}`}</span>
@@ -898,7 +899,7 @@ export default function KiSichtbarkeitPruefenDe() {
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
             <div className="section-tag">{KOPF.tag}</div>
-            <h1 lang="de" style={{ ...s.h1, hyphens: 'auto', overflowWrap: 'break-word' }}>{reg.h1}</h1>
+            <h1 className={klasaH1(reg.h1)} lang="de" style={{ ...s.h1, hyphens: 'auto', overflowWrap: 'break-word' }}>{reg.h1}</h1>
             <p lang="de" className={st.lead} style={s.lead}>{KOPF.lead}</p>
           </div>
 

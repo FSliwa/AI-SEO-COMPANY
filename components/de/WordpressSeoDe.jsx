@@ -99,6 +99,7 @@ export default function WordpressSeoDe() {
           <Glowa lang="de" tag="Leistungen" tytul="Die 4 technischen Hebel jeder WordPress-Optimierung">
             <p lang="de">Statt pauschal neue Plugins zu installieren, reduzieren wir Komplexität im Code, in der Datenbank und im Google-Index.</p>
           </Glowa>
+          <div className="r12-cms">
           <Warstwy
             lang="de"
             pozycje={WP_BAUSTELLEN.map((k, i) => ({
@@ -113,6 +114,7 @@ export default function WordpressSeoDe() {
               ),
             }))}
           />
+          </div>
         </Pas>
 
         <CtaZeile text="WordPress-Audit & Angebot in 24 Std." />
@@ -122,12 +124,14 @@ export default function WordpressSeoDe() {
           <Absatz>
             Weil wir sowohl bestehende WordPress-Seiten im SEO betreuen als auch neue B2B-Websites in Next.js entwickeln, müssen wir Ihnen keine Einheitslösung verkaufen. Nach dem Blick in Ihr Backend empfehlen wir transparent den wirtschaftlicheren Weg:
           </Absatz>
+          <div className="r12-scenariusze">
           <Tabelle
             beschriftung="Entscheidungshilfe: Optimierung im WordPress-Bestand vs. Migration auf Next.js"
             spalten={['Ausgangslage Ihrer Website', 'Unsere Empfehlung', 'Wirtschaftlicher & technischer Grund']}
-            zeilen={WP_ENTSCHEIDUNG_ZEILEN}
+            zeilen={WP_ENTSCHEIDUNG_ZEILEN.map(([stan, ...reszta], i) => [<label key="s" className="r12-scen"><input type="radio" name="r12-scenariusz" defaultChecked={i === 0} /><span>{stan}</span></label>, ...reszta])}
             fussnote="Alle Paket- und Projektpreise verstehen sich netto zzgl. gesetzlicher USt. (Stand: November 2026)."
           />
+          </div>
           <Unterueberschrift>Vorab-Diagnose ohne Login-Daten</Unterueberschrift>
           <Absatz style={{ marginBottom: 0 }}>
             Schon vor einem Gespräch können Sie Ihre aktuelle Installation selbst testen:{' '}
@@ -138,7 +142,7 @@ export default function WordpressSeoDe() {
         </Pas>
 
         <Pas id="preise">
-          <div className="lb-bok">
+          <div className="lb-bok r12-stawki-wp">
             <div className="lb-bok-glowa">
               <div className="section-tag">Preise</div>
               <h2 lang="de">Was kostet WordPress SEO bei uns?</h2>

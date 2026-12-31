@@ -1,5 +1,6 @@
 // Niemieckie odpowiedniki układów z tej grupy. Komponenty serwerowe.
 import { UmHero, UmGlowa } from './Klocki';
+import { angebot } from '@/components/de/UslugiBausteine';
 import Wiersze from '@/components/Wiersze';
 import { fest } from '@/components/de/UslugiBausteine';
 import { KONTAKT } from '@/lib/de/uslugiGemeinsam';
@@ -16,7 +17,7 @@ export function DeHero({ kicker, h1, lead, cta, scena, tlo, byline }) {
       stopka={byline}
       przyciski={(
         <>
-          <a href="#kontakt" className="hero-btn-primary" data-cta="de_hero">{cta}{' '}<span aria-hidden="true">→</span></a>
+          <a href="#kontakt" className="hero-btn-primary" data-cta="de_hero">{angebot(cta)}{' '}<span aria-hidden="true">→</span></a>
           <a href={KONTAKT.telHref} className="hero-btn-secondary" data-cta="de_hero_tel">Anrufen: {KONTAKT.tel}</a>
         </>
       )}

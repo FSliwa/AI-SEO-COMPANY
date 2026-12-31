@@ -1,5 +1,6 @@
 // Deutsche Spoke-Seite /de/ki-suchoptimierung/kosten (F2, 22.11.2026; Schluessel PL: /pozycjonowanie-w-ai/cennik).
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AnswerBox from '@/components/AnswerBox';
 import CompareTable from '@/components/CompareTable';
@@ -110,7 +111,7 @@ export default function KiKostenDe() {
         <div className="container">
           <div className="hero-2kol hero-uklad">
             <div className="section-tag">{KI_KOSTEN_DE.tag}</div>
-            <h1 lang="de" className="cn-h1-dlugi">
+            <h1 lang="de" className={['cn-h1-dlugi', klasaH1(h1)].filter(Boolean).join(' ')}>
               {h1}
             </h1>
             <p lang="de" className="hero-wstep">
@@ -138,8 +139,8 @@ export default function KiKostenDe() {
       <section className="cn-sekcja" id="marktmodelle">
         <div className="container">
           <div className="section-header">
-            <div className="section-tag">Marktüberblick</div>
-            <h2 lang="de">3 Abrechnungsmodelle für GEO im Marktvergleich (2026)</h2>
+            <div className="section-tag">Orientierung</div>
+            <h2 className="h-dlugi" lang="de">3 Abrechnungsmodelle für GEO im Marktvergleich (2026)</h2>
           </div>
           <div className="cn-budzet-wstep">
             <p lang="de">
@@ -160,7 +161,7 @@ export default function KiKostenDe() {
         <div className="container">
           <div className="section-header">
             <div className="section-tag">Kalkulation</div>
-            <h2 lang="de">Woraus sich die Kosten real zusammensetzen - API-Cents vs. Umsetzung</h2>
+            <h2 className="h-dlugi" lang="de">Woraus sich die Kosten real zusammensetzen - API-Cents vs. Umsetzung</h2>
           </div>
           <Wiersze pozycje={KI_KOSTEN_DE.kostenTreiber.map(([titel, text], i) => ({ tytul: titel, tresc: text, figura: FIGURY[i] }))} />
           <div className="cn-tekst">

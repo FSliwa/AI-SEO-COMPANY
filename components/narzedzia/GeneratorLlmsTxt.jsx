@@ -16,6 +16,7 @@
 // (Z-02), FAQ 5 → 9 (Z-L3 + pytanie o edytor; dodatki tu, bo lib/narzedzia*.js to wspólne rejestry), featureList (Z-05).
 
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -214,7 +215,7 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {en ? 'Free tool' : 'Darmowe narzędzie'}
             </div>
-            <h1 style={s.h1}>{en ? metaEn.h1 : strona.h1}</h1>
+            <h1 className={klasaH1(en ? metaEn.h1 : strona.h1)} style={s.h1}>{en ? metaEn.h1 : strona.h1}</h1>
           </div>
           {/* Z-L1: lead nad formularzem (Z-01: lead → narzędzie → Krótka odpowiedź → byline). */}
           <p className={st.lead} style={s.lead}>

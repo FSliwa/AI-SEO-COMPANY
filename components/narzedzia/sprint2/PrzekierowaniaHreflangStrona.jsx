@@ -2,6 +2,7 @@
 // PL: /narzedzia/sprawdz-przekierowania-hreflang | EN: /en/tools/redirect-canonical-hreflang-checker
 
 import '@/app/ruch.css';
+import { klasaH1 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -147,7 +148,7 @@ export function PrzekierowaniaHreflangStrona({ locale = 'pl' } = {}) {
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span>{' '}
               {en ? 'Free Technical & International SEO Tool' : 'Darmowe narzędzie Technical i International SEO'}
             </div>
-            <h1 style={s.h1}>{h1}</h1>
+            <h1 className={klasaH1(h1)} style={s.h1}>{h1}</h1>
           </div>
 
           <p className={st.lead} style={s.lead}>

@@ -2,9 +2,10 @@
 // Pas = sekcja z tłem, Glowa = nagłówek w dwóch kolumnach, Warstwy = panele nakładające się przy przewijaniu,
 // Mapa = duża figura obok treści, Liczby = wyniki bez pudełek.
 import Figura from '@/components/Figura';
+import { klasaH2 } from '@/lib/klasaH1';
 import './lokalne.css';
 
-const kropka = (t) => (/[?!.]$/.test(String(t)) ? undefined : 'w-kropka');
+const kropka = (t) => [/[?!.]$/.test(String(t)) ? undefined : 'w-kropka', klasaH2(t)].filter(Boolean).join(' ') || undefined;
 
 export function Pas({ ton = 'bialy', id, className = '', children, ...reszta }) {
   return (

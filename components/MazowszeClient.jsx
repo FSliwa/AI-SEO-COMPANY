@@ -8,22 +8,27 @@
 // z public/dane/realizacje-gsc.json (okno do 20.11.2026) i adres biura z lib/firma.js.
 
 import { useLocale } from 'next-intl';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
 import AnswerBox from '@/components/AnswerBox';
 import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
-import { Reveal } from '@/components/ScrollReveal';
+import R12Hero from '@/components/R12Hero';
+import R12Slupki from '@/components/R12Slupki';
+import R12Rynki from '@/components/R12Rynki';
+import { SERIA_STANIAX } from '@/components/R12Dane';
+import { B2B_SEO_AGENCY } from '@/lib/tylkoEn/b2bSeoAgency';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { AUDYT, CENY } from '@/lib/narzedziaLiczby';
 import { BIURO, adresLinia } from '@/lib/firma';
-import Wiersze from '@/components/Wiersze';
-import { Pas, Glowa, Mapa } from '@/components/lokalne/Klocki';
+import { Pas, Glowa } from '@/components/lokalne/Klocki';
 
 const SCIEZKA = '/pozycjonowanie-stron-mazowsze';
+const SERIA_STEFBUD = B2B_SEO_AGENCY.sections.find((x) => x.id === 'weekly-series').seria.dane;
 const fmtPl = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const fmtEn = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
@@ -211,6 +216,26 @@ const FAQ_EN = [
   },
 ];
 
+// „233 kliknięcia · 8 967 wyświetleń · …” z tymi samymi słowami: pierwsza liczba wielka, reszta w polach.
+function Liczby({ tekst }) {
+  const [pierwsza, ...reszta] = tekst.split(' · ');
+  const [, liczba, slowo] = /^([\d\s\u00a0,.]+?)\s+(\D.*)$/.exec(pierwsza) ?? [null, pierwsza, ''];
+  return (
+    <span className="b2b-liczby">
+      <span className="b2b-liczby-glowna"><b>{liczba}</b>{' '}<span>{slowo}</span></span>
+      {reszta.map((r) => {
+        const m = /^(.*?)(\s*\(.*\))$/.exec(r);
+        return (
+          <span key={r} className="b2b-liczby-pole">
+            <span className="sr-only">{' · '}</span>{m ? m[1] : r}
+            {m && <small>{m[2]}</small>}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
 
 export default function MazowszeClient() {
@@ -230,39 +255,49 @@ export default function MazowszeClient() {
 
   return (
     <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
-      <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
-        <div className="container" style={kontener}>
-          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
-          <Reveal className="hero-2kol hero-uklad">
-            <div className="section-tag">{en ? 'Regional B2B & Maps SEO · Mazovian Voivodeship' : 'Regionalne SEO B2B i Mapy · Województwo Mazowieckie'}</div>
-            <h1>
-              {en
-                ? 'Regional B2B and local SEO in Mazovia: sub-regional markets around Warsaw'
-                : 'Pozycjonowanie stron na Mazowszu: widoczność B2B i lokalna poza Warszawą'}
-            </h1>
-            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
-              <a href={kontakt} className="hero-btn-primary" data-cta="mazowsze_hero" data-plan="standard">
-                {en ? 'Get a regional SEO plan in 24h' : 'Zamów bezpłatną wycenę dla firmy z Mazowsza'}{' '}<span aria-hidden="true">→</span>
-              </a>
-              <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta="mazowsze_wyniki">
-                {en ? 'See verified Search Console results' : 'Zobacz zweryfikowane wyniki z Search Console'}
-              </a>
+      <R12Hero
+        tag={en ? 'Regional B2B & Maps SEO · Mazovian Voivodeship' : 'Regionalne SEO B2B i Mapy · Województwo Mazowieckie'}
+        h1={en
+          ? 'Regional B2B and local SEO in Mazovia: sub-regional markets around Warsaw'
+          : 'Pozycjonowanie stron na Mazowszu: widoczność B2B i lokalna poza Warszawą'}
+        przyciski={(
+          <>
+            <a href={kontakt} className="hero-btn-primary" data-cta="mazowsze_hero" data-plan="standard">
+              {en ? zPodpisem('Get Proposal', 'Get a regional SEO plan in 24h') : zPodpisem('Wyceń projekt', 'Zamów bezpłatną wycenę dla firmy z Mazowsza')}{' '}<span aria-hidden="true">→</span>
+            </a>
+            <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta="mazowsze_wyniki">
+              {en ? 'See verified Search Console results' : 'Zobacz zweryfikowane wyniki z Search Console'}
+            </a>
+          </>
+        )}
+        autor={<Byline sciezka={SCIEZKA} takzeEn />}
+        przedmiot={(
+          <>
+            <div className="r12-para">
+              {[['233', 'Staniax', en ? 'Aug 21 - Nov 20, 2026' : '21.08 - 20.11.2026', SERIA_STANIAX], ['226', 'Stef-Bud', en ? 'Sep 6 - Nov 20, 2026' : '06.09 - 20.11.2026', SERIA_STEFBUD]].map(([liczba, nazwa, okres, seria]) => (
+                <div className="r12-wynik" key={nazwa}>
+                  <span className="r12-wynik-liczba">{liczba}</span>
+                  <span className="r12-wynik-nazwa">{nazwa}</span>
+                  <span className="r12-wynik-okres">{okres}</span>
+                  <R12Slupki seria={seria} en={en} opis={nazwa} />
+                </div>
+              ))}
             </div>
-            <Byline sciezka={SCIEZKA} takzeEn />
-            <div className="hero-bok">
-              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-                {en
-                  ? `Mazovia outside central Warsaw - from industrial hubs like Radom, Płock and Siedlce to the A2/S7/S8 logistics ring (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Ciechanów and Mińsk Mazowiecki) - offers one of Poland’s strongest SEO arbitrage opportunities: lower competition in Google’s top 3 and Local Pack than downtown Warsaw, paired with direct highway access to serve capital-city and national B2B clients. Our Warsaw team (${BIURO.ulica}) runs regional retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo on a monthly contract.`
-                  : `Rynki powiatowe i subregionalne Mazowsza - od Radomia, Płocka, Siedlec i Ciechanowa po pasmo A2/S7/S8 wokół stolicy (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki) - dają firmom usługowym i produkcyjnym wyraźną przewagę kosztową: próg wejścia do TOP 3 Google i Map jest tu niższy niż w centrum Warszawy, a dobra widoczność pozwala zbierać zlecenia zarówno z własnego powiatu, jak i z całej aglomeracji. Pracujemy z biura przy ${BIURO.ulica} w Warszawie w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}
-              </AnswerBox>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            <p className="r12-podpis">{en ? 'Clicks from Google, week by week (Search Console)' : 'Kliknięcia z Google tydzień po tygodniu (Search Console)'}</p>
+          </>
+        )}
+        odpowiedz={(
+          <AnswerBox etykieta={en ? 'Short answer' : undefined}>
+            {en
+              ? `Mazovia outside central Warsaw - from industrial hubs like Radom, Płock and Siedlce to the A2/S7/S8 logistics ring (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Ciechanów and Mińsk Mazowiecki) - offers one of Poland’s strongest SEO arbitrage opportunities: lower competition in Google’s top 3 and Local Pack than downtown Warsaw, paired with direct highway access to serve capital-city and national B2B clients. Our Warsaw team (${BIURO.ulica}) runs regional retainers from €${fmtEn(CENY.seoStandard.eur)} net/mo on a monthly contract.`
+              : `Rynki powiatowe i subregionalne Mazowsza - od Radomia, Płocka, Siedlec i Ciechanowa po pasmo A2/S7/S8 wokół stolicy (Pruszków, Grodzisk Mazowiecki, Piaseczno, Legionowo, Otwock, Mińsk Mazowiecki) - dają firmom usługowym i produkcyjnym wyraźną przewagę kosztową: próg wejścia do TOP 3 Google i Map jest tu niższy niż w centrum Warszawy, a dobra widoczność pozwala zbierać zlecenia zarówno z własnego powiatu, jak i z całej aglomeracji. Pracujemy z biura przy ${BIURO.ulica} w Warszawie w umowie miesięcznej od ${fmtPl(CENY.seoStandard.pln)} zł netto/mies.`}
+          </AnswerBox>
+        )}
+      />
 
-      <Pas ton="pomarancz" id={en ? 'subregions' : 'subregiony-mazowsza'}>
+      <Pas ton="brzoskwinia" id={en ? 'subregions' : 'subregiony-mazowsza'}>
         <Glowa
-          tag={en ? 'Markets' : 'Rynki'}
+          tag="Region"
           tytul={en
             ? 'Three distinct search markets across the Mazovian Voivodeship'
             : 'Trzy różne rynki wyszukiwania na Mazowszu - jedna szablonowa strategia tu nie zadziała'}
@@ -273,19 +308,19 @@ export default function MazowszeClient() {
               : 'Wrzucanie całego województwa mazowieckiego do jednego worka z Warszawą to błąd w doborze słów kluczowych. Inaczej szuka głównego wykonawcy zakład w Płocku, inaczej logistyk pod Pruszkowem, a inaczej właściciel domu w Piasecznie:'}
           </p>
         </Glowa>
-        <Mapa>
-          <Wiersze
-            pozycje={SUBREGIONY.map((s) => ({
-              tytul: s.miasta,
-              tresc: (
-                <>
-                  <p><strong>{s.kierunek}</strong></p>
-                  <p>{s.specyfika}</p>
-                </>
-              ),
-            }))}
-          />
-        </Mapa>
+        <R12Rynki
+          mapa="mazowsze"
+          en={en}
+          pozycje={SUBREGIONY.map((x) => ({
+            tytul: x.miasta,
+            tresc: (
+              <>
+                <p><strong>{x.kierunek}</strong></p>
+                <p>{x.specyfika}</p>
+              </>
+            ),
+          }))}
+        />
       </Pas>
 
       <Pas id={en ? 'arbitrage' : 'przewaga-powiatow'}>
@@ -339,7 +374,7 @@ export default function MazowszeClient() {
 
       <Pas ton="noc" id={en ? 'verified-results' : 'wyniki-gsc'}>
         <Glowa
-          tag={en ? 'Client results' : 'Wyniki klientów'}
+          tag={en ? 'Proof' : 'Wyniki klientów'}
           tytul={en
             ? 'Verified Google Search Console results from industrial & contracting clients'
             : 'Zweryfikowane liczby z Google Search Console naszych klientów B2B i wykonawczych'}
@@ -350,7 +385,7 @@ export default function MazowszeClient() {
               : 'Nie publikujemy zmyślonych wykresów bez źródła. Poniższe liczby pochodzą bezpośrednio ze zweryfikowanych usług Google Search Console naszych klientów produkcyjnych i budowlano-usługowych (stan synchronizacji danych: 20.11.2026):'}
           </p>
         </Glowa>
-        <table className="lb-wyniki" id="tabela-wyniki-gsc-mazowsze">
+        <table className="lb-wyniki r12-wyniki" id="tabela-wyniki-gsc-mazowsze">
           <caption>{en ? 'Live Google Search Console metrics (industrial & contracting projects, Nov 20, 2026)' : 'Rzeczywiste wyniki w Google Search Console (projekty przemysłowe i wykonawcze, stan 20.11.2026)'}</caption>
           <thead>
             <tr>
@@ -365,7 +400,7 @@ export default function MazowszeClient() {
               <tr key={w.id}>
                 <th scope="row">{w.klient}</th>
                 <td>{w.okres}</td>
-                <td className="lb-wyniki-liczby">{w.liczby}</td>
+                <td className="lb-wyniki-liczby"><Liczby tekst={w.liczby} />{' '}<R12Slupki seria={w.id === 'gsc-staniax' ? SERIA_STANIAX : SERIA_STEFBUD} en={en} opis={w.klient} /></td>
                 <td>{w.wniosek}</td>
               </tr>
             ))}

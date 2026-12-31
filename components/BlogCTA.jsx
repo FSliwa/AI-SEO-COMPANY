@@ -1,11 +1,14 @@
 'use client';
 import { useLocale } from 'next-intl';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import { Link } from '@/i18n/routing';
 import { blogPosts, postsForLocale } from '@/lib/blogPosts';
 import { hash } from '@/lib/anchors';
 import { ctaDlaWpisu } from '@/lib/blogCta';
 import Figura from './Figura';
+import R12Listy from './R12Listy';
 import { figuraWpisu } from '@/lib/figuraWpisu';
+import Ikona from '@/components/nowa/Ikony';
 
 export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl, customCtaTitleEn, customCtaTextPl, customCtaTextEn }) {
   // Fall back to the active locale: several call sites render <BlogCTA /> with no
@@ -30,6 +33,7 @@ export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl
 
   return (
     <>
+      <R12Listy />
       {/* Named byline: matches the Person author in the BlogPosting schema.
           TODO: extend with years of experience and specialisation - left out
           deliberately rather than invented. */}
@@ -65,7 +69,7 @@ export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl
                 </Link>
               </h4>
               <p>{lang === 'en' ? post.descEn : post.descPl}</p>
-              <span className="blog-powiazane-strzalka" aria-hidden="true">→</span>
+              <span className="blog-powiazane-strzalka" aria-hidden="true"><Ikona nazwa="strzalka" /></span>
             </li>
           ))}
         </ul>
@@ -91,7 +95,7 @@ export default function BlogCTA({ locale, currentSlug, klaster, customCtaTitlePl
           </Link>
         ) : (
           <a href={hash('kontakt', activeLocale)} data-cta="blog_cta_kontakt" className="btn btn-primary blog-cta-przycisk">
-            {lang === 'en' ? 'Consult Your Project' : 'Skonsultuj Projekt'}
+            {lang === 'en' ? zPodpisem('Get Proposal', 'Consult Your Project') : zPodpisem('Wyceń projekt', 'Skonsultuj Projekt')}
           </a>
         )}
       </div>

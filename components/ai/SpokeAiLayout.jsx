@@ -16,6 +16,7 @@
 // wpisem Integracji - pole updated wpisu; datePublished = opublikowano ?? dateModified.
 
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Byline from '@/components/Byline';
@@ -46,7 +47,7 @@ const ID_FAQ_EN = 'faq';
 const ID_ZRODEL_EN = 'sources-list';
 
 const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
-const leadStyl = { fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.5rem' };
+const leadStyl = { fontSize: 'var(--t-tekst)', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.5rem' };
 
 // Service JSON-LD wersji EN (kwoty w PLN, jak widoczne na stronie).
 function ServiceEn({ u }) {
@@ -117,7 +118,7 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
           <div className="container" style={kontener}>
             <Reveal className="hero-2kol hero-uklad">
               <div className="section-tag">{wpis.tag}</div>
-              <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.5rem', color: 'var(--w-tusz)' }}>
+              <h1 className={klasaH1(wpis.h1)} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.5rem', color: 'var(--w-tusz)' }}>
                 {wpis.h1}
               </h1>
               <p className="hero-wstep" style={leadStyl}>

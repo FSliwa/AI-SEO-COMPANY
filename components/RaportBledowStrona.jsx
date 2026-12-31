@@ -6,7 +6,6 @@ import Byline from '@/components/Byline';
 import { BylineDe } from '@/components/de/GeoBausteineDe';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import AnswerBox from '@/components/AnswerBox';
-import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
 import RaportBledowAkcje from '@/components/RaportBledowAkcje';
@@ -131,6 +130,22 @@ const REGULA_DE = {
 // Do poprawy w panelu (lib/narzedzia/audyt.ts); do tego czasu poprawny próg pokazujemy tutaj.
 const REGULA_PL_POPRAWKI = { wolna_odpowiedz: 'Serwer odpowiada wolniej niż zalecane (ponad 0,5 s do pierwszego bajtu, pomiar z Frankfurtu)' };
 const REGULA_EN_POPRAWKI = { wolna_odpowiedz: 'Server responds slower than recommended (over 0.5 s to the first byte, measured from Frankfurt)' };
+
+// Pole kropek: po jednej na domenę, w 20 kolumnach. Jedna ścieżka zamiast setek elementów.
+function Kropki({ wszystkie, zapalone }) {
+  const ile = Math.max(0, Math.round(wszystkie || 0));
+  const kolumny = 20;
+  const sciezka = (od, koniec) => Array.from({ length: Math.max(0, koniec - od) }, (_, k) => {
+    const n = od + k;
+    return `M${(n % kolumny) * 10 + 5} ${Math.floor(n / kolumny) * 10 + 5}h.01`;
+  }).join('');
+  return (
+    <svg className="r12-kropki" viewBox={`0 0 ${kolumny * 10} ${Math.ceil(ile / kolumny) * 10}`} aria-hidden="true" focusable="false">
+      <path className="r12-kropki-tlo" d={sciezka(zapalone, ile)} />
+      <path className="r12-kropki-blok" d={sciezka(0, zapalone)} />
+    </svg>
+  );
+}
 
 export default async function RaportBledowStrona({ locale = 'pl' }) {
   const en = locale === 'en';
@@ -287,7 +302,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
           <div className="section-tag">
             {de ? 'Live-Primärdaten · Lizenz CC BY 4.0' : en ? 'Live First-Party Benchmark · CC BY 4.0' : 'Żywe dane własne · Licencja CC BY 4.0'}
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.02em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)' }}>
+          <h1 className={de ? 'h-dlugi' : 'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.02em', margin: '0.5rem 0 1rem', color: 'var(--color-text-dark)' }}>
             {de
               ? 'Häufigste technische SEO-Fehler und KI-Bot-Sperren: Live-Benchmark geprüfter Websites'
               : en
@@ -351,27 +366,33 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                   ? 'Each percentage below shows the share of unique audited domains where our crawler triggered the rule on the homepage or at least one crawled subpage (up to 25 URLs per site).'
                   : 'Odsetek w tabeli pokazuje udział unikalnych przebadanych domen, na których crawler wykrył dany problem na stronie głównej lub na co najmniej jednej ze sprawdzonych podstron (do 25 adresów na witrynę).'}
             </p>
-            <CompareTable
-              id="tabela-top-15-regul"
-              caption={de ? `Häufigste technische SEO-Fehler über N = ${d.domen} Domains` : en ? `Most common SEO issues across N = ${d.domen} domains` : `Najczęstsze problemy SEO w próbie N = ${d.domen} domen`}
-              columns={[
-                { key: 'regula', label: de ? 'Prüfregel' : en ? 'Check rule' : 'Reguła audytu' },
-                { key: 'kat', label: de ? 'Kategorie' : en ? 'Category' : 'Kategoria' },
-                { key: 'odsetek', label: de ? 'Betroffene Domains' : en ? 'Affected sites' : 'Odsetek domen' },
-              ]}
-              rows={top15.map((r) => ({
-                id: r.id,
-                regula: de ? (REGULA_DE[r.id] || r.tytulEn) : en ? (REGULA_EN_POPRAWKI[r.id] || r.tytulEn) : (REGULA_PL_POPRAWKI[r.id] || r.tytulPl),
-                kat: etykietyKat[r.kategoria] || r.kategoria,
-                odsetek: (
-                  <span className="raport-slupek" data-w-oknie="">
-                    <span>{`${procent(r.odsetek)} (${r.domenZProblemem}/${d.domen})`}</span>
-                    <span className="raport-slupek-tor" aria-hidden="true"><span style={{ '--v': r.odsetek / 100 }} /></span>
-                  </span>
-                ),
-              }))}
-              przypis={de ? 'Die vollständige Verteilung aller 49 Regeln ist oben als CSV-Download verfügbar.' : en ? 'Full 49-rule distribution available in the CSV export above.' : 'Pełny rozkład wszystkich 49 reguł znajdziesz w pliku CSV do pobrania wyżej.'}
-            />
+            {/* Ranking: ta sama tabela (nagłówki i komórki w HTML), układ z paskiem na całą szerokość. */}
+            <div className="r12-ranking">
+              <table role="table" id="tabela-top-15-regul">
+                <caption>{de ? `Häufigste technische SEO-Fehler über N = ${d.domen} Domains` : en ? `Most common SEO issues across N = ${d.domen} domains` : `Najczęstsze problemy SEO w próbie N = ${d.domen} domen`}</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">{de ? 'Prüfregel' : en ? 'Check rule' : 'Reguła audytu'}</th>
+                    <th role="columnheader" scope="col">{de ? 'Kategorie' : en ? 'Category' : 'Kategoria'}</th>
+                    <th role="columnheader" scope="col">{de ? 'Betroffene Domains' : en ? 'Affected sites' : 'Odsetek domen'}</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {top15.map((r) => (
+                    <tr role="row" key={r.id}>
+                      <th role="rowheader" scope="row">{de ? (REGULA_DE[r.id] || r.tytulEn) : en ? (REGULA_EN_POPRAWKI[r.id] || r.tytulEn) : (REGULA_PL_POPRAWKI[r.id] || r.tytulPl)}</th>
+                      <td role="cell" className="r12-ranking-kat">{etykietyKat[r.kategoria] || r.kategoria}</td>
+                      <td role="cell" className="r12-ranking-odsetek">
+                        <strong>{procent(r.odsetek)}</strong>{' '}
+                        <span>({r.domenZProblemem}/{d.domen})</span>
+                        <i aria-hidden="true" data-w-oknie=""><b style={{ '--v': r.odsetek / 100 }} /></i>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="r12-przypis">{de ? 'Die vollständige Verteilung aller 49 Regeln ist oben als CSV-Download verfügbar.' : en ? 'Full 49-rule distribution available in the CSV export above.' : 'Pełny rozkład wszystkich 49 reguł znajdziesz w pliku CSV do pobrania wyżej.'}</p>
+            </div>
             {!en && !de && (
               <>
                 <h3 id="jak-naprawic-bledy" className={styles.h3}>Jak naprawić te błędy: 10 instrukcji</h3>
@@ -396,23 +417,36 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
                   ? 'Many website owners copy blanket robots.txt rules that block training crawlers and accidentally cut themselves off from ChatGPT Search and Perplexity citations. The table separates search crawlers (which control live citations) from training crawlers.'
                   : 'Wiele firm wkleja do pliku robots.txt gotowe reguły blokujące boty treningowe i przypadkowo odcina sobie cytowania w wyszukiwarce ChatGPT oraz Perplexity. W tabeli oddzielamy boty wyszukiwania (odpowiadające za bieżące polecenia firmy) od botów treningowych.'}
             </p>
-            <CompareTable
-              id="tabela-botow-ai"
-              caption={de ? 'Disallow-Quote einzelner KI-Bots in der robots.txt' : en ? 'AI crawler Disallow rate in robots.txt' : 'Odsetek blokad poszczególnych botów AI w robots.txt'}
-              columns={[
-                { key: 'bot', label: 'User-agent' },
-                { key: 'rola', label: de ? 'Rolle des Bots' : en ? 'Crawler role' : 'Rola bota' },
-                { key: 'blok', label: de ? 'Gesperrt in robots.txt' : en ? 'Blocked in robots.txt' : 'Zablokowany w robots.txt' },
-              ]}
-              rows={(d.botyAi || []).map((b) => ({
-                id: b.bot,
-                bot: b.bot,
-                rola: b.rola === 'szukanie'
-                  ? (de ? 'KI-Suche & Live-Zitate (relevant für GEO)' : en ? 'AI search & citations (penalised if blocked)' : 'Wyszukiwanie i cytowania AI (istotny dla GEO)')
-                  : (de ? 'Modelltraining / Nutzerabruf (informativ)' : en ? 'Model training / user fetch (informational)' : 'Trening modelu / pobranie użytkownika (informacyjnie)'),
-                blok: `${procent(b.odsetekZablokowanych)} (${b.zablokowanoDomen}/${b.sprawdzonoDomen})`,
-              }))}
-            />
+            {/* Boty: jedna kropka to jedna sprawdzona domena, pomarańczowa to blokada. */}
+            <div className="r12-boty">
+              <table role="table" id="tabela-botow-ai">
+                <caption>{de ? 'Disallow-Quote einzelner KI-Bots in der robots.txt' : en ? 'AI crawler Disallow rate in robots.txt' : 'Odsetek blokad poszczególnych botów AI w robots.txt'}</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">User-agent</th>
+                    <th role="columnheader" scope="col">{de ? 'Rolle des Bots' : en ? 'Crawler role' : 'Rola bota'}</th>
+                    <th role="columnheader" scope="col">{de ? 'Gesperrt in robots.txt' : en ? 'Blocked in robots.txt' : 'Zablokowany w robots.txt'}</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {(d.botyAi || []).map((b) => (
+                    <tr role="row" key={b.bot} data-rola={b.rola === 'szukanie' ? 'szukanie' : 'trening'}>
+                      <th role="rowheader" scope="row">{b.bot}</th>
+                      <td role="cell" className="r12-boty-rola">
+                        {b.rola === 'szukanie'
+                          ? (de ? 'KI-Suche & Live-Zitate (relevant für GEO)' : en ? 'AI search & citations (penalised if blocked)' : 'Wyszukiwanie i cytowania AI (istotny dla GEO)')
+                          : (de ? 'Modelltraining / Nutzerabruf (informativ)' : en ? 'Model training / user fetch (informational)' : 'Trening modelu / pobranie użytkownika (informacyjnie)')}
+                      </td>
+                      <td role="cell" className="r12-boty-blok">
+                        <strong>{procent(b.odsetekZablokowanych)}</strong>{' '}
+                        <span>({b.zablokowanoDomen}/{b.sprawdzonoDomen})</span>
+                        <Kropki wszystkie={b.sprawdzonoDomen} zapalone={b.zablokowanoDomen} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div id="metodologia" className={`${styles.karta} karta-tresci`}>

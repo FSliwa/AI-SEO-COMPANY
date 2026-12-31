@@ -13,7 +13,7 @@ import KontaktFormularz from './KontaktFormularz';
 
 // Kontakt: pomarańczowe pole, na nim dwa przedmioty. Czarny telefon z połączeniem (kliknięcie dzwoni)
 // i biały arkusz formularza. Kolejność w HTML = kolejność na telefonie: nagłówek, formularz, lista, telefon, dane.
-export default function Kontakt({ lang, isMainContent = false }) {
+export default function Kontakt({ lang, isMainContent = false, dane = true }) {
   const t = useTranslations('contact');
   const t3 = (pl, en, de) => (lang === 'de' ? de : lang === 'pl' ? pl : en);
   const Tag = isMainContent ? 'section' : 'aside';
@@ -26,7 +26,7 @@ export default function Kontakt({ lang, isMainContent = false }) {
     <Tag className="nk pole-pomarancz" id={sectionId('kontakt', lang)} {...dodatki}>
       <div className="szer nk-uklad">
         <Tytul className="nk-glowa" nad={t('tag')} wstep={t('subtitle')}>
-          {zdania.map((z, i) => <span key={z} className="nk-wiersz">{z}{i < zdania.length - 1 ? ' ' : ''}</span>)}
+          {zdania.join('\n')}
         </Tytul>
 
         <div className="nk-arkusz">
@@ -56,13 +56,14 @@ export default function Kontakt({ lang, isMainContent = false }) {
           </a>
         </Dzwoni>
 
-        <dl className="nk-dane">
+        {/* Strona główna: adres, godziny i NIP są od razu niżej, w stopce. */}
+        {dane && <dl className="nk-dane">
           <div><dt>{ETYKIETY.biuro[lang]}</dt><dd>{bezLamania(adresLinia(BIURO, lang))}</dd></div>
           <div><dt>E-mail</dt><dd><a href="mailto:kontakt@ai-seo-company.pl" data-cta="contact">kontakt@ai-seo-company.pl</a></dd></div>
           <div><dt>{tr(lang, 'Godziny otwarcia:', 'Opening hours:').replace(/:$/, '')}</dt><dd>{bezLamania(GODZINY_TEKST[lang])}</dd></div>
           <div><dt>NIP</dt><dd>5253090237</dd></div>
           <div><dt>{tr(lang, 'Czas odpowiedzi:', 'Response Time:').replace(/:$/, '')}</dt><dd>{tr(lang, 'Do 24 h w dni robocze, zwykle szybciej', 'Within 24 h on business days, usually sooner')}</dd></div>
-        </dl>
+        </dl>}
       </div>
     </Tag>
   );

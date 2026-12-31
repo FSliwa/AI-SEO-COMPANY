@@ -61,7 +61,7 @@ export default async function ArticleMultiLocationSEO({ params }) {
             </span>
           </div>
 
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
@@ -223,7 +223,7 @@ export default async function ArticleMultiLocationSEO({ params }) {
                   <p><strong>Pro Tip:</strong> Service-area pages follow different rules - see the &quot;Handling overlapping service areas&quot; section below for when and how to create them safely.</p>
                   
                   <h2 id="how-to-set-up-and-optimize-gbp-for-every-location">How to set up and optimize GBP for every location</h2>
-                  <p>Among all <strong>local ranking factors</strong>, GBP completeness is the single highest-leverage signal for map-pack and AI recommendations. In our experience, GBP completeness and review velocity remain top inputs for local rankings, and AI-powered local results draw heavily on GBP data. Before you touch anything else, get every GBP verified and fully filled out.</p>
+                  <p>Among all <strong>local ranking factors</strong>, GBP completeness is the single highest-leverage signal for map-pack and <Link href="/raporty-ai/indeks-polecen-ai">AI recommendations</Link>. In our experience, GBP completeness and review velocity remain top inputs for local rankings, and AI-powered local results draw heavily on GBP data. Before you touch anything else, get every GBP verified and fully filled out.</p>
                   
                   <h3>Step-by-step GBP setup at scale</h3>
                   <ol>

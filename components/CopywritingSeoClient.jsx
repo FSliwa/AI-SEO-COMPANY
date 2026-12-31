@@ -7,6 +7,7 @@
 // Znacznik [[/sciezka|tekst]] w danych = link wewnętrzny (Link z i18n/routing tłumaczy adres na EN).
 
 import { Fragment } from 'react';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import { useLocale } from 'next-intl';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
@@ -19,6 +20,8 @@ import { hash } from '@/lib/anchors';
 import { hrefWJezyku } from '@/lib/linkiEn';
 import { UmHero, UmGlowa, UmKroki } from './uslugi-male/Klocki';
 import { ScenaTekst, Kartka } from './uslugi-male/Sceny';
+import R12Koniec from './uslugi-male/R12Koniec';
+import R12Szablony from './uslugi-male/R12Szablony';
 import { PL, SCIEZKA, DATA_AKTUALIZACJI } from '@/lib/copywritingSeo';
 import { EN } from '@/lib/copywritingSeo.en';
 
@@ -65,6 +68,7 @@ export default function CopywritingSeoClient() {
   const lang = useLocale();
   const en = lang === 'en';
   const D = en ? EN : PL;
+  const wycena = en ? 'Get Proposal' : 'Wyceń projekt';
   const S = D.sekcje;
   const kontakt = hash('kontakt', lang);
   const faqData = D.faq.map((f) => ({ ...f, answer: faqHtml(f.answer, lang) }));
@@ -78,7 +82,7 @@ export default function CopywritingSeoClient() {
         h1={<>{D.h1}</>}
         lead={<>{D.wstep}</>}
         przyciski={<>
-              <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_copywriting" data-plan="standard">{D.ctaGlowny}{' '}<span aria-hidden="true">→</span></a>
+              <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_copywriting" data-plan="standard">{zPodpisem(wycena, D.ctaGlowny)}{' '}<span aria-hidden="true">→</span></a>
               <a href={`#${S.cena.id}`} className="hero-btn-secondary" data-cta="service_hero_copywriting_cena">{D.ctaDrugi}</a>
         </>}
         stopka={<Byline sciezka={SCIEZKA} data={DATA_AKTUALIZACJI} takzeEn />}
@@ -86,7 +90,7 @@ export default function CopywritingSeoClient() {
       <div className="um-srodek um-odpowiedz">
         <AnswerBox etykieta={en ? 'Short answer' : undefined}>
                 {/* Kolor i rozmiar inline: reguła .section-header p zmieniłaby wygląd odpowiedzi. */}
-                <p style={{ margin: 0, color: 'var(--w-tusz)', fontSize: '1rem', lineHeight: 1.65 }}>{D.odpowiedz}</p>
+                <p style={{ margin: 0, color: 'var(--w-tusz)', fontSize: 'var(--t-tekst)', lineHeight: 1.65 }}>{D.odpowiedz}</p>
               </AnswerBox>
       </div>
 
@@ -109,7 +113,7 @@ export default function CopywritingSeoClient() {
   <div>{S.cena.akapityPo.map((a) => <p key={a}><Tekst>{a}</Tekst></p>)}</div>
   <div>
     <a href={kontakt} className="btn btn-primary" data-cta="service_cena_copywriting" data-plan="standard">
-      {D.ctaGlowny}{' - '}{D.ctaOdpowiedz}
+      {zPodpisem(wycena, <>{D.ctaGlowny}{' - '}{D.ctaOdpowiedz}</>)}
     </a>
   </div>
 </div>
@@ -135,9 +139,13 @@ export default function CopywritingSeoClient() {
 <UmGlowa tag={en ? 'Resources' : 'Materiały'} id={S.szablony.id} h2={S.szablony.h2}>
 <p>{S.szablony.wstep}</p>
 </UmGlowa>
-<ul className="um-wielkie">
-  {S.szablony.lista.map((p) => <li key={p}><Tekst>{p}</Tekst></li>)}
-</ul>
+<R12Szablony pozycje={S.szablony.lista.map((p) => {
+  // Dwukropek po nazwie zostaje dla czytników; na karcie nazwa stoi w osobnym wierszu.
+  const [nazwa, reszta] = p.split(']]');
+  return reszta?.startsWith(':')
+    ? <Fragment key={p}><Tekst>{`${nazwa}]]`}</Tekst><span className="sr-only">:</span><Tekst>{reszta.slice(1)}</Tekst></Fragment>
+    : <Tekst key={p}>{p}</Tekst>;
+})} />
 </div>
 </section>
 
@@ -155,12 +163,7 @@ export default function CopywritingSeoClient() {
 
       <AppleFaq faqData={faqData} title={D.faqTytul} sectionId={en ? 'faq' : 'pytania'} />
 
-      <section className="um-koniec">
-<div className="um-srodek">
-            <p>{D.ctaKoniec}</p>
-            <a href={kontakt} className="btn btn-primary" data-cta="service_bottom_copywriting" data-plan="standard">{D.ctaKoniecPrzycisk}</a>
-          </div>
-</section>
+      <R12Koniec href={kontakt} cta="service_bottom_copywriting" przycisk={zPodpisem(wycena, D.ctaKoniecPrzycisk)}>{D.ctaKoniec}</R12Koniec>
 
       <Contact />
     </main>

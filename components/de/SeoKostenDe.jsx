@@ -1,7 +1,11 @@
 import { Seite, Hero, Absatz, Unterueberschrift, Tabelle, Preise, Referenzen, CtaZeile, Faq } from './UslugiBausteine';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import { Link } from '@/i18n/routing';
 import { Zasady, CelTop3 } from '@/components/FairDeal';
-import Figura from '@/components/Figura';
+import TabelaPakietow, { Zwiniete } from '@/components/nowa/r13-tabela-pakietow';
+import Obietnica from '@/components/nowa/Obietnica';
+import Strefa from '@/components/nowa/Strefa';
+import '@/app/r13/cennik.css';
 import Wiersze from '@/components/Wiersze';
 import WyborPakietu from '@/components/cennik/WyborPakietu';
 import '@/components/cennik/Cennik.css';
@@ -20,7 +24,7 @@ export default function SeoKostenDe() {
         kicker="SEO Kosten 2026"
         h1={w.h1}
         lead={`SEO Kosten bei AI SEO COMPANY: SEO Standard startet bei ${e(PREISE.standard)} netto pro Monat, SEO Premium kostet ${e(PREISE.premium)} netto pro Monat. Das Booster Pack (${e(PREISE.booster)} netto pro Monat, mindestens 3 Monate) enthält zusätzlich eine neue Website. Monatsvertrag ohne lange Bindung und ohne versteckte Gebühren: Unten finden Sie alle Pakete mit Leistungsumfang.`}
-        cta={'Angebot anfragen\u00a0- Antwort in 24\u00a0Stunden'}
+        cta={zPodpisem('Angebot anfragen', 'Antwort in 24\u00a0Stunden')}
         bok={(
           <ul className="cena-hero cn-ceny cena-hero--lista">
             {[['SEO Standard', PREISE.standard], ['SEO Premium', PREISE.premium], ['Booster Pack', PREISE.booster]].map(([name, preis]) => (
@@ -35,35 +39,65 @@ export default function SeoKostenDe() {
       />
 
       <Preise />
+      {/* Pas obietnicy jak na cenniku PL i EN (wspólny cennik pomija go poza stroną główną cennika). */}
+      <Strefa><div className="szer cfz-obietnica"><Obietnica lang="de" /></div></Strefa>
 
-      <section className="cn-sekcja cn-zakres">
-        <div className="container cn-zakres-uklad">
-          <div className="cn-zakres-bok z-figura">
-            <div className="section-header">
-              <div className="section-tag">Leistungen</div>
-              <h2 lang="de">Was enthalten die SEO-Pakete?</h2>
-            </div>
-            <Figura nazwa="tekst" />
+      <section className="cn-sekcja cn-zakres rc-de-sekcja cfz-sekcja">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">Leistungen</div>
+            <h2 lang="de">Was enthalten die SEO-Pakete?</h2>
           </div>
-          <div className="cn-tekst">
-            <Absatz>Mit den Paketen von AI SEO COMPANY wissen Sie vorab, was Sie monatlich zahlen. Die Preise sind so aufgebaut, dass sie sowohl für lokale B2C-Unternehmen als auch für B2B-Unternehmen mit überregionalem Geschäft passen.</Absatz>
-            <Absatz>Wir beschränken uns nicht auf das Setzen von Links. Jedes Paket enthält ein professionelles technisches Audit, die Erstellung eigener Inhalte, eine Linkaufbau-Strategie für B2B und die Optimierung der Core Web Vitals.</Absatz>
+        </div>
+        <TabelaPakietow lang="de" />
+        <div className="container">
+          <div className="rc-de-tekst">
+            <div className="rc-para">
+              <div className="cfz-poz">
+                <Absatz><span className="rc-glowne">Mit den Paketen von AI SEO COMPANY wissen Sie vorab, was Sie monatlich zahlen.</span></Absatz>
+                <Zwiniete lang="de">
+                  <Absatz>Die Preise sind so aufgebaut, dass sie sowohl für lokale B2C-Unternehmen als auch für B2B-Unternehmen mit überregionalem Geschäft passen.</Absatz>
+                </Zwiniete>
+              </div>
+              <div className="cfz-poz">
+                <Absatz><span className="rc-glowne">Wir beschränken uns nicht auf das Setzen von Links.</span></Absatz>
+                <Zwiniete lang="de">
+                  <Absatz>Jedes Paket enthält ein professionelles technisches Audit, die Erstellung eigener Inhalte, eine Linkaufbau-Strategie für B2B und die Optimierung der Core Web Vitals.</Absatz>
+                </Zwiniete>
+              </div>
+            </div>
             <Unterueberschrift>Warum transparente Pakete?</Unterueberschrift>
-            <Absatz>Wir arbeiten ohne Aktivierungs- und Ausstiegsgebühren und ohne mehrjährige Bindung. Ein klarer, einfacher Preis ist die Grundlage einer partnerschaftlichen Zusammenarbeit.</Absatz>
-            <Absatz>Jede Branche hat ihre Besonderheiten, eine eigene Zielgruppe und einen eigenen Entscheidungszyklus. Deshalb gehen wir flexibel an die Strategie unserer Kunden heran. Gemeinsam legen wir die wichtigsten Conversion-Ziele fest und richten Ihr Angebot darauf aus, die passenden Interessenten zu erreichen, wenn sie sich für einen Kauf entscheiden.</Absatz>
+            <div className="rc-para">
+              <div className="cfz-poz">
+                <Absatz><span className="rc-glowne">Wir arbeiten ohne Aktivierungs- und Ausstiegsgebühren und ohne mehrjährige Bindung.</span></Absatz>
+                <Zwiniete lang="de">
+                  <Absatz>Ein klarer, einfacher Preis ist die Grundlage einer partnerschaftlichen Zusammenarbeit.</Absatz>
+                </Zwiniete>
+              </div>
+              <div className="cfz-poz">
+                <Absatz><span className="rc-glowne">Jede Branche hat ihre Besonderheiten, eine eigene Zielgruppe und einen eigenen Entscheidungszyklus.</span></Absatz>
+                <Zwiniete lang="de">
+                  <Absatz>Deshalb gehen wir flexibel an die Strategie unserer Kunden heran. Gemeinsam legen wir die wichtigsten Conversion-Ziele fest und richten Ihr Angebot darauf aus, die passenden Interessenten zu erreichen, wenn sie sich für einen Kauf entscheiden.</Absatz>
+                </Zwiniete>
+              </div>
+            </div>
           </div>
         </div>
       </section>
       <CtaZeile />
 
-      <section id="ueberblick" className="cn-sekcja">
+      <section id="ueberblick" className="cn-sekcja cfz-sekcja">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">Überblick</div>
-            <h2 lang="de">Suchmaschinenoptimierung: Kosten und Preise pro Monat</h2>
+            <h2 className="h-dlugi" lang="de">Suchmaschinenoptimierung: Kosten und Preise pro Monat</h2>
           </div>
           <div className="cn-budzet-wstep">
-        <Absatz>Bei der Suchmaschinenoptimierung richten sich die Kosten nach dem monatlichen Leistungsumfang: Bei uns startet SEO Standard bei {e(PREISE.standard)} netto pro Monat, SEO Premium kostet {e(PREISE.premium)} netto pro Monat. Das Booster Pack ({e(PREISE.booster)} netto pro Monat, mindestens 3 Monate Laufzeit) enthält zusätzlich eine neue Website. Damit sind die laufenden Kosten der SEO Optimierung vorab klar kalkulierbar; alle Beträge sind Nettopreise in Euro zuzüglich gesetzlicher Umsatzsteuer.</Absatz>
+        <Absatz>Bei der Suchmaschinenoptimierung richten sich die Kosten nach dem monatlichen Leistungsumfang: Bei uns startet SEO Standard bei {e(PREISE.standard)} netto pro Monat, SEO Premium kostet {e(PREISE.premium)} netto pro Monat.</Absatz>
+          </div>
+          <Zwiniete lang="de">
+          <div className="cn-budzet-wstep">
+        <Absatz>Das Booster Pack ({e(PREISE.booster)} netto pro Monat, mindestens 3 Monate Laufzeit) enthält zusätzlich eine neue Website. Damit sind die laufenden Kosten der SEO Optimierung vorab klar kalkulierbar; alle Beträge sind Nettopreise in Euro zuzüglich gesetzlicher Umsatzsteuer.</Absatz>
           </div>
           <WyborPakietu
             opis="Paket wählen"
@@ -98,6 +132,7 @@ export default function SeoKostenDe() {
         />
         <Absatz>Auf das einzelne Keyword gerechnet: SEO Standard bietet bis zu 20 Keywords, das sind rechnerisch {e(PREISE.standard / 20)} netto je Keyword und Monat. SEO Premium bietet bis zu 50 Keywords, das sind rechnerisch {e(Math.round((PREISE.premium / 50) * 100) / 100)} netto je Keyword und Monat. Dass Keywords in die Top 10 kommen, berechnen wir nicht zusätzlich.</Absatz>
           </div>
+          </Zwiniete>
         </div>
       </section>
 

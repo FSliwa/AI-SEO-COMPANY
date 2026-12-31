@@ -56,7 +56,7 @@ export default function AboutMission() {
         <div className="om-szer om-hero-siatka">
           <div className="om-hero-tekst">
             <div className="section-tag">{pl ? 'Kim jesteśmy' : 'Who we are'}</div>
-            <h1>{pl ? 'Nie jesteśmy zwykłą agencją. Jesteśmy architektami Twojego wzrostu' : 'We are not just an agency. We are the architects of your growth'}</h1>
+            <h1 className={'h-dlugi-tel'}>{pl ? 'Nie jesteśmy zwykłą agencją. Jesteśmy architektami Twojego wzrostu' : 'We are not just an agency. We are the architects of your growth'}</h1>
             {/* 5.11.2026 (PLAN-v2 6.24, EEAT1; AV-05): pierwszy akapit = zdanie encji, identyczne jak opis
                 #organization w app/[locale]/layout.js, public/llms.txt i opisy profili. */}
             <p className="om-lead">
@@ -65,11 +65,11 @@ export default function AboutMission() {
                 : 'AI SEO COMPANY is a Warsaw-based SEO and AI search optimization (GEO) agency for small and medium businesses: website and Google Business Profile SEO, SEO audits, Next.js websites and, in SEO Premium, weekly visibility tracking in ChatGPT, Perplexity, Gemini and Google AI Overviews. Every client gets a 24/7 client portal, a monthly contract and transparent pricing from €450 net a month.'}
             </p>
             <div className="hero-cta-row om-przyciski">
-              <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="about_hero">{pl ? 'Wyceń projekt' : 'Get a quote'}</a>
+              <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="about_hero">{pl ? 'Wyceń projekt' : 'Get Proposal'}</a>
               <Link href="/panel-klienta" className="btn btn-secondary" data-cta="about_hero_panel">{pl ? 'Co jest w panelu klienta' : 'See the client portal'}</Link>
             </div>
           </div>
-          <PortretPole imie="Filip Śliwa" rola={pl ? 'Specjalista SEO' : 'SEO specialist'} />
+          <PortretPole imie="Filip Śliwa" rola={pl ? 'Prezes AI SEO COMPANY' : 'CEO, AI SEO COMPANY'} />
         </div>
       </section>
       <section className="om-sekcja om-sekcja--zasady">

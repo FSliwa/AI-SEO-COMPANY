@@ -153,7 +153,7 @@ export default function Process() {
           {/* Central Description Box with Cross-Fade Transition */}
           <div className="process-center-text">
             <div key={`${activeTab}-${activeStep}`} className="proces-centrum">
-                <div style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', fontWeight: 800, marginBottom: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--t-przypis)', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--w-pomarancz-tekst)', fontWeight: 800, marginBottom: '0.2rem' }}>
                   {tabs[activeTab]}
                 </div>
                 <span className={kosm.procesCentrumMeta} aria-hidden="true">
@@ -162,7 +162,7 @@ export default function Process() {
                 <span className={kosm.procesCentrumNagl}>
                   0{steps[activeStep].num}. {steps[activeStep].title}
                 </span>
-                <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: 'var(--t-przypis)', color: 'var(--color-text-main)', lineHeight: '1.5' }}>
                   {steps[activeStep].desc}
                 </p>
             </div>

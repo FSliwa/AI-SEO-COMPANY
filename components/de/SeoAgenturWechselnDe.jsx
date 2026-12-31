@@ -61,7 +61,7 @@ export default function SeoAgenturWechselnDe() {
 </DeBoki>
 
       <DeSek id="vertrag-pruefen" klasa="um-sek--papier">
-<UmGlowa tag="Vertragslage" h2="Vor der Kündigung: 6 Punkte im Vertrag und AVV prüfen">
+<UmGlowa tag="Rechtslage" h2="Vor der Kündigung: 6 Punkte im Vertrag und AVV prüfen">
         <p className="um-p">
           Nehmen Sie Ihren bestehenden Agenturvertrag, die Allgemeinen Geschäftsbedingungen und den Auftragsverarbeitungsvertrag zur Hand, bevor Sie ein Kündigungsschreiben absenden. Diese sechs Klauseln bestimmen Ihre Kosten, Ihre Stichtage und was technisch bei Ihnen verbleibt:
         </p>

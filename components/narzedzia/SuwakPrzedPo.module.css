@@ -1,5 +1,5 @@
 /* Suwak „przed / po” (SuwakPrzedPo.jsx). Proporcja okna jest stała, więc wczytanie obrazu nie przesuwa układu. */
-.suwak { position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: 16px; background: #FDF3EE; }
+.suwak { position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: 12px; background: #FDF3EE; }
 /* komputer: okno przeglądarki 1080 x 738 z pliku 1440 x 1942 */
 .komputer { max-width: 860px; aspect-ratio: 1080 / 738; }
 /* telefon: ekran 242 x 530 z pliku 600 x 666 (te same proporcje w 900 i 1200) */
@@ -18,7 +18,7 @@
 .podpis {
   position: absolute; bottom: 12px; padding: 4px 12px; border-radius: 999px;
   background: #FFFFFF; border: 1px solid #111111; color: #111111;
-  font-size: 0.875rem; font-weight: 600; line-height: 1.4; pointer-events: none;
+  font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; pointer-events: none;
 }
 .podpisPrzed { left: 12px; }
 .podpisPo { right: 12px; background: #E1532C; border-color: #E1532C; }

@@ -425,7 +425,7 @@ export default function MakietaClientDe() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                style={{ padding: '0.45rem 0.95rem', fontSize: '0.8125rem' }}
+                style={{ padding: '0.45rem 0.95rem', fontSize: 'var(--t-przypis)' }}
                 onClick={() => setStan({ status: 'idle', blad: null, id: null, podglad: null, pelny: null, trybDemo: false })}
               >
                 Eigene Website eingeben

@@ -3,6 +3,7 @@
 // Obraz: public/images/narzedzia/szablony/<slug>-<pl|en>.webp (600x850, render 1. strony PDF).
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Image from 'next/image';
+import { klasaH1 } from '@/lib/klasaH1';
 import './szablony.css';
 
 export default function SzHero({ tag, h1, slug, locale = 'pl', children }) {
@@ -15,7 +16,7 @@ export default function SzHero({ tag, h1, slug, locale = 'pl', children }) {
           <div className="section-tag sz-tag">
             <span className="asterisk">✳</span> {tag}
           </div>
-          <h1 className="sz-h1">{h1}</h1>
+          <h1 className={['sz-h1', klasaH1(h1)].filter(Boolean).join(' ')}>{h1}</h1>
           {children}
         </div>
         <div className="sz-podglad" aria-hidden="true">

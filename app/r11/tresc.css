@@ -2,7 +2,7 @@
    Układ na komputerze: lewa kolumna 272 px od marginesu (opis, spis treści, nagłówki rozdziałów),
    treść od 336 px dalej, prawa krawędź na marginesie, tak jak nagłówek i stopka. */
 
-html.stary-uklad { --t-lewa: 272px; --t-przerwa: 64px; --t-os: 336px; }
+html.stary-uklad { --t-lewa: 344px; --t-przerwa: 56px; --t-os: 400px; }
 
 /* ---------- 0. Przycinanie, żeby działały sticky i ruch od przewijania ---------- */
 html.stary-uklad body:has(main.prawo-main),
@@ -10,7 +10,7 @@ html.stary-uklad body:has(main [class*='porownania-module'], main .wpisy, main .
 html.stary-uklad main:is(.prawo-main, .porown-strona, :has(> article > .container [class*='porownania-module'], .article-content)):not(.tresc-2kol, .spoke-strona) { overflow-x: clip !important; }
 
 /* ---------- 1. Artykuły: odstępy w tekście ---------- */
-html.stary-uklad main .article-content h3:not(.blog-powiazane-naglowek, .strefa-nowa *) { margin: 56px 0 16px !important; font-size: 1.375rem !important; line-height: 1.3 !important; }
+html.stary-uklad main .article-content h3:not(.blog-powiazane-naglowek, .strefa-nowa *) { margin: 56px 0 16px !important; font-size: var(--t-h4) !important; line-height: 1.3 !important; }
 html.stary-uklad main .article-content h2 + h3 { margin-top: 32px !important; }
 html.stary-uklad main .article-content h3 + :is(div, table, ul, ol, figure) { margin-top: 0 !important; }
 html.stary-uklad main .article-content > :is(h2, h3):first-child { margin-top: 0 !important; }
@@ -52,7 +52,7 @@ html.stary-uklad main:has(> article):not(:has(> .cta-kontener)) > .container:has
 html.stary-uklad main .zrodla-sekcja li { line-height: 1.55; }
 
 /* „Krótka odpowiedź” wygląda tak samo w błędach jak w porównaniach i artykułach */
-html.stary-uklad main:not(.tresc-2kol):has(> article > .container [class*='porownania-module']) .answer-box { padding: 32px !important; border-radius: 32px !important; background: #FBE6DD !important; }
+html.stary-uklad main:not(.tresc-2kol):has(> article > .container [class*='porownania-module']) .answer-box { padding: 32px !important; border-radius: 28px !important; background: #FBE6DD !important; }
 
 /* linie między rozdziałami i wierszami powiązanych (ruch dostają niżej) */
 html.stary-uklad main:not(.tresc-2kol) > article > .container > [class*='porownania-module'][class*='__karta']::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--o-pole) / -2); height: 1px; background: #111111; transform-origin: 0 50%; }
@@ -105,8 +105,8 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
   /* rozdziały: nagłówek w lewej kolumnie i przyklejony, treść po prawej */
   html.stary-uklad main:not(.tresc-2kol, .spoke-strona) > article > .container.container > [class*='porownania-module'][class*='__karta'] { display: grid !important; grid-template-columns: var(--t-lewa) minmax(0, 1fr) !important; column-gap: var(--t-przerwa) !important; align-content: start; align-items: start; margin-inline: 0 !important; max-width: none !important; }
   html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > * { grid-column: 2 !important; min-width: 0; }
-  html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > [class*='__h2'] { grid-column: 1 !important; grid-row: 1 / span 30 !important; position: sticky; top: 104px; margin: 0 !important; font-size: 1.625rem !important; line-height: 1.18 !important; hyphens: manual; overflow-wrap: break-word; }
-  html.stary-uklad:lang(de) main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > [class*='__h2'] { hyphens: auto; hyphenate-limit-chars: 13 5 5; }
+  html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > [class*='__h2'] { grid-column: 1 !important; grid-row: 1 / span 30 !important; position: sticky; top: 104px; margin: 0 !important; font-size: var(--t-h4) !important; line-height: 1.18 !important; hyphens: manual; overflow-wrap: break-word; }
+  html.stary-uklad:lang(de) main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > [class*='__h2'] { hyphens: auto; hyphenate-limit-chars: var(--dziel); }
   html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > :is([class*='__tresc'], .wielki-odsetek, [class*='__h3'], .raport-instrukcje, div:not(.porown-tabela, [class*='__tresc'], .porown-checklista)) { max-width: 720px !important; }
   html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > .porown-tabela { max-width: none !important; width: 100%; }
   html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta'] > [class*='__h2'] + .porown-tabela { margin-top: 0; }
@@ -144,13 +144,14 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
 }
 
 @media (min-width: 1000px) and (max-width: 1099.98px) {
-  html.stary-uklad main.hub-strona .hub-grupa .hub-grupa-nazwa { font-size: 1.625rem !important; hyphens: manual !important; }
+  html.stary-uklad main.hub-strona .hub-grupa .hub-grupa-nazwa { font-size: var(--t-h4) !important; hyphens: manual !important; }
 }
 
 /* ---------- 7. Artykuły na szerokim ekranie: spis z lewej, treść na osi ---------- */
 @media (min-width: 1200px) {
   html.stary-uklad main:has(.article-content) .article-content > *:not(.toc, .strefa-nowa) { margin-left: var(--t-os) !important; margin-right: 0 !important; }
-  html.stary-uklad main:has(.article-content) .article-content > :is(p, ul, ol, h2, h3, h4, .answer-box, .pro-tip, blockquote, .blog-autor, pre, section) { max-width: 720px; }
+  html.stary-uklad main:has(.article-content) .article-content > :is(h2, h3, h4, .answer-box, .pro-tip, blockquote, .blog-autor, pre, section) { max-width: 720px; }
+  html.stary-uklad main:has(.article-content) .article-content > :is(p, ul, ol) { max-width: 37em; }
   html.stary-uklad main:has(.article-content) .article-content > :is(section) > :is(table, .table-container, .tabela-artykulu) { width: 100%; }
   html.stary-uklad main:has(.article-content) .article-content > table { width: calc(100% - var(--t-os)) !important; }
   html.stary-uklad main:has(.article-content) .article-content > :is(.blog-powiazane, .blog-cta, .zrodla-sekcja, .table-container, .tabela-artykulu, figure, .de-dalej) { max-width: 960px; }
@@ -159,7 +160,7 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
 
   html.stary-uklad main:has(.article-content) .article-content .toc { float: left; position: sticky; top: 104px; z-index: 2; width: var(--t-lewa); max-height: calc(100vh - 128px); margin: 0 !important; padding: 4px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: none; }
   html.stary-uklad main:has(.article-content) .article-content .toc .toc-przycisk { margin: 0; padding-inline: 12px; }
-  html.stary-uklad main:has(.article-content) .article-content .toc .toc-link { min-height: 44px; padding: 6px 12px; font-size: 0.9375rem; color: var(--w-tusz-2); }
+  html.stary-uklad main:has(.article-content) .article-content .toc .toc-link { min-height: 44px; padding: 6px 12px; font-size: var(--t-tekst); color: var(--w-tusz-2); }
   html.stary-uklad main:has(.article-content) .article-content .toc .toc-link[aria-current] { color: var(--w-tusz); }
 
   /* rysunek obok tytułu przy prawej krawędzi */
@@ -181,11 +182,7 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
 /* ---------- 9. Ruch: linie, nagłówki tabel, ramki, rysunki ---------- */
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (prefers-reduced-motion: no-preference) {
-    /* linie rysują się od lewej */
-    html.stary-uklad main :is(.rzad, .wpis, .blog-autor)::before,
-    html.stary-uklad main:not(.tresc-2kol) [class*='porownania-module'][class*='__karta']::before { animation: t-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 18%; }
     html.stary-uklad main .blog-powiazane-wiersz { position: relative; }
-    html.stary-uklad main .article-content .blog-powiazane-lista > li::before { animation: t-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 18%; }
     /* nagłówek tabeli odsłania się od lewej */
     html.stary-uklad main :is(.article-content, .porown-tabela) table thead th { animation: t-odslon linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* ramki z poradą i cytaty dosuwają się do tekstu */
@@ -205,7 +202,6 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
   }
 }
 @keyframes t-liczba { from { translate: 0 16px; } to { translate: 0 0; } }
-@keyframes t-linia { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes t-odslon { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes t-dosun { from { translate: -16px 0; } to { translate: 0 0; } }
 @keyframes t-osiadz { from { rotate: -10deg; scale: 0.85; } to { rotate: 0deg; scale: 1; } }
@@ -214,7 +210,7 @@ html.stary-uklad main.prawo-main h1 { max-width: 22ch; hyphens: manual !importan
 
 /* ---------- 10. Drobne wady z telefonu ---------- */
 /* „90,5/100” w jednym wierszu */
-html.stary-uklad main .raport-liczby .raport-liczba:nth-child(2) .raport-liczba-wartosc { font-size: clamp(3.5rem, 17vw, 8rem); white-space: nowrap; }
+html.stary-uklad main .raport-liczby .raport-liczba:nth-child(2) .raport-liczba-wartosc { font-size: var(--t-h2); white-space: nowrap; }
 /* DE: dwukropek nie spada pod odnośnik, cel dotyku zostaje 44 px */
 html.stary-uklad main .article-content .de-dalej li a { display: inline; min-height: 0; padding-block: 12px; }
 
@@ -242,7 +238,7 @@ html.stary-uklad main p:is(:has(+ .answer-box), :has(+ .byline + .answer-box)):n
 /* Koniec tekstu -> pole pytań: było 22 px. */
 html.stary-uklad main article > .container:has(+ .strefa-nowa > .py) { padding-bottom: var(--o-pole) !important; }
 /* Podpis pod tabelą należy do tabeli: mniejszy od jej tekstu i odsunięty tak samo jak w innych grupach. */
-html.stary-uklad main .porown-tabela > p.porown-przypis { margin-top: 20px !important; max-width: 84ch; font-size: 0.875rem !important; line-height: 1.55 !important; }
+html.stary-uklad main .porown-tabela > p.porown-przypis { margin-top: 20px !important; max-width: 84ch; font-size: var(--t-przypis) !important; line-height: 1.55 !important; }
 /* Karta zamykająca jest czarna: tuż pod nią stoi pomarańczowy formularz. */
 html.stary-uklad main :is(.article-content .blog-cta, .cta-kontener .cta-karta) { background: #111111; color: #FFFFFF; }
 html.stary-uklad main .article-content .blog-cta :is(p.blog-cta-tytul, p.blog-cta-tekst), html.stary-uklad main .cta-kontener .cta-karta :is(.cta-wiersz, .cta-wiersz-tekst, p) { color: #FFFFFF !important; }
@@ -252,4 +248,4 @@ html.stary-uklad main .cta-kontener .cta-wiersz-strzalka { background: #E1532C !
 html.stary-uklad main .cta-kontener .cta-karta .cta-linki { border-top-color: rgba(255, 255, 255, 0.32); }
 html.stary-uklad main .cta-kontener .cta-karta .cta-linki a { color: #FFFFFF !important; }
 /* Telefon: „Geschäftsbedingungen” mieści się w jednym wierszu. */
-@media (max-width: 480px) { html.stary-uklad main.prawo-main.prawo-main.prawo-main h1.prawo-h1 { font-size: 1.75rem !important; } }
+@media (max-width: 480px) { html.stary-uklad main.prawo-main.prawo-main.prawo-main h1.prawo-h1 { font-size: var(--t-h3) !important; } }

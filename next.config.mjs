@@ -118,6 +118,13 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
         ]
       },
+      // Logo z brandbooka (31.12.2026): doba w pamieci przegladarki, bo nazwa pliku nie ma wersji.
+      {
+        source: '/marka/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }
+        ]
+      },
       // Media lezace bezposrednio w korzeniu /public - poprzednia regula ich nie
       // objela, wiec /og-image.jpg wciaz szlo z max-age=0. Wzorzec dopasowuje
       // wylacznie jeden segment sciezki, zeby nie zlapac tras aplikacji.
@@ -341,6 +348,8 @@ const nextConfig = {
     ]
   },
   images: {
+    // 1600 px: zrzuty panelu mają tyle, więc przeglądarka dostaje plik w naturalnej wielkości.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048, 3840],
     remotePatterns: [
       {
         protocol: 'https',

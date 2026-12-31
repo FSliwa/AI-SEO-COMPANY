@@ -332,7 +332,7 @@ export default async function ArticleAnalizaKonkurencjiPage({ params }) {
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Analiza konkurencji SEO: przewodnik krok po kroku
           </h1>
           <Byline sciezka="/blog/analiza-konkurencji-seo-przewodnik" takzeEn />

@@ -18,6 +18,7 @@
 
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -70,7 +71,7 @@ export function Uklad({ slug, tag, schema, lead, narzedzie, odpowiedz, children,
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {tag}
             </div>
-            <h1 style={s.h1}>{bezLamaniaZakresow(strona.h1)}</h1>
+            <h1 className={klasaH1(strona.h1)} style={s.h1}>{bezLamaniaZakresow(strona.h1)}</h1>
           </div>
           {lead ? <p className={st.lead} style={s.lead}>{lead}</p> : null}
           {narzedzie ? (

@@ -1,5 +1,6 @@
 // Deutsche Spoke-Seite /de/ki-suchoptimierung/ki-sichtbarkeit-audit (Faza 2 DE, 22.11.2026; Schlüssel PL: /pozycjonowanie-w-ai/audyt-widocznosci).
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AnswerBox from '@/components/AnswerBox';
 import CompareTable from '@/components/CompareTable';
@@ -18,7 +19,7 @@ import { PREISE, faqFuerAppleFaq } from '@/lib/de/uslugiGemeinsam';
 import { KI_AUDIT_DE, STAND_AUDIT_AI_DE } from '@/lib/de/kiSichtbarkeitAudit';
 
 const KLUCZ = '/pozycjonowanie-w-ai/audyt-widocznosci';
-const tekstStyl = { margin: 0, fontSize: '1rem', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
+const tekstStyl = { margin: 0, fontSize: 'var(--t-tekst)', lineHeight: 1.65, color: 'var(--color-text-main)', hyphens: 'auto', overflowWrap: 'break-word' };
 const linkStyl = { textDecoration: 'underline', fontWeight: 600 };
 
 function Verweis({ schluessel, children }) {
@@ -95,7 +96,7 @@ export default function KiSichtbarkeitAuditDe() {
         <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{KI_AUDIT_DE.tag}</div>
-            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
+            <h1 className={klasaH1(h1)} lang="de" style={{ fontSize: 'var(--w-h1)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.025em', margin: '0 0 1.2rem', color: 'var(--color-text-dark)', hyphens: 'manual', overflowWrap: 'break-word' }}>
               {h1}
             </h1>
             <p lang="de" className="hero-wstep" style={tekstStyl}>
@@ -152,7 +153,7 @@ export default function KiSichtbarkeitAuditDe() {
         <div className="ai-szer">
           <div className="section-header ai-glowa">
             <div className="section-tag">Methodik</div>
-            <h2 lang="de" className="w-kropka">Wie wir die 30 Fragen strukturieren - und warum das über die Maßnahmen entscheidet</h2>
+            <h2 lang="de" className="w-kropka h-dlugi">Wie wir die 30 Fragen strukturieren - und warum das über die Maßnahmen entscheidet</h2>
           </div>
           <ul className="wiersze">
             {KI_AUDIT_DE.fragenTypen.map(([titel, text]) => (
@@ -176,7 +177,7 @@ export default function KiSichtbarkeitAuditDe() {
         <div className="ai-szer">
           <div className="section-header ai-glowa">
             <div className="section-tag">Varianten</div>
-            <h2 lang="de" className="w-kropka">Schnell-Check, einmaliges Audit oder wöchentliches Monitoring?</h2>
+            <h2 lang="de" className="w-kropka h-dlugi">Schnell-Check, einmaliges Audit oder wöchentliches Monitoring?</h2>
           </div>
           <div className="ai-tekst ai-tekst--tabela">
             <CompareTable

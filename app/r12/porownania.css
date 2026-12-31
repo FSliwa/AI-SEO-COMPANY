@@ -1,0 +1,341 @@
+/* Runda 12 (30.12.2026): porownania i tabele porównawcze. Wczytywane po app/r11. */
+html.stary-uklad .r12-ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 1. Tabele: wspólne ---------- */
+html.stary-uklad main .porown-tabela tbody th { font-weight: 700; }
+html.stary-uklad main .porown-tabela .r12-przelacznik { display: none; }
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  /* Wskazana kolumna zapala się w całości: widać, którą stronę porównania się czyta. */
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-opisy, .r12-liczby) tbody :is(th, td) { transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby) table:has(td:nth-child(2):hover) tbody :is(th, td):nth-child(2),
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby) table:has(td:nth-child(3):hover) tbody :is(th, td):nth-child(3),
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby) table:has(td:nth-child(4):hover) tbody :is(th, td):nth-child(4),
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby) table:has(td:nth-child(5):hover) tbody :is(th, td):nth-child(5) { background: #FBE6DD !important; color: #111111; }
+}
+@media (min-width: 641px) {
+  html.stary-uklad main .porown-tabela.r12-liczby tbody td { font-size: var(--t-wstep); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  html.stary-uklad main .porown-tabela.r12-liczby tbody td.r12-dluzsza { font-size: var(--t-tekst); }
+}
+
+/* ---------- 2. Telefon: wspólna rama wierszy ---------- */
+@media (max-width: 640px) {
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty tbody tr { margin: 0; padding: 20px 18px; border: 0; border-radius: 28px; background: #FDF3EE; animation: none; }
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty tbody th[scope="row"] { grid-column: 1 / -1; padding: 0 0 4px !important; border: 0; background: none; font-size: var(--t-tekst) !important; font-weight: 700; line-height: 1.3; }
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty tbody td { padding: 0 !important; border: 0; background: none; font-size: var(--t-tekst) !important; line-height: 1.55; animation: none; }
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty thead th { animation: none; }
+
+  /* Opisy (różne cechy jednej rzeczy): nazwa pola nad wartością, obie czytelne. */
+  html.stary-uklad main .porown-tabela.r12-opisy .tabela-karty.tabela-karty tbody td { grid-column: 1 / -1; margin-top: 12px; }
+  html.stary-uklad main .porown-tabela.r12-opisy .tabela-karty.tabela-karty tbody td[data-kolumna]::before { display: block; margin: 0 0 2px; font-size: var(--t-przypis); font-weight: 700; letter-spacing: 0; text-transform: none; color: #B63A18; }
+
+  /* Liczby obok siebie, nazwa kolumny pod liczbą. */
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody td { grid-column: auto; display: flex; flex-direction: column; justify-content: flex-start; font-size: var(--t-h3) !important; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody td.r12-dluzsza { font-size: var(--t-wstep) !important; line-height: 1.2; }
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody td:last-child:nth-child(even) { grid-column: 1 / -1; }
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody td[data-kolumna]::before { display: none; }
+  html.stary-uklad main .porown-tabela.r12-liczby .tabela-karty.tabela-karty tbody td[data-kolumna]::after { content: attr(data-kolumna); margin-top: 4px; font-size: var(--t-przypis); font-weight: 500; line-height: 1.35; letter-spacing: 0; color: #5B5B5B; }
+
+  /* Przełącznik stron porównania: przyklejony pod nagłówkiem, znacznik jedzie do wybranej strony. */
+  html.stary-uklad main .porown-tabela.r12-przel .r12-przelacznik { position: sticky; top: var(--r12-gora, 68px); z-index: 4; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0 0 12px; padding: 4px; border: 0; border-radius: 28px; background: #FBE6DD; min-width: 0; }
+  html.stary-uklad main .r12-przelacznik label { position: relative; z-index: 1; display: grid; place-items: center; min-width: 0; min-height: 44px; padding: 4px 6px; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html.stary-uklad main .r12-przelacznik input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  html.stary-uklad main .r12-przelacznik label span { max-width: 100%; font-size: var(--t-tekst); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; color: #111111; transition: color 280ms cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+  html.stary-uklad main .r12-przelacznik label:has(:checked) span { color: #FFFFFF; }
+  html.stary-uklad main .r12-przelacznik label:has(:focus-visible) { outline: 3px solid #B63A18; outline-offset: 1px; border-radius: 28px; }
+  html.stary-uklad main .r12-znacznik { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 28px; background: #111111; }
+  html.stary-uklad main .r12-przelacznik:has(label:nth-of-type(2) :checked) .r12-znacznik { translate: 100% 0; }
+  html.stary-uklad main .r12-przelacznik:has(label:nth-of-type(3) :checked) .r12-znacznik { translate: 200% 0; }
+  html.stary-uklad main .r12-przelacznik:has(label:nth-of-type(4) :checked) .r12-znacznik { translate: 300% 0; }
+
+  /* Wszystkie odpowiedzi leżą w jednej komórce siatki: wysokość wiersza nie skacze przy przełączaniu. */
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty tbody td { grid-area: 2 / 1; margin-top: 6px; opacity: 0; visibility: hidden; translate: 12px 0; }
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty tbody td::before { display: none; }
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(1) :checked) .tabela-karty.tabela-karty tbody td:nth-of-type(1),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(2) :checked) .tabela-karty.tabela-karty tbody td:nth-of-type(2),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(3) :checked) .tabela-karty.tabela-karty tbody td:nth-of-type(3),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(4) :checked) .tabela-karty.tabela-karty tbody td:nth-of-type(4) { opacity: 1; visibility: visible; translate: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main .r12-znacznik { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty tbody td { transition: opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 280ms; }
+}
+
+/* ---------- 3. Cenniki: karty zamiast kolumn ---------- */
+html.stary-uklad main .porown-tabela.r12-ceny { container-type: inline-size; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana { overflow: visible; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana table { display: block; min-width: 0 !important; background: none; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr { --pole: #FBE6DD; --tusz: #111111; --drugi: #111111; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 28px 24px; border: 0; border-radius: 28px; background: var(--pole); color: var(--tusz); }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr:nth-child(2) { --pole: #E1532C; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr:nth-child(3) { --pole: #111111; --tusz: #FFFFFF; --drugi: #CAC6C3; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr:nth-child(4) { --pole: #FDF3EE; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr > :is(th, td) { display: block; width: auto; min-width: 0; max-width: none; position: static; padding: 0 !important; border: 0; background: none !important; color: var(--tusz) !important; text-align: left; animation: none; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody th { font-size: var(--t-wstep) !important; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody td { margin-top: 16px; font-size: var(--t-tekst) !important; line-height: 1.55; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody td::before { content: attr(data-kolumna); display: block; margin: 0 0 2px; font-size: var(--t-przypis); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--drugi); }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr > td.r12-cena { order: -1; margin: 0 0 16px; font-size: var(--t-h3) !important; font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody td.r12-cena::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody td :is(a, strong) { color: inherit !important; }
+@container (min-width: 620px) {
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 860px) {
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody { grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr:hover { translate: 0 -6px; }
+}
+
+/* ---------- 4. Tabela decyzji (hub PL, EN, DE) ---------- */
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana { overflow: visible; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana table { display: block; min-width: 0 !important; background: none; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody + tbody { margin-top: 48px; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr { position: relative; display: block; min-width: 0; margin: 0; padding: 20px 72px 20px 24px; border: 0; border-radius: 28px; background: #FFFFFF; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr > :is(th, td) { display: block; position: static; width: auto; min-width: 0; max-width: none; padding: 0 !important; border: 0; background: none !important; text-align: left; animation: none; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr.r12-grupa { padding: 0 0 8px; border-radius: 0; background: none; grid-column: 1 / -1; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr.r12-grupa > th { font-size: var(--t-h4) !important; font-weight: 700; letter-spacing: -0.035em; color: #111111; }
+html.stary-uklad main .porown-tabela.r12-decyzje .r12-pytanie { display: block; position: relative; font-size: var(--t-tekst); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+html.stary-uklad main .porown-tabela.r12-decyzje .r12-pytanie input { position: absolute; opacity: 0; pointer-events: none; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td a { display: inline-block; margin-top: 8px; font-size: var(--t-tekst); font-weight: 700; color: #B63A18 !important; text-underline-offset: 4px; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr > td + td { font-size: var(--t-tekst) !important; line-height: 1.5; color: #5B5B5B; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td + td > div { padding-top: 4px; }
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa)::after { content: '→'; position: absolute; right: 16px; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #FBE6DD; font-size: var(--t-tekst); color: #111111; pointer-events: none; }
+@media (min-width: 900px) {
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .r12-pytanie input { display: none; }
+  /* Cały wiersz prowadzi do porównania. */
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td a::after { content: ''; position: absolute; inset: 0; border-radius: 28px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td a:focus-visible { outline: none; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td a:focus-visible::after { outline: 3px solid #B63A18; outline-offset: 2px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa)::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 0 6px 6px 0; background: #E1532C; scale: 0 1; transform-origin: 0 50%; }
+}
+@media (max-width: 899.98px) {
+  /* Telefon: samo pytanie; dotknięcie rozwija odnośnik i skrót. Pierwsze w grupie pierwszej otwarte. */
+  html.stary-uklad main .porown-tabela.r12-decyzje .r12-pytanie { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .r12-pytanie input { inset: -16px -72px -16px -24px; width: calc(100% + 96px); height: calc(100% + 32px); margin: 0; pointer-events: auto; cursor: pointer; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:has(input:focus-visible) { outline: 3px solid #B63A18; outline-offset: 2px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa) { padding-block: 16px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa)::after { content: '↓'; top: 18px; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:has(input:checked)::after { rotate: 180deg; background: #E1532C; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr > td { display: grid; grid-template-rows: 0fr; margin: 0; visibility: hidden; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody td > div { min-height: 0; overflow: hidden; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:has(input:checked) > td { grid-template-rows: 1fr; visibility: visible; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana td a { margin: 0; padding: 12px 0 8px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa):hover { background: #FBE6DD; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa):hover::before { scale: 1 1; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr:not(.r12-grupa):hover::after { background: #E1532C; rotate: -45deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr { transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr::before { transition: scale 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody tr::after { transition: rotate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms; }
+  html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody td { transition: grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 280ms; }
+}
+
+/* ---------- 5. Hub: plansza z pierwszym porównaniem jako jedna klikalna karta ---------- */
+html.stary-uklad main.hub-strona .hub-pierwsze { position: relative; overflow: hidden; border-radius: 28px; background: #111111; color: #FFFFFF; isolation: isolate; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw { margin: 0 !important; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pola { border-radius: 0; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole { min-height: 144px; border-radius: 0; padding-block: 28px; align-content: end; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole--1 { background: #FBE6DD; color: #111111; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole--3 { background: #FFFFFF; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-nazwa { font-size: var(--t-h3); }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzedy { border: 0; display: block; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad { position: static; display: grid; grid-template-columns: minmax(0, 1fr) 64px; margin: 0; padding: clamp(24px, 4vw, 48px); border: 0; border-radius: 0; background: none; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad::before { display: none; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-tytul { font-size: var(--t-h3); font-weight: 700; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-tytul a { color: #FFFFFF; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad :is(.rzad-opis, .rzad-meta) { color: #CAC6C3; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-opis { font-size: var(--t-tekst); }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-znak { display: block; grid-column: 1; margin: 0; font-size: var(--t-tekst); font-weight: 700; color: #FFFFFF; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-znak span { font: inherit; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad-strzalka { grid-column: 2; grid-row: 1 / span 4; width: 64px; height: 64px; background: #E1532C; color: #111111; }
+html.stary-uklad main.hub-strona .hub-pierwsze:has(a:focus-visible) { outline: 3px solid #B63A18; outline-offset: 3px; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad:has(a:focus-visible) { outline: none; }
+
+/* ---------- 6. Hub: lista w grupach jako kafle z porównywanymi stronami ---------- */
+html.stary-uklad main.hub-strona .hub-grupa.hub-grupa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+html.stary-uklad main.hub-strona .hub-grupa .hub-grupa-nazwa { position: static; font-size: var(--t-h3) !important; }
+html.stary-uklad main.hub-strona .hub-porownan .rzedy:has(.r12-kafel) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; border: 0; }
+html.stary-uklad main.hub-strona .hub-grupa .rzedy.rzedy { grid-column: 1; }
+html.stary-uklad main.hub-strona .hub-grupa .rzad.r12-kafel, html.stary-uklad main.hub-strona .hub-porownan > .rzedy .rzad.r12-kafel { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; margin: 0; padding: 28px; border: 0; border-radius: 28px; background: #FDF3EE; }
+html.stary-uklad main.hub-strona .rzad.r12-kafel::before { display: none; }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-tytul { font-size: var(--t-h4); font-weight: 700; line-height: 1.2; }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-opis { font-size: var(--t-tekst); }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-znak { order: 1; display: block; margin: auto 0 0; padding-top: 4px; font-size: var(--t-przypis); font-weight: 700; color: #111111; }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-znak span { font: inherit; }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-meta { order: 2; margin-top: -8px; padding-right: 56px; }
+html.stary-uklad main.hub-strona .r12-kafel .rzad-strzalka { position: absolute; right: 20px; bottom: 20px; width: 44px; height: 44px; }
+@media (max-width: 640px) {
+  html.stary-uklad main.hub-strona .rzad.r12-kafel.r12-kafel { padding: 22px 20px; }
+  html.stary-uklad main.hub-strona .r12-kafel .rzad-opis { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+@media (min-width: 900px) {
+  html.stary-uklad main.hub-strona .hub-porownan .rzedy:has(.r12-kafel) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.stary-uklad main.hub-strona .hub-porownan .hub-pierwsze .rzedy:has(.r12-kafel) { display: block; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main.hub-strona .hub-grupa .r12-kafel:hover, html.stary-uklad main.hub-strona .hub-porownan > .rzedy .r12-kafel:hover { background: #FBE6DD; }
+  html.stary-uklad main.hub-strona .rzad:is(.r12-kafel):hover :is(.rzad-tytul, .rzad-opis, .rzad-meta) { translate: none; }
+  html.stary-uklad main.hub-strona .r12-kafel:hover .rzad-tytul a { color: #B63A18; }
+  html.stary-uklad main.hub-strona .r12-kafel:hover .rzad-strzalka { background: #E1532C; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad:hover :is(.rzad-tytul, .rzad-opis, .rzad-meta) { translate: none; }
+  html.stary-uklad main.hub-strona .hub-pierwsze:hover .rzad-strzalka { translate: 8px 0; rotate: none; background: #F06A45; }
+}
+html.stary-uklad main.hub-strona .r12-kafel:active { scale: 0.99; }
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main.hub-strona .rzad.r12-kafel { transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main.hub-strona .hub-pierwsze .rzad-strzalka { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-nazwa { animation: r12p-wjazd linear both; animation-timeline: view(); animation-range: entry 0% entry 140%; }
+    html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole--2 .naprzeciw-nazwa { animation-range: entry 30% entry 180%; }
+    html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole--3 .naprzeciw-nazwa { animation-range: entry 60% entry 220%; }
+  }
+}
+@keyframes r12p-wjazd { from { transform: translateX(-24px); } }
+
+/* ---------- 7. Treść porównań: listy jako oś i jako hasła ---------- */
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > :is(ul, ol) { gap: 0; padding: 0; list-style: none; }
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > :is(ul, ol) > li { position: relative; padding: 0 0 24px 36px; }
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > :is(ul, ol) > li:last-child { padding-bottom: 0; }
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > :is(ul, ol) > li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 14px; height: 14px; border-radius: 50%; background: #E1532C; }
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > ol > li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: calc(0.45em + 18px); bottom: -0.45em; width: 2px; background: #E2E2E2; transform-origin: 50% 0; }
+html.stary-uklad main.porown-strona .porown-sekcje [class*='__tresc'] > :is(ul, ol) > li > strong:first-child { display: block; margin-bottom: 4px; font-size: var(--t-wstep); line-height: 1.35; letter-spacing: -0.02em; }
+@media (min-width: 1100px) {
+  /* Hasło w lewej kolumnie, opis obok. */
+  html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci:not(.r12-wybor) [class*='__tresc'] > ul > li:has(> strong:first-child) { display: flow-root; padding: 20px 0 20px 256px; border-top: 1px solid #E2E2E2; }
+  html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci:not(.r12-wybor) [class*='__tresc'] > ul > li:has(> strong:first-child)::before { display: none; }
+  html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci:not(.r12-wybor) [class*='__tresc'] > ul > li:has(> strong:first-child) > strong:first-child { float: left; width: 224px; margin: 0 0 0 -256px; font-size: var(--t-tekst); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main.porown-strona li[data-wej]::before { animation: r12p-kropka 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--wej-i, 0) * 120ms + 200ms); }
+  html.stary-uklad main.porown-strona ol > li[data-wej]::after { animation: r12-os 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--wej-i, 0) * 120ms + 300ms); }
+}
+@keyframes r12p-kropka { from { scale: 0; } }
+@keyframes r12-os { from { scale: 1 0; } }
+
+/* ---------- 8. „Kiedy wybrać”: dwa pola obok siebie ---------- */
+html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci.r12-wybor.r12-wybor.r12-wybor { display: flex !important; flex-direction: column; align-items: stretch; max-width: none !important; margin-inline: 0; padding: clamp(28px, 3.6vw, 48px) clamp(22px, 3vw, 40px) !important; border-radius: 28px; background: #111111; color: #FFFFFF; }
+html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci.r12-wybor--2.r12-wybor--2.r12-wybor--2 { background: #FBE6DD; color: #111111; }
+html.stary-uklad main.porown-strona .porown-sekcje > .r12-wybor.r12-wybor::before { display: none; }
+html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci.r12-wybor.r12-wybor > h2 { position: static !important; margin: 0 0 28px !important; color: inherit; }
+html.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci.r12-wybor.r12-wybor > * { max-width: none !important; margin-inline: 0 !important; }
+html.stary-uklad main.porown-strona .porown-sekcje .r12-wybor.r12-wybor [class*='__tresc'] :is(p, li, strong, a) { color: inherit !important; }
+@media (min-width: 900px) {
+  html.stary-uklad main.porown-strona .container.porown-sekcje.porown-sekcje:has(> .r12-wybor) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px !important; }
+  html.stary-uklad main.porown-strona .container.porown-sekcje:has(> .r12-wybor) > * { grid-column: 1 / -1; }
+  html.stary-uklad main.porown-strona .porown-sekcje > .r12-wybor--1.r12-wybor--1.r12-wybor--1 { grid-column: 1; }
+  html.stary-uklad main.porown-strona .porown-sekcje > .r12-wybor--2.r12-wybor--2.r12-wybor--2 { grid-column: 2; }
+}
+@media (max-width: 899.98px) {
+  html.stary-uklad main.porown-strona .porown-sekcje > .r12-wybor--2.r12-wybor--2.r12-wybor--2 { margin-top: -56px !important; }
+}
+
+/* ---------- 9. Karta zamykająca porównań ---------- */
+html.stary-uklad main:not(.tresc-2kol) > .cta-kontener > .cta-karta.r12-karta.r12-karta { position: relative; margin-left: 0 !important; }
+html.stary-uklad main .r12-karta.r12-karta .cta-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 20px; }
+html.stary-uklad main .r12-karta .cta-wiersz::after { content: ''; position: absolute; inset: 0; border-radius: 28px; }
+html.stary-uklad main .r12-karta .cta-wiersz .cta-wiersz-tekst { font-size: var(--t-h3); font-weight: 700 !important; line-height: 1.15; letter-spacing: -0.035em !important; }
+html.stary-uklad main .r12-karta .cta-wiersz:hover .cta-wiersz-tekst { text-decoration: none; }
+html.stary-uklad main .r12-karta .cta-wiersz .cta-wiersz-strzalka { width: 72px; height: 72px; overflow: hidden; }
+html.stary-uklad main .r12-karta .cta-wiersz-strzalka svg { width: 30px; height: 30px; }
+html.stary-uklad main .r12-karta .r12-oferty { grid-column: 1 / -1; grid-row: 1; width: 143px; height: 100px; margin-left: -16px; }
+html.stary-uklad main .r12-karta .cta-wiersz:focus-visible { outline: none; }
+html.stary-uklad main .r12-karta .cta-wiersz:focus-visible::after { outline: 3px solid #B63A18; outline-offset: 3px; }
+html.stary-uklad main .r12-karta.r12-karta .cta-linki { position: relative; z-index: 1; border-top: 0; }
+html.stary-uklad main .r12-karta .cta-linki a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 900px) {
+  html.stary-uklad main .r12-karta.r12-karta .cta-wiersz { grid-template-columns: minmax(0, 1fr) 200px 72px; gap: 48px; }
+  html.stary-uklad main .r12-karta .r12-oferty { grid-column: auto; grid-row: auto; width: 200px; height: 140px; margin: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main .r12-karta .cta-wiersz:hover .cta-wiersz-strzalka { translate: none; scale: 1.08; }
+  html.stary-uklad main .r12-karta:has(.cta-wiersz:hover) .r12-oferta--1 { translate: -10px 0; rotate: -5deg; }
+  html.stary-uklad main .r12-karta:has(.cta-wiersz:hover) .r12-oferta--2 { translate: 10px 0; rotate: 5deg; }
+}
+html.stary-uklad .r12-oferta { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main .r12-oferta { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), rotate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .r12-karta .cta-wiersz .cta-wiersz-strzalka { transition: scale 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad main .r12-karta .cta-wiersz:is(:hover, :active) .cta-wiersz-strzalka svg { animation: r12-strzalka 480ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@keyframes r12-strzalka { 45% { transform: translateX(44px); } 46% { transform: translateX(-44px); } }
+
+/* ---------- 10. Poprawki po zrzutach ---------- */
+html.stary-uklad main.hub-strona .rzad.rzad .rzad-znak span { display: inline; font: inherit !important; letter-spacing: 0 !important; color: inherit; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad { align-items: center; row-gap: 12px; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-strzalka { position: static; grid-column: 2; grid-row: 1 / span 4; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-tytul { grid-column: 1; font-size: var(--t-h3); }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-opis { font-size: var(--t-tekst); }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-znak { grid-column: 1; order: 0; margin: 0; padding: 0; color: #FFFFFF; font-size: var(--t-tekst) !important; }
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-meta { order: 0; margin: -8px 0 0; padding: 0; }
+html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-pole--3 { background: #FDF3EE; }
+html.stary-uklad main .porown-tabela:is(.r12-decyzje, .r12-ceny) .tabela-przewijana { background: none !important; box-shadow: none !important; mask-image: none !important; }
+@media (min-width: 900px) {
+  html.stary-uklad main.hub-strona .hub-porownan .rzedy:has(.r12-kafel) > .rzad:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Etykiety kolumn z kart mobilnych niepotrzebne w wierszach decyzji (zajmowały miejsce w zwiniętych). */
+html.stary-uklad main .porown-tabela.r12-decyzje .tabela-przewijana tbody td::before { display: none; content: none; }
+@media (max-width: 899.98px) {
+  html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw .naprzeciw-pola.naprzeciw-pola { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 0; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw .naprzeciw-pole.naprzeciw-pole { width: auto; min-height: 96px; margin: 0; padding: 14px 10px; clip-path: none; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw .naprzeciw-tresc { width: auto; translate: none; padding: 0; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .naprzeciw-nazwa { font-size: var(--t-tekst); line-height: 1.2; letter-spacing: -0.03em !important; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad { grid-template-columns: minmax(0, 1fr) 48px; column-gap: 16px; }
+  html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad .rzad-strzalka { width: 48px; height: 48px; }
+  html.stary-uklad main .r12-karta.r12-karta .cta-wiersz { grid-template-columns: minmax(0, 1fr) 56px; gap: 16px; }
+  html.stary-uklad main .r12-karta.r12-karta .cta-wiersz .cta-wiersz-strzalka { width: 56px; height: 56px; }
+}
+html.stary-uklad main.porown-strona .porown-sekcje .r12-wybor.r12-wybor.r12-wybor [class*='__tresc'] { color: inherit; }
+html.stary-uklad main .r12-karta.r12-karta .cta-wiersz .cta-wiersz-tekst { text-wrap: pretty; }
+@media (max-width: 640px) {
+  /* Przełącznik: w układzie stoi tylko wybrana odpowiedź (bez pustych miejsc po dłuższych), reszta czeka obok. */
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty tbody tr { position: relative; }
+  html.stary-uklad main .porown-tabela.r12-przel .tabela-karty.tabela-karty.tabela-karty tbody tr > td { position: absolute; left: 18px; right: 18px; top: 0; }
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(1) :checked) .tabela-karty.tabela-karty.tabela-karty tbody tr > td:nth-of-type(1),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(2) :checked) .tabela-karty.tabela-karty.tabela-karty tbody tr > td:nth-of-type(2),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(3) :checked) .tabela-karty.tabela-karty.tabela-karty tbody tr > td:nth-of-type(3),
+  html.stary-uklad main .porown-tabela.r12-przel:has(.r12-przelacznik label:nth-of-type(4) :checked) .tabela-karty.tabela-karty.tabela-karty tbody tr > td:nth-of-type(4) { position: static; }
+  html.stary-uklad main .porown-tabela.r12-przel .r12-przelacznik { top: var(--r12-gora, 70px); }
+
+  /* Krótkie liczby w tabelach opisowych: duże, obok siebie. */
+  html.stary-uklad main .porown-tabela.r12-opisy .tabela-karty.tabela-karty tbody tr:has(> .r12-krotka) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  html.stary-uklad main .porown-tabela.r12-opisy .tabela-karty.tabela-karty tbody tr > td.r12-krotka { grid-column: auto; font-size: var(--t-h3) !important; font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+}
+@media (min-width: 900px) {
+  html.stary-uklad main.porown-strona:not(.tresc-2kol) > article > .container.container.porown-sekcje.porown-sekcje:has(> .r12-wybor) { column-gap: 16px !important; }
+}
+html.stary-uklad main.hub-strona .hub-pierwsze .rzad.rzad:hover .rzad-tytul a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  html.stary-uklad main .r12-przelacznik.r12-przelacznik label span { font-size: var(--t-przypis); hyphens: manual; overflow-wrap: break-word; }
+  /* Pod przyklejonym spisem treści (artykuły, narzędzia) przełącznik staje niżej. */
+  html.stary-uklad main:has(.toc) { --r12-gora: 118px; }
+  html.stary-uklad main .porown-tabela.r12-przel.r12-pion .r12-przelacznik { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 44px; }
+  html.stary-uklad main .porown-tabela.r12-pion .r12-znacznik { bottom: auto; right: 4px; width: auto; height: 44px; }
+  html.stary-uklad main .porown-tabela.r12-pion .r12-przelacznik:has(label:nth-of-type(n) :checked) .r12-znacznik { translate: none; }
+  html.stary-uklad main .porown-tabela.r12-pion .r12-przelacznik:has(label:nth-of-type(2) :checked) .r12-znacznik { translate: 0 100%; }
+  html.stary-uklad main .porown-tabela.r12-pion .r12-przelacznik:has(label:nth-of-type(3) :checked) .r12-znacznik { translate: 0 200%; }
+  html.stary-uklad main .porown-tabela.r12-pion .r12-przelacznik:has(label:nth-of-type(4) :checked) .r12-znacznik { translate: 0 300%; }
+}
+@container (max-width: 619.98px) {
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr > td.r12-cena { font-size: var(--t-h3) !important; }
+}
+@container (min-width: 620px) {
+  html.stary-uklad main .porown-tabela.r12-ceny .tabela-przewijana tbody tr > td.r12-cena { font-size: var(--t-h4) !important; text-wrap: balance; }
+}
+@media (max-width: 640px) {
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-karty.tabela-karty table { background: transparent; }
+  html.stary-uklad main .porown-tabela.r12-przel .r12-przelacznik.r12-przelacznik { background: #FFFFFF; box-shadow: inset 0 0 0 2px #FBE6DD; }
+}
+@media (max-width: 640px) {
+  html.stary-uklad main .porown-tabela:is(.r12-przel, .r12-liczby, .r12-opisy) .tabela-przewijana.tabela-karty { background: none !important; box-shadow: none !important; }
+}

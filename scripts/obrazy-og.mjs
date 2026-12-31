@@ -1,6 +1,7 @@
 // Obrazy podglądu linku (og:image) 1200 x 630: strona główna, panel klienta i darmowy audyt, w PL, EN i DE.
 // Uruchomienie: node scripts/obrazy-og.mjs (wymaga fontu Montserrat w systemie). Wynik: public/og/*.png.
 // Po zmianie tekstu albo grafiki podbij WERSJA w lib/obrazyOg.js: LinkedIn pamięta obraz po adresie.
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { WERSJA } from '../lib/obrazyOg.js';
 
@@ -8,6 +9,9 @@ const P = '#E1532C';
 const J = '#FBE6DD';
 const C = '#111111';
 const S = '#5B5B5B';
+
+// Logo z pełną nazwą (brandbook 1.0, str. 6: pierwszy kontakt), gotowy plik osadzony bez zmian.
+const LOGO = readFileSync('public/marka/logo-pelna-nazwa-na-jasne.svg', 'utf8').replace(/<svg [^>]*>/, '<svg x="560" y="520" width="392" height="47.94" viewBox="0 0 6542 800">');
 
 const TEKSTY = {
   strona: {
@@ -55,7 +59,7 @@ for (const [rodzaj, jezyki] of Object.entries(TEKSTY)) {
   for (const [jezyk, [maly, wiersze, rozmiar]] of Object.entries(jezyki)) {
     const odstep = Math.round(rozmiar * 1.08);
     const duze = wiersze.map((w, i) => t(560, 172 + Math.round(rozmiar) + i * odstep, rozmiar, 800, C, w, `letter-spacing="${(-rozmiar * 0.044).toFixed(2)}"`)).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Montserrat"><rect width="1200" height="630" fill="#fff"/>${grafika(rodzaj, jezyk)}${t(562, 150, 32, 700, S, maly)}${duze}${t(562, 556, 30, 800, P, 'AI SEO COMPANY', 'letter-spacing="-.5"')}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Montserrat"><rect width="1200" height="630" fill="#fff"/>${grafika(rodzaj, jezyk)}${t(562, 150, 32, 700, S, maly)}${duze}${LOGO}</svg>`;
     const plik = `public/og/${rodzaj}-${jezyk}-v${WERSJA}.png`;
     const { size } = await sharp(Buffer.from(svg)).png({ palette: true, quality: 95 }).toFile(plik);
     console.log(plik, Math.round(size / 1024), 'KB');

@@ -22,14 +22,14 @@
   background: none;
   color: #111111;
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.narz-rozwin-przycisk:focus-visible { outline: 3px solid var(--w-pomarancz, #E1532C); outline-offset: 2px; border-radius: 8px; }
+.narz-rozwin-przycisk:focus-visible { outline: 3px solid var(--w-pomarancz, #E1532C); outline-offset: 2px; border-radius: 6px; }
 .narz-rozwin-znak { position: relative; flex: none; width: 14px; height: 14px; color: #B63A18; }
 .narz-rozwin-znak::before,
 .narz-rozwin-znak::after { content: ''; position: absolute; inset: 6px 0 auto 0; height: 2px; border-radius: 1px; background: currentColor; }
@@ -59,7 +59,7 @@
   .narz-rozwin--telefon > .narz-rozwin-przycisk { display: none; }
 }
 /* Objaśnienie pod suwakiem: wiersz cichszy niż etykieta pola. */
-.narz-rozwin--pomoc > .narz-rozwin-przycisk { min-height: 44px; font-size: 0.875rem; font-weight: 500; color: #5B5B5B; }
+.narz-rozwin--pomoc > .narz-rozwin-przycisk { min-height: 44px; font-size: var(--t-przypis); font-weight: 500; color: #5B5B5B; }
 .narz-rozwin--pomoc > .narz-rozwin-tresc > .narz-mikro { margin-top: 0; }
 @media (min-width: 700px) {
   .narz-rozwin--pomoc > .narz-rozwin-tresc > .narz-mikro { margin-top: 0.25rem; }
@@ -81,7 +81,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   line-height: 1.3;
   text-align: left;
   text-underline-offset: 3px;
@@ -89,7 +89,7 @@
 .narz-app .narz-link-demo:disabled { opacity: 0.6; cursor: default; }
 .narz-ustawienia { display: flex; flex-wrap: wrap; gap: 16px 32px; padding-bottom: 8px; }
 .narz-ustawienia-grupa { display: grid; gap: 8px; min-width: 0; }
-.narz-ustawienia-etykieta { font-size: 0.8125rem; font-weight: 500; line-height: 1.3; color: #5B5B5B; }
+.narz-ustawienia-etykieta { font-size: var(--t-przypis); font-weight: 500; line-height: 1.3; color: #5B5B5B; }
 @media (max-width: 640px) {
   .narz-ustawienia-grupa { flex: 1 1 100%; }
 }
@@ -101,7 +101,7 @@
 @media (max-width: 640px) {
   .narz-app .narz-siatka-formularza { row-gap: 16px; }
   /* !important: .btn w app/wyglad.css ma padding i font-size z !important. */
-  .narz-app .narz-siatka-formularza .narz-kalk-akcja .btn { width: 100%; min-height: 48px; padding: 12px 16px !important; font-size: 1rem !important; justify-content: center; text-align: center; }
+  .narz-app .narz-siatka-formularza .narz-kalk-akcja .btn { width: 100%; min-height: 48px; padding: 12px 16px !important; font-size: var(--t-tekst) !important; justify-content: center; text-align: center; }
 }
 
 /* ---------- Kalkulator strat na telefonie: bieżący wynik i przycisk zostają przy dolnej krawędzi ekranu ----------
@@ -117,8 +117,8 @@
     border-top: 1px solid #E2E2E2;
     gap: 6px;
   }
-  .narz-app .narz-kalkulator .kalk-biezacy { font-size: 0.8125rem; }
-  .narz-app .narz-kalkulator .kalk-biezacy strong { font-size: 1rem; }
+  .narz-app .narz-kalkulator .kalk-biezacy { font-size: var(--t-przypis); }
+  .narz-app .narz-kalkulator .kalk-biezacy strong { font-size: var(--t-tekst); }
 }
 
 /* ---------- Pierwszy ekran narzędzia od 1340 px: H1 i wprowadzenie po lewej, narzędzie po prawej ----------
@@ -140,7 +140,7 @@
   section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > * { grid-column: 1 / -1; min-width: 0; }
   /* Element siatki nie zwija marginesów z H1: odstęp H1 -> wprowadzenie trzyma tylko margines H1 (24 px). */
   section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > .section-header { grid-column: 1; grid-row: 1; max-width: none; margin-bottom: 0 !important; }
-  section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > .section-header h1 { font-size: 2.75rem !important; line-height: 1.1 !important; margin-bottom: 24px !important; }
+  section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > .section-header h1 { font-size: var(--t-h2) !important; line-height: 1.1 !important; margin-bottom: 24px !important; }
   section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > .section-header + p { grid-column: 1; grid-row: 2 / span 2; max-width: none; }
   section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > :is(.narz-app, .llms-narz) { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin-block: 0 !important; }
   section > .container:has(> :is(.narz-app, .llms-narz) ~ #nw-tresc) > :is(.narz-app, .llms-narz) + * { grid-column: 2; grid-row: 3; max-width: none; }
@@ -179,7 +179,7 @@
 
 /* Przyciski formularzy jak główna akcja strony głównej: 52 px, 16 px, strzałka (tekst w DOM bez zmian). */
 .narz-app .narz-formularz button[type='submit'].btn-primary,
-.narz-app .narz-bramka button[type='submit'].btn-primary { min-height: 52px; font-size: 1rem !important; }
+.narz-app .narz-bramka button[type='submit'].btn-primary { min-height: 52px; font-size: var(--t-tekst) !important; }
 .narz-app .narz-formularz button[type='submit'].btn-primary:not(:disabled)::after,
 .narz-app .narz-bramka button[type='submit'].btn-primary:not(:disabled)::after { content: '\2192' / ''; margin-left: 8px; }
 

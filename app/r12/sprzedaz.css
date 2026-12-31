@@ -1,0 +1,168 @@
+/* Runda 12 (30.12.2026): sprzedaz. Style przebudowanych sekcji, wczytywane po app/r11. */
+
+/* ========== Runda 12, wykonawca: sprzedaz ========== */
+
+/* ---------- Kroki: stała linia i kropki, najechany krok pokazuje, dokąd doszliśmy ---------- */
+html.stary-uklad main ol.um-kroki.um-kroki::before { display: none; }
+html.stary-uklad main ol.um-kroki.um-kroki > li { display: block; padding: 24px 0 24px 48px; border-radius: 28px; }
+html.stary-uklad main ol.um-kroki.um-kroki > li::before { position: static; display: block; margin: 0 0 8px; font-size: var(--t-h3); line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
+html.stary-uklad main ol.um-kroki.um-kroki > li::after { content: ''; display: block; position: absolute; left: 6px; top: 0; bottom: 0; width: 4px; height: auto; border-radius: 0; background: #E1532C; transform-origin: 50% 0; scale: 1; animation: none; }
+html.stary-uklad main ol.um-kroki.um-kroki > li:first-child::after { top: 44px; }
+html.stary-uklad main ol.um-kroki.um-kroki > li:last-child::after { bottom: calc(100% - 44px); }
+html.stary-uklad main ol.um-kroki .um-kroki-tytul::before { content: ''; position: absolute; z-index: 1; left: 0; top: 36px; width: 16px; height: 16px; border-radius: 50%; background: #E1532C; }
+@media (min-width: 700px) {
+  html.stary-uklad main ol.um-kroki.um-kroki:not(.um-kroki--2) > li { padding: 24px 32px 24px 128px; }
+  html.stary-uklad main ol.um-kroki.um-kroki:not(.um-kroki--2) > li::before { position: absolute; left: 48px; top: 16px; font-size: var(--t-h2); }
+  html.stary-uklad main ol.um-kroki.um-kroki:not(.um-kroki--2) .um-kroki-tytul::before { top: 36px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li:hover { background: #FDF3EE; }
+  html.stary-uklad main .um-sek--noc ol.um-kroki > li:hover { background: rgba(255, 255, 255, 0.08); }
+  html.stary-uklad main .um-sek--papier ol.um-kroki > li:hover { background: #FFFFFF; }
+  html.stary-uklad main ol.um-kroki.um-kroki > li:hover::before { color: #E1532C; }
+  html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li:hover ~ li::after,
+  html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li:hover ~ li .um-kroki-tytul::before { background: #CAC6C3; }
+}
+/* Osiem kroków: kafle w dwóch kolumnach, bez linii. */
+html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki > li { padding: 24px; margin: 0 0 12px; background: #FDF3EE; border: 0; }
+html.stary-uklad main ol.um-kroki.um-kroki--2 > li::after, html.stary-uklad main ol.um-kroki.um-kroki--2 .um-kroki-tytul::before { display: none; }
+html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki > li::before { position: static; animation: none; margin-bottom: 16px; font-size: var(--t-h2); }
+@media (min-width: 1000px) {
+  html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki { column-gap: 16px; }
+  html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki > li { padding: 32px 32px 32px 136px; }
+  html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki > li::before { position: absolute; left: 32px; top: 24px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main ol.um-kroki.um-kroki--2.um-kroki > li:hover { background: #FBE6DD; }
+  html.stary-uklad main ol.um-kroki.um-kroki--2 > li:hover::before { color: #B63A18; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main ol.um-kroki > li { transition: background-color 160ms; }
+  html.stary-uklad main ol.um-kroki.um-kroki > li::before { transition: color 160ms; }
+  html.stary-uklad main ol.um-kroki.um-kroki > li::after { transition: scale 480ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms; }
+  html.stary-uklad main ol.um-kroki .um-kroki-tytul::before { transition: scale 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 280ms, background-color 160ms; }
+  html.stary-uklad main ol.um-kroki > li[data-w-oknie='czeka']::after { scale: 1 0; }
+  html.stary-uklad main ol.um-kroki > li[data-w-oknie='czeka'] .um-kroki-tytul::before { scale: 0; }
+}
+
+/* ---------- Wizytówka: kadr samej siatki zamiast całego ekranu panelu ---------- */
+html.stary-uklad main .um .um-zrzut.r12-zrzut, html.stary-uklad main.um .um-zrzut.r12-zrzut { margin-inline: 0; }
+.r12-kadr { overflow: hidden; border-radius: 28px; background: #FBE6DD; box-shadow: none; }
+html.stary-uklad main .r12-kadr img { display: block; max-width: none; width: calc(1600 / 1270 * 100%); height: auto; margin-left: calc(-330 / 1270 * 100%); box-shadow: none; animation: none; }
+.r12-pigulki { display: none; margin: 0 0 12px; padding: 0; border: 0; }
+@media (max-width: 767.98px) {
+  .r12-pigulki { display: flex; flex-wrap: wrap; gap: 8px; }
+  .r12-pigulki label { position: relative; cursor: pointer; }
+  .r12-pigulki input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .r12-pigulki span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #FBE6DD; font-weight: 700; color: #111111; }
+  .r12-pigulki input:checked + span { background: #111111; color: #FFFFFF; }
+  .r12-pigulki input:focus-visible + span { outline: 3px solid #B63A18; outline-offset: 2px; }
+  /* Jedna karta z siatką: kadr 396-928 x 280-985 z obrazu 1600 x 1025. */
+  .r12-kadr { position: relative; aspect-ratio: 560 / 660; }
+  html.stary-uklad main .r12-kadr img { width: calc(1600 / 560 * 100%); margin: 0; translate: calc(-382 / 1600 * 100%) calc(-280 / 1025 * 100%); }
+  html.stary-uklad main .r12-zrzut:has([value='meble']:checked) .r12-kadr img { translate: calc(-987 / 1600 * 100%) calc(-280 / 1025 * 100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.stary-uklad main .r12-kadr img { transition: translate 480ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+/* ---------- WordPress i Webflow: cztery panele w siatce, bez nakładania ---------- */
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwy { gap: 16px; }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwy > .lb-warstwa { position: relative; top: 0; display: flex; flex-direction: column; gap: 0; min-height: 0; padding: 24px; border-radius: 28px; }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa-figura { order: -1; align-self: flex-start; width: auto; height: 120px; margin: 0 0 20px; }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa-figura .figura { width: auto; height: 100%; margin: 0; }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa-etykieta { font-size: var(--t-h3); font-weight: 700; }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa h3 { margin: 16px 0 12px; font-size: var(--t-wstep); }
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa p { font-size: var(--t-tekst); }
+@media (min-width: 900px) {
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwy > .lb-warstwa { padding: 40px; }
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa-figura { height: 160px; margin-bottom: 32px; }
+}
+/* Po wejściu i po najechaniu rysunek jeszcze raz pokazuje swoje: wskazówka, węzły, paski. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa:hover .fg-igla { animation: r12-igla 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa:hover .fg-leci { animation: r12-wezel 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) backwards; }
+  html.stary-uklad :is(main.r12-cms, main .r12-cms) .lb-warstwa:hover .fg-ciagnie { animation: r12-pasek 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) backwards; }
+}
+@keyframes r12-igla { from { rotate: -130deg; } }
+@keyframes r12-wezel { from { scale: 0; } }
+@keyframes r12-pasek { from { scale: 0 1; } }
+
+/* ---------- Tabele CMS: scenariusze (wybór po lewej, ścieżka po prawej) i cennik (wiersze-karty) ---------- */
+html.stary-uklad :is(main.r12-cms, main .r12-cms) .porown-tabela thead th { position: static !important; }
+html.stary-uklad main .r12-scenariusze .tabela-przewijana { overflow: visible; border: 0; background: none !important; }
+html.stary-uklad main .r12-scenariusze table { display: block; min-width: 0 !important; width: 100%; border: 0; background: none; }
+html.stary-uklad main .r12-scenariusze thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody { display: grid; gap: 8px; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr { display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody th { display: block; width: auto; padding: 0 !important; border: 0; background: none !important; text-align: left; }
+.r12-scen { position: relative; display: block; min-height: 56px; padding: 16px 24px; border-radius: 28px; background: #FFFFFF; font-size: var(--t-tekst); line-height: 1.45; font-weight: 600; color: #111111; cursor: pointer; }
+.r12-scen input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.r12-scen:has(:checked) { background: #111111; color: #FFFFFF; }
+.r12-scen:has(:focus-visible) { outline: 3px solid #B63A18; outline-offset: 3px; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody td { display: none; box-sizing: border-box; width: auto; padding: 0 !important; border: 0 !important; background: none !important; text-align: left; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody td::before { display: none; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td { display: block; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td:nth-of-type(1) { margin-top: 8px; padding: 28px 24px 0 !important; border-radius: 28px 28px 0 0; background: #E1532C !important; font-size: var(--t-h4) !important; line-height: 1.2; font-weight: 700; letter-spacing: -0.035em; color: #111111; }
+html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td:nth-of-type(2) { margin-bottom: 8px; padding: 16px 24px 28px !important; border-radius: 0 0 28px 28px; background: #E1532C !important; font-size: var(--t-tekst) !important; line-height: 1.55; color: #111111; }
+@media (min-width: 900px) {
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody { position: relative; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto); column-gap: 16px; }
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr { grid-column: 1; }
+  /* Wybrana ścieżka zajmuje całą prawą kolumnę, pozycja liczona od tbody. */
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td { position: absolute; right: 0; width: calc(58.333% - 7px); margin: 0; }
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td:nth-of-type(1) { top: 0; height: 58%; display: flex; align-items: flex-end; padding: 40px 48px 0 !important; font-size: var(--t-h3) !important; }
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td:nth-of-type(2) { top: 58%; bottom: 0; padding: 24px 48px 40px !important; }
+}
+@media (hover: hover) and (pointer: fine) { .r12-scen:not(:has(:checked)):hover { background: #FDF3EE; } }
+@media (prefers-reduced-motion: no-preference) {
+  .r12-scen { transition: background-color 280ms, color 280ms; }
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td { animation: r12-scen 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@keyframes r12-scen { from { opacity: 0; translate: 0 12px; } }
+
+/* PL i EN: karty cen daje CompareTable (app/r12/porownania.css). Reguły niżej dotyczą tylko niemieckiej .ub-tabela. */
+html.stary-uklad main .lb-bok.r12-stawki-wp { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+html.stary-uklad main .r12-stawki-wp .lb-bok-glowa { position: static; }
+html.stary-uklad main .r12-stawki-wp .lb-bok-glowa h2 { max-width: 20ch; }
+html.stary-uklad main .r12-stawki-wp .lb-bok-glowa .lb-tekst { margin-top: 24px !important; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela .tabela-przewijana { overflow: visible; border: 0; background: none !important; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela table { display: block; width: 100%; min-width: 0 !important; border: 0; background: none; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody { display: grid; gap: 12px; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 24px; border: 0; border-radius: 28px; background: #FDF3EE; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody :is(th, td) { display: block; width: auto; min-width: 0; padding: 0 !important; border: 0 !important; background: none !important; text-align: left; font-size: var(--t-tekst) !important; line-height: 1.55; color: #111111; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td::before { display: none; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody th { grid-row: 2; font-size: var(--t-h4) !important; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(1) { grid-row: 1; font-size: var(--t-h3) !important; line-height: 1.1; font-weight: 700; letter-spacing: -0.05em; }
+html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(2) { color: #5B5B5B; }
+@media (min-width: 900px) {
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody tr { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: 48px; padding: 32px 40px; }
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody th { grid-row: 1; grid-column: 1; }
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(1) { grid-row: 2; grid-column: 1; margin-top: 8px; font-size: var(--t-h3) !important; }
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(2) { grid-row: 3; grid-column: 1; }
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(3) { grid-row: 1 / span 3; grid-column: 2; align-self: center; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody tr:hover { background: #FBE6DD; }
+}
+@media (prefers-reduced-motion: no-preference) { html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody tr { transition: background-color 160ms; } }
+
+/* DE panel: źródła od lewej krawędzi reszty (klasa .rz zostaje na sekcji). */
+html.stary-uklad main > .rz.r12-rz { height: auto; padding-block: var(--o-pole) !important; }
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  html.stary-uklad main .r12-stawki-wp .ub-tabela.ub-tabela.ub-tabela.ub-tabela tbody td:nth-of-type(1) { font-size: var(--t-h3) !important; }
+}
+/* Tytuł kroku nie przesuwa się po najechaniu: kropka na linii stoi w miejscu (przesunięcie z r11 ją porywało). */
+html.stary-uklad main ol.um-kroki.um-kroki > li .um-kroki-tytul { translate: none; }
+html.stary-uklad main ol.um-kroki.um-kroki > li:hover .um-kroki-tytul { translate: none; }
+
+/* Podpis tabeli na całą szerokość, a karta scenariusza na tyle wysoka, żeby najdłuższa ścieżka się zmieściła. */
+html.stary-uklad main :is(.r12-stawki-wp, .r12-scenariusze) caption { display: block; width: auto; }
+@media (min-width: 900px) {
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody { min-height: 440px; align-content: start; }
+  html.stary-uklad main .r12-scenariusze :is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela):is(.porown-tabela, .ub-tabela) tbody tr:has(:checked) td:nth-of-type(1) { padding-bottom: 14px !important; }
+}
+
+/* Tekst po kaflach nie przylega do nich. */
+html.stary-uklad main .wiersze-miejsce + .cn-tekst { margin-top: 56px; }

@@ -13,6 +13,7 @@
 // Odróżnienie od artykułu B2B: tu usługa, zakres, ceny i pomiar; metody i checklista są w artykule.
 
 import { useLocale } from 'next-intl';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
 import AnswerBox from '@/components/AnswerBox';
@@ -24,6 +25,8 @@ import { hash } from '@/lib/anchors';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { UmHero, UmGlowa, UmKroki } from './uslugi-male/Klocki';
 import { ScenaLancuch } from './uslugi-male/Sceny';
+import R12Koniec from './uslugi-male/R12Koniec';
+import R12Raport from './uslugi-male/R12Raport';
 
 const SCIEZKA = '/link-building';
 const DATA = '2026-11-18';
@@ -95,7 +98,7 @@ export default function LinkBuildingClient({ faqData }) {
                 : 'Nie sprzedajemy linków na sztuki ani hurtem. Budujemy je jako jedną z części pracy nad SEO, obok audytu, treści i poprawek technicznych, a większe programy digital PR wyceniamy indywidualnie. Co zrobiliśmy, widzisz w panelu klienta i w raporcie miesięcznym.'}</>}
         przyciski={<>
               <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_link_building" data-plan="standard">
-                {en ? 'Ask about link building in your package' : 'Zapytaj o link building w pakiecie'}{' '}<span aria-hidden="true">→</span>
+                {en ? zPodpisem('Get Proposal', 'Ask about link building in your package') : zPodpisem('Wyceń projekt', 'Zapytaj o link building w pakiecie')}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={`#${idEl('pakiety', 'packages')}`} className="hero-btn-secondary" data-cta="service_hero_link_building_pakiety">
                 {en ? 'See how many links you get' : 'Zobacz, ile linków dostajesz'}
@@ -198,7 +201,7 @@ export default function LinkBuildingClient({ faqData }) {
 <div>
 <div className="um-przycisk">
               <a href={kontakt} className="btn btn-primary" data-cta="service_cena_link_building" data-plan="standard">
-                {en ? 'Ask about the package - reply within 24 h' : <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h</>}
+                {en ? zPodpisem('Get Proposal', 'Ask about the package - reply within 24 h') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h</>)}
               </a>
             </div>
 </div>
@@ -248,32 +251,22 @@ export default function LinkBuildingClient({ faqData }) {
       <>
 <section className="um-sek um-sek--noc">
 <div className="um-srodek">
-<div className="um-boki">
 <UmGlowa tag={en ? 'Reporting' : 'Raportowanie'} id={idEl('pomiar', 'measurement')} h2={en ? 'How we measure link building' : 'Jak mierzymy link building'} />
 <div className="um-tekst um-pomiar-lb">
             {en ? (
               <>
                 <p className="um-p">We report three things, because the number of links alone says little:</p>
-                <ul className="um-wielkie">
-                  <li>new referring domains from topically related sites;</li>
-                  <li>the average DR of the new links, as a check on source quality;</li>
-                  <li>organic traffic on the pages we build links to.</li>
-                </ul>
+                <R12Raport podpis="example: Madame Thai, clicks from Google" pozycje={['new referring domains from topically related sites;', 'the average DR of the new links, as a check on source quality;', 'organic traffic on the pages we build links to.']} />
                 <p className="um-p">You get them in the monthly report, and the <Link href="/panel-klienta">client portal</Link> shows Google data and a work log around the clock. Links take time to show an effect; how long, and what Google itself says about it, is covered in{' '}
                   {hrefDlugo ? <Link href={hrefDlugo}>how long SEO takes</Link> : 'our article on how long SEO takes'}.</p>
               </>
             ) : (
               <>
                 <p className="um-p">Raportujemy trzy rzeczy, bo sama liczba linków mówi niewiele:</p>
-                <ul className="um-wielkie">
-                  <li>nowe domeny odsyłające z serwisów zbliżonych tematycznie;</li>
-                  <li>średnie DR nowych linków, jako kontrolę jakości źródeł;</li>
-                  <li>ruch organiczny na podstronach, do których budujemy linki.</li>
-                </ul>
+                <R12Raport podpis="przykład: Madame Thai, kliknięcia z Google" pozycje={['nowe domeny odsyłające z serwisów zbliżonych tematycznie;', 'średnie DR nowych linków, jako kontrolę jakości źródeł;', 'ruch organiczny na podstronach, do których budujemy linki.']} />
                 <p className="um-p">Dostajesz je w raporcie miesięcznym, a <Link href="/panel-klienta">panel klienta</Link> pokazuje dane z Google i dziennik prac przez całą dobę. Linki potrzebują czasu, żeby dać efekt; ogólne ramy czasowe pracy nad SEO opisujemy w <Link href="/pozycjonowanie-stron-internetowych">pozycjonowaniu stron</Link>.</p>
               </>
             )}
-</div>
 </div>
 </div>
 </section>
@@ -313,18 +306,11 @@ export default function LinkBuildingClient({ faqData }) {
         sectionId={idEl('pytania', 'faq')}
       />
 
-      <section className="um-koniec">
-<div className="um-srodek">
-            <p>
-              {en
-                ? 'Want to know which links your site is missing? Send us the address and we will reply within 24 hours on business days.'
-                : 'Chcesz wiedzieć, jakich linków brakuje Twojej stronie? Wyślij adres, a odpowiemy w ciągu 24 godzin w dni robocze.'}
-            </p>
-            <a href={kontakt} className="btn btn-primary" data-cta="service_bottom_link_building" data-plan="standard">
-              {en ? 'Ask about link building' : 'Zapytaj o link building'}
-            </a>
-          </div>
-</section>
+      <R12Koniec href={kontakt} cta="service_bottom_link_building" przycisk={en ? zPodpisem('Get Proposal', 'Ask about link building') : zPodpisem('Wyceń projekt', 'Zapytaj o link building')}>
+        {en
+          ? 'Want to know which links your site is missing? Send us the address and we will reply within 24 hours on business days.'
+          : 'Chcesz wiedzieć, jakich linków brakuje Twojej stronie? Wyślij adres, a odpowiemy w ciągu 24 godzin w dni robocze.'}
+      </R12Koniec>
 
       <Contact />
     </main>

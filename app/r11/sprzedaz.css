@@ -7,8 +7,8 @@ html.stary-uklad main > section.sekcja-po-okruszkach.cn-hero { padding-bottom: 0
 /* konfigurator: więcej powietrza w polach wyboru i przed wynikiem */
 html.stary-uklad main .cn-dobor .cn-grupa-nazwa { margin-bottom: 16px; }
 html.stary-uklad main .cn-dobor .cn-opcje { padding: 12px; border-radius: 28px; }
-html.stary-uklad main .cn-dobor .cn-znacznik { top: 12px; left: 12px; right: 12px; border-radius: 16px; }
-html.stary-uklad main .cn-dobor .cn-opcja { border-radius: 16px; }
+html.stary-uklad main .cn-dobor .cn-znacznik { top: 12px; left: 12px; right: 12px; border-radius: 12px; }
+html.stary-uklad main .cn-dobor .cn-opcja { border-radius: 12px; }
 html.stary-uklad main .cn-dobor .cn-wynik { margin-top: var(--o-grupa); }
 html.stary-uklad main .cn-wybor { margin-bottom: var(--o-glowa); }
 
@@ -19,7 +19,7 @@ html.stary-uklad main .cn-wybor { margin-bottom: var(--o-glowa); }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody th { width: 25%; }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki .tabela-cennik-pakiet { width: 14%; }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki .tabela-cennik-cena { width: 29%; }
-  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody tr:last-child .tabela-cennik-cena { font-size: 1.5rem; line-height: 1.25; }
+  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody tr:last-child .tabela-cennik-cena { font-size: var(--t-h4); line-height: 1.25; }
 }
 
 /* zakres: nad H3 wyraźnie więcej niż pod nim */
@@ -92,14 +92,7 @@ html.stary-uklad main .om-de-hero + section.om-sekcja { padding-top: var(--o-pol
 
 /* zespół: węższy rysunek, szerszy tekst, karty niższe i bez pustych pól */
 @media (min-width: 960px) {
-  html.stary-uklad main .om-zespol { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-  html.stary-uklad main .om-filar:is(.om-filar--brzoskwinia, .om-filar--pomarancz) { grid-template-columns: 184px minmax(0, 1fr); }
-  html.stary-uklad main .om-filar:is(.om-filar--brzoskwinia, .om-filar--pomarancz) .om-filar-obraz > .figura { max-width: 144px; margin: 32px 0 0 32px; }
-  html.stary-uklad main .om-filar:is(.om-filar--brzoskwinia, .om-filar--pomarancz) .om-filar-tekst { padding: 40px 40px 40px 32px; }
-  html.stary-uklad main .om-filar--noc .om-filar-obraz { min-height: 320px; padding: 40px 40px 0; }
-  html.stary-uklad main .om-filar--noc .om-filar-tekst { padding: 40px 40px 48px; }
 }
-html.stary-uklad main .om-filar .om-filar-opis { margin-block: 20px 32px; }
 
 /* autor: nazwisko po lewej, tekst po prawej, ta sama siatka co standardy */
 @media (min-width: 900px) {
@@ -122,7 +115,7 @@ html.stary-uklad main .om-standardy-lista p > strong:first-child { margin-bottom
 
 /* DE: dane spółki, długie słowo nagłówka bez dzielenia */
 @media (min-width: 900px) {
-  html.stary-uklad main:has(.om-de-hero) .ub-glowa h2 { hyphens: manual; font-size: clamp(2rem, 2.8vw, 2.75rem) !important; }
+  html.stary-uklad main:has(.om-de-hero) .ub-glowa h2 { hyphens: manual; font-size: var(--t-h3) !important; }
 }
 
 /* ---------- Ruch: linie rysują się, kwoty i nasza kolumna odsłaniają, karty dojeżdżają ---------- */
@@ -135,17 +128,14 @@ html.stary-uklad main .om-standardy-lista p::after { content: ''; position: abso
 
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (prefers-reduced-motion: no-preference) {
-    html.stary-uklad main :is(.cn-top3-lista li, .om-wartosc, .pyt li, .cn-budzet .kolumny-tekstu > *, .om-standardy-lista p)::after { animation: r11s-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     /* cennik: kwoty w tabeli i zakres w wyniku */
     html.stary-uklad main :is(.cn-stawki .tabela-cennik-cena, .cn-de-tabele td:last-child) { animation: r11s-odslon linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* panel: nasza kolumna porównania wysuwa się z góry, wiersz po wierszu */
     html.stary-uklad main :is(.panel-tabela, .panel-de-sekcja .tabela-porownanie) table tbody tr > :last-child { animation: r11s-dol linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* o nas: karty zespołu i portret autora */
-    html.stary-uklad main .om-filar-obraz > .figura { animation: r11s-gora linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 40%; }
     html.stary-uklad main .om-autor-portret { animation: r11s-skala linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 30%; }
   }
 }
-@keyframes r11s-linia { from { transform: scaleX(0); } }
 @keyframes r11s-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes r11s-dol { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes r11s-gora { from { translate: 0 32px; } }
@@ -153,7 +143,7 @@ html.stary-uklad main .om-standardy-lista p::after { content: ''; position: abso
 
 /* telefon: długa cena jednorazowa nie może krzyczeć jak kwota abonamentu */
 @media (max-width: 640px) {
-  html.stary-uklad main .cn-stawki.cn-stawki tbody tr:last-child .tabela-cennik-cena { font-size: 1.5rem !important; line-height: 1.25; }
+  html.stary-uklad main .cn-stawki.cn-stawki tbody tr:last-child .tabela-cennik-cena { font-size: var(--t-h4) !important; line-height: 1.25; }
 }
 
 /* linia na czarnym polu jest pomarańczowa (wyższa waga niż wspólna reguła linii) */
@@ -168,28 +158,30 @@ html.stary-uklad main section.om-sekcja.om-autor { padding-top: 0 !important; }
 }
 @media (max-width: 959.98px) {
   /* zespół: rysunek mały przy lewej krawędzi, karta bez pustych pól */
-  html.stary-uklad main .om-filar .om-filar-obraz { min-height: 0; }
-  html.stary-uklad main .om-filar .om-filar-obraz > .figura { max-width: 176px; margin: 24px 0 0 16px; }
-  html.stary-uklad main .om-filar .om-filar-tekst { padding: 24px 24px 32px; }
 }
 
 html.stary-uklad main .panel-porownanie::before { display: none; }
 
 /* 960-1199: karty zespołu w kolumnie, inaczej tekst ma po 3 słowa w wierszu */
 @media (min-width: 960px) and (max-width: 1199.98px) {
-  html.stary-uklad main .om-zespol .om-filar:is(.om-filar--brzoskwinia, .om-filar--pomarancz) { display: flex; }
-  html.stary-uklad main .om-filar:is(.om-filar--brzoskwinia, .om-filar--pomarancz) .om-filar-obraz > .figura { margin: 32px 0 0 32px; }
 }
 /* 1000-1279: zwarta lista funkcji, żeby nie wystawała daleko pod kadr */
 @media (min-width: 1000px) and (max-width: 1279.98px) {
   html.stary-uklad main .panel-przeglad .przeglad-lista { width: calc(42% - 24px); }
   html.stary-uklad main .panel-przeglad .przeglad-kadr { width: 58%; }
-  html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 10px; font-size: 1.0625rem; }
-  html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 20px 8px; font-size: 1.25rem; }
+  html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 10px; font-size: var(--t-tekst); }
+  html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 20px 8px; font-size: var(--t-wstep); }
 }
 
 /* ---------- Odbiór (30.12.2026) ---------- */
 /* „100%” nachodziło na tytuł: kolumna na rysunek 148 px (arkusz uslugi) jest za wąska na wielkie hasło. */
 @media (min-width: 900px) {
   html.stary-uklad main .wiersze--figury.om-zasady > .wiersz { grid-template-columns: clamp(176px, 18vw, 272px) minmax(0, 1fr) minmax(0, 1.35fr); }
+}
+
+/* Tabela stawek: wiersz pod kursorem i wyraźna cena (nagrania 22 i 24). */
+html.stary-uklad main .cn-stawki.cn-stawki .tabela-cennik-cena { font-weight: 700; }
+@media (hover: hover) and (pointer: fine) {
+  html.stary-uklad main .cn-stawki.cn-stawki tbody tr { transition: background-color 160ms; }
+  html.stary-uklad main .cn-stawki.cn-stawki tbody tr:hover { background: #FDF3EE; }
 }

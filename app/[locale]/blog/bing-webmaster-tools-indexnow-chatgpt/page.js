@@ -8,6 +8,7 @@
 // Fakty zewnętrzne: źródła pierwotne z odczytem 18.11.2026 (lista ZRODLA niżej). Strony pomocy
 // OpenAI o ChatGPT search zwracały 18.11.2026 HTTP 403, więc o OpenAI cytujemy tylko stronę o robotach.
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { metadataDe } from '@/lib/stronyDe';
 import BlogArtikelDe from '@/components/de/BlogArtikelDe';
 import { BLOG_BING_INDEXNOW_DE } from '@/lib/de/blogBingIndexnowDe';
@@ -143,7 +144,7 @@ export default async function ArtykulBingIndexNow({ params }) {
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
 
@@ -210,7 +211,7 @@ Content-Type: application/json; charset=utf-8
               <h3>Krok 3: odpowiedź serwera</h3>
               <div className="table-container">
                 <table>
-                  <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
+                  <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
                     Źródło: dokumentacja indexnow.org (odczyt: 18.11.2026).
                   </caption>
                   <thead>

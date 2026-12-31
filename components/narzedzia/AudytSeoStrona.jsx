@@ -19,6 +19,8 @@ import CompareTable from '@/components/CompareTable';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { AUDYT, cena } from '@/lib/narzedziaLiczby';
 import { Uklad, Sekcja, PozostaleNarzedzia, Poradniki, CoDostajesz, ZrzutWyniku } from './UkladAplikacji';
+import Znaleziska from '@/components/narzedzia/r13-rn-Znaleziska';
+import R12Zakladki from '@/components/narzedzia/R12Zakladki';
 import * as s from './styl';
 import AudytSeoClient from './AudytSeoClient';
 
@@ -111,6 +113,7 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Co z tym zrobić:</strong> zacznij od błędów, potem popraw ostrzeżenia. Uwagi naprawiaj przy okazji innych zmian. Po poprawkach uruchom audyt jeszcze raz i porównaj ocenę.</p>
         <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
+            przyklad="audyt"
             {...ZRZUT.pl}
             sizes="(max-width: 700px) 100vw, 640px"
             alt="Darmowy audyt SEO: przykładowy wynik dla przyklad.pl z oceną od 1 do 100, czterema kategoriami i najważniejszymi problemami"
@@ -130,14 +133,28 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
 
       <Sekcja id="co-sprawdza-audyt" tytul={`Co sprawdza darmowy audyt SEO: ${AUDYT.regul} reguł w ${AUDYT.kategorii} kategoriach`}>
         <p style={s.akapit}>Każda reguła ma próg zapisany w kodzie, np. tytuł dłuższy niż 60 znaków, odpowiedź serwera wolniejsza niż 0,5 sekundy albo strona główna cięższa niż 3 MB. Przy każdym problemie dostajesz opis skutku, instrukcję naprawy i adresy podstron, których dotyczy. Najczęstsze błędy opisujemy też osobno, m.in. <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'meta-title-i-naglowek-h1' } }} style={s.podkreslenie}>meta title i nagłówek H1</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'noindex' } }} style={s.podkreslenie}>noindex</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'przekierowanie-301' } }} style={s.podkreslenie}>przekierowanie 301</Link>, <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'tekst-alternatywny-alt' } }} style={s.podkreslenie}>tekst alternatywny obrazów</Link> i <Link href={{ pathname: '/bledy-seo/[slug]', params: { slug: 'ttfb-wolna-odpowiedz-serwera' } }} style={s.podkreslenie}>wolną odpowiedź serwera (TTFB)</Link>.</p>
+        <R12Zakladki
+          nazwa="r12kat-0"
+          uklad="pas"
+          pozycje={[
+            { znak: 'Technika', waga: W.techniczne, tresc: (<>
         <h3 style={s.h3}>Technika ({regul(R.techniczne)}, {W.techniczne}% oceny)</h3>
         <p style={s.akapit}>HTTPS i przekierowania, wersje z www i bez, błędy 4xx i 5xx, łańcuchy przekierowań, adresy kanoniczne, noindex (także na stronie głównej i w całych sekcjach, np. w wersji /en/), atrybut lang, meta viewport, zasoby ładowane przez http:// na stronie https://, zepsute linki wewnętrzne i niedziałające linki zewnętrzne (kod 404 albo 410), soft 404 (czy nieistniejący adres zwraca kod 404), hreflang na stronie głównej i podstronach przy kilku wersjach językowych (z linkami zwrotnymi), robots.txt, mapa strony i adresy w mapie, które nie powinny tam być (z noindex, przekierowaniem, błędem albo adresem kanonicznym wskazującym inną stronę).</p>
+            </>) },
+            { znak: 'Treść', waga: W.tresc, tresc: (<>
         <h3 style={s.h3}>Treść ({regul(R.tresc)}, {W.tresc}% oceny)</h3>
         <p style={s.akapit}>Tytuły i opisy meta (brak, długość, duplikaty), nagłówki H1 (brak albo kilka), ilość tekstu w HTML (poniżej 250 słów to ostrzeżenie), teksty alternatywne obrazów i znaczniki Open Graph, czyli podgląd strony w mediach społecznościowych.</p>
+            </>) },
+            { znak: 'Wydajność', waga: W.wydajnosc, tresc: (<>
         <h3 style={s.h3}>Wydajność ({regul(R.wydajnosc)}, {W.wydajnosc}% oceny)</h3>
         <p style={s.akapit}>Wynik Lighthouse na telefonie z Google PageSpeed Insights (mediana trzech niezależnych pomiarów, bo pojedynczy potrafi różnić się o 10 punktów), LCP i CLS (z danych prawdziwych użytkowników, jeśli strona je ma), waga strony głównej z listą największych plików, obrazy do optymalizacji (format, wymiary, kompresja), obrazy bez width i height, czas odpowiedzi serwera i rozmiar HTML.</p>
+            </>) },
+            { znak: 'Gotowość na AI', waga: W.ai, tresc: (<>
         <h3 style={s.h3}>Gotowość na AI ({regul(R.ai)}, {W.ai}% oceny)</h3>
         <p style={s.akapit}>Czy tekst jest w HTML bez uruchamiania JavaScriptu (boty AI go nie uruchamiają), czy robots.txt wpuszcza boty wyszukiwania AI (OAI-SearchBot, PerplexityBot, Claude-SearchBot) i jak ustawiono boty treningowe (GPTBot, ClaudeBot, Google-Extended), dane strukturalne firmy (Organization albo LocalBusiness) i poprawność JSON-LD, plik llms.txt i to, czy ma linki do podstron{llms ? <> (plik wygenerujesz w <Link href={llms} style={s.podkreslenie}>generatorze llms.txt</Link>)</> : null}.</p>
+            </>) },
+          ]}
+        />
       </Sekcja>
 
       <Sekcja id="jak-liczymy-ocene" tytul="Jak liczymy ocenę 1-100">
@@ -182,14 +199,14 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
 
       <Sekcja id="co-znajduje-audyt" tytul="Co audyt znalazł na prawdziwych stronach">
         <p style={s.akapit}>11 listopada 2026 sprawdziliśmy audytem 6 polskich stron firmowych, a każde znalezisko potwierdziliśmy ręcznie. Kilka przykładów (bez nazw firm, poza naszą):</p>
-        <ul style={s.lista}>
+        <Znaleziska jezyk="pl">
           <li><strong>Firma usługowa z wersją angielską:</strong> noindex na wszystkich 12 sprawdzonych adresach /en/, czyli cała wersja językowa poza Google. Strona główna była w porządku, więc audyt jednego adresu tego nie pokaże.</li>
           <li><strong>Firma meblowa na WordPressie:</strong> 2 adresy w mapie strony z błędem 404 (dodane przez wtyczkę motywu) i strona główna ważąca 15,9 MB, z czego 13,9 MB to film w tle.</li>
           <li><strong>Firma z branży druku 3D:</strong> 2 linki do artykułów w Wikipedii, których już nie ma (kod 404). Ręcznie trudno je wyłapać, a psują wiarygodność treści.</li>
           <li><strong>Firma hydrauliczna:</strong> 24 podstrony, na które serwer odpowiadał dłużej niż 1,5 sekundy.</li>
           <li><strong>Nasza strona ai-seo-company.pl:</strong> ocena 94; PageSpeed na telefonie 76 (mediana pomiarów 79 i 72), a cała kategoria wydajności 72.</li>
-        </ul>
-        <p style={s.akapit}>W tym samym teście popularny darmowy checker SEO, który analizuje jeden adres, nie wykrył żadnego z trzech pierwszych problemów. Właśnie dlatego sprawdzamy do {AUDYT.stron} podstron, po kilka z każdej sekcji i wersji językowej.</p>
+        </Znaleziska>
+        <p className="rn-z-puenta" style={s.akapit}>W tym samym teście popularny darmowy checker SEO, który analizuje jeden adres, nie wykrył żadnego z trzech pierwszych problemów. Właśnie dlatego sprawdzamy do {AUDYT.stron} podstron, po kilka z każdej sekcji i wersji językowej.</p>
       </Sekcja>
 
       <Sekcja id="bez-konta" tytul="Darmowy audyt bez konta: porównanie z Ahrefs Webmaster Tools i Search Console">
@@ -319,6 +336,7 @@ function AudytSeoEn() {
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>What to do with it:</strong> start with the errors, then fix the warnings. Deal with the notices alongside other changes. Once you have made the fixes, run the audit again and compare the score.</p>
         <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
+            przyklad="audyt"
             {...ZRZUT.en}
             sizes="(max-width: 700px) 100vw, 640px"
             alt="Free SEO audit: an example result for example.com with the score from 1 to 100, four categories and top issues"
@@ -338,14 +356,28 @@ function AudytSeoEn() {
 
       <Sekcja id="what-the-audit-checks" tytul={`What the free SEO audit checks: ${AUDYT.regul} rules in ${AUDYT.kategorii} categories`}>
         <p style={s.akapit}>Every rule has a threshold set in the code, e.g. a title longer than 60 characters, a server response slower than 0.5 seconds or a home page heavier than 3 MB. For each issue you get a description of its effect, fix instructions and the URLs of the pages it affects. For sites with more than {AUDYT.stron} pages, use a desktop crawler: see <NextLink href="/en/comparisons/screaming-frog-vs-sitebulb" style={s.podkreslenie}>Screaming Frog vs Sitebulb</NextLink>.</p>
+        <R12Zakladki
+          nazwa="r12kat-1"
+          uklad="pas"
+          pozycje={[
+            { znak: 'Technical', waga: W.techniczne, tresc: (<>
         <h3 style={s.h3}>Technical ({rules(R.techniczne)}, {W.techniczne}% of the score)</h3>
         <p style={s.akapit}>HTTPS and redirects, www and non-www versions, 4xx and 5xx errors, redirect chains, canonical URLs, noindex (including on the home page and across whole sections, e.g. a /en/ version), the lang attribute, the meta viewport tag, resources loaded over http:// on an https:// page, broken internal links and dead external links (404 or 410), soft 404 (whether a non-existent address returns 404), hreflang on the home page and on subpages of multilingual sites (including return links), robots.txt, the sitemap and URLs in the sitemap that should not be there (with noindex, a redirect, an error or a canonical pointing to another page).</p>
+            </>) },
+            { znak: 'Content', waga: W.tresc, tresc: (<>
         <h3 style={s.h3}>Content ({rules(R.tresc)}, {W.tresc}% of the score)</h3>
         <p style={s.akapit}>Titles and meta descriptions (missing, length, duplicates), H1 headings (missing or more than one), the amount of text in the HTML (below 250 words is a warning), image alt text and Open Graph tags, which control how the page looks when shared on social media.</p>
+            </>) },
+            { znak: 'Performance', waga: W.wydajnosc, tresc: (<>
         <h3 style={s.h3}>Performance ({rules(R.wydajnosc)}, {W.wydajnosc}% of the score)</h3>
         <p style={s.akapit}>The mobile Lighthouse score from Google PageSpeed Insights (the median of three independent runs, because a single run can vary by 10 points), LCP and CLS (from real-user data, if the site has it), home page weight with a list of the largest files, images to optimise (format, size, compression), images without width and height, server response time and HTML size.</p>
+            </>) },
+            { znak: 'AI readiness', waga: W.ai, tresc: (<>
         <h3 style={s.h3}>AI readiness ({rules(R.ai)}, {W.ai}% of the score)</h3>
         <p style={s.akapit}>Whether the text is in the HTML without running JavaScript (AI bots do not run it), whether robots.txt lets in the AI search bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) and how the training bots (GPTBot, ClaudeBot, Google-Extended) are set, your company structured data (Organization or LocalBusiness) and valid JSON-LD, and an llms.txt file with links to your pages{llms ? <> (you can create one in the <Link href={llms} style={s.podkreslenie}>llms.txt generator</Link>)</> : null}.</p>
+            </>) },
+          ]}
+        />
       </Sekcja>
 
       <Sekcja id="how-we-calculate-the-score" tytul="How we calculate the 1-100 score">
@@ -390,14 +422,14 @@ function AudytSeoEn() {
 
       <Sekcja id="what-the-audit-finds" tytul="What the audit found on real websites">
         <p style={s.akapit}>On 11 November 2026 we ran the audit on 6 Polish business websites and checked every finding by hand. A few examples (without company names, except our own):</p>
-        <ul style={s.lista}>
+        <Znaleziska jezyk="en">
           <li><strong>A service business with an English version:</strong> noindex on all 12 checked /en/ URLs, so the whole language version was out of Google. The home page was fine, so a single-URL audit would not show it.</li>
           <li><strong>A furniture maker on WordPress:</strong> 2 URLs in the sitemap returning 404 (added by a theme plugin) and a home page weighing 15.9 MB, of which 13.9 MB was a background video.</li>
           <li><strong>A 3D printing business:</strong> 2 links to Wikipedia articles that no longer exist (404). They are hard to spot by hand and they undermine trust in the content.</li>
           <li><strong>A plumbing business:</strong> 24 pages where the server took longer than 1.5 seconds to respond.</li>
           <li><strong>Our own website ai-seo-company.pl:</strong> a score of 94; mobile PageSpeed 76 (the median of runs scoring 79 and 72) and 72 for the whole performance category.</li>
-        </ul>
-        <p style={s.akapit}>In the same test, a popular free SEO checker that analyses a single URL found none of the first three problems. That is exactly why we check up to {AUDYT.stron} pages, a few from every section and language version.</p>
+        </Znaleziska>
+        <p className="rn-z-puenta" style={s.akapit}>In the same test, a popular free SEO checker that analyses a single URL found none of the first three problems. That is exactly why we check up to {AUDYT.stron} pages, a few from every section and language version.</p>
       </Sekcja>
 
       <Sekcja id="no-account" tytul="A free SEO audit with no account: compared with Ahrefs Webmaster Tools and Search Console">

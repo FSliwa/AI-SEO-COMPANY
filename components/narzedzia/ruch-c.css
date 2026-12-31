@@ -75,7 +75,7 @@
   /* przesunięty link: krótkie podświetlenie (opacity nakładki, bez zmiany układu) */
   .llms-wiersz { position: relative; }
   .llms-wiersz[data-przesuniety]::before {
-    content: ''; position: absolute; inset: 0 -0.4rem; border-radius: 10px; pointer-events: none;
+    content: ''; position: absolute; inset: 0 -0.4rem; border-radius: 12px; pointer-events: none;
     background: rgba(225, 83, 44, 0.1); animation: llms-podswietl var(--r-d-wej) var(--r-ease) both;
   }
   @keyframes llms-podswietl { 0% { opacity: 1; } 100% { opacity: 0; } }

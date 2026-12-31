@@ -15,6 +15,7 @@ import { STRONY_NARZEDZI_DE } from '@/lib/narzedzia.de';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import { Sekcja } from '@/components/narzedzia/Sekcja';
 import st from '@/components/narzedzia/narzedzia.module.css';
+import R12Zakladki from '@/components/narzedzia/R12Zakladki';
 import * as s from '@/components/narzedzia/styl';
 import { UkladDe, WeitereToolsDe } from './UkladDe';
 import KalkulatorClientDe, { BeispielEinsetzenDe } from './KalkulatorClientDe';
@@ -325,23 +326,33 @@ export default function KalkulatorStronaDe() {
       </Sekcja>
 
       <Sekcja id="rechenbeispiele-dach" tytul="Drei durchgerechnete Praxisbeispiele in Euro (DACH)">
+        <R12Zakladki
+          nazwa="r12bsp"
+          uklad="rzad"
+          pozycje={[
+            { znak: 'Handwerk', tresc: (<>
         <h3 style={s.h3}>1. Handwerks- und Sanierungsbetrieb (regional, hoher Auftragswert)</h3>
         <p style={s.akapit}>
           Ein Fachbetrieb für Badsanierung oder Wärmepumpen wird für seine Leistungs-Keywords im Einzugsgebiet {nDe(HW.wyszukiwania)}-mal im Monat gesucht und erhält aktuell {nDe(HW.ruch)} organische Google-Besuche. Aus {podpText(HW.konwersja)} % der Besuche entsteht ein Auftrag im Schnitt von {e(HW.wartosc)} netto bei {HW.marza} % Marge; ChatGPT nennt den Betrieb noch nicht. Der Rechner weist einen monatlichen Gewinnverlust von <strong>{e(handwerk.min.zysk)} bis {e(handwerk.max.zysk)}</strong> aus ({dziesDe(handwerk.min.klienci)} bis {dziesDe(handwerk.max.klienci)} Aufträge pro Monat). Mit SEO Standard ({e(CENY.seoStandard.eur)} netto/Monat) und {HW.miesiace} Monaten Anlaufzeit liegt die Monatsbilanz bei voller Wirkung zwischen {zZnakiem(handwerkZwrot.min.bilans)} und {zZnakiem(handwerkZwrot.max.bilans)}, und {amortisationText(handwerkZwrot)}.
         </p>
         <p style={s.akapit}><BeispielEinsetzenDe przyklad="handwerk">Handwerks-Beispiel in den Rechner laden</BeispielEinsetzenDe></p>
-
+            </>) },
+            { znak: 'B2B', tresc: (<>
         <h3 style={s.h3}>2. B2B-Fertigung oder IT-Systemhaus (wenige Suchen, hoher Kundenwert)</h3>
         <p style={s.akapit}>
           Ein spezialisierter B2B-Zulieferer kommt über alle Fachbegriffe auf {nDe(B2B.wyszukiwania)} monatliche Suchanfragen bei {nDe(B2B.ruch)} aktuellen Klicks, {podpText(B2B.konwersja)} % Abschlussquote, {e(B2B.wartosc)} durchschnittlichem Auftragswert und {B2B.marza} % Deckungsbeitrag ({B2B.udzialAi} % KI-Anteil). Trotz des überschaubaren Suchvolumens summiert sich das entgangene Potenzial auf <strong>{e(b2b.min.zysk)} bis {e(b2b.max.zysk)}</strong> Gewinn pro Monat. Gegenübergestellt mit SEO Premium ({e(CENY.seoPremium.eur)} netto/Monat inkl. GEO-Messung) ergibt sich nach {B2B.miesiace} Monaten eine monatliche Bilanz von {zZnakiem(b2bZwrot.min.bilans)} bis {zZnakiem(b2bZwrot.max.bilans)}, und {amortisationText(b2bZwrot)}.
         </p>
         <p style={s.akapit}><BeispielEinsetzenDe przyklad="b2b">B2B-Beispiel in den Rechner laden</BeispielEinsetzenDe></p>
-
+            </>) },
+            { znak: 'Online-Shop', tresc: (<>
         <h3 style={s.h3}>3. Online-Shop im DACH-Raum (Warenkorb, Bruttomarge & Wiederkäufer)</h3>
         <p style={s.akapit}>
           Ein spezialisierter Online-Shop verzeichnet {nDe(SH.wyszukiwania)} Suchanfragen auf seine Produktkategorien und heute {nDe(SH.ruch)} organische Besuche. Bei der Littledata-Median-Conversion von {podpText(SH.konwersja)} %, einem Warenkorb von {e(SH.wartosc)} netto, {SH.marza} % Bruttomarge und {SH.powroty} % Wiederkäufern entgehen dem Shop <strong>{e(shop.min.zysk)} bis {e(shop.max.zysk)}</strong> Bruttomarge pro Monat (ohne Wiederkäufer wären es {e(shopBezPowrotow.min.zysk)} bis {e(shopBezPowrotow.max.zysk)}) aus {dziesDe(shop.min.zamowienia)} bis {dziesDe(shop.max.zamowienia)} Bestellungen. Bei SEO Standard ({e(CENY.seoStandard.eur)} netto/Monat) liegt die Bilanz bei voller Wirkung zwischen {zZnakiem(shopZwrot.min.bilans)} und {zZnakiem(shopZwrot.max.bilans)}, und {amortisationText(shopZwrot)}: Der Rechner zeigt offen, wenn sich ein Paket nur im optimistischen Klickszenario trägt.
         </p>
         <p style={s.akapit}><BeispielEinsetzenDe przyklad="shop">Online-Shop-Beispiel in den Rechner laden</BeispielEinsetzenDe></p>
+            </>) },
+          ]}
+        />
       </Sekcja>
 
       <Sekcja id="grenzen-des-rechners" tytul="Was der SEO-Rechner bewusst nicht verspricht">

@@ -3,8 +3,9 @@
 import './portfolio.css';
 import Image from 'next/image';
 import { Link } from './Lacze';
-import { teksty, ZRZUTY, RZEDY } from '@/lib/nowa/portfolio';
+import { teksty, ZRZUTY, RZEDY, NAZWY } from '@/lib/nowa/portfolio';
 import Tytul from './Tytul';
+import Reszta from './Reszta';
 import Ikona from './Ikony';
 import PortfolioWykres from './PortfolioWykres';
 
@@ -17,7 +18,7 @@ export default function Portfolio({ lang }) {
           nad={t.nad}
           wstep={(
             <>
-              {t.wstep.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+              <Reszta tekst={t.wstep.join(' ')} lang={lang} />
               <Link className="odnosnik pf-wiecej" href="/pozycjonowanie-stron-internetowych">
                 {t.wiecej}<Ikona nazwa="strzalka" />
               </Link>
@@ -30,8 +31,6 @@ export default function Portfolio({ lang }) {
 
       <PortfolioWykres lang={lang} />
 
-      <p className="szer przypis pf-podpis"><strong>{t.podpis[0]}</strong> {t.podpis[1]}</p>
-
       <div className="pf-rzedy" data-bez-wejscia="" role="group" aria-label={t.zrzuty}>
         {RZEDY.map((rzad) => (
           <div className="pf-rzad" key={rzad[0]}>
@@ -39,7 +38,7 @@ export default function Portfolio({ lang }) {
               {rzad.map((k) => {
                 const z = ZRZUTY[k];
                 return (
-                  <li key={k}>
+                  <li key={k} data-nazwa={NAZWY[k]}>
                     <Image unoptimized src={(lang === 'en' && z.srcEn) || z.src} alt={lang === 'pl' ? z.alt : z.altEn} width={z.w} height={z.h} />
                   </li>
                 );

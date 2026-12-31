@@ -5,6 +5,7 @@
 // Zywy kalkulator opinii 5* oraz wektorowy generator kodow QR ISO/IEC 18004 dzialaja natychmiast w przegladarce.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import WycenNaprawe from '@/components/narzedzia/WycenNaprawe';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -787,7 +788,7 @@ export function LokalneNapClient() {
               onClick={() => wybierzPakietKontakt('Standard')}
               data-cta="lokalne_nap_bofu_gbp"
             >
-              {en ? 'Grow Google Business Profile Visibility' : 'Zamów pozycjonowanie Wizytówki Google'}
+              {en ? zPodpisem('Get Proposal', 'Grow Google Business Profile Visibility') : zPodpisem('Wyceń projekt', 'Zamów pozycjonowanie Wizytówki Google')}
             </a>
             <Link href="/pozycjonowanie-wizytowki-google" className="sp2-bofu-link">
               {en ? 'See how 49-point Google Maps tracking works' : 'Zobacz jak działa pomiar z 49 punktów w Mapach'}

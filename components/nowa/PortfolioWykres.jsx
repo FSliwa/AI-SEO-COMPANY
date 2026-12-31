@@ -10,6 +10,7 @@ import { hash } from '@/lib/anchors';
 import { dokladnie } from '@/lib/formatGsc';
 import { teksty, KLIENCI, ZRZUTY, dane, dzien, jednostka } from '@/lib/nowa/portfolio';
 import { probkuj, sciezka, naKrzywej } from './krzywa';
+import useZnacznik from './useZnacznik';
 import Ikona from './Ikony';
 
 const TYGODNI = 13;
@@ -25,10 +26,13 @@ export default function PortfolioWykres({ lang }) {
   const t = teksty(lang);
   const gsc = useRealizacjeGsc();
   const [nr, setNr] = useState(0);
-  const [miara, setMiara] = useState('wysw');
+  const [miara, setMiara] = useState('klik');
   const [wskazany, setWskazany] = useState(null);
   const baza = `pf${useId().replace(/\W/g, '')}`;
   const zakladki = useRef([]);
+  const pasek = useRef(null);
+  const [zmiana, setZmiana] = useState(false); // ruch dopiero po pierwszym wyborze, nie przy wczytaniu
+  useZnacznik(pasek, nr);
   const pole = useRef(null);
   const linia = useRef(null);
   const klient = KLIENCI[nr];
@@ -76,7 +80,7 @@ export default function PortfolioWykres({ lang }) {
     return () => cancelAnimationFrame(id);
   }, [cel]);
 
-  const wybierz = (i) => { setNr(i); setWskazany(null); };
+  const wybierz = (i) => { setNr(i); setWskazany(null); setZmiana(true); };
   const klawisze = (e, i) => {
     const n = KLIENCI.length;
     const j = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
@@ -95,7 +99,8 @@ export default function PortfolioWykres({ lang }) {
     <div className="pf-blok">
       <div className="szer">
         <p className="pf-etykieta">{t.realizacje}</p>
-        <div className="pf-zakladki" role="tablist" aria-label={t.realizacje}>
+        <div className="pf-zakladki" role="tablist" aria-label={t.realizacje} ref={pasek}>
+          <span className="pf-znacznik" aria-hidden="true" />
           {KLIENCI.map((k, i) => (
             <button
               key={k.id}
@@ -108,6 +113,7 @@ export default function PortfolioWykres({ lang }) {
               tabIndex={i === nr ? 0 : -1}
               onClick={(e) => { wybierz(i); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }}
               onKeyDown={(e) => klawisze(e, i)}
+              onPointerEnter={() => { const z = ZRZUTY[k.zrzut]; new window.Image().src = (lang === 'en' && z.srcEn) || z.src; }}
             >
               {k.nazwa}
             </button>
@@ -120,10 +126,10 @@ export default function PortfolioWykres({ lang }) {
         <style>{'.pf-scena{display:block}.pf-scena .pf-panel{display:block;margin-bottom:48px}.pf-zakladki,.pf-pole,.pf-podstawa,.pf-miary{display:none}.pf-baza{background:#E1532C;padding-inline:20px}.pf-okno{max-width:640px}'}</style>
       </noscript>
 
-      <div className="pf-scena">
+      <div className="pf-scena" data-zmiana={zmiana ? '' : undefined}>
         {/* Jeden przełącznik dla wszystkich klientów: stoi w miejscu i w kolejności Tab jest przed wykresem. */}
         <div className="pf-przelacznik szer">
-          <div className="pf-miary" role="group" aria-label={t.miaryOpis}>
+          <div className="pf-miary" role="group" aria-label={t.miaryOpis} data-miara={miara}>
             {['wysw', 'klik'].map((m) => (
               <button key={m} type="button" aria-pressed={miara === m} onClick={() => { setMiara(m); setWskazany(null); }}>
                 {t.miary[m]}
@@ -173,10 +179,19 @@ export default function PortfolioWykres({ lang }) {
                 </figure>
               </div>
               <div className="pf-baza">
-                <dl className="pf-liczby">
-                  <div><dt>{d.podpisWy}</dt><dd><Wielka w={d.wy} /></dd></div>
-                  <div><dt>{d.podpisKl}</dt><dd><Wielka w={d.kl} /></dd></div>
-                </dl>
+                {/* Jedna główna liczba na polu krzywej, pozostałe miary po rozwinięciu. */}
+                <div className="pf-liczby">
+                  <p className="pf-glowna"><b><Wielka w={d.kl} /></b> <span>{d.podpisKl}</span></p>
+                  <details className="reszta pf-inne">
+                    <summary>{t.inne}</summary>
+                    <p><b><Wielka w={d.wy} /></b> {d.podpisWy}</p>
+                    {k.id === 'staniax' && <p><strong>{t.podpis[0]}</strong> {t.podpis[1]}</p>}
+                  </details>
+                </div>
+                {/* Miejsce na opinię: pokazuje się dopiero, gdy klient ma w danych prawdziwy cytat, imię, nazwisko i zgodę. */}
+                {k.opinia?.zgoda && (
+                  <figure className="pf-opinia"><blockquote>{k.opinia.cytat}</blockquote><figcaption>{k.opinia.osoba}, {k.nazwa}</figcaption></figure>
+                )}
                 <div className="pf-zrodlo">
                   <p>{d.okres}</p>
                   <p>{d.zrodlo}</p>

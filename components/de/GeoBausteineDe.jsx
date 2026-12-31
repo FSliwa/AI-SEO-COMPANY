@@ -30,3 +30,15 @@ export function BylineDe({ stand, style }) {
 export function faqFuerAppleFaq(liste) {
   return liste.map(({ question, answer, id }) => ({ question, answer, questionEn: question, answerEn: answer, ...(id ? { id, idEn: id } : {}) }));
 }
+
+/** Schema im Antwortfeld: Paare aus den Wörtern der jeweiligen Antwort (ohne Testzahlen). */
+export const SCHEMATA = {
+  'wie-chatgpt-ihr-unternehmen-empfiehlt': [['Google Unternehmensprofil', 'Quellen des Modells'], ['Daten in Verzeichnissen', 'überall gleich'], ['Website', 'Leistung, Preis, Gebiet']],
+  'woher-chatgpt-die-unternehmen-nimmt': [['Bitte um eine Empfehlung', 'Google Maps'], ['Preise und Rankings', 'Websites'], ['Perplexity', 'Artikel und Leistungen']],
+  'seo-und-geo': [['SEO', 'Platz in der Ergebnisliste'], ['GEO', 'Nennung in der Antwort']],
+  'geo-aeo-aio-llmo': [['GEO und LLMO', 'ChatGPT, Gemini, Perplexity'], ['AIO', 'AI Overviews in Google'], ['AEO', 'Antwortmaschinen']],
+  'llms-txt': [['llms.txt', 'Vorschlag, keine Pflicht'], ['robots.txt', 'Zugriff für KI-Bots']],
+  'ai-overviews-in-google': [['kurze Antwort unter der Überschrift', 'leichter zu zitieren'], ['für KI schreiben', 'verlangt Google nicht']],
+  'ki-sichtbarkeit-pruefen': [['Kundenfragen', 'ChatGPT mit Websuche'], ['Antwort', 'fällt der Firmenname?'], ['Antwort', 'welche Quellen?']],
+  'werbung-in-chatgpt': [['Werbung', 'wirkt, solange Sie zahlen'], ['Erwähnungen in Quellen', 'bleiben nach der Kampagne']],
+};

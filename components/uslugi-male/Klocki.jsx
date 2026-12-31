@@ -1,6 +1,7 @@
 // Wspólne klocki stron z grupy „mniejsze usługi” (runda 9): wizytówka, copywriting, link building, zmiana agencji.
 // PL, EN i DE. Bez hooków, więc działają też w komponentach serwerowych (DE).
 import './um.css';
+import { klasaH1 } from '@/lib/klasaH1';
 
 export function UmStrona({ children, className = '', ...reszta }) {
   return <div className={`um ${className}`.trim()} {...reszta}>{children}</div>;
@@ -13,7 +14,7 @@ export function UmHero({ tag, h1, lead, przyciski, stopka, scena, tlo = 'brzoskw
       <div className="um-srodek um-hero-siatka">
         <div className="um-hero-tekst">
           {tag && <div className="section-tag">{tag}</div>}
-          <h1 lang={lang}>{h1}</h1>
+          <h1 className={klasaH1(h1)} lang={lang}>{h1}</h1>
           <p className="um-hero-wstep" lang={lang}>{lead}</p>
           <div className="um-hero-przyciski">{przyciski}</div>
           {stopka}

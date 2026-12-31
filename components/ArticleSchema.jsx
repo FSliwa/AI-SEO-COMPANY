@@ -1,6 +1,7 @@
 import { blogPosts } from '@/lib/blogPosts';
 import { routing } from '@/i18n/routing';
 import { dataTresci, pierwszaPublikacja } from '@/lib/lastmod';
+import { obrazOg } from '@/lib/obrazyOg';
 
 const BASE = 'https://www.ai-seo-company.pl';
 
@@ -69,7 +70,7 @@ export default function ArticleSchema({
     },
     headline: resolvedTitle,
     description: resolvedDesc,
-    image: resolvedImage ? `${BASE}${resolvedImage}` : `${BASE}/og-image.jpg`,
+    image: resolvedImage ? `${BASE}${resolvedImage}` : obrazOg('strona', locale).url,
     inLanguage: locale === 'de' ? 'de' : isEn ? 'en' : 'pl',
     // A named person carries more weight than an organisation for advisory
     // content, which is what Google's rater guidelines look for.
@@ -82,7 +83,7 @@ export default function ArticleSchema({
       '@id': `${BASE}/o-nas#filip-sliwa`,
       name: 'Filip Śliwa',
       url: locale === 'de' ? `${BASE}/de/ueber-uns` : isEn ? `${BASE}/en/about-us` : `${BASE}/o-nas`,
-      jobTitle: locale === 'de' ? 'SEO-Spezialist' : isEn ? 'SEO specialist' : 'Specjalista SEO',
+      jobTitle: locale === 'de' ? 'CEO und SEO-Spezialist' : isEn ? 'CEO and SEO specialist' : 'Prezes i specjalista SEO',
       worksFor: { '@id': `${BASE}/#organization` }
     },
     publisher: {
@@ -91,7 +92,7 @@ export default function ArticleSchema({
       name: 'AI SEO COMPANY',
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE}/ai-seo-company-logotyp-v2.png`
+        url: `${BASE}/ai-seo-company-logotyp-v3.png`
       }
     },
     datePublished: dataPubl,

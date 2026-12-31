@@ -27,6 +27,8 @@ export default function KrzywaHero({ lang }) {
   const klient = OD_ZERA[nr];
   const ostatni = klient.suma28.length - 1;
   const [dzien, setDzien] = useState(ostatni);
+  const [zmiana, setZmiana] = useState(false); // ruch tylko po wyborze klienta, nigdy przy wczytaniu
+  const [ruszane, setRuszane] = useState(false); // po pierwszym ruchu karta nie wjeżdża już od nowa z boku
   const cel = useMemo(() => ksztalt(klient), [klient]);
   const pole = useRef(null);
   const rysunek = useRef(cel);
@@ -56,16 +58,17 @@ export default function KrzywaHero({ lang }) {
     return () => cancelAnimationFrame(id);
   }, [cel]);
 
-  const wybierz = (i) => { setNr(i); setDzien(OD_ZERA[i].suma28.length - 1); };
+  const wybierz = (i) => { setNr(i); setDzien(OD_ZERA[i].suma28.length - 1); setZmiana(true); setRuszane(true); };
   const zMyszy = (e) => {
     if (e.pointerType !== 'mouse') return;
     const r = e.currentTarget.getBoundingClientRect();
+    setRuszane(true);
     setDzien(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * ostatni));
   };
   const tx = dzien / ostatni;
 
   return (
-    <div className="nh-pas" style={{ '--x': tx, '--y': naKrzywej(cel, tx) }}>
+    <div className="nh-pas" data-ruszane={ruszane ? '' : undefined} style={{ '--x': tx, '--y': naKrzywej(cel, tx) }}>
       <div className="nh-podstawa" aria-hidden="true" />
       <div className="nh-szczyt" aria-hidden="true" />
       <div className="nh-wykres" onPointerMove={zMyszy} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setDzien(ostatni); }}>
@@ -75,10 +78,11 @@ export default function KrzywaHero({ lang }) {
         <span className="kropka nh-start" aria-hidden="true" />
         <span className="nh-punkt" aria-hidden="true">
           <span className="kropka" />
+          {!ruszane && <span className="nh-podpowiedz">{t.podpowiedz}</span>}
           {!naKoncu && <span className="nh-dymek"><b>{wartosc}</b> {data(dzienOd(klient.start, dzien), false)}</span>}
         </span>
         <input
-          type="range" min="0" max={ostatni} value={dzien} onChange={(e) => setDzien(Number(e.target.value))}
+          type="range" min="0" max={ostatni} value={dzien} onChange={(e) => { setRuszane(true); setDzien(Number(e.target.value)); }}
           aria-label={`${t.suwak}, ${klient.nazwa}`}
           aria-valuetext={`${data(dzienOd(klient.start, dzien), true)}: ${wartosc} ${odmiana(wartosc, t.klik, lang)} ${t.wMiesiac}`}
         />
@@ -89,11 +93,11 @@ export default function KrzywaHero({ lang }) {
         <span className="kolo"><Ikona nazwa="sluchawka" /></span>
       </p>
 
-      <div className="nh-dane szer">
-        <p className="pasek nh-pasek">{t.pasek}</p>
-        <div className="nh-wynik">
-          <p className="nh-klient">{klient.nazwa}, {t.miesiace[start.getUTCMonth()]}-{t.miesiace[koniec.getUTCMonth()]} {koniec.getUTCFullYear()}</p>
-          <p className="nh-liczba"><span>0</span> <Ikona nazwa="strzalka" /><span className="ukryte">-&gt;</span> <span>{wartosc}</span></p>
+      {/* Wynik stoi na polu, do którego doszła krzywa: nazwa, od zera do dziś i wybór klienta. */}
+      <div className="nh-wynik">
+        <div>
+          <p className={zmiana ? 'nh-klient nh-wjazd' : 'nh-klient'} key={klient.id}>{klient.nazwa}, {t.miesiace[start.getUTCMonth()]}-{t.miesiace[koniec.getUTCMonth()]} {koniec.getUTCFullYear()}</p>
+          <p className="nh-liczba"><span>0</span> <Ikona nazwa="strzalka" /><span className="ukryte">-&gt;</span> <span key={`w-${klient.id}`} className={zmiana ? 'nh-wjazd' : undefined}>{wartosc}</span></p>
         </div>
         <ul className="nh-klienci" aria-label={t.klienci}>
           {OD_ZERA.map((k, i) => (
@@ -104,6 +108,9 @@ export default function KrzywaHero({ lang }) {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="nh-dane szer">
+        <p className="pasek nh-pasek">{t.pasek}</p>
         <p className="przypis nh-zrodlo">{t.zrodlo(data(start, false), data(koniec, true))}</p>
       </div>
     </div>

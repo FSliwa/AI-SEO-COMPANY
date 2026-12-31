@@ -8,6 +8,7 @@
 // 9.11.2026: prop locale ('pl' | 'en', domyślnie 'pl'); PL bez zmian, EN = angielskie etykiety i kotwice.
 
 import Image from 'next/image';
+import { klasaH2 } from '@/lib/klasaH1';
 import { Link } from '@/i18n/routing';
 import { hrefDlaLink } from '@/lib/linkiEn';
 import CompareTable from '@/components/CompareTable';
@@ -16,9 +17,9 @@ import { celLinku, spelniony } from './segmenty';
 
 const S = {
   h2: { fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.04em', color: 'var(--w-tusz)', margin: '0.5rem 0 1.15rem', scrollMarginTop: '110px' },
-  h3: { fontSize: 'clamp(1.25rem, 2.4vw, 1.5rem)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '110px' },
-  p: { fontSize: '1.125rem', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' },
-  lista: { margin: '0 0 1.25rem', paddingLeft: '1.4rem', display: 'grid', gap: '0.5rem', fontSize: '1.125rem', lineHeight: 1.65, color: 'var(--w-tusz-2)' },
+  h3: { fontSize: 'var(--t-h4)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '110px' },
+  p: { fontSize: 'var(--t-tekst)', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' },
+  lista: { margin: '0 0 1.25rem', paddingLeft: '1.4rem', display: 'grid', gap: '0.5rem', fontSize: 'var(--t-tekst)', lineHeight: 1.65, color: 'var(--w-tusz-2)' },
   link: { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', textUnderlineOffset: '3px' },
   podpis: { margin: '0.75rem 0 0', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' },
 };
@@ -26,14 +27,14 @@ const S = {
 // Krótkie etykiety nad H2 (jak na stronie głównej), klucz = kotwica albo id sekcji z lib/pytaniaAi(.en).js.
 const ETYKIETY = {
   zrodla: ['Źródła', 'Sources'],
-  'mapy-katalogi-bing': ['Mapy i katalogi'], 'maps-directories-bing': [null, 'Maps and directories'],
+  'mapy-katalogi-bing': ['Poza Twoją stroną'], 'maps-directories-bing': [null, 'Beyond your website'],
   kroki: ['Krok po kroku'], steps: [null, 'Step by step'],
   'czy-warto-placic': ['Opłacalność'], 'worth-paying': [null, 'Value'],
-  'jak-mierzyc': ['Pomiar'], 'how-to-measure': [null, 'Measurement'],
+  'jak-mierzyc': ['Pomiar'], 'how-to-measure': [null, 'Tracking'],
   'czego-nie-obiecujemy': ['Granice'], 'what-you-cant-buy': [null, 'Limits'],
   'co-sprawdzamy': ['Zakres'], 'what-we-check': [null, 'Scope'],
-  przyklad: ['Przykład'], example: [null, 'Example'],
-  monitoring: ['Po audycie', 'After the audit'],
+  przyklad: ['Tak to wygląda'], example: [null, 'Example'],
+  monitoring: ['Co dalej', 'Next step'],
   'audyt-a-sprawdzarka': ['Porównanie'], 'audit-vs-checker': [null, 'Comparison'],
 };
 
@@ -111,10 +112,16 @@ function Wykres({ tytul, slupki = [], podpis, locale = 'pl' }) {
   );
 }
 
+// Runda 12: hasło sekcji pod nagłówkiem (powtórzenie z tytułu i treści, ozdoba).
+const HASLA = {
+  'co-sprawdzamy': '30', 'what-we-check': '30',
+  monitoring: ['+490 zł', '+€115'],
+};
+
 function Obraz({ src, alt, width, height, podpis }) {
   return (
     <figure className="spoke-obraz">
-      <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 820px" />
+      <div className="spoke-kadr"><Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 700px) 1100px, 1300px" /></div>
       {podpis && <figcaption style={S.podpis}>{podpis}</figcaption>}
     </figure>
   );
@@ -166,7 +173,10 @@ export default function SpokeAiTresc({ sections = [], locale = 'pl' }) {
           <section key={id} className="spoke-sekcja" data-sekcja={s.kotwica || s.id} aria-labelledby={id}>
             <div className="kolumna-tytul">
               {etykieta && <div className="section-tag">{etykieta}</div>}
-              <h2 id={id} className={/[?!.]$/.test(s.h2) ? undefined : 'w-kropka'} style={S.h2}>{s.h2}</h2>
+              <h2 id={id} className={[/[?!.]$/.test(s.h2) ? undefined : 'w-kropka', klasaH2(s.h2)].filter(Boolean).join(' ')} style={S.h2}>{s.h2}</h2>
+              {HASLA[s.kotwica || s.id] && (
+                <p className="r12-haslo" aria-hidden="true" data-w-oknie=""><span>{[].concat(HASLA[s.kotwica || s.id])[locale === 'en' && Array.isArray(HASLA[s.kotwica || s.id]) ? 1 : 0]}</span></p>
+              )}
             </div>
             {(s.bloki || []).map((b, i) => <Blok key={i} blok={b} locale={locale} />)}
             {(s.podsekcje || []).map((ps, i) => (

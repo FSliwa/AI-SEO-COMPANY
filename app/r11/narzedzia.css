@@ -71,7 +71,7 @@ html.stary-uklad main [class*='hub-module'][class*='__kroki'] { margin: var(--o-
 html.stary-uklad main [class*='hub-module'][class*='__kroki'] li::before { margin-bottom: 20px; }
 html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > a:first-child { margin-bottom: 12px; }
 /* DE: krok zaczyna się od tytułu w <strong>, a odnośniki stoją w zdaniu; bez tego każdy łamał się do osobnego wiersza. */
-html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > strong:first-child { display: block; margin-bottom: 12px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.025em; color: var(--w-tusz); }
+html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > strong:first-child { display: block; margin-bottom: 12px; font-size: var(--t-wstep); line-height: 1.25; letter-spacing: -0.025em; color: var(--w-tusz); }
 html.stary-uklad main [class*='hub-module'][class*='__kroki'] li > strong ~ a { display: inline; margin: 0; font-size: inherit; line-height: inherit; letter-spacing: 0; font-weight: 600 !important; }
 @media (min-width: 1000px) { html.stary-uklad main [class*='hub-module'][class*='__kroki'] { padding-top: 48px; } }
 
@@ -86,17 +86,17 @@ html.stary-uklad main [class*='hub-module'][class*='__dane'] strong { margin-bot
 html.stary-uklad main [class*='hub-module'][class*='__szablony'] { column-gap: 48px; margin-top: var(--o-grupa); }
 html.stary-uklad main [class*='hub-module'][class$='__szablon'] { padding: 40px 0; gap: 28px; }
 html.stary-uklad main [class*='hub-module'][class$='__szablon']:has(> [aria-hidden='true']) { grid-template-columns: 128px minmax(0, 1fr); }
-html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 128px; height: 176px; border-color: #111111; box-shadow: 8px 8px 0 var(--w-brzoskwinia); }
+html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 128px; height: 176px; border-color: #111111; box-shadow: none; }
 html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] img { scale: 1.45; transform-origin: 0 0; translate: -8px -6px; }
 html.stary-uklad main [class*='hub-module'][class*='__szablonNazwa'] { margin-bottom: 8px !important; }
 html.stary-uklad main [class*='hub-module'][class$='__szablon'] p { line-height: 1.6; }
 @media (max-width: 479.98px) {
   html.stary-uklad main [class*='hub-module'][class$='__szablon'] { padding: 32px 0; gap: 20px; }
   html.stary-uklad main [class*='hub-module'][class$='__szablon']:has(> [aria-hidden='true']) { grid-template-columns: 96px minmax(0, 1fr); }
-  html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 96px; height: 132px; box-shadow: 6px 6px 0 var(--w-brzoskwinia); }
+  html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] { width: 96px; height: 132px; box-shadow: none; }
 }
 @media (hover: hover) {
-  html.stary-uklad main [class*='hub-module'][class$='__szablon']:hover > div[aria-hidden='true'] { box-shadow: 14px 14px 0 var(--w-pomarancz); }
+  html.stary-uklad main [class*='hub-module'][class$='__szablon']:hover > div[aria-hidden='true'] { box-shadow: none; }
 }
 
 /* ================= NARZĘDZIA ================= */
@@ -127,8 +127,8 @@ html.stary-uklad main > section[class*='narzedzia-module'][class*='__hero']:not(
 
 /* Telefon: liczba w pierścieniu oceny nie nachodzi na podpis (64 px w kole 140 px). */
 @media (max-width: 600px) {
-  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-liczba { font-size: 3rem !important; line-height: 1 !important; translate: 0 -8px; }
-  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-podpis { bottom: 27px; font-size: 0.75rem !important; }
+  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-liczba { font-size: var(--t-h2) !important; line-height: 1 !important; translate: 0 -8px; }
+  html.stary-uklad main .narz-app .narz-wynik-glowa .narz-ocena:not(.narz-ocena--mala) .narz-ocena-podpis { bottom: 27px; font-size: var(--t-przypis) !important; }
 }
 
 /* Karta z propozycją (generator llms.txt): tytuł nie dotyka górnej krawędzi. */
@@ -147,7 +147,7 @@ html.stary-uklad main.sz .ap-problem { padding-top: 32px; }
   html.stary-uklad main.sz .szablon-tresc h3 { margin-top: 40px; }
   html.stary-uklad main.sz .sz-powiazane > li { padding: 24px 40px 24px 0; }
   html.stary-uklad main.sz .sz-powiazane > li::after { top: 28px; }
-  html.stary-uklad main.sz .sz-pobierz { padding: 56px 20px 40px !important; border-radius: 24px; }
+  html.stary-uklad main.sz .sz-pobierz { padding: 56px 20px 40px !important; border-radius: 28px; }
   html.stary-uklad main.sz .sz-pobierz .sz-h2 { margin-bottom: 16px; }
   /* Wiersze tabel jako karty: tekst w jednej linii z akapitami. */
   html.stary-uklad main.sz .sz-tabela .tabela-karty tbody tr { padding-inline: 0; }
@@ -181,13 +181,6 @@ html.stary-uklad main [class*='narzedzia-module'][class*='__kolumnaZaEmailem']::
 @media (prefers-reduced-motion: no-preference) {
   html.stary-uklad main [class*='hub-module'][class$='__wiersz'] [class*='__nazwa'] { transition: translate var(--r-d-std) var(--r-ease); }
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
-    html.stary-uklad main [class*='hub-module'][class$='__wiersz']::before,
-    html.stary-uklad main [class*='narzedzia-module'][class*='__poradniki'] li::before,
-    html.stary-uklad main.sz .sz-powiazane > li::before,
-    html.stary-uklad main [class*='narzedzia-module'][class*='__kolumna']::before {
-      animation: r11n-kreska linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 30%;
-    }
-    html.stary-uklad main [class*='narzedzia-module'][class*='__kolumnaZaEmailem']::before { animation-range: entry 40% cover 38%; }
 
     /* Okładki szablonów i zrzuty odsłaniają się, punkty o danych dojeżdżają od dołu. */
     html.stary-uklad main [class*='hub-module'][class$='__szablon'] > div[aria-hidden='true'] img,
@@ -224,7 +217,6 @@ html.stary-uklad main [class*='narzedzia-module'][class*='__kolumnaZaEmailem']::
 @media (hover: hover) {
   html.stary-uklad main [class*='hub-module'][class$='__wiersz']:hover [class*='__nazwa'] { translate: 8px 0; }
 }
-@keyframes r11n-kreska { from { scale: 0 1; } }
 @keyframes r11n-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes r11n-wjazd { from { translate: 0 16px; } }
 

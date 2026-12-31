@@ -20,22 +20,23 @@ export default function SeoAuditDe() {
           cta="SEO Audit anfragen"
         />
         <Karten uklad="filary" figury={['predkosc', 'lupa', 'tekst', 'okno']} tag="Kennzahlen" titel="Was wir im SEO Audit im Einzelnen prüfen" untertitel="Die wichtigsten Kennzahlen und Fehlerbilder, die wir bei jedem Audit untersuchen." items={AUDIT_PRUEFFELDER} />
-        <Karten ciemne figury={['lista', 'klaster', 'linki']} tag="Prüfumfang" titel="Prüfbereiche des SEO Audits" untertitel="Technische, strukturelle und semantische Prüfung Ihrer Website in drei Bereichen." items={AUDIT_BEREICHE} />
+        <Karten ciemne uklad="obszary" rodzaje={['kody', 'intencje', 'spam']} tag="Prüfumfang" titel="Prüfbereiche des SEO Audits" untertitel="Technische, strukturelle und semantische Prüfung Ihrer Website in drei Bereichen." items={AUDIT_BEREICHE} />
         <CtaZeile />
 
         <Abschnitt voll tag="Prozess" titel="SEO Audit: Ablauf in vier Schritten" id="ablauf">
           <Schritte />
         </Abschnitt>
 
-        <Karten uklad="obok" szklo tag="Typische Befunde" titel="Was ein SEO Audit typischerweise aufdeckt" untertitel="Häufige technische Fehler aus Audits und wie wir sie beseitigen. Die Befunde sind typische Szenarien, keine Ergebnisse einzelner Kunden." items={AUDIT_BEFUNDE} />
+        <Karten uklad="scen" tag="Typische Befunde" titel="Was ein SEO Audit typischerweise aufdeckt" untertitel="Häufige technische Fehler aus Audits und wie wir sie beseitigen. Die Befunde sind typische Szenarien, keine Ergebnisse einzelner Kunden." items={AUDIT_BEFUNDE} />
 
-        <Abschnitt tag="Investition" titel="SEO Audit: Preis und Varianten" id="preise">
+        <Abschnitt voll tag="Investition" titel="SEO Audit: Preis und Varianten" id="preise">
           <Absatz>Der Preis hängt davon ab, ob Sie nur die Diagnose oder die Diagnose samt Umsetzung brauchen. Die drei Varianten, in denen wir ein Audit durchführen, finden Sie in der Tabelle. Vor dem Angebot beurteilen wir Ihre Website und den Umfang kostenlos; das vollständige Audit mit Bericht ist kostenpflichtig, wie in der Tabelle angegeben.</Absatz>
           <Tabelle
             beschriftung="Varianten des Audits: Preis netto, Dauer und Umfang"
             spalten={['Variante', 'Preis (netto)', 'Dauer', 'Das erhalten Sie']}
             zeilen={AUDIT_VARIANTEN}
             preisSpalte={1}
+            pola
             fussnote="Preise in Euro, netto zuzüglich gesetzlicher Umsatzsteuer. Stand: November 2026."
           />
           <Unterueberschrift>Website-Audit und SEO Audit</Unterueberschrift>

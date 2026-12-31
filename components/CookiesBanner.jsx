@@ -285,6 +285,7 @@ export default function CookiesBanner() {
           className="cookie-manage-trigger"
           onClick={() => setShowManageModal(true)}
           title={t('manage')}
+          aria-label={`${fabText}: ${t('manage')}`}
           style={{
             position: 'fixed',
             bottom: '0.85rem',
@@ -294,11 +295,11 @@ export default function CookiesBanner() {
             color: '#FFF',
             border: '1px solid rgba(255, 255, 255, 0.15)',
             borderRadius: '9999px',
-            padding: '0.35rem 0.72rem',
-            // Mial 90x37 px - ponizej 44 px celu dotykowego (05.10.2026).
-            minHeight: '44px',
-            fontSize: '0.8125rem',
-            fontWeight: 600,
+            padding: 0,
+            // Sama ikona 44 x 44 px: mieści się w marginesie strony i nie zasłania treści (31.12.2026).
+            width: '44px',
+            height: '44px',
+            justifyContent: 'center',
             cursor: 'pointer',
             zIndex: 9998,
             boxShadow: 'var(--w-cien-karta)',
@@ -316,7 +317,7 @@ export default function CookiesBanner() {
             e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4.5-4.5A4 4 0 0 1 12 3z" /><path d="M9 11h.01M8.5 15.5h.01M13 13h.01M15 17h.01" /></svg> {fabText}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4.5-4.5A4 4 0 0 1 12 3z" /><path d="M9 11h.01M8.5 15.5h.01M13 13h.01M15 17h.01" /></svg>
         </button>,
         document.body
       )}
@@ -408,7 +409,7 @@ export default function CookiesBanner() {
                 background: '#FFFFFF',
                 color: 'var(--w-tusz)',
                 padding: 'clamp(1.15rem, 4vw, 2rem)',
-                borderRadius: '24px',
+                borderRadius: '28px',
                 maxWidth: '560px',
                 width: '100%',
                 maxHeight: 'min(90dvh, 90vh)',
@@ -419,7 +420,7 @@ export default function CookiesBanner() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <h3 id="cookie-prefs-title" style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: 'var(--w-tusz)' }}>
+                <h3 id="cookie-prefs-title" style={{ fontSize: 'var(--t-wstep)', fontWeight: 700, margin: 0, color: 'var(--w-tusz)' }}>
                   {t('manage')}
                 </h3>
                 {/* X mial 15x24 px i nazwe dostepna "✕" (05.10.2026). Teraz cel
@@ -434,7 +435,7 @@ export default function CookiesBanner() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    fontSize: '1.25rem',
+                    fontSize: 'var(--t-wstep)',
                     cursor: 'pointer',
                     color: 'var(--color-text-main)',
                     minWidth: '44px',
@@ -465,22 +466,22 @@ export default function CookiesBanner() {
                   czytnik czytal dwa razy "pole wyboru" bez nazwy kategorii. */}
 
               {/* Category 1: Essential */}
-              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <span style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal' }}>{t('essentialTitle')}</span>
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--w-pomarancz-tekst)', background: '#FBE6DD', padding: '0.2rem 0.6rem', borderRadius: '9999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  <span style={{ fontWeight: 600, fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal' }}>{t('essentialTitle')}</span>
+                  <span style={{ fontSize: 'var(--t-przypis)', fontWeight: 700, color: 'var(--w-pomarancz-tekst)', background: '#FBE6DD', padding: '0.2rem 0.6rem', borderRadius: '9999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {tr(lang, 'Wymagane', 'Always Active')}
                   </span>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: 'var(--t-przypis)', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('essentialDesc')}
                 </p>
               </div>
 
               {/* Category 2: Analytics */}
-              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <label htmlFor="cookie-consent-analytics" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('analyticsTitle')}</label>
+                  <label htmlFor="cookie-consent-analytics" style={{ fontWeight: 600, fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('analyticsTitle')}</label>
                   <input
                     id="cookie-consent-analytics"
                     type="checkbox"
@@ -490,15 +491,15 @@ export default function CookiesBanner() {
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--color-primary)' }}
                   />
                 </div>
-                <p id="cookie-consent-analytics-desc" style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p id="cookie-consent-analytics-desc" style={{ margin: 0, fontSize: 'var(--t-przypis)', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('analyticsDesc')}
                 </p>
               </div>
 
               {/* Category 3: Marketing */}
-              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '14px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
+              <div style={{ background: '#FDF3EE', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1rem', border: '1px solid #E2E2E2' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                  <label htmlFor="cookie-consent-marketing" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('marketingTitle')}</label>
+                  <label htmlFor="cookie-consent-marketing" style={{ fontWeight: 600, fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', flex: '1 1 8rem', overflowWrap: 'normal', cursor: 'pointer' }}>{t('marketingTitle')}</label>
                   <input
                     id="cookie-consent-marketing"
                     type="checkbox"
@@ -508,7 +509,7 @@ export default function CookiesBanner() {
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--color-primary)' }}
                   />
                 </div>
-                <p id="cookie-consent-marketing-desc" style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
+                <p id="cookie-consent-marketing-desc" style={{ margin: 0, fontSize: 'var(--t-przypis)', color: 'var(--color-text-main)', lineHeight: 1.45 }}>
                   {t('marketingDesc')}
                 </p>
               </div>
@@ -525,7 +526,7 @@ export default function CookiesBanner() {
                 padding: '0.75rem clamp(1.15rem, 4vw, 2rem) clamp(0.85rem, 3vw, 1.25rem)',
                 background: '#FFFFFF',
                 borderTop: '1px solid #E2E2E2',
-                borderRadius: '0 0 24px 24px'
+                borderRadius: '0 0 28px 28px'
               }}>
                 <button
                   onClick={() => saveConsent(consentState.analytics, consentState.marketing)}

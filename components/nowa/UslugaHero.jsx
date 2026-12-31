@@ -32,9 +32,12 @@ export default function UslugaHero({ lang }) {
               {t.h1.slice(0, spacja + 1)}<span className="uh-ogon">{t.h1.slice(spacja + 1)}<span className="uh-kursor" aria-hidden="true" /></span>
             </h1>
             <a href={hash('kontakt', lang)} className="uh-dzwon" aria-label={t.wycena} data-cta="service_hero_seo">
+              {/* Na telefonie słuchawka ma nazwę i jest jedynym głównym przyciskiem na pierwszym ekranie. */}
+              <span className="uh-dzwon-nazwa" aria-hidden="true">{t.wycena}</span>
               <span className="kolo"><Ikona nazwa="sluchawka" /></span>
             </a>
           </div>
+          <p className="szer uh-podpis uh-podpis--tel" aria-hidden="true">{t.wycenaPodpis}</p>
         </div>
       </div>
 
@@ -47,6 +50,7 @@ export default function UslugaHero({ lang }) {
               <Guzik href={hash('kontakt', lang)} jasny data-cta="service_hero_seo">{t.wycena}</Guzik>
               <a href="tel:+48518815055" className="odnosnik" data-cta="service_hero_seo_tel">{t.telefon}</a>
             </div>
+            <p className="uh-podpis uh-podpis--szeroki">{t.wycenaPodpis}</p>
             <ul className="uh-korzysci">
               {t.korzysci.map((k) => <li key={k}><Ikona nazwa="ptaszek" /><span>{k}</span></li>)}
             </ul>

@@ -3,6 +3,7 @@
 // AnswerBox ("Kurzantwort"), thematischer Gruppierung, Verweisen auf /de/tools und /de/vergleiche sowie AppleFaq.
 
 import NextLink from 'next/link';
+import { klasaH1, klasaH2 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -11,12 +12,15 @@ import AnswerBox from '@/components/AnswerBox';
 import AppleFaq from '@/components/service/AppleFaq';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { STRONY_DE, hrefDe, urlDe, wpisDe } from '@/lib/stronyDe';
-import Rzedy from '@/components/porownania/Rzedy';
+import Figura from '@/components/Figura';
+import { figuraWpisu } from '@/lib/figuraWpisu';
 import kosm from '@/components/KosmetykaSekcji.module.css';
 import styles from '@/components/porownania/porownania.module.css';
 
 const BASE = 'https://www.ai-seo-company.pl';
 const KLUCZ = '/blog';
+// Barwa pola z rysunkiem: jedna na grupę tematyczną.
+const MOTYWY = ['noc', 'pomarancz', 'brzoskwinia'];
 
 const THEMEN_GRUPPEN = [
   {
@@ -212,7 +216,7 @@ export default function BlogHubDe() {
       <div className="container hub-glowa hub-hero">
         <div>
           <div className="section-tag">SEO Blog ({alleArtikel.length} Praxis-Ratgeber)</div>
-          <h1 lang="de">{wpis.h1}</h1>
+          <h1 className={klasaH1(wpis.h1)} lang="de">{wpis.h1}</h1>
           <BylineDe stand="2026-11-22" style={{ margin: '16px 0 0' }} />
         </div>
         <div className="hub-hero-bok">
@@ -242,30 +246,35 @@ export default function BlogHubDe() {
         {gruppenMitArtikeln.map((gruppe) => (
           <div key={gruppe.id} id={gruppe.id} className="hub-grupa" role="region" aria-labelledby={`${gruppe.id}-h2`} style={{ scrollMarginTop: '110px' }}>
             <div className="hub-grupa-glowa">
-              <h2 id={`${gruppe.id}-h2`} lang="de" className="hub-grupa-nazwa">{gruppe.titel}</h2>
+              <h2 id={`${gruppe.id}-h2`} lang="de" className={['hub-grupa-nazwa', klasaH2(gruppe.titel)].filter(Boolean).join(' ')}>{gruppe.titel}</h2>
               <p lang="de" className="hub-grupa-opis">{gruppe.beschreibung}</p>
             </div>
-            <Rzedy pozycje={gruppe.artikel.map(([k, w]) => {
-              const meta = ARTIKEL_META_DE[k] || {
-                lesezeit: '9 Min. Lesezeit',
-                stand: '2026-11-22',
-                standLabel: '22.11.2026',
-              };
-              return {
-                klucz: k,
-                lang: 'de',
-                tytul: <NextLink href={hrefDe(k)}>{w.h1}</NextLink>,
-                opis: w.opis,
-                meta: <>{gruppe.titel} · {`${meta.lesezeit} · Stand: `}<time data-lastmod="pomin" dateTime={meta.stand}>{meta.standLabel}</time></>,
-              };
-            })} />
+            <ul className="wpisy r12-spis r12-spis--de">
+              {gruppe.artikel.map(([k, w]) => {
+                const meta = ARTIKEL_META_DE[k] || {
+                  lesezeit: '9 Min. Lesezeit',
+                  stand: '2026-11-22',
+                  standLabel: '22.11.2026',
+                };
+                return (
+                  <li key={k} className="wpis r12-wpis">
+                    <span className="wpis-miniatura" data-motyw={MOTYWY[THEMEN_GRUPPEN.findIndex((g) => g.id === gruppe.id) % MOTYWY.length]}><Figura nazwa={figuraWpisu(k)} /></span>
+                    <div className="wpis-srodek">
+                      <h3 className="wpis-tytul" lang="de"><NextLink href={hrefDe(k)}>{w.h1}</NextLink></h3>
+                      <p className="r12-wpis-opis" lang="de">{w.opis}</p>
+                      <p className="r12-wpis-meta">{gruppe.titel} · {`${meta.lesezeit} · Stand: `}<time data-lastmod="pomin" dateTime={meta.stand}>{meta.standLabel}</time></p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         ))}
       </div>
 
       <div id="werkzeuge-und-vergleiche" className="hub-pas hub-pas--noc" role="region" aria-labelledby="werkzeuge-und-vergleiche-h2">
         <div className="container">
-          <h2 id="werkzeuge-und-vergleiche-h2" lang="de" className="hub-h2">
+          <h2 id="werkzeuge-und-vergleiche-h2" lang="de" className="hub-h2 h-dlugi">
             Direkt weiterarbeiten: Kostenlose SEO-Tools &amp; Entscheidungsvergleiche
           </h2>
           <p lang="de" className={styles.tresc}>

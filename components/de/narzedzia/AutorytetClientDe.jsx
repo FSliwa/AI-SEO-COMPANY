@@ -203,7 +203,7 @@ export default function AutorytetClientDe() {
         <div className="narz-wynik" aria-live="polite">
           <div className="narz-wynik-glowa">
             <div className="narz-dr" aria-label={flaga === 'poza_zbiorem' ? `Autoritätswert höchstens ${maksPoza(p)} von 100` : `Autoritätswert ${wartosc(p)} von 100`}>
-              <span className="narz-dr-liczba" style={flaga === 'poza_zbiorem' ? { fontSize: '2.25rem' } : undefined}>{wartosc(p)}</span>
+              <span className="narz-dr-liczba" style={flaga === 'poza_zbiorem' ? { fontSize: 'var(--t-h3)' } : undefined}>{wartosc(p)}</span>
               <span className="narz-dr-skala">von 100</span>
             </div>
             <div>
@@ -227,8 +227,8 @@ export default function AutorytetClientDe() {
               {kafle.map((k) => (
                 <div key={k.id} style={{ padding: '0.75rem 1rem' }}>
                   <p className="narz-rozbicie-etykieta">{k.etykieta}</p>
-                  <p className="narz-rozbicie-kwota" style={{ fontSize: '1.125rem' }}>{k.wartosc}</p>
-                  <p className="narz-rozbicie-etykieta" style={{ fontSize: '0.8125rem' }}>{k.dopisek}</p>
+                  <p className="narz-rozbicie-kwota" style={{ fontSize: 'var(--t-tekst)' }}>{k.wartosc}</p>
+                  <p className="narz-rozbicie-etykieta" style={{ fontSize: 'var(--t-przypis)' }}>{k.dopisek}</p>
                 </div>
               ))}
             </div>

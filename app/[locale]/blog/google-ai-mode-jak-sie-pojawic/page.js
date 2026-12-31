@@ -6,6 +6,7 @@
 // po optymalizacji (technika, treść, Perplexity, plan 30 dni); ten dotyczy wyłącznie AI Mode:
 // dostępność w Polsce, czym różni się od AI Overviews, jak Google liczy go w Search Console, jak sprawdzać cytowania.
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { metadataDe } from '@/lib/stronyDe';
 import BlogArtikelDe from '@/components/de/BlogArtikelDe';
 import { BLOG_GOOGLE_AI_MODE_DE } from '@/lib/de/blogGoogleAiModeDe';
@@ -175,7 +176,7 @@ export default async function ArtykulGoogleAiMode({ params }) {
               Pozycjonowanie w AI
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
           <Byline sciezka={SCIEZKA} />

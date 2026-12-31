@@ -45,7 +45,7 @@ export default function RaportBledowAkcje({ en = false, de = false, reguly = [],
   return (
     <div className={`${st.snippetKarta} raport-akcje`}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
-        <strong style={{ fontSize: '1rem', color: 'var(--color-text-dark)' }}>
+        <strong style={{ fontSize: 'var(--t-tekst)', color: 'var(--color-text-dark)' }}>
           {de
             ? 'Für Fachredaktionen und Studien: Zitat kopieren oder Rohdaten als CSV laden'
             : en
@@ -60,7 +60,7 @@ export default function RaportBledowAkcje({ en = false, de = false, reguly = [],
             {de ? 'Vollständige CSV laden (49 Regeln)' : en ? 'Download full CSV (49 rules)' : 'Pobierz pełne CSV (49 reguł)'}
           </button>
           {skopiowano && (
-            <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: '0.8125rem', fontWeight: 600 }}>
+            <span className="r-stan--ok" role="status" aria-live="polite" style={{ color: '#047857', fontSize: 'var(--t-przypis)', fontWeight: 600 }}>
               {de ? 'Zitat kopiert' : en ? 'Citation copied' : 'Skopiowano cytat'}
             </span>
           )}

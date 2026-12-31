@@ -15,6 +15,8 @@ import { stronaNarzedzia } from '@/lib/narzedzia';
 import CoDostajesz from '@/components/narzedzia/CoDostajesz';
 import ZrzutWyniku from '@/components/narzedzia/ZrzutWyniku';
 import { Sekcja } from '@/components/narzedzia/Sekcja';
+import Znaleziska from '@/components/narzedzia/r13-rn-Znaleziska';
+import R12Zakladki from '@/components/narzedzia/R12Zakladki';
 import * as s from '@/components/narzedzia/styl';
 import { UkladDe, WeitereToolsDe } from './UkladDe';
 import AudytSeoClientDe from './AudytSeoClientDe';
@@ -103,6 +105,7 @@ export default function AudytSeoStronaDe() {
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Was Sie damit tun:</strong> Beginnen Sie mit den Fehlern und beheben Sie danach die Warnungen. Hinweise erledigen Sie bei Gelegenheit zusammen mit anderen Änderungen. Starten Sie das Audit nach den Korrekturen erneut und vergleichen Sie die Punktzahl.</p>
         <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
+            przyklad="audyt"
             {...ZRZUT}
             sizes="(max-width: 700px) 100vw, 640px"
             alt="Kostenloser SEO Audit: Beispielergebnis für example.com mit einer Punktzahl von 1 bis 100, vier Kategorien und den wichtigsten Problemen"
@@ -114,14 +117,28 @@ export default function AudytSeoStronaDe() {
       <Sekcja id="was-prueft-der-audit" tytul="Kostenloser SEO-Check & SEO-Analyse: Was das Tool prüft">
         <p style={s.akapit}>Während viele SEO Audit Tools ein Nutzerkonto und eine Domain-Verifizierung voraussetzen, können Sie mit unserem kostenlosen SEO-Check Ihre SEO kostenlos testen - direkt im Browser: Die SEO-Analyse untersucht bis zu {AUDYT.stron} Unterseiten anhand von {regeln(AUDYT.regul)} in den {AUDYT.kategorii} Bereichen Technik, Inhalt, Performance und KI-Bereitschaft und liefert eine Bewertung von 1 bis 100.</p>
         <p style={s.akapit}>Jede Regel hat einen im Code festgelegten Schwellenwert, etwa einen Titel über 60 Zeichen, eine Serverantwort langsamer als 0,5 Sekunden oder eine Startseite schwerer als 3 MB. Zu jedem Problem erhalten Sie eine Beschreibung der Auswirkung, eine Anleitung zur Behebung und die Adressen der betroffenen Unterseiten.</p>
+        <R12Zakladki
+          nazwa="r12kat-de-0"
+          uklad="pas"
+          pozycje={[
+            { znak: 'Technik', waga: W.techniczne, tresc: (<>
         <h3 style={s.h3}>Technik ({regeln(R.techniczne)}, {W.techniczne} % der Punktzahl)</h3>
         <p style={s.akapit}>HTTPS und Weiterleitungen, Versionen mit und ohne www, 4xx- und 5xx-Fehler, Weiterleitungsketten, Canonical-URLs, noindex (auch auf der Startseite und in ganzen Bereichen, etwa in einer Sprachversion unter /en/), das Attribut lang, das Meta-Tag viewport, über http:// geladene Ressourcen auf einer https://-Seite, defekte interne Links und tote externe Links (404 oder 410), Soft-404 (ob eine nicht vorhandene Adresse den Code 404 liefert), hreflang auf der Startseite und auf Unterseiten mehrsprachiger Websites (einschließlich Rückverweisen), robots.txt, Sitemap und Adressen in der Sitemap, die dort nicht stehen sollten (mit noindex, Weiterleitung, Fehler oder einem Canonical auf eine andere Seite).</p>
+            </>) },
+            { znak: 'Inhalt', waga: W.tresc, tresc: (<>
         <h3 style={s.h3}>Inhalt ({regeln(R.tresc)}, {W.tresc} % der Punktzahl)</h3>
         <p style={s.akapit}>Titel und Meta-Beschreibungen (fehlend, Länge, Duplikate), H1-Überschriften (fehlend oder mehrere), die Textmenge im HTML (unter 250 Wörtern gibt es eine Warnung), Alt-Texte von Bildern und Open-Graph-Tags, die bestimmen, wie die Seite beim Teilen in sozialen Netzwerken aussieht.</p>
+            </>) },
+            { znak: 'Performance', waga: W.wydajnosc, tresc: (<>
         <h3 style={s.h3}>Performance ({regeln(R.wydajnosc)}, {W.wydajnosc} % der Punktzahl)</h3>
         <p style={s.akapit}>Der Lighthouse-Wert für das Smartphone aus Google PageSpeed Insights (Median aus drei unabhängigen Messungen, denn eine einzelne kann um 10 Punkte abweichen), LCP und CLS (aus Daten echter Nutzer, sofern die Website welche hat), Gewicht der Startseite mit einer Liste der größten Dateien, zu optimierende Bilder (Format, Größe, Kompression), Bilder ohne width und height, Antwortzeit des Servers und Größe des HTML.</p>
+            </>) },
+            { znak: 'KI-Tauglichkeit', waga: W.ai, tresc: (<>
         <h3 style={s.h3}>KI-Tauglichkeit ({regeln(R.ai)}, {W.ai} % der Punktzahl)</h3>
         <p style={s.akapit}>Ob der Text ohne Ausführung von JavaScript im HTML steht (KI-Bots führen es nicht aus), ob die robots.txt die KI-Suchbots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) zulässt und wie die Trainings-Bots (GPTBot, ClaudeBot, Google-Extended) eingestellt sind, strukturierte Daten Ihres Unternehmens (Organization oder LocalBusiness) samt gültigem JSON-LD und eine Datei llms.txt mit Links zu Ihren Unterseiten{llms ? <> (erstellen können Sie sie im <Link href={llms} style={s.podkreslenie}>llms.txt Generator</Link>)</> : null}.</p>
+            </>) },
+          ]}
+        />
       </Sekcja>
 
       <Sekcja id="so-berechnen-wir-die-punktzahl" tytul="So berechnen wir die Punktzahl von 1 bis 100">
@@ -166,14 +183,14 @@ export default function AudytSeoStronaDe() {
 
       <Sekcja id="was-der-audit-gefunden-hat" tytul="Was das Audit auf echten Websites gefunden hat">
         <p style={s.akapit}>Am 11. November 2026 haben wir mit dem Audit 6 polnische Unternehmenswebsites geprüft und jeden Fund von Hand bestätigt. Einige Beispiele (ohne Firmennamen, außer unserem eigenen):</p>
-        <ul style={s.lista}>
+        <Znaleziska jezyk="de">
           <li><strong>Dienstleister mit englischer Version:</strong> noindex auf allen 12 geprüften Adressen unter /en/, die gesamte Sprachversion also außerhalb von Google. Die Startseite war in Ordnung, ein Audit einer einzelnen Adresse hätte das nicht gezeigt.</li>
           <li><strong>Möbelhersteller auf WordPress:</strong> 2 Adressen in der Sitemap mit Fehler 404 (von einem Theme-Plugin hinzugefügt) und eine Startseite mit 15,9 MB, davon 13,9 MB ein Hintergrundvideo.</li>
           <li><strong>Unternehmen aus dem 3D-Druck:</strong> 2 Links auf Wikipedia-Artikel, die es nicht mehr gibt (Code 404). Von Hand sind sie schwer zu finden, und sie schaden der Glaubwürdigkeit des Inhalts.</li>
           <li><strong>Sanitärbetrieb:</strong> 24 Unterseiten, auf die der Server länger als 1,5 Sekunden brauchte.</li>
           <li><strong>Unsere eigene Website ai-seo-company.pl:</strong> Punktzahl 94; PageSpeed auf dem Smartphone 76 (Median der Messungen 79 und 72), die gesamte Kategorie Performance 72.</li>
-        </ul>
-        <p style={s.akapit}>Deshalb prüfen wir bis zu {AUDYT.stron} Unterseiten, einige aus jedem Bereich und jeder Sprachversion, und nicht nur eine einzelne Adresse.</p>
+        </Znaleziska>
+        <p className="rn-z-puenta" style={s.akapit}>Deshalb prüfen wir bis zu {AUDYT.stron} Unterseiten, einige aus jedem Bereich und jeder Sprachversion, und nicht nur eine einzelne Adresse.</p>
       </Sekcja>
 
       <Sekcja id="ohne-konto" tytul="SEO Analyse kostenlos und ohne Konto: Vergleich mit Ahrefs Webmaster Tools und Search Console">

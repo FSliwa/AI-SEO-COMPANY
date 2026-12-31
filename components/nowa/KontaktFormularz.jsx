@@ -306,9 +306,9 @@ export default function KontaktFormularz() {
             {!formSubmitted && (
               <p className="nk-obietnica">
                 {t3(
-                  'Bez handlowca - odpowiada specjalista SEO w ≤\u00A024\u00A0h · bezpłatna wycena',
-                  'No sales rep - an SEO specialist replies in ≤\u00A024\u00A0h · free quote',
-                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in ≤\u00A024\u00A0Std. · kostenloses Angebot'
+                  'Bez handlowca - odpowiada specjalista SEO w ≤\u00A024\u00A0h\u00A0· bezpłatna wycena',
+                  'No sales rep - an SEO specialist replies in ≤\u00A024\u00A0h\u00A0· free quote',
+                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in ≤\u00A024\u00A0Std.\u00A0· kostenloses Angebot'
                 )}
               </p>
             )}
@@ -484,7 +484,7 @@ export default function KontaktFormularz() {
               )}
             </p>
 
-            <Guzik as="button" type="submit" className="nk-wyslij" disabled={isSubmitting || !hydrated}>
+            <Guzik as="button" type="submit" className="nk-wyslij" ikona={isSubmitting ? 'pierscien' : przyciskWyslane ? 'ptaszek' : 'sluchawka'} aria-busy={isSubmitting || undefined} disabled={isSubmitting || !hydrated}>
               {isSubmitting ? t3('Wysyłam…', 'Sending…', 'Wird gesendet…') : przyciskWyslane ? t3('Wysłane ✓', 'Sent ✓', 'Gesendet ✓') : t('btnSend').replace(/\s*→$/, '')}
             </Guzik>
             {/* „Co dalej” pod przyciskiem - to samo zdanie, które obiecują

@@ -17,11 +17,13 @@ import KadrPrzegladu from './panel/KadrPrzegladu';
 import PanelPodglad from './panel/PanelPodglad';
 import Rozlozony from './panel/Rozlozony';
 import Pytania from './panel/Pytania';
+import Porownanie from './narzedzia/r13-rn-Porownanie';
 import './panel/panel.css';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import { panelDemoUrl } from '@/lib/panel';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
+import '@/app/r13/narzedzia.css';
 
 
 const features = {
@@ -178,7 +180,7 @@ export default function PanelPageClient() {
                 {lang === 'pl' ? 'Otwórz demo bez logowania' : 'Open the demo, no login'}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={hash('kontakt', lang)} className="hero-btn-secondary" data-cta="panel_page_quote">
-                {lang === 'pl' ? 'Wyceń projekt' : 'Get a quote'}
+                {lang === 'pl' ? 'Wyceń projekt' : 'Get Proposal'}
               </a>
             </div>
             <Byline sciezka="/panel-klienta" />
@@ -228,6 +230,7 @@ export default function PanelPageClient() {
                 : 'A comparison with the reporting you will find at SEO agencies, based on a review of the price lists and service descriptions of 17 agencies in Poland (as of 25 October 2026). The middle column is a simplified typical portal that mainly shows keyword positions; some agencies offer more.'}
             </p>
           </Reveal>
+          <Porownanie lang={lang}>
           <div className="tabela-przewijana tabela-porownanie panel-tabela" role="region" aria-labelledby="porownanie" tabIndex={0}>
             <table role="table">
               <thead role="rowgroup">
@@ -237,16 +240,17 @@ export default function PanelPageClient() {
               </thead>
               <tbody role="rowgroup">
                 {compare.rows.map((r) => (
-                  <tr key={r.pl} role="row">
+                  <tr key={r.pl} role="row" tabIndex={0}>
                     <th role="rowheader" scope="row">{r[lang]}</th>
-                    <td role="cell">{r.pdf[lang === 'pl' ? 0 : 1]}</td>
-                    <td role="cell">{r.typ[lang === 'pl' ? 0 : 1]}</td>
+                    <td role="cell" className={r.pdf[0] === 'nie' ? 'rn-nie' : undefined}>{r.pdf[lang === 'pl' ? 0 : 1]}</td>
+                    <td role="cell" className={r.typ[0] === 'nie' ? 'rn-nie' : undefined}>{r.typ[lang === 'pl' ? 0 : 1]}</td>
                     <td role="cell">{lang === 'pl' ? 'tak' : 'yes'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </Porownanie>
           <p className="tabela-wskazowka tabela-wskazowka--porownanie" aria-hidden="true" />
           <div style={{ display: 'flex', marginTop: '1.75rem' }}>
             <a href={panelDemoUrl(lang)} className="btn btn-primary" data-cta="panel_page_compare_demo">{lang === 'pl' ? 'Sprawdź to w demo' : 'Check it in the demo'}</a>

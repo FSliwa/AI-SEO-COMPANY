@@ -3,6 +3,7 @@
 // AppleFaq (FAQPage JSON-LD), ZrodlaDe („Quellen”), Contact i Footer. Linkuje wewnętrznie wyłącznie do istniejących stron DE.
 
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleSchema from '@/components/ArticleSchema';
 import AnswerBox from '@/components/AnswerBox';
@@ -11,6 +12,7 @@ import CompareTable from '@/components/CompareTable';
 import AppleFaq from '@/components/service/AppleFaq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import R12Listy from '@/components/R12Listy';
 import { Link } from '@/i18n/routing';
 import { BylineDe, faqFuerAppleFaq } from '@/components/de/GeoBausteineDe';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
@@ -31,6 +33,7 @@ export default function BlogArtikelDe({ klucz, dane }) {
   return (
     <main style={{ backgroundColor: '#FFFFFF', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
+      <R12Listy />
       <Breadcrumbs parent={{ href: '/blog', pl: 'Blog', en: 'Blog', de: 'Blog' }} pl={dane.okruszek} en={dane.okruszek} de={dane.okruszek} />
       <ArticleSchema
         type="BlogPosting"
@@ -51,7 +54,7 @@ export default function BlogArtikelDe({ klucz, dane }) {
                 {dane.kategoria}
               </span>
             </div>
-            <h1 lang="de" style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', margin: '0 0 1.25rem', lineHeight: 1.1, letterSpacing: '-0.025em', hyphens: 'auto', overflowWrap: 'break-word' }}>
+            <h1 lang="de" className={klasaH1(wpis?.h1 ?? dane.h1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', margin: '0 0 1.25rem', lineHeight: 1.1, letterSpacing: '-0.025em', hyphens: 'auto', overflowWrap: 'break-word' }}>
               {wpis?.h1 ?? dane.h1}
             </h1>
             <BylineDe stand={dane.aktualisiert} />

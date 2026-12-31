@@ -3,6 +3,7 @@ import { hash } from '@/lib/anchors';
 import { tekstyHero } from '@/lib/heroNarzedzia';
 import Guzik from './Guzik';
 import KrzywaHero from './KrzywaHero';
+import Glebia from './r13-Glebia';
 
 export default function Hero({ lang }) {
   const t = tekstyHero(lang);
@@ -20,8 +21,10 @@ export default function Hero({ lang }) {
           <a href="#portfolio" className="odnosnik" data-cta="hero_portfolio">{t.ctaSecondary}</a>
         </div>
         {t.mikro && <p className="przypis nh-mikro">{t.mikro}</p>}
+        <p className="nh-dla-kogo"><span>{t.dlaKogo[0]}</span><span className="nh-przerwa"> · </span><span>{t.dlaKogo[1].replaceAll(' ', '\u00a0')}</span></p>
       </div>
       <KrzywaHero lang={lang} />
+      <Glebia cel="hero" />
     </section>
   );
 }

@@ -2,10 +2,12 @@
 
 // Okno panelu: wynik miesiąca, historia zmian i akceptacje. „Akceptuję” naprawdę działa (na danych przykładowych):
 // przycisk zmienia się w ptaszek, wpis przelatuje na górę historii, licznik spraw spada, a „Cofnij” to odwraca.
+// Gdy okno wejdzie na ekran, raz odgrywa się scena (ok. 4,5 s): kursor klika „Akceptuję”, wpis trafia do historii, kropka
+// przejeżdża po krzywej. Scena nie rusza fokusu i niczego nie ogłasza czytnikowi; dotyk, klik i klawisz ją przerywają.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { PODPISY, ZAPYTANIA, CEL } from '@/lib/nowa/panel';
-import { sciezka } from './krzywa';
+import { sciezka, naKrzywej } from './krzywa';
 import Ikona from './Ikony';
 
 const RUCH = { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
@@ -41,12 +43,72 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
   const cofnij = useRef(null);
   const skad = useRef(null);
   const czas = useRef(0);
+  const okno = useRef(null);
+  const rysunek = useRef(null);
+  const kropka = useRef(null);
+  const reczne = useRef(false); // fokus i komunikat tylko po działaniu użytkownika
+  const [kursor, setKursor] = useState(''); // '' | jedzie | klika
   const ile = stan === 'zrobione' ? 1 : 2;
 
   useEffect(() => () => clearTimeout(czas.current), []);
 
+  useEffect(() => {
+    const el = okno.current;
+    if (bezRuchu()) { const od = setTimeout(() => setStan('zrobione'), 0); return () => clearTimeout(od); }
+    if (!('IntersectionObserver' in window)) return undefined;
+    const zegary = [];
+    let klatka = 0;
+    let gra = false;
+    const przerwij = () => {
+      if (!gra) return;
+      gra = false;
+      zegary.forEach(clearTimeout);
+      cancelAnimationFrame(klatka);
+      if (kropka.current) kropka.current.style.transform = '';
+      setKursor('');
+      setStan((s) => (s === 'ptaszek' ? 'zrobione' : s));
+      sprzataj();
+    };
+    const sprzataj = () => ['pointerdown', 'keydown'].forEach((z) => window.removeEventListener(z, przerwij, true));
+    const przejazd = () => {
+      const k = kropka.current; const r = rysunek.current;
+      if (!k || !r) return;
+      const { width: w, height: h } = r.getBoundingClientRect();
+      const t0 = performance.now();
+      const krok = (teraz) => {
+        const p = Math.min(1, (teraz - t0) / 1500);
+        const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+        k.style.transform = `translate(${(e - 1) * w}px, ${(KONIEC - naKrzywej(WARTOSCI, e)) * h}px)`;
+        if (p < 1) { klatka = requestAnimationFrame(krok); return; }
+        k.style.transform = '';
+        k.animate([{ scale: 1 }, { scale: 1.9, offset: 0.4 }, { scale: 1 }], { duration: 700, easing: RUCH.easing });
+        gra = false;
+        sprzataj();
+      };
+      klatka = requestAnimationFrame(krok);
+    };
+    const scena = () => {
+      gra = true;
+      ['pointerdown', 'keydown'].forEach((z) => window.addEventListener(z, przerwij, true));
+      const po = (ms, f) => zegary.push(setTimeout(f, ms));
+      po(300, () => setKursor('jedzie'));
+      po(1050, () => { setKursor('klika'); setStan((s) => (s === 'czeka' ? 'ptaszek' : s)); });
+      po(1500, () => { skad.current = karta.current?.getBoundingClientRect(); setKursor(''); setStan('zrobione'); });
+      po(2300, przejazd);
+    };
+    const prog = Math.min(0.6, (0.6 * window.innerHeight) / Math.max(1, el.offsetHeight));
+    const o = new IntersectionObserver(([w]) => {
+      if (!w.isIntersecting) return;
+      o.disconnect();
+      scena();
+    }, { threshold: prog });
+    o.observe(el);
+    return () => { o.disconnect(); gra = true; przerwij(); };
+  }, []);
+
   const akceptuj = () => {
     if (stan !== 'czeka') return;
+    reczne.current = true;
     setStan('ptaszek');
     czas.current = setTimeout(() => {
       skad.current = karta.current?.getBoundingClientRect();
@@ -55,6 +117,7 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
     }, bezRuchu() ? 0 : 260);
   };
   const cofnijAkceptacje = () => {
+    reczne.current = true;
     skad.current = wpis.current?.getBoundingClientRect();
     setStan('czeka');
     setKomunikat(t.cofnieto(2));
@@ -68,13 +131,14 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
     if (stan === 'ptaszek' || byl === stan) return;
     const wraca = stan === 'czeka';
     const cel = wraca ? karta.current : wpis.current;
-    (wraca ? przycisk.current : cofnij.current)?.focus({ preventScroll: true });
+    const ruch = reczne.current ? RUCH : { ...RUCH, duration: 700 };
+    if (reczne.current) (wraca ? przycisk.current : cofnij.current)?.focus({ preventScroll: true });
     if (!cel || !skad.current || bezRuchu()) return;
     const na = cel.getBoundingClientRect();
-    cel.animate([{ transform: `translate(${skad.current.left - na.left}px, ${skad.current.top - na.top}px)` }, { transform: 'none' }], RUCH);
+    cel.animate([{ transform: `translate(${skad.current.left - na.left}px, ${skad.current.top - na.top}px)` }, { transform: 'none' }], ruch);
     const pozostale = lista.current ? [...lista.current.children].filter((el) => el !== cel) : [];
     const skok = wraca ? skad.current.height : -na.height;
-    pozostale.forEach((el) => el.animate([{ transform: `translateY(${skok}px)` }, { transform: 'none' }], RUCH));
+    pozostale.forEach((el) => el.animate([{ transform: `translateY(${skok}px)` }, { transform: 'none' }], { ...ruch, duration: 280 }));
   }, [stan]);
 
   const [przeglad, historia, akceptacje] = items;
@@ -85,11 +149,12 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
   const [pozOpis, poz] = odKonca(frazy.opis);
 
   return (
-    <div className="np-okno" role="group" aria-label={aria} data-lastmod="pomin">
+    <div className="np-okno" role="group" aria-label={aria} data-lastmod="pomin" ref={okno} data-bez-wejscia="">
       <div className="np-belka">
-        <Image unoptimized src="/nowa/logo-z-napisem-na-ciemne.svg" alt="AI SEO COMPANY" width={162} height={50} />
+        <Image unoptimized src="/marka/logo-na-ciemne.svg" alt="AI SEO COMPANY" width={148} height={36} />
         <span className="np-firma">{lang === 'de' ? 'Schreinerei Demo' : 'Stolarnia Demo'}</span>
         <span className="np-przyklad">{t.przyklad}</span>
+        <span className="np-klikaj">{t.klikaj}</span>
       </div>
 
       <div className="np-strefy">
@@ -99,7 +164,7 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
           <p className="np-cel">{widoki.przeglad.cel}</p>
           <div className="np-wykres" aria-hidden="true">
             <span className="np-linia-celu"><i>{CEL}</i></span>
-            <div className="np-rysunek" style={{ '--y': KONIEC }}>
+            <div className="np-rysunek" ref={rysunek} style={{ '--y': KONIEC }}>
               <div className="np-narasta">
                 <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
                   <path d={sciezka(WARTOSCI)} />
@@ -107,7 +172,7 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
                 <i />
               </div>
               <span className="kropka np-start" />
-              <span className="kropka np-koniec" />
+              <span className="kropka np-koniec" ref={kropka} />
             </div>
           </div>
           <ul className="np-liczby">
@@ -156,6 +221,7 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
                     <span>{sprawa.przycisk}</span>
                     <Ikona nazwa="ptaszek" />
                     <span className="ukryte">: {sprawa.tytul}</span>
+                    {kursor && <svg className="np-kursor" data-krok={kursor} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 2.500 20 13l-7 1.200L9.300 21z" /></svg>}
                   </button>
                 </div>
               )}

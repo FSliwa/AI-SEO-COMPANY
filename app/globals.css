@@ -62,9 +62,9 @@
   --shadow-floating: var(--w-cien-okno);
 
   /* Radii & Physics */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 28px;
   --radius-full: 9999px;
   --container-width: 1240px;
   --transition-fast: var(--r-d-std) var(--r-ease);
@@ -79,7 +79,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 100%; /* 1rem = 16 px w obu układach; rozmiary pisma są w zmiennych --t-* */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 
@@ -170,7 +170,7 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -179,7 +179,7 @@ button, input, select, textarea {
 }
 
 .section-tag span.asterisk {
-  font-size: 1.25rem;
+  font-size: var(--t-wstep);
   color: var(--color-primary);
   line-height: 1;
 }
@@ -196,7 +196,7 @@ button, input, select, textarea {
 }
 
 .section-header h2 {
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-size: var(--t-h2);
   margin-bottom: 1.1rem;
   color: var(--color-text-dark);
   font-weight: 700;
@@ -205,7 +205,7 @@ button, input, select, textarea {
 }
 
 .section-header p {
-  font-size: 1.125rem;
+  font-size: var(--t-tekst);
   color: var(--color-text-muted);
 }
 
@@ -217,7 +217,7 @@ button, input, select, textarea {
   gap: 0.6rem;
   padding: 0.95rem 2rem;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   border-radius: var(--radius-full);
   transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
   cursor: pointer;
@@ -275,15 +275,13 @@ button, input, select, textarea {
 
 .header.scrolled {
   background: rgba(246, 246, 244, 0.92);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
   padding: 0.9rem 0;
   box-shadow: var(--w-cien-karta);
   border-bottom: 1px solid var(--color-border);
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: var(--t-h4);
   font-weight: 700;
   color: var(--color-text-dark);
   letter-spacing: -0.02em;
@@ -302,7 +300,7 @@ button, input, select, textarea {
   padding: 0.7rem 1.4rem;
   border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--t-przypis);
   transition: color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), border-color var(--r-d-std) var(--r-ease), box-shadow var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease), transform var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease);
   box-shadow: var(--w-cien-karta);
 }
@@ -321,7 +319,7 @@ button, input, select, textarea {
   color: #FFFFFF;
   padding: 1rem 2rem;
   border-radius: 9999px;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -355,7 +353,7 @@ button, input, select, textarea {
   border: 1px solid #E2E2E2;
   padding: 1rem 2rem;
   border-radius: 9999px;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -470,7 +468,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   transform: translateX(-50%);
   background: var(--color-primary);
   color: #FFFFFF;
-  font-size: 0.75rem;
+  font-size: var(--t-przypis);
   padding: 0.25rem 0.95rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
@@ -500,7 +498,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 .kota-tab {
   padding: 0.6rem 1.3rem;
   border-radius: var(--radius-full);
-  font-size: 0.875rem;
+  font-size: var(--t-przypis);
   font-weight: 600;
   background: #FFFFFF;
   border: 1px solid var(--color-border);
@@ -593,7 +591,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .process-node-num {
-  font-size: 0.72rem;
+  font-size: var(--t-przypis);
   font-weight: 700;
   letter-spacing: 0.05em;
   opacity: 0.8;
@@ -601,7 +599,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .process-node-title {
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   font-weight: 700;
   line-height: 1.25;
   font-family: var(--font-space), system-ui, sans-serif;
@@ -708,7 +706,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   padding: 0.85rem 1.6rem;
   border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--t-tekst);
   box-shadow: var(--shadow-floating);
   display: flex;
   align-items: center;
@@ -798,7 +796,7 @@ body.has-cookie-banner .kota-floating-cta {
   .header-hire-btn { display: none !important; } /* Hidden in header on mobile to prevent overcrowding */
   /* Na telefonie sama ikona w kole 44x44, jak przycisk menu obok. */
   .logo {
-    font-size: 1.125rem !important;
+    font-size: var(--t-tekst) !important;
   }
 
   /* Global Section & Container Spacing Optimization (Apple Style) */
@@ -818,7 +816,7 @@ body.has-cookie-banner .kota-floating-cta {
     bottom: 1.25rem;
     right: 1.25rem;
     padding: 0.65rem 1.2rem;
-    font-size: 0.8125rem;
+    font-size: var(--t-przypis);
     min-height: 44px;
   }
 
@@ -863,13 +861,13 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* --- Article Content Formatting --- */
 .article-content {
-  font-size: 1.125rem;
+  font-size: var(--t-tekst);
   line-height: 1.65;
   color: var(--color-text-main);
 }
 
 .article-content h2 {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: var(--t-h3);
   color: var(--color-text-dark);
   margin-top: 3.5rem;
   margin-bottom: 1.5rem;
@@ -878,7 +876,7 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 .article-content h3 {
-  font-size: 1.5rem;
+  font-size: var(--t-h4);
   color: var(--color-text-dark);
   margin-top: 2.5rem;
   margin-bottom: 1.25rem;
@@ -928,7 +926,7 @@ body.has-cookie-banner .kota-floating-cta {
 .article-content code {
   background: rgba(0,0,0,0.05);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: monospace;
   font-size: 0.9em;
 }
@@ -942,9 +940,9 @@ body.has-cookie-banner .kota-floating-cta {
   max-width: 100%;
   margin: 0 0 1.75rem;
   padding: 1rem 1.15rem;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--w-papier-2, #FDF3EE);
-  border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1));
+  border: 0;
   line-height: 1.55;
 }
 
@@ -952,7 +950,7 @@ body.has-cookie-banner .kota-floating-cta {
   background: transparent;
   padding: 0;
   border-radius: 0;
-  font-size: 0.875rem;
+  font-size: var(--t-przypis);
 }
 
 .article-content table {
@@ -991,12 +989,12 @@ body.has-cookie-banner .kota-floating-cta {
 }
 @media (min-width: 641px) and (max-width: 899.98px) {
   .article-content table:has(tr > :nth-child(7)) { min-width: max-content !important; }
-  .article-content table:not(:has(tr > :nth-child(7))) :is(th, td) { padding: 12px; font-size: 0.875rem; }
+  .article-content table:not(:has(tr > :nth-child(7))) :is(th, td) { padding: 12px; font-size: var(--t-przypis); }
 }
 @media (max-width: 640px) { .article-content table { min-width: max-content !important; } }
 /* Jeden styl tabel w artykułach (CompareTable i zwykłe tabele): zawijanie tekstu,
    na telefonie tabela ma 560 px i przewija się w kontenerze. */
-.article-content .tabela-artykulu table { min-width: 0 !important; margin-bottom: 0; font-size: 1rem; }
+.article-content .tabela-artykulu table { min-width: 0 !important; margin-bottom: 0; font-size: var(--t-tekst); }
 .article-content .tabela-artykulu th,
 .article-content .tabela-artykulu td { white-space: normal; max-width: none; padding: 0.75rem 1rem; }
 .article-content .tabela-artykulu th { font-weight: 700; }
@@ -1012,7 +1010,7 @@ body.has-cookie-banner .kota-floating-cta {
     radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 0 0 / 14px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 100% 0 / 14px 100% no-repeat scroll;
 }
-.tabela-wskazowka { display: none; margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--w-tusz-2, #555); }
+.tabela-wskazowka { display: none; margin: 0.5rem 0 0; font-size: var(--t-przypis); color: var(--w-tusz-2, #555); }
 @media (max-width: 899px) {
   .tabela-wskazowka { display: block; }
   .tabela-wskazowka::after { content: 'Przewiń tabelę w bok'; }
@@ -1035,7 +1033,7 @@ body.has-cookie-banner .kota-floating-cta {
     overflow-wrap: break-word !important;
   }
   .impressum-tabela th {
-    font-size: 0.8125rem;
+    font-size: var(--t-przypis);
     color: var(--w-tusz-2);
   }
 }
@@ -1047,7 +1045,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Article Content Formatting */
 .article-content {
-  font-size: 1.125rem;
+  font-size: var(--t-tekst);
   line-height: 1.6;
   color: #111111;
 }
@@ -1055,14 +1053,14 @@ body.has-cookie-banner .kota-floating-cta {
   margin-bottom: 1.5rem;
 }
 .article-content h2 {
-  font-size: 1.75rem;
+  font-size: var(--t-h3);
   font-weight: 700;
   color: #111111;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
 .article-content h3 {
-  font-size: 1.25rem;
+  font-size: var(--t-wstep);
   font-weight: 700;
   color: #111111;
   margin-top: 1.5rem;
@@ -1087,7 +1085,7 @@ body.has-cookie-banner .kota-floating-cta {
 }
 
 .article-content .lead {
-  font-size: 1.5rem;
+  font-size: var(--t-h4);
   color: #111111;
   line-height: 1.5;
   margin-bottom: 2.5rem;
@@ -1161,7 +1159,7 @@ body.has-cookie-banner .kota-floating-cta {
      would now outrank the H1 it follows, so it scales with it. */
   .subpage-hero h1 + div + div,
   .subpage-hero h1 + div + h2 {
-    font-size: clamp(1.5rem, 6.4vw, 2rem) !important;
+    font-size: var(--t-h3) !important;
     line-height: 1.2 !important;
   }
 }
@@ -1302,7 +1300,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 .portfolio-title {
   color: #111111;
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  font-size: var(--t-h2);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.04;
@@ -1352,7 +1350,7 @@ textarea,
   max-width: 1440px;
   margin: 0 auto;
   padding: 108px 24px 0;
-  font-size: 0.8125rem;
+  font-size: var(--t-przypis);
   color: #86868B;
   position: relative;
   z-index: 1;
@@ -1483,7 +1481,7 @@ body:has(.hero) .header:not(.scrolled) :focus-visible,
    wyzej obejmowal tylko puste fragmenty inline (0 px widocznego fokusu), a
    wczesniej domyslny outline:auto rysowal sie wokol karty. Obrys idzie wiec
    na dziecko - karta siatki 4945 px przy 5,62:1. */
-.blog-grid a:focus-visible { outline: none; }
+.blog-grid a:not(.blog-filtr-spis):focus-visible { outline: none; }
 .blog-grid a:focus-visible > div { outline: 3px solid #E1532C; outline-offset: 2px; }
 
 /* Weryfikacja etapu 5, P2: przy otwartym menu na telefonie (375x667) przycisk

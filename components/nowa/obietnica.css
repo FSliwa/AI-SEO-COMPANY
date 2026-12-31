@@ -1,0 +1,15 @@
+/* Pas obietnicy pod cenami. Przedrostek obt-. */
+@layer sekcje {
+  .obt { display: grid; gap: 0 clamp(24px, 3vw, 48px); padding: 0; list-style: none; }
+  .obt > li { padding-block: 18px; border-top: 2px solid var(--czarny); font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; }
+  .obt-cel { display: grid; justify-items: start; gap: 6px; font-weight: 500; }
+  .obt-gratis { font-size: var(--t-wstep); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
+  @media (min-width: 1000px) {
+    .obt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); }
+    .obt > li { padding-block: 22px 0; }
+  }
+}
+
+/* Poza warstwą: stare arkusze zerują odstępy list, a kreska nie może dotykać tekstu. */
+html .obt > li { padding-block: 18px; }
+@media (min-width: 1000px) { html .obt > li { padding-block: 22px 0; } }

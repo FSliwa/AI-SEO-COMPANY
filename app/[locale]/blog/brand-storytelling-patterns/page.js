@@ -68,7 +68,7 @@ export default async function ArticleBrandStorytellingPatterns({ params }) {
               Content strategy
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Convert More Customers: 5 Brand Storytelling Patterns for B2B and SMEs
           </h1>
           <Byline sciezka="/blog/brand-storytelling-patterns" takzeEn />
@@ -340,7 +340,7 @@ function ArtykulStorytellingMarki({ locale }) {
               Strategia treści
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Storytelling marki: 5 wzorców dla B2B i mniejszych firm
           </h1>
           <Byline sciezka="/blog/storytelling-marki" />

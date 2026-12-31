@@ -35,17 +35,18 @@
     /* Pismo: Montserrat, dwie grubości (500 i 700). */
     --t-przypis: 0.875rem;
     --t-tekst: 1.0625rem;
-    --t-wstep: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
-    --t-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
-    --t-h3: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
-    --t-h2: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
-    --t-h1: clamp(2.375rem, 1.35rem + 4.1vw, 5rem);
-    --t-liczba: clamp(4.5rem, 2rem + 11vw, 12.5rem);
+    --t-wstep: 1.25rem;
+    --t-h4: 1.5rem;
+    --t-h3: clamp(1.625rem, 1.35rem + 0.9vw, 2rem);
+    --t-h2: clamp(1.875rem, 1.35rem + 1.85vw, 3rem);
+    --t-h1: clamp(2.375rem, 1.35rem + 4.1vw, 5rem);      /* strona główna */
+    --t-h1-pod: clamp(2.25rem, 1.35rem + 3.1vw, 4rem);  /* podstrony */
+    --t-liczba: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);    /* tylko wyniki klientów */
 
     /* Odstępy */
     --margines: clamp(20px, 5vw, 80px);
     --szer: 1440px;
-    --rytm: clamp(80px, 10vw, 152px);
+    --rytm: clamp(72px, 7.6vw, 112px);
     --naglowek: 76px;
 
     /* Ruch: jedna krzywa, trzy czasy */
@@ -55,9 +56,12 @@
     --dlugo: 700ms;
 
     --promien: 28px;
+    --dziel: 28 10 10; /* nagłówki DE: dzielą się tylko słowa od 28 liter (telefon: od 22) */
   }
+  /* Najwęższe telefony: „pozycjonowanie?” i „Geschäftsbedingungen” mieszczą się w jednym wierszu. */
+  @media (max-width: 359.98px) { :root { --t-h1-pod: 1.875rem; } }
   @media (max-width: 767.98px) { :root { --naglowek: 64px; } }
-  @media (max-width: 599.98px) { :root { --rytm: 72px; --t-tekst: 1rem; --t-wstep: 1.0625rem; } }
+  @media (max-width: 599.98px) { :root { --dziel: 22 8 8; --rytm: 56px; --t-tekst: 1rem; --t-wstep: 1.125rem; --t-h4: 1.25rem; } }
 
   body {
     font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
@@ -91,18 +95,27 @@
   .tytul { display: grid; gap: clamp(8px, 1vw, 14px); }
   .tytul .tytul-h { max-width: 19ch; }
   .tytul h2, .tytul .tytul-h { font-size: var(--t-h2); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
-  .tytul-nad { font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.625rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: var(--drugi); }
+  .tytul-nad { font-size: var(--t-wstep); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: var(--drugi); }
   .naglowek-sekcji { display: grid; gap: 16px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4.45vw, 64px); }
-  @media (min-width: 1000px) { .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; } }
+  @media (min-width: 1000px) { .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+    /* Wstęp zaczyna się na wysokości H2, nie małej linii nad nim. */
+    .naglowek-sekcji:has(.tytul-nad) > .wstep { padding-top: 2.25rem; }
+  }
   .wstep { max-width: 56ch; font-size: var(--t-wstep); line-height: 1.55; color: var(--drugi); }
-  .przypis { font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
+  /* Reszta długiego opisu. Na komputerze wersja „telefon” jest zwykłym dalszym ciągiem akapitu. */
+  .reszta > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.015em; }
+  .reszta > summary::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; translate: 0 -2px; rotate: 45deg; transition: rotate var(--norma) var(--luk), translate var(--norma) var(--luk); }
+  .reszta[open] > summary::after { translate: 0 3px; rotate: 225deg; }
+  @media (min-width: 1000px) { .reszta--telefon > summary { display: none; } .reszta--telefon > p { margin-top: 0.5em; } }
+
+  .przypis { max-width: 40em; font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
 
   /* ---------- Biały pasek od lewej krawędzi ekranu ---------- */
   .pasek {
     width: fit-content; max-width: calc(100% + var(--do-krawedzi) - 0px);
     margin-left: calc(-1 * var(--do-krawedzi)); padding: 0.62em 1.35em 0.62em var(--do-krawedzi);
     border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny);
-    font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em;
+    font-size: var(--t-wstep); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em;
   }
   .szer, .do-krawedzi { --do-krawedzi: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
 
@@ -111,7 +124,7 @@
     --tlo: var(--czarny); --napis: var(--bialy); --kolo: var(--pomarancz); --ikona: var(--bialy);
     display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; padding: 8px 8px 8px 28px;
     border-radius: 999px; background: var(--tlo); color: var(--napis);
-    font-size: 1.125rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-align: left;
+    font-size: var(--t-tekst); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-align: left;
     transition: scale var(--szybko) var(--luk);
   }
   .guzik--jasny { --tlo: var(--bialy); --napis: var(--czarny); }
@@ -128,9 +141,9 @@
   }
 
   /* ---------- Karta połączenia (przedmiot: zaokrąglona, leży na polu) ---------- */
-  .polaczenie { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); width: fit-content; padding: clamp(16px, 1.5vw, 24px) clamp(18px, 1.7vw, 28px) clamp(16px, 1.5vw, 24px) clamp(22px, 2.2vw, 36px); border-radius: clamp(24px, 2.4vw, 36px); background: var(--bialy); color: var(--czarny); }
-  .polaczenie-maly { display: block; font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.1875rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary); }
-  .polaczenie-duzy { display: block; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
+  .polaczenie { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); width: fit-content; padding: clamp(16px, 1.5vw, 24px) clamp(18px, 1.7vw, 28px) clamp(16px, 1.5vw, 24px) clamp(22px, 2.2vw, 36px); border-radius: 28px; background: var(--bialy); color: var(--czarny); }
+  .polaczenie-maly { display: block; font-size: var(--t-tekst); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary); }
+  .polaczenie-duzy { display: block; font-size: var(--t-h3); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
   .polaczenie .kolo { --kolo: var(--pomarancz); --ikona: var(--bialy); width: clamp(52px, 4.4vw, 68px); height: clamp(52px, 4.4vw, 68px); }
 
   .kropka { width: 18px; height: 18px; border: 4px solid var(--bialy); border-radius: 50%; background: var(--czarny); }

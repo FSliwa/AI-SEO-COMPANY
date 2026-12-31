@@ -9,6 +9,8 @@
 import { Link } from '@/i18n/routing';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { hrefWJezyku } from '@/lib/linkiEn';
+import './R12Powiazane.css';
+import Ikona from '@/components/nowa/Ikony';
 
 const USLUGI = {
   '/pozycjonowanie-stron-internetowych': {
@@ -91,13 +93,13 @@ export default function PowiazaneUslugi({ locale = 'pl', bez, items = [], tytul 
         <h2 id={id} className="powiazane-h2">
           {tytul ?? (en ? 'Related services' : 'Powiązane usługi')}
         </h2>
-        <ul className={linki.length === 3 ? 'powiazane-lista powiazane-lista--3' : 'powiazane-lista'} style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${linki.length === 1 ? 420 : 260}px), 1fr))` }}>
+        <ul className="pw" data-ile={linki.length}>
           {linki.map((l) => (
             <li key={l.href}>
-              <Link href={l.cel} className="powiazane-karta">
-                <span className="powiazane-tytul">{l.dane[0].charAt(0).toUpperCase() + l.dane[0].slice(1)}</span>
-                <span className="powiazane-opis">{l.dane[1]}</span>
-                <span className="powiazane-strzalka" aria-hidden="true">{'\u2192'}</span>
+              <Link href={l.cel} className="pw-pole">
+                <span className="pw-tytul">{l.dane[0].charAt(0).toUpperCase() + l.dane[0].slice(1)}</span>
+                <span className="pw-opis">{l.dane[1]}</span>
+                <span className="pw-strzalka" aria-hidden="true"><Ikona nazwa="strzalka" /></span>
               </Link>
             </li>
           ))}

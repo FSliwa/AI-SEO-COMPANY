@@ -82,7 +82,7 @@ export default async function ArticleUXAudit({ params }) {
             </span>
           </div>
 
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 

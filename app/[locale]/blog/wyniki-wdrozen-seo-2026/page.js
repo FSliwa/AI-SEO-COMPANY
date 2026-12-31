@@ -81,7 +81,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
               Analiza SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Wyniki wdrożeń SEO w 2026: dane GSC z sześciu domen
           </h1>
           <Byline sciezka="/blog/wyniki-wdrozen-seo-2026" />
@@ -174,7 +174,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
               <p>Wynik w GSC: <strong>7,71 tys. wyświetleń i 28 kliknięć w 92 dni (22.05-21.08.2026)</strong> - drugi wynik wyświetleń w zestawieniu, ale nierówny: po lipcowym szczycie (1 446 wyświetleń w tygodniu 4-10.07) nastąpił spadek w sierpniu do 314 wyświetleń w ostatnim tygodniu pomiaru. Publikujemy tę domenę świadomie jako przykład wahań nowej domeny w konkurencyjnej niszy, a nie ukończonego sukcesu.</p>
 
               <h2 id="tql">TQL: pierwsze pozycje w 18 dni od startu</h2>
-              <p>Punkt startowy: firma wdrażająca normy ISO, strona świeżo uruchomiona. Okno pomiaru celowo krótkie - 18 dni od startu (5-22.08.2026) - bo pokazuje najciekawszy moment: jak szybko Google zaczyna wystawiać nową domenę.</p>
+              <p>Punkt startowy: <Link href="/seo-dla-firm-szkoleniowych-i-iso">firma wdrażająca normy ISO</Link>, strona świeżo uruchomiona. Okno pomiaru celowo krótkie - 18 dni od startu (5-22.08.2026) - bo pokazuje najciekawszy moment: jak szybko Google zaczyna wystawiać nową domenę.</p>
               <p>Wynik w GSC: <strong>296 wyświetleń, 2 kliknięcia i średnia pozycja 34,6</strong> w pierwszych 18 dniach (5-22.08.2026). Pozycja w czwartej dziesiątce niecałe trzy tygodnie po starcie to punkt wyjścia do pracy o pozycje w pierwszej dziesiątce - nie jej koniec; wartością tego pomiaru jest tempo wejścia do indeksu i pierwszych rankingów.</p>
 
               <h2 id="stefbud">STEF-BUD: 219 kliknięć i wysoka widoczność B2B</h2>

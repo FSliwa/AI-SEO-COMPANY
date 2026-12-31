@@ -1,74 +1,113 @@
 'use client';
 
-// Stopka nowej strony. Linki, teksty, warunki języków i publikacji jak w components/Footer.jsx (stary komponent
-// zostaje bez zmian). Na telefonie grupy linków w <details>; dane firmy, telefon i e-mail zawsze widoczne.
+// Stopka: jedno menu z całą nawigacją serwisu (źródło: useMenu.js). Linki spoza menu nagłówka dochodzą do swoich grup, o ile ich
+// tekst jeszcze w menu nie stoi. Kolejność: telefon i e-mail, pas z social mediami, menu, dane firmy. Na telefonie grupy w <details>.
 import { useEffect, useRef } from 'react';
-import { useParams } from 'next/navigation';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import NextLink from 'next/link';
-import { usePathname, getPathname } from '@/i18n/routing';
+import { getPathname } from '@/i18n/routing';
 import { Link } from './Lacze';
 import { tr } from '@/lib/shellDe';
 import { maWersjeDe, STRONY_DE } from '@/lib/stronyDe';
-import { homeHash } from '@/lib/anchors';
 import { tylkoPl, celPrzelacznikaEn } from '@/lib/plOnly';
 import { blogPosts, isPostAvailableIn } from '@/lib/blogPosts';
-import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { track } from '@/lib/track';
+import { homeHash } from '@/lib/anchors';
 import { GODZINY_TEKST } from '@/lib/godziny';
-import { BIURO, SIEDZIBA, ETYKIETY, REJESTR, adresLinia } from '@/lib/firma';
-import { TELEFON, MAIL } from './useMenu';
+import { BIURO, SIEDZIBA, ETYKIETY, REJESTR, PROFILE_FIRMY, adresLinia } from '@/lib/firma';
+import useMenu, { TELEFON, MAIL } from './useMenu';
+import Ikona from './Ikony';
 import './stopka.css';
 
 // Kod pocztowy, numer lokalu i zakres godzin nie łamią się na łączniku.
 const bezLamania = (tekst) => String(tekst).split(/(\S+-\S+)/).map((cz, i) => (i % 2 ? <span key={i} className="st-razem">{cz}</span> : cz));
 
-function Grupa({ nazwa, children }) {
+// Tylko profile sprawdzone i wpisane do lib/firma.js.
+const SPOLECZNOSCI = [
+  { id: 'linkedin', nazwa: 'LinkedIn', href: PROFILE_FIRMY.linkedinFirma },
+  { id: 'facebook', nazwa: 'Facebook', href: PROFILE_FIRMY.facebook },
+].filter((s) => s.href);
+
+function Grupa({ nazwa, id, children }) {
   return (
-    <details className="st-grupa" open>
+    <details className={`st-grupa st-grupa--${id}`} open>
       <summary>{nazwa}</summary>
       <ul>{children}</ul>
     </details>
   );
 }
 
-export default function Stopka() {
-  const lang = useLocale();
-  const navT = useTranslations('nav');
-  const t = useTranslations('footer');
-  const pathname = usePathname();
-  const params = useParams();
-  const sciezka = pathname && pathname.includes('[')
-    ? pathname.replace(/\[(?:\.\.\.)?([^\]]+)\]/g, (_, klucz) => {
-      const v = params?.[klucz];
-      return Array.isArray(v) ? v.join('/') : String(v ?? '');
-    })
-    : pathname;
-  // Link tylko do strony, która istnieje w tym języku i jest opublikowana; inaczej brak pozycji.
-  const deTylko = lang === 'de' && (STRONY_DE[sciezka]?.tylkoDe === true || !STRONY_DE[sciezka]);
-  const naDe = (href) => lang !== 'de' || maWersjeDe(href);
-  const hrefStopki = (href) => (lang === 'de' ? (maWersjeDe(href) ? href : null) : ((lang === 'pl' || !tylkoPl(href)) ? hrefJesliOpublikowana(href) : null));
-  const hrefSprawdzarki = hrefStopki('/sprawdz-widocznosc-w-ai');
-  const hrefZmianyAgencji = hrefStopki('/zmiana-agencji-seo');
-  const hrefPorownan = hrefStopki('/porownania');
-  const hrefNarzedzi = hrefStopki('/narzedzia');
-  const hrefRaportow = hrefStopki('/raporty-ai');
-  const hrefWizytowki = hrefStopki('/pozycjonowanie-wizytowki-google');
-  const hrefCopywritingu = hrefStopki('/copywriting-seo');
-  const hrefLinkBuildingu = hrefStopki('/link-building');
-  const hrefWordpress = hrefStopki('/pozycjonowanie-wordpress');
-  const hrefWebflow = hrefStopki('/pozycjonowanie-webflow');
-  const hrefMazowsze = hrefStopki('/pozycjonowanie-stron-mazowsze');
-  const drugiJezyk = lang === 'pl' ? 'en' : 'pl';
-  const zmianaJezyka = (to) => () => track('language_switch', { from: lang, to, page_path: pathname });
-  const numer = lang === 'pl' ? '518 815 055' : '+48 518 815 055';
+// Pozycja z useMenu: gotowy adres (kotwica, panel), adres DE albo klucz trasy.
+function Cel({ l, className, children }) {
+  const wspolne = { className, 'data-cta': l.cta };
+  if (l.zewn) return <a href={l.zewn} {...wspolne}>{children}</a>;
+  if (l.adres) return <NextLink href={l.adres} prefetch={false} {...wspolne}>{children}</NextLink>;
+  return <Link href={l.hash ? { pathname: l.href, hash: l.hash } : l.href} prefetch={false} {...wspolne}>{children}</Link>;
+}
 
-  // Telefon: grupy zwinięte. Komputer: zawsze otwarte, a nagłówek grupy nie jest przystankiem Tab.
+export default function Stopka() {
+  const t = useTranslations('footer');
+  const navT = useTranslations('nav');
+  const { lang, x, sciezka, naDe, hrefMenu, grupyMenu, kafle, jezyki, onLangClick, logowanie } = useMenu();
+  const numer = lang === 'pl' ? '518 815 055' : '+48 518 815 055';
+  const deTylko = lang === 'de' && (STRONY_DE[sciezka]?.tylkoDe === true || !STRONY_DE[sciezka]);
+  const hrefSprawdzarki = hrefMenu('/sprawdz-widocznosc-w-ai');
+  const hrefZmianyAgencji = hrefMenu('/zmiana-agencji-seo');
+  const hrefPorownan = hrefMenu('/porownania');
+  const hrefNarzedzi = hrefMenu('/narzedzia');
+  const hrefRaportow = hrefMenu('/raporty-ai');
+  const hrefWizytowki = hrefMenu('/pozycjonowanie-wizytowki-google');
+  const hrefCopywritingu = hrefMenu('/copywriting-seo');
+  const hrefLinkBuildingu = hrefMenu('/link-building');
+  const hrefWordpress = hrefMenu('/pozycjonowanie-wordpress');
+  const hrefWebflow = hrefMenu('/pozycjonowanie-webflow');
+  const hrefMazowsze = hrefMenu('/pozycjonowanie-stron-mazowsze');
+  const drugiJezyk = lang === 'pl' ? 'en' : 'pl';
+  const zmianaJezyka = (to) => () => track('language_switch', { from: lang, to, page_path: sciezka });
+
+  // Linki stopki, których nie ma w menu nagłówka. Zostają wszystkie różne teksty; powtórzone teksty wypadają.
+  const wMenu = new Set(grupyMenu.flatMap((g) => g.linki.map((l) => l.tekst)));
+  const tylkoNowe = (lista) => lista.filter((l) => l && !wMenu.has(l.tekst) && wMenu.add(l.tekst));
+  const uslugiSeo = tylkoNowe([
+    { id: 'st-0', href: '/pozycjonowanie-stron-internetowych', tekst: tr(lang, 'Pozycjonowanie stron WWW', 'Website SEO') },
+    { id: 'st-1', href: '/audyt-seo', tekst: tr(lang, 'Audyt SEO i analiza', 'SEO Audit & Analysis') },
+    naDe('/projektowanie-stron-internetowych') && { id: 'st-2', href: '/projektowanie-stron-internetowych', tekst: tr(lang, 'Projektowanie stron WWW', 'Web Design') },
+    naDe('/seo-lokalne-warszawa') && { id: 'st-3', href: '/seo-lokalne-warszawa', tekst: tr(lang, 'SEO Lokalne Warszawa', 'Local SEO Warsaw') },
+    hrefWizytowki && { id: 'st-4', href: hrefWizytowki, tekst: tr(lang, 'Pozycjonowanie wizytówki Google', 'Google Business Profile') },
+    hrefCopywritingu && { id: 'st-5', href: hrefCopywritingu, tekst: tr(lang, 'Copywriting SEO', 'SEO Copywriting') },
+    hrefLinkBuildingu && { id: 'st-6', href: hrefLinkBuildingu, tekst: tr(lang, 'Link building', 'Link Building') },
+    hrefWordpress && { id: 'st-7', href: hrefWordpress, tekst: tr(lang, 'Pozycjonowanie WordPress', 'WordPress SEO') },
+    hrefWebflow && { id: 'st-8', href: hrefWebflow, tekst: tr(lang, 'Pozycjonowanie Webflow', 'Webflow SEO') },
+    hrefMazowsze && { id: 'st-9', href: hrefMazowsze, tekst: tr(lang, 'Pozycjonowanie Mazowsze', 'Local SEO Mazovia') },
+    { id: 'st-10', href: '/pozycjonowanie-w-ai', tekst: tr(lang, 'Pozycjonowanie w AI', 'AI Search Optimization') },
+    lang === 'pl' && { id: 'st-11', href: '/pozycjonowanie-stron-w-niemczech', tekst: 'Pozycjonowanie w Niemczech' },
+    lang === 'en' && { id: 'st-12', adres: '/en/ai-visibility-tracking', tekst: 'AI Visibility Tracking' },
+    lang === 'en' && { id: 'st-13', adres: '/en/b2b-seo-agency', tekst: 'B2B SEO Agency' },
+    lang === 'en' && { id: 'st-14', adres: '/en/seo-agency-poland', tekst: 'SEO Agency in Poland' },
+  ]);
+  const nawigacja = tylkoNowe([
+    { id: 'st-0', href: '/o-nas', tekst: tr(lang, 'O nas (E-E-A-T)', 'About Us') },
+    { id: 'st-1', href: '/pozycjonowanie-stron-internetowych', tekst: tr(lang, 'Pozycjonowanie stron', 'SEO Services') },
+    { id: 'st-2', href: '/audyt-seo', tekst: tr(lang, 'Audyt SEO', 'SEO Audit') },
+    { id: 'st-3', href: '/cennik-pozycjonowania', tekst: navT('pricing') },
+    naDe('/blog') && { id: 'st-4', href: '/blog', tekst: lang === 'pl' ? 'Blog SEO' : 'SEO Blog' },
+    naDe('/panel-klienta') && { id: 'st-5', href: '/panel-klienta', tekst: tr(lang, 'Panel klienta', 'Client Portal') },
+    hrefSprawdzarki && { id: 'st-6', href: hrefSprawdzarki, tekst: tr(lang, 'Sprawdź widoczność w AI', 'AI visibility check') },
+    hrefZmianyAgencji && { id: 'st-7', href: hrefZmianyAgencji, tekst: tr(lang, 'Zmiana agencji SEO', 'Switching SEO agencies') },
+    hrefPorownan && { id: 'st-8', href: hrefPorownan, tekst: tr(lang, 'Porównania', 'Comparisons') },
+    hrefNarzedzi && { id: 'st-9', href: hrefNarzedzi, tekst: tr(lang, 'Narzędzia', 'Free tools') },
+    hrefRaportow && { id: 'st-10', href: hrefRaportow, tekst: tr(lang, 'Raporty i dane', 'Research & Data') },
+  ]);
+  // Krótkie grupy razem w pierwszej kolumnie, żeby kolumny miały podobną wysokość.
+  const KOLEJNOSC = ['start', 'ai', 'wiedza', 'uslugi', 'narzedzia', 'firma'];
+  const grupy = [...grupyMenu].sort((a, b) => KOLEJNOSC.indexOf(a.id) - KOLEJNOSC.indexOf(b.id)).map((g) => ({ ...g, linki: [...g.linki, ...(g.id === 'uslugi' ? uslugiSeo : g.id === 'firma' ? nawigacja : [])].map((l) => ({ ...l, id: `${g.id}-${l.id}` })) }));
+
+  // Telefon: otwarta tylko pierwsza grupa. Komputer: wszystkie, a nagłówek grupy nie jest przystankiem Tab.
   const ref = useRef(null);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767.98px)');
-    const ustaw = () => ref.current?.querySelectorAll('.st-grupa').forEach((d) => {
-      d.open = !mq.matches;
+    const ustaw = () => ref.current?.querySelectorAll('.st-grupa').forEach((d, i) => {
+      d.open = !mq.matches || i === 0;
       d.firstElementChild.tabIndex = mq.matches ? 0 : -1;
     });
     ustaw();
@@ -90,19 +129,53 @@ export default function Stopka() {
         <a href={`mailto:${MAIL}`} className="st-mail" data-cta="footer">{MAIL}</a>
       </div>
 
-      <div className="st-kolumny szer">
-        <Grupa nazwa={tr(lang, 'Nawigacja', 'Navigation')}>
-          <li><Link href="/o-nas" prefetch={false}>{tr(lang, 'O nas (E-E-A-T)', 'About Us')}</Link></li>
-          <li><Link href="/pozycjonowanie-stron-internetowych" prefetch={false}>{tr(lang, 'Pozycjonowanie stron', 'SEO Services')}</Link></li>
-          <li><Link href="/audyt-seo" prefetch={false}>{tr(lang, 'Audyt SEO', 'SEO Audit')}</Link></li>
-          <li><Link href="/cennik-pozycjonowania" prefetch={false}>{navT('pricing')}</Link></li>
-          {naDe('/blog') && <li><Link href="/blog" prefetch={false}>{lang === 'pl' ? 'Blog SEO' : 'SEO Blog'}</Link></li>}
-          {naDe('/panel-klienta') && <li><Link href="/panel-klienta" prefetch={false}>{tr(lang, 'Panel klienta', 'Client Portal')}</Link></li>}
-          {hrefSprawdzarki && <li><Link href={hrefSprawdzarki} prefetch={false}>{tr(lang, 'Sprawdź widoczność w AI', 'AI visibility check')}</Link></li>}
-          {hrefZmianyAgencji && <li><Link href={hrefZmianyAgencji} prefetch={false}>{tr(lang, 'Zmiana agencji SEO', 'Switching SEO agencies')}</Link></li>}
-          {hrefPorownan && <li><Link href={hrefPorownan} prefetch={false}>{tr(lang, 'Porównania', 'Comparisons')}</Link></li>}
-          {hrefNarzedzi && <li><Link href={hrefNarzedzi} prefetch={false}>{tr(lang, 'Narzędzia', 'Free tools')}</Link></li>}
-          {hrefRaportow && <li><Link href={hrefRaportow} prefetch={false}>{tr(lang, 'Raporty i dane', 'Research & Data')}</Link></li>}
+      <div className="st-pas szer">
+        <ul className="st-spolecznosci" aria-label={x('Media społecznościowe', 'Social media', 'Soziale Medien')}>
+          {SPOLECZNOSCI.map((s) => (
+            <li key={s.id}>
+              <a href={s.href} target="_blank" rel="me noopener" data-cta={`footer_${s.id}`} aria-label={`${s.nazwa}, AI SEO COMPANY (${x('nowa karta', 'new tab', 'neuer Tab')})`}>
+                <span className="st-znak"><Ikona nazwa={s.id} /></span>
+                <span>{s.nazwa} <span className="st-konto">AI SEO COMPANY</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="st-pas-prawo">
+          <nav className="st-jezyki" aria-label={x('Język strony', 'Site language', 'Sprache')}>
+            {jezyki.map((j) => (
+              <NextLink key={j.kod} href={j.href} hrefLang={j.kod} lang={j.kod} prefetch={false} aria-current={j.aktywny ? 'true' : undefined} onClick={() => onLangClick(j.kod)}>{j.nazwa}</NextLink>
+            ))}
+          </nav>
+          <a href={logowanie} className="st-login" aria-label={x('Zaloguj się do panelu klienta', 'Log in to the client portal', 'Login im Kundenportal')}>
+            <Ikona nazwa="osoba" />{x('Zaloguj się', 'Log in', 'Login')}
+          </a>
+        </div>
+      </div>
+
+      <div className="st-kafle szer">
+        {kafle.map((k) => (
+          <Cel key={k.id} l={k} className={`st-kafel st-kafel--${k.id}`}>
+            <span>{k.tekst}</span>
+            <span className="st-kafel-kolo"><Ikona nazwa={k.ikona} /></span>
+          </Cel>
+        ))}
+      </div>
+
+      <nav className="st-menu szer" aria-label={x('Menu główne', 'Main menu', 'Hauptmenü')}>
+        {grupy.map((g) => (
+          <Grupa key={g.id} id={g.id} nazwa={g.id === 'uslugi' ? x('Usługi SEO', 'SEO Services', 'SEO Leistungen') : g.etykieta}>
+            {g.linki.map((l) => <li key={l.id}><Cel l={l}>{l.tekst}</Cel></li>)}
+          </Grupa>
+        ))}
+        <Grupa id="kontakt" nazwa={tr(lang, 'Kontakt', 'Contact')}>
+          <li><address>{ETYKIETY.biuro[lang]}: {bezLamania(adresLinia(BIURO, lang))}</address></li>
+          <li><Link href={homeHash('kontakt', lang)} data-cta="footer">{tr(lang, 'Formularz Wyceny', 'Get Proposal Form')}</Link></li>
+          <li><Link href="/cookies" prefetch={false}>{tr(lang, 'Polityka Prywatności', 'Privacy Policy')}</Link></li>
+          <li><Link href="/regulamin" prefetch={false}>{tr(lang, 'Regulamin', 'Terms of Service')}</Link></li>
+          {lang === 'de' && <li><Link href="/impressum" prefetch={false}>Impressum</Link></li>}
+          {/* Stałe wejście do ustawień zgody (na telefonie pływający przycisk jest ukryty). */}
+          <li><button type="button" onClick={() => window.dispatchEvent(new CustomEvent('aiseo:ustawienia-zgody'))}>{tr(lang, 'Ustawienia cookies', 'Cookie settings')}</button></li>
+          <li><p>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')} {bezLamania(GODZINY_TEKST[lang])}</p></li>
           {lang === 'de' ? (() => {
             const postDe = blogPosts.find((p) => p.slug === sciezka);
             const celPl = deTylko ? '/' : (postDe ? (isPostAvailableIn(postDe, 'pl') ? sciezka : '/blog') : sciezka);
@@ -120,61 +193,32 @@ export default function Stopka() {
             <li><NextLink href={getPathname({ href: sciezka, locale: 'de' })} hrefLang="de" lang="de" prefetch={false} onClick={zmianaJezyka('de')}>Deutsche Version</NextLink></li>
           )}
         </Grupa>
+      </nav>
 
-        <Grupa nazwa={lang === 'de' ? 'SEO Leistungen' : tr(lang, 'Usługi SEO', 'SEO Services')}>
-          <li><Link href="/pozycjonowanie-stron-internetowych" prefetch={false}>{tr(lang, 'Pozycjonowanie stron WWW', 'Website SEO')}</Link></li>
-          <li><Link href="/audyt-seo" prefetch={false}>{tr(lang, 'Audyt SEO i analiza', 'SEO Audit & Analysis')}</Link></li>
-          {naDe('/projektowanie-stron-internetowych') && <li><Link href="/projektowanie-stron-internetowych" prefetch={false}>{tr(lang, 'Projektowanie stron WWW', 'Web Design')}</Link></li>}
-          {naDe('/seo-lokalne-warszawa') && <li><Link href="/seo-lokalne-warszawa" prefetch={false}>{tr(lang, 'SEO Lokalne Warszawa', 'Local SEO Warsaw')}</Link></li>}
-          {hrefWizytowki && <li><Link href={hrefWizytowki} prefetch={false}>{tr(lang, 'Pozycjonowanie wizytówki Google', 'Google Business Profile')}</Link></li>}
-          {hrefCopywritingu && <li><Link href={hrefCopywritingu} prefetch={false}>{tr(lang, 'Copywriting SEO', 'SEO Copywriting')}</Link></li>}
-          {hrefLinkBuildingu && <li><Link href={hrefLinkBuildingu} prefetch={false}>{tr(lang, 'Link building', 'Link Building')}</Link></li>}
-          {hrefWordpress && <li><Link href={hrefWordpress} prefetch={false}>{tr(lang, 'Pozycjonowanie WordPress', 'WordPress SEO')}</Link></li>}
-          {hrefWebflow && <li><Link href={hrefWebflow} prefetch={false}>{tr(lang, 'Pozycjonowanie Webflow', 'Webflow SEO')}</Link></li>}
-          {hrefMazowsze && <li><Link href={hrefMazowsze} prefetch={false}>{tr(lang, 'Pozycjonowanie Mazowsze', 'Local SEO Mazovia')}</Link></li>}
-          <li><Link href="/pozycjonowanie-w-ai" prefetch={false}>{tr(lang, 'Pozycjonowanie w AI', 'AI Search Optimization')}</Link></li>
-          {lang === 'pl' && <li><Link href="/pozycjonowanie-stron-w-niemczech" prefetch={false}>Pozycjonowanie w Niemczech</Link></li>}
-          {lang === 'en' && <li><NextLink href="/en/ai-visibility-tracking" prefetch={false}>AI Visibility Tracking</NextLink></li>}
-          {lang === 'en' && <li><NextLink href="/en/b2b-seo-agency" prefetch={false}>B2B SEO Agency</NextLink></li>}
-          {lang === 'en' && <li><NextLink href="/en/seo-agency-poland" prefetch={false}>SEO Agency in Poland</NextLink></li>}
-        </Grupa>
-
-        {/* Telefon i e-mail z tej grupy stoją na górze stopki (biały pasek). */}
-        <Grupa nazwa={tr(lang, 'Kontakt', 'Contact')}>
-          <li><address>{ETYKIETY.biuro[lang]}: {bezLamania(adresLinia(BIURO, lang))}</address></li>
-          <li><Link href={homeHash('kontakt', lang)} data-cta="footer">{tr(lang, 'Formularz Wyceny', 'Get Proposal Form')}</Link></li>
-          <li><Link href="/cookies" prefetch={false}>{tr(lang, 'Polityka Prywatności', 'Privacy Policy')}</Link></li>
-          <li><Link href="/regulamin" prefetch={false}>{tr(lang, 'Regulamin', 'Terms of Service')}</Link></li>
-          {lang === 'de' && <li><Link href="/impressum" prefetch={false}>Impressum</Link></li>}
-          {/* Stałe wejście do ustawień zgody (na telefonie pływający przycisk jest ukryty). */}
-          <li><button type="button" onClick={() => window.dispatchEvent(new CustomEvent('aiseo:ustawienia-zgody'))}>{tr(lang, 'Ustawienia cookies', 'Cookie settings')}</button></li>
-        </Grupa>
-
-        <div className="st-firma">
+      <div className="st-firma szer">
+        <div>
           <Link href="/" className="st-marka">AI SEO COMPANY</Link>
           <p>{t('desc')}</p>
-          {/* Art. 300(5) KSH: firma, siedziba i adres, sąd, KRS, NIP i kapitał akcyjny P.S.A. */}
-          <address>
-            <p><strong>AI SEO COMPANY</strong> {tr(lang, 'to marka należąca do:', 'is a brand of:')}</p>
-            <p>AI SIGNALS COMPANY Prosta Spółka Akcyjna</p>
-            <p>{ETYKIETY.siedziba[lang]}: {bezLamania(adresLinia(SIEDZIBA, lang))}</p>
-            <p>{lang === 'de' ? 'Amtsgericht für die Hauptstadt Warschau, XII. Wirtschaftsabteilung des KRS' : (REJESTR.sad[lang] || REJESTR.sad.en)}</p>
-            <p>KRS: {REJESTR.krs} · NIP: {REJESTR.nip} · REGON: {REJESTR.regon}</p>
-            <p>{lang === 'de' ? 'Aktienkapital:' : tr(lang, 'Kapitał akcyjny:', 'Share capital:')}{' '}{REJESTR.kapital[lang] || REJESTR.kapital.en}</p>
-          </address>
-          <p>{tr(lang, 'Godziny otwarcia:', 'Opening hours:')} {bezLamania(GODZINY_TEKST[lang])}</p>
         </div>
+        {/* Art. 300(5) KSH: firma, siedziba i adres, sąd, KRS, NIP i kapitał akcyjny P.S.A. */}
+        <address>
+          <p><strong>AI SEO COMPANY</strong> {tr(lang, 'to marka należąca do:', 'is a brand of:')}</p>
+          <p>AI SIGNALS COMPANY Prosta Spółka Akcyjna</p>
+          <p>{ETYKIETY.siedziba[lang]}: {bezLamania(adresLinia(SIEDZIBA, lang))}</p>
+        </address>
+        <address>
+          <p>{lang === 'de' ? 'Amtsgericht für die Hauptstadt Warschau, XII. Wirtschaftsabteilung des KRS' : (REJESTR.sad[lang] || REJESTR.sad.en)}</p>
+          <p>KRS: {REJESTR.krs} · NIP: {REJESTR.nip} · REGON: {REJESTR.regon}</p>
+          <p>{lang === 'de' ? 'Aktienkapital:' : tr(lang, 'Kapitał akcyjny:', 'Share capital:')}{' '}{REJESTR.kapital[lang] || REJESTR.kapital.en}</p>
+        </address>
       </div>
 
       <p className="st-prawa szer">{t('rights')}</p>
 
-      {/* Wielkie logo ucięte dolną krawędzią. Ozdoba: nazwę niosą link i dane wyżej. */}
+      {/* Logo główne na zakończenie strony. Ozdoba: nazwę niosą link i dane wyżej. */}
       <div className="st-logo szer" aria-hidden="true">
-        <div className="st-logo-rzad">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/nowa/znak-bez-tla-kolor-na-ciemne.svg" alt="" width={968} height={935} />
-          <span>AI SEO COMPANY</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/marka/logo-na-ciemne.svg" alt="" width={560} height={136} loading="lazy" />
       </div>
     </footer>
   );

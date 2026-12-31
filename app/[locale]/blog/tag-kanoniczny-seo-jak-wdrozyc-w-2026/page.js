@@ -144,7 +144,7 @@ export default async function ArticleCanonicalPage({ params }) {
               Technical SEO
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             SEO Canonical Tag - what is it, how it works and how to implement it in 2026
           </h1>
           <Byline sciezka={KLUCZ_CANONICAL} takzeEn />
@@ -294,7 +294,7 @@ export default async function ArticleCanonicalPage({ params }) {
           </div>
           {/* The English branch above has its own <h1>. Only one of the two branches ever
               renders, so this is not a second H1 on the page - do not demote it. */}
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Tag kanoniczny SEO - czym jest, jak działa i jak go wdrożyć w 2026
           </h1>
           <Byline sciezka={KLUCZ_CANONICAL} takzeEn />
@@ -343,7 +343,7 @@ export default async function ArticleCanonicalPage({ params }) {
                 <li>Twoja platforma generuje dynamiczne parametry URL (np. filtrowanie po cenie, tagi UTM).</li>
                 <li>Serwis dostępny jest jednocześnie w wersji z www i bez www (dodatkowo połącz to z przekierowaniem 301).</li>
                 <li>System CMS tworzy adresy z ukośnikiem na końcu (trailing slash) i bez niego.</li>
-                <li>Ta sama treść stoi na dwóch Twoich domenach - cross-domain canonical wskaże Google wersję główną. Gdy dystrybuujesz treści (np. gościnny copywriting SEO) na portalach zewnętrznych, Google zaleca inne rozwiązanie: partner blokuje indeksowanie kopii.</li>
+                <li>Ta sama treść stoi na dwóch Twoich domenach - cross-domain canonical wskaże Google wersję główną. Gdy dystrybuujesz treści (np. gościnny <Link href="/copywriting-seo">copywriting SEO</Link>) na portalach zewnętrznych, Google zaleca inne rozwiązanie: partner blokuje indeksowanie kopii.</li>
               </ul>
 
               <h3>Zdecydowanie unikaj canonical, gdy:</h3>

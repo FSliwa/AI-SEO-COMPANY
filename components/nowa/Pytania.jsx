@@ -24,7 +24,7 @@ export default function Pytania({ tytul, pytania, tylkoSchemat = [], lang, dol, 
       <div className="szer py-uklad">
         <div className="py-bok">
           <div className="py-przyklejone">
-            <h2 className="py-tytul">{tytul}</h2>
+            <h2 className={`py-tytul${String(tytul).length > 34 ? ' h-dlugi' : ''}`}>{tytul}</h2>
             <p className="py-kontakt">
               <span>{t3('Masz inne pytanie?', 'Another question?', 'Noch eine Frage?')}</span>{' '}
               <a href={hash('kontakt', lang)} className="odnosnik" data-cta="faq_kontakt">{t3('Skontaktuj się z nami', 'Contact us', 'Kontaktieren Sie uns')}</a>

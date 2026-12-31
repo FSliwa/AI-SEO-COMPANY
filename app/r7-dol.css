@@ -39,7 +39,7 @@
    ========================================================================== */
 
 /* Marka mocniejsza od nagłówków kolumn; nagłówki kolumn jak etykiety sekcji (13 px mono). */
-.footer a.logo { align-items: flex-start; margin-bottom: 0 !important; font-size: 1.25rem !important; line-height: 1.2; }
+.footer a.logo { align-items: flex-start; margin-bottom: 0 !important; font-size: var(--t-wstep) !important; line-height: 1.2; }
 /* 641-1199 px: marka i dane spółki w jednym wierszu na siatce trzech kolumn linków
    (wąska kolumna łamała dane rejestrowe na kilkanaście wierszy). */
 

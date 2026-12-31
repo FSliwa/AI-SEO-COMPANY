@@ -20,32 +20,32 @@ import st from '@/components/narzedzia/narzedzia.module.css';
 
 const CSS_RAI_DE = `
 .rai-siatka-ssr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.65rem; margin-top: 1rem; }
-.rai-kafel-ssr { padding: 0.85rem 0.95rem; border-radius: 14px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
-.rai-kafel-etykieta { margin: 0; font-size: 0.78rem; color: var(--w-tusz-2); line-height: 1.35; }
-.rai-kafel-wartosc { margin: 0.25rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--w-tusz); line-height: 1.25; overflow-wrap: anywhere; }
+.rai-kafel-ssr { padding: 0.85rem 0.95rem; border-radius: 12px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
+.rai-kafel-etykieta { margin: 0; font-size: var(--t-przypis); color: var(--w-tusz-2); line-height: 1.35; }
+.rai-kafel-wartosc { margin: 0.25rem 0 0; font-size: var(--t-tekst); font-weight: 700; color: var(--w-tusz); line-height: 1.25; overflow-wrap: anywhere; }
 .rai-pasek-tlo { height: 12px; border-radius: 999px; background: rgba(17, 17, 17, 0.08); overflow: hidden; margin-top: 0.55rem; }
 .rai-pasek-wypelnienie { height: 100%; border-radius: 999px; transition: clip-path var(--r-d-wej) var(--r-ease); }
-.rai-pigulka { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.68rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; line-height: 1.25; white-space: nowrap; max-width: 100%; }
+.rai-pigulka { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.68rem; border-radius: 999px; font-size: var(--t-przypis); font-weight: 600; line-height: 1.25; white-space: nowrap; max-width: 100%; }
 @media (max-width: 480px) { .rai-pigulka { white-space: normal; text-align: left; } }
 .rai-pigulka--ok { background: rgba(4, 120, 87, 0.12); color: #047857; }
 .rai-pigulka--konflikt { background: rgba(179, 38, 30, 0.13); color: #b3261e; border: 1px solid rgba(179, 38, 30, 0.3); }
 .rai-pigulka--uwaga { background: rgba(180, 83, 9, 0.12); color: #b45309; }
 .rai-pigulka--ip { background: rgba(225, 83, 44, 0.1); color: #B63A18; }
 .rai-pigulka--neutral { background: rgba(17, 17, 17, 0.08); color: var(--w-tusz-2); }
-.rai-alert-waf { padding: 1rem 1.15rem; border-radius: 16px; background: rgba(179, 38, 30, 0.07); border: 1px solid rgba(179, 38, 30, 0.28); color: var(--w-tusz); }
-.rai-alert-spa { padding: 1rem 1.15rem; border-radius: 16px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.3); color: var(--w-tusz); margin-top: 0.85rem; }
+.rai-alert-waf { padding: 1rem 1.15rem; border-radius: 12px; background: rgba(179, 38, 30, 0.07); border: 1px solid rgba(179, 38, 30, 0.28); color: var(--w-tusz); }
+.rai-alert-spa { padding: 1rem 1.15rem; border-radius: 12px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.3); color: var(--w-tusz); margin-top: 0.85rem; }
 .rai-grupa { margin-top: 1.25rem; min-width: 0; max-width: 100%; }
-.rai-grupa-h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 600; color: var(--w-tusz); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.rai-grupa-h3 { margin: 0 0 0.35rem; font-size: var(--t-tekst); font-weight: 600; color: var(--w-tusz); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 .rai-wynik { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
 .rai-wynik > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
-.rai-kod-okno { margin: 0.75rem 0 0; padding: 1rem 1.15rem; border-radius: 16px; background: #111111; color: #FFFFFF; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.84rem; line-height: 1.6; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; white-space: pre; border: 1px solid rgba(255,255,255,0.08); }
+.rai-kod-okno { margin: 0.75rem 0 0; padding: 1rem 1.15rem; border-radius: 12px; background: #111111; color: #FFFFFF; font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--t-przypis); line-height: 1.6; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; white-space: pre; border: 1px solid rgba(255,255,255,0.08); }
 .rai-akcje-kodu { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; min-width: 0; max-width: 100%; }
-.rai-odznaka-box { padding: 1.2rem 1.35rem; border-radius: 20px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
-.rai-bofu { padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 22px; background: linear-gradient(135deg, #111111 0%, #111111 100%); color: #ffffff; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
-.rai-bofu h2 { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: #ffffff; line-height: 1.25; }
-.rai-bofu p { margin: 0; color: rgba(255, 255, 255, 0.86); line-height: 1.6; font-size: 0.96rem; }
+.rai-odznaka-box { padding: 1.2rem 1.35rem; border-radius: 28px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+.rai-bofu { padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 28px; background: #111111; color: #ffffff; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+.rai-bofu h2 { margin: 0; font-size: var(--t-h4); color: #ffffff; line-height: 1.25; }
+.rai-bofu p { margin: 0; color: rgba(255, 255, 255, 0.86); line-height: 1.6; font-size: var(--t-tekst); }
 .rai-bofu-akcje { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 0.25rem; }
-.rai-bofu-link { color: #FBE6DD; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: 0.94rem; }
+.rai-bofu-link { color: #FBE6DD; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: var(--t-tekst); }
 `;
 
 async function skopiujTekst(tekst) {
@@ -294,7 +294,7 @@ function demoOdpowiedzDe(surowyUrl) {
 function OdznakaPodgladSvgDe({ domena, wynik }) {
   const tekstPrawy = `AI Ready ${wynik}/100`;
   return (
-    <svg width="248" height="32" viewBox="0 0 248 32" role="img" aria-label={`${domena} - ${tekstPrawy}`} style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: '8px' }}>
+    <svg width="248" height="32" viewBox="0 0 248 32" role="img" aria-label={`${domena} - ${tekstPrawy}`} style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: '6px' }}>
       <rect width="248" height="32" rx="8" fill="#111111" />
       <rect x="132" width="116" height="32" rx="8" fill="#E1532C" />
       <rect x="132" width="8" height="32" fill="#E1532C" />
@@ -509,7 +509,7 @@ export function KiCrawlerClientDe() {
             </>
           )}
           {b.xRobotsTag && (
-            <code style={{ display: 'inline-block', marginTop: '0.25rem', padding: '0.1rem 0.35rem', borderRadius: '5px', background: 'rgba(17, 17, 17, 0.06)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz)' }}>
+            <code style={{ display: 'inline-block', marginTop: '0.25rem', padding: '0.1rem 0.35rem', borderRadius: '6px', background: 'rgba(17, 17, 17, 0.06)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, monospace)', color: 'var(--w-tusz)' }}>
               X-Robots-Tag: {b.xRobotsTag}
             </code>
           )}
@@ -524,7 +524,7 @@ export function KiCrawlerClientDe() {
     return (
       <div className="rai-grupa">
         <div className="rai-grupa-h3">
-          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--w-tusz)' }}>{tytul}</h3>
+          <h3 style={{ margin: 0, fontSize: 'var(--t-tekst)', fontWeight: 700, color: 'var(--w-tusz)' }}>{tytul}</h3>
           <span className="narz-mikro" style={{ margin: 0 }}>{podtytul}</span>
         </div>
         <div className="narz-tabela-wrap" style={{ marginTop: '0.45rem' }}>
@@ -653,7 +653,7 @@ export function KiCrawlerClientDe() {
                 <h2 className="narz-h2" style={{ margin: 0 }}>
                   SSR- vs. JavaScript-Content-Parität (Sichtbarkeit ohne Browser-JS)
                 </h2>
-                <span style={{ fontSize: '1.25rem', fontWeight: 700, color: kolorPaskaSsr, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: 'var(--t-wstep)', fontWeight: 700, color: kolorPaskaSsr, fontVariantNumeric: 'tabular-nums' }}>
                   {procentSsr} %
                 </span>
               </div>
@@ -852,7 +852,7 @@ export function KiCrawlerClientDe() {
                       width={248}
                       height={32}
                       onError={() => setBladObrazkaOdznaki(true)}
-                      style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+                      style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: '6px' }}
                     />
                   ) : (
                     <OdznakaPodgladSvgDe domena={domena} wynik={w.wynik} />
@@ -861,7 +861,7 @@ export function KiCrawlerClientDe() {
                 <pre className={st.snippetKod} style={{ margin: 0 }}>
                   <code>{kodHtmlOdznaki}</code>
                 </pre>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={odznakaNofollow}

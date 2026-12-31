@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import { useState, useCallback, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
 import { zachowaniePrzewijania } from '@/lib/ruch';
 
@@ -8,15 +8,15 @@ import { zachowaniePrzewijania } from '@/lib/ruch';
 // Do 640 px startuje zwinięty; dopóki użytkownik nie kliknie, stan trzyma CSS (data-wybor w
 // app/wyglad.css), więc nic nie skacze przed hydratacją. Linki zostają w HTML.
 const TELEFON = '(max-width: 640px)';
-const sluchaj = (cb) => { const m = window.matchMedia(TELEFON); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
 
-export default function ArticleTOC({ items = [] }) {
+export default function ArticleTOC({ items = [], zwinietyDo = TELEFON }) {
   // Derived here rather than passed in: every call site rendered <ArticleTOC items={...} />
   // with no locale, which pinned the heading to Polish on English articles.
   const lang = useLocale();
   const [activeId, setActiveId] = useState('');
   const [wybor, setWybor] = useState(null);
-  const telefon = useSyncExternalStore(sluchaj, () => window.matchMedia(TELEFON).matches, () => false);
+  const sluchaj = useCallback((cb) => { const m = window.matchMedia(zwinietyDo); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); }, [zwinietyDo]);
+  const telefon = useSyncExternalStore(sluchaj, () => window.matchMedia(zwinietyDo).matches, () => false);
   const isOpen = wybor ?? !telefon;
   // id z useId, nie stala: dwa spisy na jednej stronie nie zderza sie w aria-controls.
   const listaId = useId();

@@ -3,6 +3,7 @@ import { Seite, Tabelle, CtaZeile, Faq } from './UslugiBausteine';
 import { UmStrona, UmGlowa } from '@/components/uslugi-male/Klocki';
 import { DeHero, DeSek, DeBoki, DeFilary } from '@/components/uslugi-male/De';
 import { ScenaLancuch } from '@/components/uslugi-male/Sceny';
+import R12Raport from '@/components/uslugi-male/R12Raport';
 import AnswerBox from '@/components/AnswerBox';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
@@ -177,15 +178,14 @@ export default function LinkbuildingAgenturDe() {
 </div>
 </div>
 </DeSek>
-<DeBoki klasa="um-sek--noc um-pomiar-lb" poziom="h3" titel="Drei Kennzahlen, an denen wir Linkbuilding messen">
-<ul className="um-wielkie">
-{[
+<DeSek klasa="um-sek--noc um-pomiar-lb">
+<UmGlowa poziom="h3" h2="Drei Kennzahlen, an denen wir Linkbuilding messen" />
+<R12Raport podpis="Beispiel: Madame Thai, Klicks aus Google" pozycje={[
               'Neue verweisende Domains aus thematisch passenden Fachmedien, Verbänden und Partnerseiten (keine Mehrfachzählung von Unterseiten).',
               'Autoritätsprofil der gewonnenen Quellen (DR sowie Position im offenen Common-Crawl-Graphen) inklusive wöchentlicher Online-Prüfung.',
               'Entwicklung von Impressionen, Klicks und Anfragen exakt auf jenen Leistungsseiten, die durch externe und interne Links gestützt werden.',
-            ].map((p) => <li key={p}>{p}</li>)}
-</ul>
-</DeBoki>
+            ]} />
+</DeSek>
 
         <Faq eintraege={LB_FAQ} titel="Häufige Fragen an unsere Linkbuilding Agentur" id="faq" />
 

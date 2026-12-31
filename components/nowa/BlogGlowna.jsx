@@ -5,6 +5,8 @@ import { postsForLocale } from '@/lib/blogPosts';
 import { rozbijDate, wszystkieWpisy } from '@/lib/nowa/blog';
 import Tytul from './Tytul';
 import Ikona from './Ikony';
+import Figura from '@/components/Figura';
+import { figuraWpisu } from '@/lib/figuraWpisu';
 
 const TEMATY = [
   { href: '/blog/technical-seo-audit-checklist', pl: 'Techniczne SEO', en: 'Technical SEO' },
@@ -12,7 +14,7 @@ const TEMATY = [
   { href: '/blog/ile-kosztuje-seo-w-polsce-cennik-i-pakiety-2026', pl: 'Cenniki i ROI', en: 'Pricing & ROI' },
 ];
 
-// Blog na stronie głównej: trzy najnowsze wpisy jako wielkie wiersze z datą jak w kalendarzu.
+// Blog na stronie głównej: najnowszy wpis jako duże pole z rysunkiem tematu, dwa kolejne obok, mniejsze.
 export default async function BlogGlowna({ lang = 'pl' }) {
   if (lang === 'de') return null; // wersja niemiecka nie ma tej sekcji
   const t = await getTranslations({ locale: lang, namespace: 'blog' });
@@ -40,13 +42,13 @@ export default async function BlogGlowna({ lang = 'pl' }) {
         </Tytul>
       </div>
 
-      <ul className="nb-lista">
-        {wpisy.map((p) => {
+      <ul className="nb-lista szer">
+        {wpisy.map((p, i) => {
           const { dzien, reszta } = rozbijDate(pl ? p.displayDatePl : p.displayDateEn);
           const czas = pl ? p.readMinPl : p.readMinEn;
           return (
-            <li className="nb-wiersz" key={p.slug}>
-              <div className="szer nb-uklad">
+            <li className={i ? 'nb-wpis' : 'nb-wpis nb-wpis--duzy'} key={p.slug}>
+                <span className="nb-obraz" data-motyw={i ? 'brzoskwinia' : 'pomarancz'}><Figura nazwa={figuraWpisu(p.slug)} /></span>
                 <time className="nb-data" dateTime={p.date}>
                   <span className="nb-dzien">{dzien}</span>{' '}
                   <span className="nb-miesiac">{reszta}</span>
@@ -60,7 +62,6 @@ export default async function BlogGlowna({ lang = 'pl' }) {
                   {czas ? <span>{pl ? `Czas czytania: ${czas} min` : `Read time: ${czas} min`}</span> : null}
                 </p>
                 <span className="nb-strzalka"><Ikona nazwa="strzalka" /></span>
-              </div>
             </li>
           );
         })}

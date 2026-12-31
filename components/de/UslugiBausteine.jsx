@@ -2,6 +2,8 @@
 // Serverkomponenten, soweit moeglich; die Client-Teile (Header, Footer, Contact, AppleFaq, Reveal) kommen aus dem Bestand.
 // AppleFaq wird unveraendert genutzt: fuer lang !== 'pl' liest er questionEn/answerEn (siehe faqFuerAppleFaq).
 import { dlugoscTekstu, naCalaSzerokosc } from '@/lib/tekstWezla';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
+import { klasaH1, klasaH2 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -16,6 +18,8 @@ import Wiersze from '@/components/Wiersze';
 import Proces from '@/components/service/Proces';
 import ServiceCarousel from '@/components/service/ServiceCarousel';
 import OknoBudowa from '@/components/OknoBudowa';
+import R12Obszary from '@/components/R12Obszary';
+import R12Scenariusze from '@/components/service/R12Scenariusze';
 import Figura from '@/components/Figura';
 import './UslugiBausteine.css';
 import { Link } from '@/i18n/routing';
@@ -26,7 +30,7 @@ import ReferenzenLiveDe from './ReferenzenLiveDe';
 
 // Silbentrennung nur bei langen Zusammensetzungen (ab 14 Zeichen, je 6 vor und nach dem Trennstrich):
 // ohne die Grenze trennte der Browser auch „Kun-den“ und „los-gelöst“ in breiten Spalten.
-const TEXT = { fontSize: '1.125rem', lineHeight: 1.65, color: 'var(--color-text-main)', marginBottom: '1.25rem', hyphens: 'auto', hyphenateLimitChars: '14 6 6', overflowWrap: 'break-word' };
+const TEXT = { fontSize: 'var(--t-tekst)', lineHeight: 1.65, color: 'var(--color-text-main)', marginBottom: '1.25rem', hyphens: 'auto', hyphenateLimitChars: '14 6 6', overflowWrap: 'break-word' };
 export const LINK = { textDecoration: 'underline', fontWeight: 600 };
 // Beschriftung der Aufklappzeile in den Leistungskarten (nur Telefon, components/Zwijka.jsx).
 const DETAILS = { pl: 'Szczegóły', en: 'Details', de: 'Details' };
@@ -50,6 +54,13 @@ export function fest(text) {
   if (pos < text.length) teile.push(text.slice(pos));
   return teile;
 }
+
+// Jeder Knopf zum Formular heißt „Angebot anfragen”; der frühere Text steht klein darunter.
+export const angebot = (text) => {
+  if (typeof text !== 'string' || /30-Minuten/.test(text)) return text;
+  const rest = text.replace(/^Angebot anfragen(?:\u00a0| )?(?:- )?/, '');
+  return rest ? zPodpisem('Angebot anfragen', rest) : text;
+};
 
 /** Seitenrahmen: Header, Brotkrumen, main, Kontaktformular, Footer. */
 export function Seite({ krumen, children, mitKontakt = true }) {
@@ -87,12 +98,12 @@ export function Hero({ kicker, h1, lead, cta = 'Angebot anfragen', telefon = tru
               {kicker}
             </div>
           )}
-          <h1 lang="de" style={{ fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.04em', hyphens: 'manual', overflowWrap: 'break-word' }}>
+          <h1 className={klasaH1(h1)} lang="de" style={{ fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.04em', hyphens: 'manual', overflowWrap: 'break-word' }}>
             {h1}
           </h1>
           <p lang="de" className="hero-wstep">{lead}</p>
           <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <a href="#kontakt" className="hero-btn-primary" data-cta="de_hero">{cta}{' '}<span aria-hidden="true">→</span></a>
+            <a href="#kontakt" className="hero-btn-primary" data-cta="de_hero">{angebot(cta)}{' '}<span aria-hidden="true">→</span></a>
             {telefon && <a href={KONTAKT.telHref} className="hero-btn-secondary" data-cta="de_hero_tel">Anrufen: {KONTAKT.tel}</a>}
           </div>
           {beweise ? (
@@ -102,7 +113,7 @@ export function Hero({ kicker, h1, lead, cta = 'Angebot anfragen', telefon = tru
                 : <li key={b}><span>{fest(b)}</span></li>))}
             </ul>
           ) : beweis ? (
-            <p className="hero-dowod" style={{ margin: '0 0 1.5rem', fontSize: '1rem', fontWeight: 600, color: 'var(--w-tusz-2)' }}>{beweis}</p>
+            <p className="hero-dowod" style={{ margin: '0 0 1.5rem', fontSize: 'var(--t-tekst)', fontWeight: 600, color: 'var(--w-tusz-2)' }}>{beweis}</p>
           ) : null}
           {bok && <div className="hero-bok">{bok}</div>}
         </Reveal>
@@ -119,7 +130,7 @@ export function Abschnitt({ titel, children, id, tag, szklo = false, voll = fals
       <div className={`container ub-uklad${voll ? ' ub-uklad--voll' : ''}`}>
         <div className="ub-glowa">
           {tag && <div className="section-tag">{tag}</div>}
-          <h2 lang="de">{titel}</h2>
+          <h2 className={klasaH2(titel)} lang="de">{titel}</h2>
           {figura && <Figura nazwa={figura} className="ub-figura" />}
         </div>
         <div className="ub-tresc">{children}</div>
@@ -179,7 +190,7 @@ function inhalt(k) {
  *  ciemne = schwarze Fläche, szklo = getönte Fläche, figury = Zeichnungen je Eintrag (components/Figura.jsx).
  *  klappbar (Startseite) behält das Kartenraster aus app/r7-de.css. */
 export function Karten(props) {
-  const { titel, untertitel, einleitung, items, id, szklo = false, tag, nachsatz, klappbar = false, figury, ciemne = false, podpis = 'Beispiel-Layout', schrittwort = 'Schritt' } = props;
+  const { titel, untertitel, einleitung, items, id, szklo = false, tag, nachsatz, klappbar = false, figury, ciemne = false, podpis = 'Beispiel-Layout', schrittwort = 'Schritt', rodzaje } = props;
   const uklad = props.uklad || 'wiersze';
   if (klappbar) return <KartenRaster {...props} />;
 
@@ -200,7 +211,7 @@ export function Karten(props) {
   const kopf = (
     <div className="section-header">
       {tag && <div className="section-tag">{tag}</div>}
-      <h2 lang="de">{titel}</h2>
+      <h2 className={klasaH2(titel)} lang="de">{titel}</h2>
       {untertitel && <p lang="de">{fest(untertitel)}</p>}
       {einleitung && <p lang="de">{fest(einleitung)}</p>}
     </div>
@@ -208,13 +219,17 @@ export function Karten(props) {
   let liste;
   if (uklad === 'okno') {
     liste = <OknoBudowa lang="de" podpis={podpis} kroki={items.map((k) => ({ tytul: fest(k.titel), tresc: inhalt(k) }))} />;
+  } else if (uklad === 'obszary') {
+    liste = <R12Obszary pozycje={items.map((k, i) => ({ rodzaj: rodzaje?.[i], tytul: <span lang="de">{fest(k.titel)}</span>, tresc: <>{inhalt(k)}</> }))} />;
+  } else if (uklad === 'scen') {
+    liste = <R12Scenariusze pozycje={items.map((k) => ({ klucz: k.titel, tytul: <span lang="de">{fest(k.titel)}</span>, szukaj: k.titel, tresc: <>{inhalt(k)}</> }))} />;
   } else if (uklad === 'proces') {
     liste = <div className="ub-proces" lang="de"><Proces etykieta={schrittwort} kroki={items.map((k) => ({ tytul: fest(k.titel), tresc: inhalt(k) }))} /></div>;
   } else {
     liste = <Wiersze pozycje={items.map((k, i) => ({ tytul: <span lang="de">{fest(k.titel)}</span>, tresc: <>{inhalt(k)}</>, figura: figury?.[i] }))} />;
   }
   return (
-    <section id={id} className={`ub-sek${dunkel ? ' ub-sek--noc w-ciemne' : szklo ? ' ub-sek--ton' : ''}${uklad === 'okno' ? ' ub-sek--okno' : ''}`} data-motyw={dunkel ? 'noc' : undefined}>
+    <section id={id} className={`ub-sek${uklad === 'scen' ? ' ub-sek--scen' : ''}${dunkel ? ' ub-sek--noc w-ciemne' : szklo ? ' ub-sek--ton' : ''}${uklad === 'okno' ? ' ub-sek--okno' : ''}`} data-motyw={dunkel ? 'noc' : undefined}>
       <div className={`container${uklad === 'obok' ? ' ub-obok' : ''}`}>
         {kopf}
         <div>{liste}</div>
@@ -231,16 +246,16 @@ function KartenRaster({ titel, untertitel, einleitung, items, breite = 1240, spa
       <div className="container" style={{ maxWidth: breite >= 1100 ? 'var(--container-width)' : `${breite}px`, margin: '0 auto' }}>
         <Reveal className="section-header" style={{ maxWidth: '800px', margin: '0 0 2.5rem' }}>
           {tag && <div className="section-tag">{tag}</div>}
-          <h2 lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
-          {untertitel && <p lang="de" style={{ fontSize: '1.125rem', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500, lineHeight: 1.55 }}>{fest(untertitel)}</p>}
-          {einleitung && <p lang="de" style={{ fontSize: '1rem', color: 'var(--w-tusz-2)', margin: '1.1rem auto 0', maxWidth: '68ch', lineHeight: 1.65 }}>{fest(einleitung)}</p>}
+          <h2 className={klasaH2(titel)} lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
+          {untertitel && <p lang="de" style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500, lineHeight: 1.55 }}>{fest(untertitel)}</p>}
+          {einleitung && <p lang="de" style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', margin: '1.1rem auto 0', maxWidth: '68ch', lineHeight: 1.65 }}>{fest(einleitung)}</p>}
         </Reveal>
         <RevealStagger
           className={`de-karten-grid${raster}`}
           style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(min(${items.length === 5 ? Math.max(spalten, 360) : spalten}px, 100%), 1fr))`, gap: '1.5rem' }}
         >
           {items.map((k, i) => {
-            const text = <p lang="de" style={{ color: 'var(--color-text-main)', fontSize: '1rem', lineHeight: 1.55, margin: 0, flexGrow: 1 }}>{fest(k.text)}</p>;
+            const text = <p lang="de" style={{ color: 'var(--color-text-main)', fontSize: 'var(--t-tekst)', lineHeight: 1.55, margin: 0, flexGrow: 1 }}>{fest(k.text)}</p>;
             const lieferung = k.lieferung && (
               <div className="usluga-dostarczenie" style={{ justifyContent: 'flex-start' }}>
                 {k.lieferung.map((l) => <span key={l} className="usluga-etykieta">{l}</span>)}
@@ -274,7 +289,7 @@ function KartenRaster({ titel, untertitel, einleitung, items, breite = 1240, spa
                     })}
                   </div>
                 )}
-                <h3 lang="de" style={{ fontSize: 'clamp(1.25rem, 2.4vw, 1.5rem)', fontWeight: 600, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '0.9rem', lineHeight: 1.2, hyphens: 'manual', overflowWrap: 'break-word' }}>{fest(k.titel)}</h3>
+                <h3 lang="de" style={{ fontSize: 'var(--t-h4)', fontWeight: 600, color: 'var(--color-text-main)', letterSpacing: '-0.02em', marginBottom: '0.9rem', lineHeight: 1.2, hyphens: 'manual', overflowWrap: 'break-word' }}>{fest(k.titel)}</h3>
                 {klappbar ? (
                   <Zwijka className="de-karte-zw" naglowek={<span className="de-karte-zw-etykieta">{DETAILS.de}</span>}>
                     {text}
@@ -306,17 +321,23 @@ export function Preise() {
   return <Strefa><Cennik lang="de" naPodstronie /></Strefa>;
 }
 
+// „im Paketpreis enthalten (ab …)“: der erste Teil klein über dem Betrag, der Wortlaut bleibt.
+function dopisekNad(c) {
+  const i = typeof c === 'string' ? c.indexOf(' (') : -1;
+  return i < 0 ? c : <><small>{c.slice(0, i)}</small> {c.slice(i + 1)}</>;
+}
+
 /** Tabelle mit Beschriftung; zeilen = Arrays von Zellen (Text oder JSX). */
-export function Tabelle({ beschriftung, spalten, zeilen, fussnote, vergleich = false, preisSpalte }) {
+export function Tabelle({ beschriftung, spalten, zeilen, fussnote, vergleich = false, preisSpalte, pola = false }) {
   // preisSpalte: Nummer der Spalte, deren Werte gross gesetzt werden.
   // vergleich: vier Spalten, auf dem Telefon als Raster (app/wyglad.css, .tabela-porownanie).
   // Sonst ab drei Spalten: Karten mit Spaltenname (.tabela-karty).
   const karten = !vergleich && spalten.length > 2;
   const rolle = (r) => (vergleich || karten ? r : undefined);
   return (
-    <div className={preisSpalte ? 'ub-tabela ub-tabela--preis' : 'ub-tabela'}>
+    <div className={`ub-tabela${preisSpalte ? ' ub-tabela--preis' : ''}${pola ? ' ub-ceny' : ''}`}>
       <div className={vergleich ? 'tabela-przewijana tabela-porownanie' : karten ? 'tabela-przewijana tabela-karty' : undefined} style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%' }}>
-        <table role={rolle('table')} lang="de" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem', lineHeight: 1.5, minWidth: spalten.length > 2 ? '520px' : 0 }}>
+        <table role={rolle('table')} lang="de" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--t-tekst)', lineHeight: 1.5, minWidth: spalten.length > 2 ? '520px' : 0 }}>
           <caption style={{ textAlign: 'left', fontWeight: 700, padding: '0 0 0.75rem', color: 'var(--color-text-dark)' }}>{beschriftung}</caption>
           <thead role={rolle('rowgroup')}>
             <tr role={rolle('row')}>{spalten.map((s) => <th key={s} role={rolle('columnheader')} scope="col" style={{ textAlign: 'left', padding: '0.7rem 0.8rem', borderBottom: '2px solid var(--color-border)', fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>{s}</th>)}</tr>
@@ -325,7 +346,7 @@ export function Tabelle({ beschriftung, spalten, zeilen, fussnote, vergleich = f
             {zeilen.map((z, i) => (
               <tr key={i} role={rolle('row')}>{z.map((c, j) => j === 0
                 ? <th key={j} role={rolle('rowheader')} scope="row" style={{ textAlign: 'left', padding: '0.8rem', borderBottom: '1px solid var(--color-border)', fontWeight: 600, verticalAlign: 'top' }}>{c}</th>
-                : <td key={j} role={rolle('cell')} data-preis={j === preisSpalte ? '' : undefined} data-kolumna={karten ? spalten[j] : undefined} data-dlugie={karten && naCalaSzerokosc(z.slice(1).map(dlugoscTekstu))[j - 1] ? '' : undefined} style={{ padding: '0.8rem', borderBottom: '1px solid var(--color-border)', verticalAlign: 'top' }}>{c}</td>)}</tr>
+                : <td key={j} role={rolle('cell')} data-preis={j === preisSpalte ? '' : undefined} data-kolumna={karten ? spalten[j] : undefined} data-dlugie={karten && naCalaSzerokosc(z.slice(1).map(dlugoscTekstu))[j - 1] ? '' : undefined} style={{ padding: '0.8rem', borderBottom: '1px solid var(--color-border)', verticalAlign: 'top' }}>{pola && j === preisSpalte ? dopisekNad(c) : c}</td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -344,8 +365,8 @@ export function Referenzen({ titel = 'Referenzen mit Messwerten', untertitel = '
       <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
         <Reveal className="section-header" style={{ maxWidth: '820px', margin: '0 0 2.5rem' }}>
           {tag && <div className="section-tag">{tag}</div>}
-          <h2 lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
-          <p lang="de" style={{ fontSize: '1.125rem', color: 'var(--w-tusz-2)', lineHeight: 1.55, margin: 0 }}>{untertitel}</p>
+          <h2 className={klasaH2(titel)} lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
+          <p lang="de" style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', lineHeight: 1.55, margin: 0 }}>{untertitel}</p>
         </Reveal>
         <ReferenzenLiveDe liste={liste} />
       </div>
@@ -357,7 +378,7 @@ export function Referenzen({ titel = 'Referenzen mit Messwerten', untertitel = '
 export function CtaZeile({ text = 'Angebot anfragen\u00a0- Antwort innerhalb von 24\u00a0Stunden' }) {
   return (
     <div className="container cta-zeile">
-      <a href="#kontakt" className="btn btn-primary" style={{ maxWidth: '100%', whiteSpace: 'normal' }} data-cta="de_mid">{text}</a>
+      <a href="#kontakt" className="btn btn-primary" style={{ maxWidth: '100%', whiteSpace: 'normal' }} data-cta="de_mid">{angebot(text)}</a>
     </div>
   );
 }

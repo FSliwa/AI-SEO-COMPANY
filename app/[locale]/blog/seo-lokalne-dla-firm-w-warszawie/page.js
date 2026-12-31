@@ -165,10 +165,10 @@ export default async function ArticleLokalnePage({ params }) {
             <BlogCTA locale={locale} currentSlug="/blog/seo-lokalne-dla-firm-w-warszawie" />
 
             <div style={{ borderTop: '1px solid var(--w-linia)', marginTop: '2.5rem', paddingTop: '2.5rem' }}>
-              <div style={{ background: 'var(--w-papier-2)', borderRadius: '24px', padding: '3rem', textAlign: 'center' }}>
+              <div style={{ background: 'var(--w-papier-2)', borderRadius: '28px', padding: '3rem', textAlign: 'center' }}>
                 <h3>Dominate your local market</h3>
-                <p style={{ margin: 0, color: 'var(--w-tusz-2)', fontSize: '1.125rem', marginBottom: '2rem' }}>Let our experts position your business at the top of Google Maps.</p>
-                <a href={hash('kontakt', locale)} style={{ display: 'inline-block', background: 'var(--w-tusz)', color: '#FFFFFF', padding: '1rem 2rem', borderRadius: '999px', fontSize: '1rem', fontWeight: 600, textDecoration: 'none' }}>Get a Local SEO Quote</a>
+                <p style={{ margin: 0, color: 'var(--w-tusz-2)', fontSize: 'var(--t-tekst)', marginBottom: '2rem' }}>Let our experts position your business at the top of Google Maps.</p>
+                <a href={hash('kontakt', locale)} style={{ display: 'inline-block', background: 'var(--w-tusz)', color: '#FFFFFF', padding: '1rem 2rem', borderRadius: '999px', fontSize: 'var(--t-tekst)', fontWeight: 600, textDecoration: 'none' }}>Get a Local SEO Quote</a>
               </div>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default async function ArticleLokalnePage({ params }) {
               <AnswerBox>
                 Skuteczne SEO lokalne w Warszawie w 2026 roku opiera się na 3 czynnikach Google: trafności Profilu Firmy, odległości od szukającego oraz rozpoznawalności (opinie, spójny NAP i podstrony dzielnic). Ponieważ wynik zależy od ulicy klienta, w AI SEO COMPANY mierzymy pozycje w Mapach z 49 punktów siatki co 14 dni (pakiety od 1 900 zł netto/mies.).
               </AnswerBox>
-              <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+              <p style={{ fontSize: 'var(--t-h4)', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                 Rynek usług w Warszawie charakteryzuje się ogromną konkurencją. Aby docierać do klientów lokalnych, samo posiadanie strony to za mało. Poniżej przedstawiamy kompletny Poradnik 2026: Jak Pozycjonować Firmę Lokalnie w Google?
               </p>
               <ArticleTOC items={tocItems} />
@@ -226,19 +226,19 @@ export default async function ArticleLokalnePage({ params }) {
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Wybierz odpowiednią kategorię główną.</span>
+                  <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 500 }}>Wybierz odpowiednią kategorię główną.</span>
                 </li>
                 <li>
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Dodaj fizyczny adres i precyzyjne godziny otwarcia.</span>
+                  <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 500 }}>Dodaj fizyczny adres i precyzyjne godziny otwarcia.</span>
                 </li>
                 <li>
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
-                  <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 500 }}>Publikuj posty, oferty i zdjęcia bezpośrednio w wizytówce.</span>
+                  <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 500 }}>Publikuj posty, oferty i zdjęcia bezpośrednio w wizytówce.</span>
                 </li>
               </ul>
 

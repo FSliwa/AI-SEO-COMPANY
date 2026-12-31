@@ -277,24 +277,25 @@ export default function WordpressSeoClient() {
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
 
   return (
-    <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
+    <main className="subpage-main lb-main r12-cms" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
           {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{en ? 'WordPress Technical SEO & GEO' : 'Techniczne SEO na WordPressie · GEO'}</div>
-            <h1>
+            <h1 className={'h-dlugi'}>
               {en
                 ? 'WordPress SEO services: plugin cleanup, Core Web Vitals and AI search readiness'
                 : 'Pozycjonowanie WordPress: techniczne SEO, odchudzanie wtyczek i gotowość na AI'}
             </h1>
             <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0.5rem 0 0' }}>
               <a href={kontakt} className="hero-btn-primary" data-cta="wp_seo_hero" data-plan="standard">
-                {en ? 'Request a WordPress SEO quote in 24h' : 'Zamów wycenę pozycjonowania WordPress w 24 h'}{' '}<span aria-hidden="true">→</span>
+                {en ? 'Get Proposal' : 'Wyceń projekt'}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wp_seo_cennik">
                 {en ? 'See transparent WordPress SEO pricing' : 'Zobacz cennik i warianty współpracy'}
               </a>
+              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a WordPress SEO quote in 24h' : 'Zamów wycenę pozycjonowania WordPress w 24 h'}</p>
             </div>
             <Byline sciezka={SCIEZKA} takzeEn />
             <div className="hero-bok">
@@ -333,6 +334,7 @@ export default function WordpressSeoClient() {
                 : 'Prowadzimy stałe kampanie SEO na WordPressie i jednocześnie budujemy autorskie strony w Next.js, dlatego nie musimy na siłę sprzedawać przebudowy strony ani łatać motywu, który nie rokuje. Przed startem oceniamy Twój serwis według czterech kryteriów:'}
           </p>
         </Glowa>
+            <div className="r12-scenariusze">
             <CompareTable
               id="tabela-decyzja-wp-nextjs"
               caption={en ? 'Optimize existing WordPress or migrate to Next.js: 4 typical B2B scenarios' : 'Optymalizacja obecnego WordPressa czy migracja na Next.js: 4 scenariusze decyzyjne'}
@@ -347,11 +349,15 @@ export default function WordpressSeoClient() {
                     { key: 'sciezka', label: 'Rekomendowana ścieżka' },
                     { key: 'dlaczego', label: 'Uzasadnienie techniczne i finansowe' },
                   ]}
-              rows={DECYZJA}
+              rows={DECYZJA.map((w, i) => ({
+                ...w,
+                stan: (<label className="r12-scen"><input type="radio" name="r12-scenariusz" defaultChecked={i === 0} /><span>{w.stan}</span></label>),
+              }))}
               przypis={en
                 ? 'All prices net excluding VAT. Booster Pack includes custom Next.js build + hosting + full SEO with a 3-month minimum contract.'
                 : 'Wszystkie kwoty netto. Pakiet Booster Pack obejmuje budowę strony w Next.js za 0 zł na starcie, serwer, SSL i pełne SEO przy umowie na min. 3 miesiące.'}
             />
+            </div>
             <p className="lb-tekst">
               {en ? (
                 <>
@@ -372,7 +378,7 @@ export default function WordpressSeoClient() {
       </Pas>
 
       <Pas id={en ? 'pricing' : 'cennik'}>
-        <div className="lb-bok">
+        <div className="lb-bok r12-stawki-wp">
           <div className="lb-bok-glowa">
             <div className="section-tag">{en ? 'Rates' : 'Stawki'}</div>
             <h2 className="w-kropka">{en ? 'Transparent WordPress SEO pricing (2026)' : 'Ile kosztuje pozycjonowanie WordPress: jawny cennik 2026'}</h2>
@@ -401,8 +407,8 @@ export default function WordpressSeoClient() {
                   ]}
               rows={CENNIK}
               przypis={en
-                ? 'Source: AI SEO COMPANY published pricing (lib/narzedziaLiczby.js, November 2026). All prices exclude VAT.'
-                : 'Źródło: publiczny cennik AI SEO COMPANY (lib/narzedziaLiczby.js, stan: listopad 2026). Do kwot należy doliczyć 23% VAT.'}
+                ? 'Source: AI SEO COMPANY published pricing (November 2026). All prices exclude VAT.'
+                : 'Źródło: publiczny cennik AI SEO COMPANY (stan: listopad 2026). Do kwot należy doliczyć 23% VAT.'}
             />
             {hrefCennik && (
               <p className="lb-tekst">

@@ -22,6 +22,7 @@
 // Oferty-linki (CTA do narzędzia): kliknięcie = popup_submit z typ: 'link' i przerwa 14 dni.
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { klasaH2 } from '@/lib/klasaH1';
 import Link from 'next/link';
 import { track } from '@/lib/track';
 import { zapiszDecyzje } from '@/lib/popupOferty';
@@ -82,29 +83,29 @@ const CSS = `
 .nlp-okno[open]{transition:opacity var(--r-d-std) var(--r-ease),transform var(--r-d-std) var(--r-ease)}
 .nlp-arkusz{margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh}
 .nlp-arkusz[open]{transition:transform var(--r-d-wej) var(--r-ease)}
-.nlp-karta{position:relative;background:var(--w-karta,#FFFFFF);border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(17, 17, 17, .25);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
-.nlp-arkusz .nlp-karta{border-radius:24px 24px 0 0;max-height:88dvh;padding:24px 16px calc(20px + env(safe-area-inset-bottom))}
-.nlp-zamknij{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:inherit;display:grid;place-items:center;padding:0}
+.nlp-karta{position:relative;background:var(--w-karta,#FFFFFF);border-radius:28px;padding:28px 24px 24px;box-shadow:2px 4px 12px rgba(17, 17, 17, 0.08);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+.nlp-arkusz .nlp-karta{border-radius:28px 28px 0 0;max-height:88dvh;padding:24px 16px calc(20px + env(safe-area-inset-bottom))}
+.nlp-zamknij{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;font-size:var(--t-h4);line-height:1;cursor:pointer;color:inherit;display:grid;place-items:center;padding:0}
 .nlp-zamknij:hover{background:rgba(17, 17, 17, .07)}
 .nlp-zamknij:focus-visible{outline:2px solid var(--w-pomarancz-hover,#F06A45);outline-offset:2px}
-.nlp-kicker{margin:0 44px 6px 0;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--w-pomarancz-tekst,#B63A18)}
-.nlp-tytul{margin:0 40px 10px 0;font-size:1.3rem;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.nlp-korzysc{margin:0 0 16px;line-height:1.5;font-size:.98rem}
+.nlp-kicker{margin:0 44px 6px 0;font-size:var(--t-przypis);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--w-pomarancz-tekst,#B63A18)}
+.nlp-tytul{margin:0 40px 10px 0;font-size:var(--t-wstep);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.nlp-korzysc{margin:0 0 16px;line-height:1.5;font-size:var(--t-tekst)}
 .nlp-form{display:grid;gap:12px}
 .nlp-etykieta{font-weight:600}
-.nlp-pole{width:100%;box-sizing:border-box;padding:.75rem 1rem;border-radius:14px;border:1px solid rgba(17, 17, 17, .22);font-size:1rem;background:#fff;color:var(--w-tusz,#111111)}
-.nlp-zgoda{display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.45}
+.nlp-pole{width:100%;box-sizing:border-box;padding:.75rem 1rem;border-radius:12px;border:1px solid rgba(17, 17, 17, .22);font-size:var(--t-tekst);background:#fff;color:var(--w-tusz,#111111)}
+.nlp-zgoda{display:flex;gap:.6rem;align-items:flex-start;font-size:var(--t-przypis);line-height:1.45}
 .nlp-zgoda input{margin-top:.15rem;width:18px;height:18px;flex-shrink:0}
 .nlp-zgoda a{text-decoration:underline;color:inherit}
-.nlp-obietnica{margin:2px 0 -4px;font-size:.86rem;font-weight:600}
+.nlp-obietnica{margin:2px 0 -4px;font-size:var(--t-przypis);font-weight:600}
 .nlp-pulapka{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .nlp-wyslij{width:100%;justify-content:center}
 .nlp-blad{margin:0;color:#b3261e}
 .nlp-ok{margin:0;font-weight:600;color:#111111;line-height:1.5}
-.nlp-pasek{position:fixed;left:8px;right:8px;bottom:8px;margin-inline:auto;max-width:560px;z-index:2147483000;max-height:25vh;overflow:auto;box-sizing:border-box;background:var(--w-karta,#FFFFFF);color:var(--w-tusz,#111111);border:1px solid var(--w-linia,rgba(17, 17, 17, .12));border-radius:18px;box-shadow:0 -6px 28px rgba(17, 17, 17, .18);padding:10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;transition:transform var(--r-d-wej) var(--r-ease)}
+.nlp-pasek{position:fixed;left:8px;right:8px;bottom:8px;margin-inline:auto;max-width:560px;z-index:2147483000;max-height:25vh;overflow:auto;box-sizing:border-box;background:var(--w-karta,#FFFFFF);color:var(--w-tusz,#111111);border:1px solid var(--w-linia,rgba(17, 17, 17, .12));border-radius:28px;box-shadow:2px 4px 12px rgba(17, 17, 17, 0.08);padding:10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;transition:transform var(--r-d-wej) var(--r-ease)}
 .nlp-pasek .nlp-zamknij{top:2px;right:2px}
-.nlp-pasek .nlp-kicker{margin:0 44px 2px 0;font-size:.7rem}
-.nlp-pasek .nlp-tytul{font-size:.98rem;margin:0 44px 8px 0;line-height:1.3}
+.nlp-pasek .nlp-kicker{margin:0 44px 2px 0;font-size:var(--t-przypis)}
+.nlp-pasek .nlp-tytul{font-size:var(--t-tekst);margin:0 44px 8px 0;line-height:1.3}
 .nlp-pasek .btn{width:calc(100% - 6px);justify-content:center;min-height:44px;padding-top:.55rem;padding-bottom:.55rem}
 body.has-nlp-pasek .kota-floating-cta{transform:translateY(calc(-1 * var(--nlp-pasek-h, 140px) - 4px))}
 @media (max-height: 500px){.nlp-pasek{padding-top:6px;max-height:min(160px,46vh)}.nlp-pasek .nlp-kicker{display:none}.nlp-pasek .nlp-tytul{margin-bottom:6px}}
@@ -202,7 +203,7 @@ function Tresc({ oferta, t, params, idTytul, idPola, poleRef, celRef, onLink, on
   return (
     <>
       <p className="nlp-kicker">{oferta.typ === 'link' ? t.kickerLink : t.kickerSzablon}</p>
-      <h2 id={idTytul} className="nlp-tytul">{oferta.naglowek}</h2>
+      <h2 id={idTytul} className={['nlp-tytul', klasaH2(oferta.naglowek)].filter(Boolean).join(' ')}>{oferta.naglowek}</h2>
       <p className="nlp-korzysc">{oferta.korzysc}</p>
       {oferta.typ === 'link' ? (
         <Link ref={celRef} href={oferta.href} className="btn btn-primary nlp-wyslij" data-cta={`popup_${oferta.id}`} onClick={onLink}>

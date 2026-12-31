@@ -3,6 +3,7 @@ import NextLink from 'next/link';
 import { sekcjaNarzedziDane } from '@/lib/heroNarzedzia';
 import { IKONY, PODPISY, POLA } from '@/lib/nowa/narzedzia';
 import Tytul from './Tytul';
+import Reszta from './Reszta';
 import Guzik from './Guzik';
 import Ikona from './Ikony';
 import NarzedziaHarmonijka from './NarzedziaHarmonijka';
@@ -28,7 +29,7 @@ export default function Narzedzia({ lang = 'pl' }) {
         <Tytul
           wstep={(
             <>
-              <p>{razem(dane.podtytul)}</p>
+              <Reszta tekst={dane.podtytul} lang={lang} formatuj={razem} />
               <p>
                 <NextLink href={dane.hubHref} prefetch={false} className="odnosnik" data-cta="home_tools_top_hub">{t.hubKrotko}</NextLink>
               </p>

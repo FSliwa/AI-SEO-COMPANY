@@ -11,9 +11,9 @@ main.st-strona { overflow-x: clip; }
 main.st-strona .st-pas .karta-tresci.karta-tresci { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
 main.st-strona .st-pas .karta-tresci .kolumna-tytul { margin: 0; }
 main.st-strona .st-pas .karta-tresci h2 { margin: 0 0 24px !important; font-size: var(--w-h2) !important; line-height: 1.08 !important; letter-spacing: -0.04em !important; color: inherit !important; hyphens: manual; overflow-wrap: break-word; }
-main.st-strona .st-pas .karta-tresci :is(p, li) { font-size: 1.125rem; line-height: 1.6; }
+main.st-strona .st-pas .karta-tresci :is(p, li) { font-size: var(--t-tekst); line-height: 1.6; }
 main.st-strona .st-pas .karta-tresci > div:not(.kolumna-tytul) > :is(p, ul, ol):not([style]) { max-width: 68ch; }
-main.st-strona .st-pas .karta-tresci h3 { font-size: 1.5rem !important; color: inherit !important; }
+main.st-strona .st-pas .karta-tresci h3 { font-size: var(--t-h4) !important; color: inherit !important; }
 
 @media (min-width: 1100px) {
   main.st-strona .st-pas:not(.st-pas--szeroka, .st-pas--figura) .karta-tresci { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr); column-gap: 64px; align-content: start; }
@@ -30,7 +30,7 @@ main.st-strona .st-pas--szeroka .karta-tresci > div:not(.kolumna-tytul) > :is(p,
 /* Na tłach z wypełnieniem: tekst i linki przejmują kolor pasa. */
 main.st-strona .st-pas:is(.st-pas--noc, .st-pas--pomarancz, .st-pas--brzoskwinia) .karta-tresci :is(div, ol, ul, .kolumna-tytul .section-tag, h2, h3, p, li, strong, figcaption) { color: inherit !important; }
 main.st-strona .st-pas:is(.st-pas--noc, .st-pas--pomarancz, .st-pas--brzoskwinia) .karta-tresci :is(p, li) a { color: inherit !important; text-decoration: underline; }
-main.st-strona .st-pas .karta-tresci .tabela-przewijana { border-radius: 16px; background: #FFFFFF; color: #111111; }
+main.st-strona .st-pas .karta-tresci .tabela-przewijana { border-radius: 12px; background: #FFFFFF; color: #111111; }
 main.st-strona .st-pas .karta-tresci .tabela-przewijana :is(td, tbody th, a, p, li, strong) { color: #111111 !important; }
 main.st-strona .st-pas .karta-tresci .tabela-przewijana thead th { color: #FFFFFF; }
 
@@ -47,10 +47,10 @@ main.st-strona .st-pas--os .karta-tresci ol { position: relative; display: grid;
 main.st-strona .st-pas--os .karta-tresci ol::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; border-radius: 6px; background: #E1532C; transform-origin: 50% 0; }
 main.st-strona .st-pas--pomarancz.st-pas--os .karta-tresci ol::before { background: #111111; }
 main.st-strona .st-pas--os .karta-tresci ol > li { counter-increment: os; max-width: none; margin: 0; padding-left: 112px; position: relative; min-height: 56px; }
-main.st-strona .st-pas--os .karta-tresci ol > li::before { content: counter(os); position: absolute; left: 40px; top: -6px; font-size: 3.5rem; line-height: 1; font-weight: 500; letter-spacing: -0.05em; }
+main.st-strona .st-pas--os .karta-tresci ol > li::before { content: counter(os); position: absolute; left: 40px; top: -6px; font-size: var(--t-h2); line-height: 1; font-weight: 500; letter-spacing: -0.05em; }
 @media (max-width: 599.98px) {
   main.st-strona .st-pas--os .karta-tresci ol > li { padding-left: 64px; }
-  main.st-strona .st-pas--os .karta-tresci ol > li::before { left: 28px; font-size: 2.25rem; top: -2px; }
+  main.st-strona .st-pas--os .karta-tresci ol > li::before { left: 28px; font-size: var(--t-h3); top: -2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 35%) {

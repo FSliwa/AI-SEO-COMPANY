@@ -1,16 +1,17 @@
 import Image from 'next/image';
 import { Seite, Hero, Abschnitt, Absatz, Tabelle } from './UslugiBausteine';
 import PortretPole from '@/components/about/PortretPole';
-import Figura from '@/components/Figura';
 import Zasady from '@/components/about/Zasady';
 import ZespolFilary from '@/components/about/ZespolFilary';
-import Proces from '@/components/service/Proces';
+import R12Droga from '@/components/about/R12Droga';
+import R12Wartosci from '@/components/about/R12Wartosci';
 import '@/components/about/om.css';
 import { ENTITAET, GRUNDSAETZE, METHODE, TEAM, WERTE } from '@/lib/de/ueberUns';
 import { FIRMA, KONTAKT } from '@/lib/de/uslugiGemeinsam';
 import { wpisDe, maWersjeDe } from '@/lib/stronyDe';
 import { Link } from '@/i18n/routing';
 import { PROFILE_FIRMY } from '@/lib/firma';
+import '@/app/r13/uslugi.css';
 
 const FIGUREN = ['okno', 'klaster', 'zapytania'];
 const AUTOR_ID = 'https://www.ai-seo-company.pl/o-nas#filip-sliwa';
@@ -25,7 +26,7 @@ export default function UeberUnsDe() {
     name: 'Filip Śliwa',
     givenName: 'Filip',
     familyName: 'Śliwa',
-    jobTitle: 'SEO-Spezialist',
+    jobTitle: 'CEO und SEO-Spezialist',
     url: 'https://www.ai-seo-company.pl/de/ueber-uns',
     email: KONTAKT.mail,
     image: 'https://www.ai-seo-company.pl/images/filip/filip-sliwa.webp',
@@ -37,7 +38,7 @@ export default function UeberUnsDe() {
     <Seite krumen="Über uns">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <div className="om-de-hero">
-        <Hero kicker="Über uns" h1={w.h1} lead={ENTITAET} cta="Kontakt aufnehmen" bok={<PortretPole imie="Filip Śliwa" rola="SEO-Spezialist" />} />
+        <Hero kicker="Über uns" h1={w.h1} lead={ENTITAET} cta="Kontakt aufnehmen" bok={<PortretPole imie="Filip Śliwa" rola="CEO, AI SEO COMPANY" />} />
       </div>
 
       <section className="om-sekcja">
@@ -54,30 +55,11 @@ export default function UeberUnsDe() {
       <section className="om-sekcja om-noc w-ciemne">
         <div className="om-szer" lang="de">
           <div className="section-header om-glowa">
-            <div className="section-tag">Methode</div>
+            <div className="section-tag">Ablauf</div>
             <h2>Unsere Methode in drei Schritten</h2>
             <p>So führen wir Marken in den Suchergebnissen nach vorn.</p>
           </div>
-          <Proces etykieta="Schritt" kroki={METHODE.map((m, i) => ({
-            tytul: m.titel,
-            tresc: (
-              <>
-                <p>{m.text}</p>
-                <Figura nazwa={FIGUREN[i]} motyw="noc" className="om-figura" />
-              </>
-            ),
-          }))} />
-        </div>
-      </section>
-
-      <section className="om-sekcja">
-        <div className="om-szer" lang="de">
-          <div className="section-header om-glowa">
-            <div className="section-tag">TEAM</div>
-            <h2>Die Menschen hinter Ihrem SEO</h2>
-            <p>Die drei Säulen unseres Teams in Technik, Gestaltung und Optimierung.</p>
-          </div>
-          <ZespolFilary osoby={TEAM.map((t, i) => ({ nazwa: t.titel, dodatek: t.kicker, rola: t.rolle, cel: t.plakette, tresc: t.text, figura: ['predkosc', 'podium', 'okno'][i] }))} />
+          <R12Droga etykieta="Schritt" kroki={METHODE.map((m, i) => ({ figura: FIGUREN[i], tytul: m.titel, tresc: m.text }))} />
         </div>
       </section>
 
@@ -88,37 +70,44 @@ export default function UeberUnsDe() {
             <div>
               <div className="section-tag">Ansprechpartner</div>
               <h2 lang="de" className="w-kropka">Filip Śliwa: Wer Ihr SEO betreut</h2>
-              <p lang="de" className="om-autor-rola">SEO-Spezialist, AI SEO COMPANY</p>
+              <p lang="de" className="om-autor-rola">CEO und SEO-Spezialist, AI SEO COMPANY</p>
             </div>
           </div>
           <div className="om-autor-tekst">
-        <p lang="de">Filip Śliwa ist SEO-Spezialist bei AI SEO COMPANY und Autor der Ratgeber auf unserem Blog (polnisch und englisch). Er arbeitet an technischem SEO, lokaler Sichtbarkeit und Analytik für B2B-Unternehmen: Audits, Indexierung, Core Web Vitals, Google Unternehmensprofil und die Einrichtung der Anfragemessung.</p>
-        <p lang="de">Wir arbeiten ohne Vertriebsmitarbeiter: Auf Nachrichten antworten wir innerhalb von 24 Stunden an Werktagen, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut. Was wir getan haben, sehen Sie im Kundenportal: ein Arbeitsprotokoll mit Datum, verständliche Beschreibungen der Änderungen an der Website und die Liste der gewonnenen Links.</p>
-        <p lang="de">Jede Methode erproben wir zuerst auf ai-seo-company.pl: eine Seitenarchitektur nach Keyword-Gruppen, polnische, englische und deutsche Version, verknüpft über hreflang, und strukturierte Daten. Ergebnisse zeigen wir als Daten, nicht als Behauptungen: Die Referenzen auf unserer Startseite enthalten Screenshots aus der Google Search Console mit dem Messzeitraum jedes Projekts. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.</p>
-        <p lang="de">
-          Kontakt: <a href={`mailto:${KONTAKT.mail}`}>{KONTAKT.mail}</a>, Telefon <a href={KONTAKT.telHref} data-cta="de_ueber_uns_tel">{KONTAKT.tel}</a>
-          {PROFILE_FIRMY.linkedinAutor ? <>{', '}<a href={PROFILE_FIRMY.linkedinAutor} target="_blank" rel="noopener noreferrer" data-cta="de_ueber_uns_linkedin">LinkedIn</a></> : null}
-          {PROFILE_FIRMY.githubAutor ? <>{', '}<a href={PROFILE_FIRMY.githubAutor} target="_blank" rel="noopener noreferrer" data-cta="de_ueber_uns_github">GitHub</a></> : null}
-        </p>
+        <p lang="de"><span className="rs-zdanie">Filip Śliwa ist CEO und SEO-Spezialist bei AI SEO COMPANY sowie Autor der Ratgeber auf unserem Blog (polnisch und englisch).</span> Er arbeitet an technischem SEO, lokaler Sichtbarkeit und Analytik für B2B-Unternehmen: Audits, Indexierung, Core Web Vitals, Google Unternehmensprofil und die Einrichtung der Anfragemessung.</p>
+        <p lang="de"><span className="rs-zdanie">Wir arbeiten ohne Vertriebsmitarbeiter: Auf Nachrichten antworten wir innerhalb von 24 Stunden an Werktagen, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut.</span> Was wir getan haben, sehen Sie im Kundenportal: ein Arbeitsprotokoll mit Datum, verständliche Beschreibungen der Änderungen an der Website und die Liste der gewonnenen Links.</p>
+        <p lang="de"><span className="rs-zdanie">Jede Methode erproben wir zuerst auf ai-seo-company.pl: eine Seitenarchitektur nach Keyword-Gruppen, polnische, englische und deutsche Version, verknüpft über hreflang, und strukturierte Daten.</span> Ergebnisse zeigen wir als Daten, nicht als Behauptungen: Die Referenzen auf unserer Startseite enthalten Screenshots aus der Google Search Console mit dem Messzeitraum jedes Projekts. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.</p>
+            <p lang="de" className="rs-kontakt">
+              <span className="rs-etykieta">Kontakt: </span>
+              <a href={`mailto:${KONTAKT.mail}`}>{KONTAKT.mail}</a>
+              <span className="rs-sr">, Telefon </span>
+              <a href={KONTAKT.telHref} data-cta="de_ueber_uns_tel" className="rs-tel">{KONTAKT.tel}</a>
+              {PROFILE_FIRMY.linkedinAutor ? <><span className="rs-sr">, </span><a href={PROFILE_FIRMY.linkedinAutor} target="_blank" rel="noopener noreferrer" data-cta="de_ueber_uns_linkedin">LinkedIn</a></> : null}
+              {PROFILE_FIRMY.githubAutor ? <><span className="rs-sr">, </span><a href={PROFILE_FIRMY.githubAutor} target="_blank" rel="noopener noreferrer" data-cta="de_ueber_uns_github">GitHub</a></> : null}
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="om-sekcja om-wartosci-pole">
+      <section className="om-sekcja">
         <div className="om-szer" lang="de">
           <div className="section-header om-glowa">
-            <div className="section-tag">Werte</div>
+            <div className="section-tag">Unser Team</div>
+            <h2>Die Menschen hinter Ihrem SEO</h2>
+            <p>Filip leitet das Projekt und beantwortet Ihre Nachrichten. Mit ihm arbeitet ein Team aus Technik, Gestaltung, Optimierung und Inhalten an Ihrer Website.</p>
+          </div>
+          <ZespolFilary naglowek="In Ihrem Projekt" osoby={TEAM} />
+        </div>
+      </section>
+
+      <section className="om-sekcja om-wartosci-pole">
+        <div className="om-szer r12-wartosci-uklad" lang="de">
+          <div className="section-header om-glowa">
+            <div className="section-tag">Haltung</div>
             <h2 className="w-kropka">Unsere Werte</h2>
             <p>Die Grundsätze, nach denen wir Erfolg aufbauen.</p>
           </div>
-          <div className="om-wartosci">
-            {WERTE.map((v) => (
-              <div key={v.titel} className="om-wartosc" data-w-oknie="">
-                <h3>{v.titel}</h3>
-                <p>{v.text}</p>
-              </div>
-            ))}
-          </div>
+          <R12Wartosci pozycje={WERTE.map((v) => ({ tytul: v.titel, tresc: v.text }))} />
         </div>
       </section>
 

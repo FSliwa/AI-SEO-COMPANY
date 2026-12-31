@@ -1,0 +1,35 @@
+/* Tabela pakietów (tpk-) i zwijanie układów cen (cfz-). */
+html.stary-uklad main .tpk { max-width: var(--container-width, 1296px); margin: 0 auto; padding: 8px var(--margines, 20px) var(--o-pole, 72px); }
+html.stary-uklad main .tpk table { display: block; width: 100%; min-width: 0; margin: 0; border: 0; border-collapse: collapse; background: none; font-size: var(--t-tekst); line-height: 1.35; color: #111111; }
+html.stary-uklad main .tpk :is(thead, tbody) { display: block; background: none; }
+html.stary-uklad main .tpk tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin: 0; padding: 0; border: 0; background: none; }
+html.stary-uklad main .tpk tbody tr { border-top: 2px solid #E2E2E2; padding: 12px 0; }
+html.stary-uklad main .tpk :is(th, td) { display: block; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; text-align: left; vertical-align: top; color: #111111; font-size: var(--t-tekst); font-weight: 600; overflow-wrap: break-word; hyphens: manual; }
+html.stary-uklad main .tpk tbody th { grid-column: 1 / -1; margin-bottom: 4px; font-size: var(--t-przypis); font-weight: 500; color: #5B5B5B; }
+html.stary-uklad main .tpk .tpk-rog { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.stary-uklad main .tpk thead th { display: flex; align-items: center; min-height: 56px; margin-bottom: 8px; padding: 8px 10px; border-radius: 999px; background: #FBE6DD; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+html.stary-uklad main .tpk thead th:nth-child(3) { background: #E1532C; }
+@media (min-width: 800px) {
+  html.stary-uklad main .tpk tr { grid-template-columns: minmax(0, 0.7fr) repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  html.stary-uklad main .tpk tbody th { grid-column: auto; margin: 0; font-size: var(--t-tekst); }
+  html.stary-uklad main .tpk .tpk-rog { position: static; width: auto; height: auto; clip-path: none; }
+  html.stary-uklad main .tpk thead th { padding-inline: 20px; }
+  html.stary-uklad main .tpk tbody td { padding-inline: 20px; }
+}
+
+.cfz { min-width: 0; }
+html.stary-uklad main .cfz > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: #FBE6DD; color: #111111; font-size: var(--t-tekst); font-weight: 700; line-height: 1.25; list-style: none; cursor: pointer; }
+.cfz > summary::-webkit-details-marker { display: none; }
+html.stary-uklad main .cfz > summary::after { content: '+'; font-weight: 700; }
+html.stary-uklad main .cfz[open] > summary::after { content: '\2212'; }
+.cfz > summary:focus-visible { outline: 3px solid #111111; outline-offset: 2px; }
+.cfz-srodek { padding-top: 28px; }
+@media (hover: hover) and (pointer: fine) { html.stary-uklad main .cfz > summary:hover { background: #111111; color: #FFFFFF; } }
+@media (prefers-reduced-motion: no-preference) { html.stary-uklad main .cfz > summary { transition: background-color 160ms, color 160ms; } }
+
+/* Wąski telefon: mniejsze pismo, żeby słowa nie łamały się w środku. */
+@media (max-width: 374.98px) {
+  html.stary-uklad main .tpk :is(th, td) { font-size: var(--t-przypis); hyphens: auto; }
+  html.stary-uklad main .tpk tr { gap: 0 4px; }
+  html.stary-uklad main .tpk thead th { padding-inline: 8px; }
+}

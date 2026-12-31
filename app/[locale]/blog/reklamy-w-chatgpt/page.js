@@ -1,4 +1,5 @@
 import { articleLanguages, articleRobots } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { metadataDe } from '@/lib/stronyDe';
 import BlogArtikelDe from '@/components/de/BlogArtikelDe';
 import { BLOG_CHATGPT_WERBUNG_DE } from '@/lib/de/blogChatgptWerbungDe';
@@ -299,7 +300,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
                   AI Search & GEO
                 </span>
               </div>
-              <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+              <h1 className={klasaH1(H1_EN)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
                 {H1_EN}
               </h1>
               <Byline sciezka={SCIEZKA} takzeEn />
@@ -344,7 +345,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
 
                   <div className="table-container">
                     <table>
-                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
+                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
                         Source: OpenAI advertising principles (16.01.2026), OpenAI crawler documentation, and Google Ads help documentation (accessed 22.11.2026).
                       </caption>
                       <thead>
@@ -442,7 +443,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
                   Pozycjonowanie w AI
                 </span>
               </div>
-              <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+              <h1 className={klasaH1(H1_PL)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
                 {H1_PL}
               </h1>
               <Byline sciezka={SCIEZKA} takzeEn />
@@ -487,7 +488,7 @@ export default async function ArticleChatGptAdsPage({ params }) {
 
                   <div className="table-container">
                     <table>
-                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '0.8125rem', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
+                      <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', paddingTop: '0.5rem' }}>
                         Źródło: zasady reklamowe OpenAI (16.01.2026), dokumentacja robotów OpenAI oraz dokumentacja Google Ads (odczyt: 22.11.2026).
                       </caption>
                       <thead>

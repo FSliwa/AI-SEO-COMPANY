@@ -4,7 +4,7 @@
   .py-uklad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .py-bok { container-type: inline-size; }
   /* cqi: długie słowo („pozycjonowanie”) zawsze mieści się w lewej kolumnie. */
-  .py-tytul { max-width: 18ch; font-size: min(var(--t-h2), 10.2cqi); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
+  .py-tytul { font-size: min(var(--t-h2), 10.2cqi); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
   .py-kontakt { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 12px; color: var(--szary); }
   .py-kontakt .odnosnik { color: var(--czarny); }
 
@@ -19,6 +19,7 @@
   .py-pytanie { font-size: var(--t-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.028em; text-wrap: balance; }
   .py-kolo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk), background-color var(--szybko), color var(--szybko); }
   .py-kolo svg { width: 20px; height: 20px; }
+  @media (max-width: 359.98px) { .py-p summary > :first-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } }
   .py-p[open] .py-kolo { rotate: 45deg; }
   .py-odp { padding: 0 var(--w) 24px; }
   .py-odp p { max-width: 62ch; line-height: 1.65; }
@@ -48,9 +49,8 @@
 
   @media (min-width: 760px) { .py { --w: 32px; } .py-p summary { gap: 32px; } .py-p summary { padding-block: 24px; } .py-kolo { width: 48px; height: 48px; } }
   @media (min-width: 1000px) {
-    .py-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(48px, 7vw, 112px); }
+    .py-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(48px, 7vw, 112px); }
     .py-bok { height: 100%; }
-    .py-tytul { max-width: 14ch; }
     .py-przyklejone { position: sticky; top: calc(var(--naglowek) + 32px); }
   }
   @media (forced-colors: active) { .py-p[open] { outline: 2px solid CanvasText; outline-offset: -2px; } }

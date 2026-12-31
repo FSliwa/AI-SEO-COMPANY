@@ -1,0 +1,13 @@
+/* components/R12Obszary.jsx */
+.obsz { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+.obsz-poz { display: grid; gap: 24px; align-content: start; max-width: none; margin: 0; padding: 0; min-width: 0; }
+.obsz-poz::before { content: none !important; }
+.obsz-przedmiot { min-width: 0; --pp-tlo: #FFFFFF; }
+.obsz-jasne .obsz-przedmiot .zm { border: 2px solid #111111; }
+.obsz-tytul { margin: 0 0 12px; font-size: var(--t-h3); line-height: 1.12; font-weight: 700; letter-spacing: -0.04em; color: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: var(--dziel); overflow-wrap: break-word; }
+.obsz-tresc { max-width: 60ch; font-size: var(--t-tekst); line-height: 1.6; }
+.obsz-tresc p { margin: 0; }
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .obsz-poz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+@media (min-width: 1000px) { .obsz { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }

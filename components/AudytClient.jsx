@@ -8,7 +8,7 @@ import ServiceCarousel from '@/components/service/ServiceCarousel';
 import AppleFaq from '@/components/service/AppleFaq';
 import SubpagePortfolio from '@/components/service/SubpagePortfolio';
 import { Reveal } from '@/components/ScrollReveal';
-import Wiersze from '@/components/Wiersze';
+import R12Obszary from '@/components/R12Obszary';
 import './Audyt.css';
 import { hash } from '@/lib/anchors';
 import Byline from '@/components/Byline';
@@ -53,7 +53,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
               {lang === 'pl' ? 'Audyt SEO. Prawda zaboli.' : 'SEO audit'}
             </div>
             
-            <h1 className="hu-h1" style={{ fontWeight: 500, color: 'var(--w-tusz)', letterSpacing: '-0.04em' }}>
+            <h1 className="hu-h1 h-dlugi-tel" style={{ fontWeight: 500, color: 'var(--w-tusz)', letterSpacing: '-0.04em' }}>
               {lang === 'pl' ? 'Audyt SEO - Analiza i Optymalizacja SEO' : 'SEO Audit Services: Technical Audit and SEO Keyword Analysis'}
             </h1>
 
@@ -73,7 +73,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
             
             <div className="hero-cta-row">
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_audit">
-                {lang === 'pl' ? 'Zamów audyt strony' : 'Order website audit'} 
+                {lang === 'pl' ? 'Wyceń projekt' : 'Get Proposal'} 
                 <span aria-hidden="true">→</span>
               </a>
               <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_audit_tel">
@@ -111,9 +111,9 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
                 : <>Comprehensive technical, structural, and semantic verification of your website. To start, you can check the basics with the <Link href="/narzedzia/audyt-seo">free SEO audit tool</Link>: a score from 1 to 100 and a list of errors, no sign-up.</>}
             </p>
           </div>
-          <Wiersze pozycje={[
+          <R12Obszary pozycje={[
             {
-              figura: 'lista',
+              rodzaj: 'kody',
               tytul: lang === 'pl' ? 'Technikalia & CWV' : 'Search Engine Optimization and Optimisation Consultancy',
               tresc: (
                 <>
@@ -123,7 +123,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
               ),
             },
             {
-              figura: 'klaster',
+              rodzaj: 'intencje',
               tytul: lang === 'pl' ? 'Treści & Semantyka' : 'Content & Semantics',
               tresc: (
                 <>
@@ -133,7 +133,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
               ),
             },
             {
-              figura: 'linki',
+              rodzaj: 'spam',
               tytul: lang === 'pl' ? 'Profil Linków & Autorytet' : 'Link Profile & Authority',
               tresc: (
                 <>
@@ -148,8 +148,9 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
           {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
           <div className="au-cta">
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_audyt_1">
-              {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w\u00a024\u00a0h' : 'Ask for a quote - reply within 24\u00a0h'}
+              {lang === 'pl' ? 'Wyceń projekt' : 'Get Proposal'}
             </a>
+            <p style={{ marginTop: 8, fontSize: 'var(--t-przypis)' }}>{lang === 'pl' ? 'Odpowiedź w\u00a024\u00a0h' : 'Reply within 24\u00a0h'}</p>
           </div>
         </div>
       </section>
@@ -193,7 +194,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
                     {
                       id: 'w-pakiecie',
                       wariant: <>Audyt SEO w <Link href="/cennik-pozycjonowania">pakiecie pozycjonowania</Link></>,
-                      cena: 'w cenie pakietu od 1 900 zł/mies.',
+                      cena: <><small>w cenie pakietu</small> od 1 900 zł/mies.</>,
                       czas: 'na starcie współpracy',
                       zakres: 'ten sam zakres, a do tego wdrożenie poprawek: podstawowych w SEO Standard, pełnych w SEO Premium',
                     },

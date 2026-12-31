@@ -7,6 +7,7 @@ import { USLUGI } from '@/lib/nowa/uslugi';
 import Tytul from './Tytul';
 import Ikona from './Ikony';
 import RysunekUslugi from './RysunkiUslug';
+import Filary from './r13-Filary';
 
 const fragmenty = (lista) => lista.map((x, i) => {
   if (typeof x === 'string') return x;
@@ -16,7 +17,7 @@ const fragmenty = (lista) => lista.map((x, i) => {
   return <Znacznik key={i}>{tekst}</Znacznik>;
 });
 
-// Usługi: czarny wstęp, pełnoekranowe pola nakładające się jak karty (od 1000 × 700 px) i trzy filary wierszami.
+// Usługi: czarny wstęp, pełnoekranowe pola nakładające się jak karty (od 1000 × 700 px) i trzy filary z jedną sceną (r13-Filary.jsx).
 export default async function Uslugi({ lang }) {
   const jezyk = lang === 'en' ? 'en' : 'pl';
   const t = await getTranslations({ locale: lang, namespace: 'services' });
@@ -31,11 +32,15 @@ export default async function Uslugi({ lang }) {
         <div className="szer">
           <Tytul nad={t('tag')} wstep={t('subtitle')}>{t('title')}</Tytul>
         </div>
+        {/* Zakładki kartoteki: nazwy pól usług w ich kolorach, każda prowadzi do swojej karty niżej. */}
+        <nav className="nu-kartoteka" aria-label={t('tag')} style={{ '--n': pola.length }} data-bez-wejscia="">
+          {pola.map((p, i) => <a key={p.id} href={`#pole-${p.id}`} className={`nu-zakladka nu-zakladka--${p.pole}`} style={{ '--i': i }}><span>{fragmenty(p.h3)}</span><Ikona nazwa="dol" /></a>)}
+        </nav>
       </div>
 
       <div className="nu-stos">
         {pola.map((p) => (
-          <article className={`nu-pole nu-pole--${p.id} pole-${p.pole}`} key={p.id}>
+          <article id={`pole-${p.id}`} className={`nu-pole nu-pole--${p.id} pole-${p.pole}`} key={p.id}>
             <div className="nu-tekst">
               <h3>{fragmenty(p.h3)}</h3>
               <p className="nu-opis">{fragmenty(p.opis)}</p>
@@ -56,15 +61,11 @@ export default async function Uslugi({ lang }) {
       {/* Ostatnie pole stosu jest białe (PL) albo brzoskwiniowe (EN), więc filary biorą drugi kolor. */}
       <div className={`nu-filary pole-${jezyk === 'pl' ? 'brzoskwinia' : 'biale'}`}>
         <div className="szer">
-          {[0, 1, 2].map((i) => (
-            <div className="nu-filar" key={i}>
-              <p className="nu-nazwa">{t(`pillars.${i}.title`)}</p>
-              <div className="nu-filar-tekst">
-                <p className="nu-haslo">{t(`pillars.${i}.desc`)}</p>
-                <p><span>{bloki[i][0]}</span> {bloki[i].slice(1).join(' ')}</p>
-              </div>
-            </div>
-          ))}
+          <Filary
+            lang={jezyk}
+            filary={[0, 1, 2].map((i) => ({ nazwa: t(`pillars.${i}.title`), haslo: t(`pillars.${i}.desc`), pierwsze: bloki[i][0], reszta: bloki[i].slice(1).join(' ') }))}
+            podpis={jezyk === 'pl' ? 'Madame Thai: kliknięcia z Google, suma z 28 dni. 27.07-22.12.2026, Search Console.' : 'Madame Thai: Google clicks, 28-day total. 27 Jul to 22 Dec 2026, Search Console.'}
+          />
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 'use client';
 
 // Nagłówek nowej strony: czarny pas na całą szerokość. Od 1180 px pozycje z polami rozwijanymi pod pasem,
-// niżej menu na cały ekran w <dialog>. Logika linków: useMenu.js.
+// niżej menu na cały ekran w <dialog>. Logika linków: useMenu.js (ta sama co w stopce).
 import { useEffect, useRef, useState } from 'react';
 import NextLink from 'next/link';
 import { Link } from './Lacze';
@@ -33,11 +33,13 @@ function Jezyki({ m }) {
   );
 }
 
+// Logo główne z brandbooka 1.0 (31.12.2026, str. 6, 9 i 20): na czarnym biały pasek, ta sama wersja na telefonie, od 100 px szerokości.
+// Zastępuje znak bez napisu. Kształtu nie rysujemy od nowa: pliki robi ~/Projekty/ai-seo-prace/logo-strona/pliki.py z plików brandbooka.
 function Logo({ lang, onClick }) {
   return (
     <Link href="/" className="ng-logo" onClick={onClick} title={tr(lang, 'Strona główna AI SEO COMPANY', 'AI SEO COMPANY homepage')}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/nowa/logo-z-napisem-na-ciemne.svg" alt="AI SEO COMPANY" width={137} height={42} />
+      <img src="/marka/logo-na-ciemne.svg" alt="AI SEO COMPANY" width={165} height={40} />
     </Link>
   );
 }
@@ -126,37 +128,46 @@ function NawKomputer({ m }) {
   );
 }
 
+// Tło pod otwartym menu stoi, a miejsce po pasku przewijania zostaje, żeby treść nie skoczyła w bok.
+const zablokuj = () => {
+  const h = document.documentElement;
+  const pasek = window.innerWidth - h.clientWidth;
+  h.style.overflow = 'hidden';
+  if (pasek > 0) h.style.paddingRight = `${pasek}px`;
+};
+const odblokuj = () => { document.documentElement.style.overflow = ''; document.documentElement.style.paddingRight = ''; };
+
 // Telefon i tablet: natywny modalny <dialog> (pułapka fokusu i Escape z przeglądarki).
 function MenuTelefonu({ m, dialog }) {
   const zamknij = () => dialog.current?.close();
-  const poZamknieciu = () => { document.documentElement.style.overflow = ''; };
+  const poZamknieciu = odblokuj;
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1180px)');
     const ustaw = () => { if (mq.matches) dialog.current?.close(); };
     mq.addEventListener('change', ustaw);
-    return () => { mq.removeEventListener('change', ustaw); document.documentElement.style.overflow = ''; };
+    return () => { mq.removeEventListener('change', ustaw); odblokuj(); };
   }, [dialog]);
 
-  const wycena = (e) => { zamknij(); document.documentElement.style.overflow = ''; m.goToContact(e); };
+  const wycena = (e) => { zamknij(); odblokuj(); m.goToContact(e); };
 
   return (
     <dialog ref={dialog} id="menu-nowe" className="nm pole-czarne" aria-label="Menu" onClose={poZamknieciu}>
       <div className="nm-gora">
         <Logo lang={m.lang} onClick={zamknij} />
         <a href={`tel:${TELEFON}`} className="ng-sluchawka" aria-label={m.x('Zadzwoń', 'Call us', 'Anrufen')} data-cta="menu"><Ikona nazwa="sluchawka" /></a>
-        <button type="button" className="ng-menu nm-zamknij" onClick={zamknij} aria-label={tr(m.lang, 'Zamknij menu', 'Close menu')}>
+        <button type="button" className="ng-menu nm-zamknij" onClick={zamknij} onBlur={(e) => e.currentTarget.removeAttribute('data-dotyk')} aria-label={tr(m.lang, 'Zamknij menu', 'Close menu')}>
           <Ikona nazwa="x" />
         </button>
       </div>
 
       <nav className="nm-tresc" aria-label={tr(m.lang, 'Menu główne', 'Main menu')}>
-        {m.grupyMenu.map((g, i) => (
+        {m.grupyTelefonu.map((g, i) => (
           <details key={g.id} className="nm-grupa" open={i === 0 || g.id === m.grupaAktualna}>
             <summary>{g.etykieta}</summary>
             <ul>
               {g.linki.map((l) => (
-                <li key={l.id}><Pozycja l={l} className="nm-link" onClick={zamknij} current={!l.hash && m.jestAktualna(l.href)} /></li>
+                <li key={l.id} data-id={l.id}><Pozycja l={l} className="nm-link" onClick={zamknij} current={!l.hash && m.jestAktualna(l.href)} /></li>
               ))}
             </ul>
           </details>
@@ -182,12 +193,15 @@ export default function Naglowek() {
   const m = useMenu();
   const dialog = useRef(null);
   const zamknijRef = () => dialog.current?.querySelector('.nm-zamknij');
-  const otworz = () => {
+  const otworz = (e) => {
     const d = dialog.current;
     if (!d || d.open) return;
+    zablokuj();
     d.showModal();
-    document.documentElement.style.overflow = 'hidden';
-    zamknijRef()?.focus();
+    const b = zamknijRef();
+    // Safari na iPhonie rysuje obwódkę także po dotknięciu, bo fokus ustawia kod. Zostaje tylko dla klawiatury.
+    b?.toggleAttribute('data-dotyk', e.detail > 0);
+    b?.focus();
   };
 
   return (

@@ -172,7 +172,7 @@ export default function AiCheckerClient() {
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
             <div className="section-tag">{en ? 'Free check' : 'Bezpłatne sprawdzenie'}</div>
             {/* Z-W1: H1 = title (fraza „Widoczność w AI”), dawne pytanie zostaje w nagłówku. */}
-            <h1 style={s.h1}>
+            <h1 className={'h-dlugi-tel'} style={s.h1}>
               {en ? 'AI visibility check: does ChatGPT recommend your business?' : 'Widoczność w AI (AI visibility): czy ChatGPT poleca firmę'}
             </h1>
             {/* Z-W2: lead 2 zdania; lista silników ze stałej (Grok dopisze się sam). */}
@@ -245,6 +245,7 @@ export default function AiCheckerClient() {
             </p>
             <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
               <ZrzutWyniku
+            przyklad="widocznosc"
                 {...(en ? ZRZUT.en : ZRZUT.pl)}
                 sizes="(max-width: 700px) 100vw, 640px"
                 alt={en

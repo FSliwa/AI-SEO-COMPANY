@@ -138,7 +138,7 @@ export default async function ArticleReviewsPage({ params }) {
             </span>
           </div>
 
-          <h1 style={{ 
+          <h1 className={'h-dlugi-tel'} style={{ 
             fontSize: 'var(--w-h1)', 
             fontWeight: 500, 
             color: 'var(--w-tusz)', 
@@ -164,14 +164,14 @@ export default async function ArticleReviewsPage({ params }) {
                   Najskuteczniejszy i zgodny z wytycznymi sposób zdobywania opinii Google w 2026 roku to wysyłka imiennego e-maila lub SMS-a z bezpośrednim linkiem z Profilu Firmy w ciągu 24-48 godzin po wykonaniu usługi. Nie kupuj recenzji, nie oferuj rabatów za ocenę i odpowiadaj na każdy wpis - pozytywny i krytyczny - w 24-48 godzin.
                 </AnswerBox>
               )}
-              <p style={{ fontSize: '1.25rem', color: 'var(--w-tusz-2)', lineHeight: 1.6, maxWidth: '800px', margin: '0 auto 3rem auto' }}>
+              <p style={{ fontSize: 'var(--t-wstep)', color: 'var(--w-tusz-2)', lineHeight: 1.6, maxWidth: '800px', margin: '0 auto 3rem auto' }}>
                 {locale === 'en' 
                   ? 'Learning how to effectively get Google reviews is one of the most critical steps for local SEO success. Positive customer feedback builds immediate trust and improves your local map pack rankings.' 
                   : 'Pozyskiwanie opinii w Google to jeden z najważniejszych elementów skutecznego pozycjonowania lokalnego. Pozytywne recenzje klientów budują zaufanie i przekładają się bezpośrednio na wyższe pozycje w Mapach Google.'}
               </p>
               {locale === 'en' ? (
                 <>
-                  <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+                  <p style={{ fontSize: 'var(--t-h4)', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                     A method that works well in practice for getting Google reviews is a personalized request sent 24-48 hours after the completed service, with one visible link to leave a review. There is no secret here, but a specific process: a trigger in the CRM system, a personalized message, and one clear CTA.
                   </p>
                   <ArticleTOC items={tocItemsEn} />
@@ -248,7 +248,7 @@ export default async function ArticleReviewsPage({ params }) {
                 </>
               ) : (
                 <>
-                  <p style={{ fontSize: '1.5rem', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+                  <p style={{ fontSize: 'var(--t-h4)', color: 'var(--w-tusz)', lineHeight: 1.5, marginBottom: '2.5rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
                     Metoda, która dobrze sprawdza się w praktyce przy pozyskiwaniu opinii Google, to spersonalizowana prośba wysłana 24-48 godzin po zrealizowanej usłudze, z jednym widocznym linkiem do wystawienia recenzji. Nie ma tu żadnej tajemnicy, jest za to konkretny proces: trigger w systemie CRM po zmianie statusu na „zrealizowano”, wiadomość z imieniem klienta i nazwą usługi, jedno wyraźne CTA. Jeden follow-up po 7 dniach, jeśli klient nie zareagował. Koniec.
                   </p>
                   <ArticleTOC items={tocItems} />
@@ -489,7 +489,7 @@ export default async function ArticleReviewsPage({ params }) {
 
                   <h2 id="dlaczego-uczciwe-opinie">Dlaczego uczciwe opinie opłacają się bardziej, niż myślisz</h2>
                   <p>Widzę regularnie ten sam schemat: firma inwestuje w <Link href="/pozycjonowanie-stron-internetowych" style={{ color: '#B63A18', textDecoration: 'underline' }}>pozycjonowanie</Link>, poprawia stronę, uruchamia reklamy, a potem traci klientów na etapie wizytówki Google, bo ma 12 opinii z 2021 roku i średnią 3,8. Potencjalny klient porównuje ją z konkurentem, który ma 90 recenzji z ostatnich 6 miesięcy i odpowiada na każdą z nich. Wybór jest oczywisty.</p>
-                  <p>Procesowy model zbierania opinii, systematyczny, zautomatyzowany, zgodny z zasadami Google, jest też najodporniejszy na zmiany algorytmów (podobnie jak dbanie o <Link href="/blog/core-web-vitals-a-pozycje-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>Core Web Vitals</Link> czy architekturę strony). Autentyczność nie jest romantycznym ideałem. Jest strategią, która po prostu działa dłużej. Dlatego <Link href="/blog/seo-lokalne-dla-firm-w-warszawie" style={{ color: '#B63A18', textDecoration: 'underline' }}>SEO lokalne</Link> bez rzetelnego pozyskiwania opinii to zwykle przepalanie budżetu.</p>
+                  <p>Procesowy model zbierania opinii, systematyczny, zautomatyzowany, zgodny z zasadami Google, jest też najodporniejszy na zmiany algorytmów (podobnie jak dbanie o <Link href="/blog/core-web-vitals-a-pozycje-google" style={{ color: '#B63A18', textDecoration: 'underline' }}>Core Web Vitals</Link> czy architekturę strony). Autentyczność nie jest romantycznym ideałem. Jest strategią, która po prostu działa dłużej. Dlatego <Link href="/seo-lokalne-warszawa" style={{ color: '#B63A18', textDecoration: 'underline' }}>SEO lokalne</Link> bez rzetelnego pozyskiwania opinii to zwykle przepalanie budżetu.</p>
 
                   <h2 id="ai-seo-company-wdrozy">AI SEO COMPANY wdroży ten proces za Ciebie</h2>
                   <p>Czytasz ten artykuł, bo chcesz więcej opinii Google. Wiesz już, co robić. Pytanie brzmi: kto to poprowadzi i zadba o to, żeby proces działał bez Twojego codziennego nadzoru?</p>
@@ -513,7 +513,7 @@ export default async function ArticleReviewsPage({ params }) {
               </section>
 
               <div style={{ marginTop: '3rem', padding: '2rem', background: '#F9F9F9', borderRadius: '12px', border: '1px solid var(--w-linia)' }}>
-                <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', fontWeight: 600, color: 'var(--w-tusz)' }}>{locale === 'en' ? 'Useful sources & references' : 'Przydatne źródła i odniesienia'}</h3>
+                <h3 style={{ fontSize: 'var(--t-h4)', marginBottom: '1rem', fontWeight: 600, color: 'var(--w-tusz)' }}>{locale === 'en' ? 'Useful sources & references' : 'Przydatne źródła i odniesienia'}</h3>
                 <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem', color: 'var(--color-text-main)' }}>
                   <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/3474122" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>{locale === 'en' ? 'Google: How to get reviews on Google' : 'Google: Jak pozyskiwać opinie w Google'}</a></li>
                   <li style={{ marginBottom: '0.5rem' }}><a href="https://support.google.com/business/answer/4596773" target="_blank" rel="noopener noreferrer" style={{ color: '#B63A18', textDecoration: 'underline' }}>Google: Manage your reviews and ratings (Best practices)</a></li>

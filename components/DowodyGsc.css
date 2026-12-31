@@ -2,19 +2,39 @@
 .dowody-gsc { padding: clamp(32px, 4vw, 56px) 0 0; }
 .dowody-gsc-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
 .dowody-gsc-karta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: end; margin: 0; color: #111111; }
-.dowody-gsc-slupki { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 5px; height: 112px; margin-bottom: 20px; border-bottom: 2px solid #111111; }
-.dowody-gsc-slupki span { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: #FBE6DD; transform-origin: 50% 100%; }
-.dowody-gsc-slupki span:last-child { background: #E1532C; }
-.dowody-gsc-nazwa { grid-column: 1 / -1; font-size: 1rem; font-weight: 600; }
-.dowody-gsc-liczba { grid-row: span 2; font-size: clamp(3rem, 5.2vw, 4.75rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
-.dowody-gsc-opis { font-size: 1rem; font-weight: 500; line-height: 1.3; }
-.dowody-gsc-okres { align-self: start; padding-bottom: 6px; font-size: 0.875rem; color: #5B5B5B; font-variant-numeric: tabular-nums; }
-.dowody-gsc-zrodlo { margin: 20px 0 0; font-size: 0.875rem; line-height: 1.5; color: #5B5B5B; }
+.dowody-gsc-slupki { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 5px; position: relative; height: 112px; margin-top: 26px; border-bottom: 2px solid #111111; }
+.dowody-gsc-slupki b { position: absolute; left: var(--x); bottom: calc(var(--h) + 4px); translate: -50% 0; font-size: var(--t-przypis); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.dowody-gsc-slupki:hover b { opacity: 0; }
+main .dowody-gsc-os { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: 6px 0 16px; font-size: var(--t-przypis); color: #5B5B5B; }
+.dowody-gsc-slupki span { flex: 1; height: var(--h); border-radius: 6px 6px 0 0; background: #FBE6DD; transform-origin: 50% 100%; }
+.dowody-gsc-slupki span:last-of-type { background: #E1532C; }
+.dowody-gsc-nazwa { grid-column: 1 / -1; font-size: var(--t-tekst); font-weight: 600; }
+.dowody-gsc-liczba { grid-row: span 2; font-size: var(--t-h2); font-weight: 500; line-height: 0.98; letter-spacing: -0.055em; font-variant-numeric: proportional-nums; }
+.dowody-gsc-opis { font-size: var(--t-tekst); font-weight: 500; line-height: 1.3; }
+.dowody-gsc-okres { align-self: start; padding-bottom: 6px; font-size: var(--t-przypis); color: #5B5B5B; font-variant-numeric: tabular-nums; }
+.dowody-gsc-zrodlo { margin: 20px 0 0; font-size: var(--t-przypis); line-height: 1.5; color: #5B5B5B; }
 @media (prefers-reduced-motion: no-preference) {
   .dowody-gsc-slupki span { transition: transform 640ms var(--r-ease) calc(var(--i) * 30ms); }
   [data-w-oknie='czeka'] .dowody-gsc-slupki span { transform: scaleY(0); }
+  .dowody-gsc-slupki b { transition: opacity 280ms; }
+  [data-w-oknie='czeka'] .dowody-gsc-slupki b { opacity: 0; }
 }
 @media (max-width: 767.98px) {
   .dowody-gsc-lista { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .dowody-gsc-slupki { height: 72px; margin-bottom: 12px; }
+  .dowody-gsc-slupki { height: 72px; }
+  .dowody-gsc-liczba { align-self: center; }
+  main .dowody-gsc-os { margin-bottom: 10px; }
+}
+/* Słupek pod kursorem pokazuje swój tydzień, reszta przygasa. Dymek rysuje CSS z atrybutu, więc nie dokłada słów do treści. */
+.dowody-gsc-slupki span { position: relative; }
+.dowody-gsc-slupki span::after { content: attr(data-w); position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 2; padding: 5px 12px; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; translate: -50% 6px; pointer-events: none; }
+.dowody-gsc-slupki span:nth-child(-n + 2)::after { left: 0; translate: 0 6px; }
+.dowody-gsc-slupki span:nth-last-of-type(-n + 2)::after { left: auto; right: 0; translate: 0 6px; }
+.dowody-gsc-slupki:hover span:not(:hover) { opacity: 0.45; }
+.dowody-gsc-slupki span:hover { background: #E1532C; }
+.dowody-gsc-slupki span:hover::after { opacity: 1; translate: -50% 0; }
+.dowody-gsc-slupki span:is(:nth-child(-n + 2), :nth-last-of-type(-n + 2)):hover::after { translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dowody-gsc-slupki span { transition: transform 640ms var(--r-ease) calc(var(--i) * 30ms), opacity 160ms, background-color 160ms; }
+  .dowody-gsc-slupki span::after { transition: opacity 160ms, translate 160ms; }
 }

@@ -29,7 +29,7 @@ export default function AboutContent() {
             {isEn ? (
               <>
                 <p>
-                  <strong>Who is responsible.</strong> The guides on our blog are written under the name of Filip Śliwa, SEO specialist at AI SEO COMPANY, who signs each of them and answers for its content.
+                  <strong>Who is responsible.</strong> The guides on our blog are written under the name of Filip Śliwa, CEO and SEO specialist at AI SEO COMPANY, who signs each of them and answers for its content.
                 </p>
                 <p>
                   <strong>How we check facts.</strong> We base factual claims on primary sources, such as Google Search Central documentation. Where an article has a list of sources, each one shows the date we read it. Our own data, for example Google Search Console results, comes with the measurement window. On 18 November 2026 we went through the site again and corrected some of the claims.
@@ -49,7 +49,7 @@ export default function AboutContent() {
             ) : (
               <>
                 <p>
-                  <strong>Kto odpowiada.</strong> Poradniki na naszym blogu powstają pod nazwiskiem Filipa Śliwy, specjalisty SEO w AI SEO COMPANY. Podpisuje każdy z nich i odpowiada za jego treść.
+                  <strong>Kto odpowiada.</strong> Poradniki na naszym blogu powstają pod nazwiskiem Filipa Śliwy, prezesa i specjalisty SEO w AI SEO COMPANY. Podpisuje każdy z nich i odpowiada za jego treść.
                 </p>
                 <p>
                   <strong>Jak sprawdzamy fakty.</strong> Twierdzenia faktograficzne opieramy na źródłach pierwotnych, na przykład dokumentacji Google Search Central. Tam, gdzie artykuł ma listę źródeł, przy każdym widać datę odczytu. Dane własne, na przykład wyniki z Google Search Console, podajemy z oknem pomiaru. 18 listopada 2026 przeszliśmy przez serwis jeszcze raz i poprawiliśmy część twierdzeń.

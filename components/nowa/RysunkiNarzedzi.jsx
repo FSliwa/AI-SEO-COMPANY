@@ -37,11 +37,11 @@ function Kalkulator({ t, lang }) {
     <Plotno klasa="kalkulator" wys={476} opis={`${t.zysk}, ${t.przyklad}: ${t.ostroznie} ${a}, ${t.optymistycznie} ${b}`}>
       <rect className="f-bialy" width="440" height="184" rx="32" />
       <text className="f-szary" x="36" y="54" fontSize="24">{t.ostroznie}</text>
-      <text className="f-czarny nn-kwota" x="36" y="146" fontSize="80">{a}</text>
+      <text className="f-czarny nn-kwota" x="36" y="112" fontSize="32">{a}</text>
       <g className="nn-druga">
         <rect className="f-czarny" x="40" y="200" width="520" height="220" rx="32" />
         <text className="f-szary-jasny" x="76" y="256" fontSize="24">{t.optymistycznie}</text>
-        <text className="f-bialy nn-kwota" x="76" y="366" fontSize="104">{b}</text>
+        <text className="f-bialy nn-kwota" x="76" y="312" fontSize="32">{b}</text>
       </g>
       <text className="f-czarny" x="560" y="466" fontSize="24" textAnchor="end">{`${t.zysk} · ${t.przyklad}`}</text>
     </Plotno>
@@ -54,7 +54,7 @@ function Llms({ t }) {
     <Plotno klasa="llms" opis={`${t.llms}: ${BOTY.join(', ')}`}>
       <rect className="f-bialy" width="560" height="420" rx="32" />
       <path className="f-czarny" d="M0 32A32 32 0 0 1 32 0H528a32 32 0 0 1 32 32v66H0z" />
-      <text className="f-bialy" x="36" y="62" fontSize="36">/llms.txt</text>
+      <text className="f-bialy" x="36" y="62" fontSize="32">/llms.txt</text>
       <text className="f-szary-jasny" x="524" y="60" fontSize="24" textAnchor="end">{t.przyklad}</text>
       {BOTY.map((bot, i) => {
         const x = i < 5 ? 28 : 290;
@@ -63,7 +63,7 @@ function Llms({ t }) {
           <g key={bot} className="nn-bot">
             <circle className="f-pomarancz" cx={x + 14} cy={y} r="14" />
             <path className="s-bialy" d={`M${x + 7} ${y}l5 5 9-10`} />
-            <text className="f-czarny" x={x + 36} y={y + 8} fontSize="22">{bot}</text>
+            <text className="f-czarny" x={x + 36} y={y + 8} fontSize="20">{bot}</text>
           </g>
         );
       })}

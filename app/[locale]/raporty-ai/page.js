@@ -15,6 +15,7 @@ import { PANEL_API } from '@/lib/narzedziaApi';
 import { POMIAR_AIO } from '@/lib/porownania';
 import styles from '@/components/porownania/porownania.module.css';
 import Cytowania from '@/components/ai/Cytowania';
+import '@/app/r13/narzedzia.css';
 
 const BASE = 'https://www.ai-seo-company.pl';
 const SCIEZKA = '/raporty-ai';
@@ -193,11 +194,11 @@ export default async function RaportyAiHubPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
-        <div className="hero-2kol hero-uklad">
+        <div className="hero-2kol hero-uklad r12-raporty-hero">
           <div className="section-tag">
             {de ? 'Primärstudien · CC BY 4.0' : en ? 'Primary research · CC BY 4.0' : 'Badania własne · CC BY 4.0'}
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
+          <h1 className={de ? 'h-dlugi' : 'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.035em', margin: '0 0 1rem', color: 'var(--w-tusz)' }}>
             {de
               ? 'KI-SEO Studien & offene Datensätze: Messdaten zu Technik und KI-Zitaten'
               : en
@@ -249,6 +250,7 @@ export default async function RaportyAiHubPage({ params }) {
                 <p className="ai-opis">{k.opis}</p>
                 <Link href={k.href} className="ai-otworz">
                   {de ? 'Studie & Methodik öffnen' : en ? 'Open dataset & methodology' : 'Otwórz raport i metodologię'}
+                  <span className="sr-only">: {k.tytul}</span>
                 </Link>
               </div>
             </li>
@@ -260,7 +262,7 @@ export default async function RaportyAiHubPage({ params }) {
       <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
         <div id="zestawienie" className={`${styles.karta} karta-tresci`} role="region" aria-labelledby="zestawienie-naglowek">
           <div className="kolumna-tytul">
-            <div className="section-tag">{de ? 'Daten' : en ? 'Data' : 'Dane'}</div>
+            <div className="section-tag">{de ? 'Auf einen Blick' : en ? 'At a glance' : 'W skrócie'}</div>
           <h2 id="zestawienie-naglowek" className={styles.h2}>
             {de ? 'Übersicht der Datensätze und kostenlosen Prüftools' : en ? 'Dataset overview and verification tools' : 'Zestawienie zbiorów danych i narzędzi do samodzielnej weryfikacji'}
           </h2>

@@ -15,6 +15,7 @@ export async function generateMetadata({ params }) {
 }
 
 import Header from '@/components/Header';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -24,7 +25,10 @@ import AppleFaq from '@/components/service/AppleFaq';
 import SubpagePortfolio from '@/components/service/SubpagePortfolio';
 import { Reveal } from '@/components/ScrollReveal';
 import Wiersze from '@/components/Wiersze';
-import { Pas, Glowa, Mapa } from '@/components/lokalne/Klocki';
+import Tablica from '@/components/r13-rs-Tablica';
+import { Pas, Glowa } from '@/components/lokalne/Klocki';
+import R12Rynki from '@/components/R12Rynki';
+import CenaWHero from '@/components/CenaWHero';
 import ServiceSchema from '@/components/ServiceSchema';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -35,6 +39,7 @@ import TloGory from '@/components/TloGory';
 import DowodyGsc from '@/components/DowodyGsc';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import PowiazaneUslugi from '@/components/service/PowiazaneUslugi';
+import '@/app/r13/uslugi.css';
 
 // 5.11.2026 (LO1; PLAN-v2 6.21, OP-09, OP-10, AV-06/Z1, CB-16, OP-04) - strona chroniona: tylko
 // DODAWANIE w wersji PL (answer, nowe sekcje pod lang === 'pl'); answerEn i EN bez zmian poza kaflem Z1.
@@ -192,6 +197,7 @@ const carouselItems = [
     number: 'Mapy',
     numberEn: 'Maps',
     metric: 'Profil Firmy',
+    metricEn: 'Business Profile',
     figura: 'mapa',
     title: 'Konfiguracja Wizytówki',
     titleEn: 'Profile Configuration',
@@ -242,7 +248,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
       <main className="subpage-main lb-main" style={{ paddingTop: '100px', color: 'var(--color-text-main)', minHeight: '100vh' }}>
         
         {/* Hero Banner */}
-        <section className="subpage-hero tlo-gory-hero" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>
+        <section className="subpage-hero tlo-gory-hero r12-waw" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>
           <TloGory lang={locale} />
           <div className="container">
             <Reveal>
@@ -270,7 +276,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
               </p>
               <div className="hero-cta-row">
                 <a href={hash('kontakt', locale)} className="hero-btn-primary" data-cta="service_hero_warszawa">
-                  {lang === 'pl' ? 'Sprawdź Swój Potencjał' : 'Check Your Potential'} 
+                  {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Sprawdź Swój Potencjał') : zPodpisem('Get Proposal', 'Check Your Potential')} 
                   <span aria-hidden="true">→</span>
                 </a>
                 <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_warszawa_tel">
@@ -278,16 +284,23 @@ export default async function SeoLokalneWarszawaPage({ params }) {
                 </a>
               </div>
               {/* Obietnice z nagłówków RSA w pierwszym ekranie. */}
-              <p className="hero-proof hero-proof--lista">
-                {/* Każda obietnica w całości w jednym wierszu; na telefonie jedna pod drugą (app/r7-uslugi.css). */}
+              <ul className="r12-obietnice">
                 {(lang === 'pl'
-                  ? ['✓ Wizytówka Google w cenie', '✓ Raport co miesiąc', '✓ Odpowiedź w 24 h w dni robocze']
-                  : ['✓ Google Business Profile included', '✓ Monthly report', '✓ Reply within 24 h on business days']
-                ).map((o, i) => <span key={o}>{i > 0 && <span className="hero-proof-kropka"> · </span>}<span style={{ whiteSpace: 'nowrap' }}>{o}</span></span>)}
-              </p>
-              <p className="hu-dodatek">Search Engine Optimization - <span style={{ whiteSpace: 'nowrap' }}>Local SEO Warsaw</span></p>
-              {/* OP-14: autor i data (LASTMOD); na /en Byline nic nie renderuje. */}
-              <Byline sciezka="/seo-lokalne-warszawa" />
+                  ? ['Wizytówka Google w cenie', 'Raport co miesiąc', 'Odpowiedź w 24 h w dni robocze']
+                  : ['Google Business Profile included', 'Monthly report', 'Reply within 24 h on business days']
+                ).map((o, i) => (
+                  <li key={o} style={{ '--i': i }}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    {o}
+                  </li>
+                ))}
+              </ul>
+              <CenaWHero locale={locale} pozycje={[{ klucz: 'seoStandard', nazwa: 'SEO Standard' }]} />
+              <div className="r12-waw-dol">
+                <p className="hu-dodatek">Search Engine Optimization - <span style={{ whiteSpace: 'nowrap' }}>Local SEO Warsaw</span></p>
+                {/* OP-14: autor i data (LASTMOD); na /en Byline nic nie renderuje. */}
+                <Byline sciezka="/seo-lokalne-warszawa" />
+              </div>
             </Reveal>
           </div>
         </section>
@@ -357,7 +370,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
           />
           <div className="lb-cta">
             <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_1">
-              {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w 24 h' : 'Ask for a quote - reply within 24 h'}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h') : zPodpisem('Get Proposal', 'Reply within 24 h')}
             </a>
           </div>
         </Pas>
@@ -365,7 +378,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
         {/* Warszawa dzielnica po dzielnicy - tresc lokalna, ktorej nie da sie
             przeniesc do innego miasta. Strona celowala we fraze lokalna, nie
             majac ani jednej nazwy dzielnicy w tresci. */}
-        <Pas ton="pomarancz">
+        <Pas ton="noc">
           <Glowa tytul={lang === 'pl' ? 'Pozycjonowanie lokalne w Warszawie dzielnica po dzielnicy' : 'Local SEO in Warsaw, district by district'}>
             <p>
               {lang === 'pl'
@@ -373,26 +386,28 @@ export default async function SeoLokalneWarszawaPage({ params }) {
                   : 'In local results Google considers relevance, distance and prominence. You cannot change the distance, so in Warsaw what matters is where the searcher stands in relation to the business, and there is no single strategy: competing in Srodmiescie looks nothing like competing in Ursynow.'}
             </p>
           </Glowa>
-          <Mapa>
-            <Wiersze
-              pozycje={[
+          <R12Rynki
+            mapa="warszawa"
+            en={lang !== 'pl'}
+            pozycje={[
                 { tytul: lang === 'pl' ? 'Śródmieście i Wola' : 'Srodmiescie and Wola', tresc: <p>{lang === 'pl' ? 'Dzielnica biurowa, w której o te same frazy walczy wiele firm z jednej branży i w podobnej odległości od szukającego. Przy zbliżonej odległości o kolejności pomagają trafność wizytówki i jej rozpoznawalność: według Google m.in. liczba opinii i ocen oraz kompletność danych.' : 'An office district where many companies from one industry compete for the same phrases at a similar distance from the searcher. At a similar distance, the relevance of the profile and its prominence help: according to Google, among other things the number of reviews and ratings, and the completeness of the data.'}</p> },
                 { tytul: lang === 'pl' ? 'Mokotów i Służewiec' : 'Mokotow and Sluzewiec', tresc: <p>{lang === 'pl' ? 'Dzielnica biurowa o wyraźnym rytmie dnia: szczyt wyszukiwań przypada na godziny pracy, a zapytania mają charakter „teraz i blisko". Kluczowe są aktualne godziny otwarcia, zdjęcia wnętrza i możliwość dojścia pieszo w kilka minut.' : 'An office district with a clear daily rhythm: searches peak during working hours and the intent is immediate and local. Accurate opening hours, interior photos and a few minutes\' walking distance decide the outcome.'}</p> },
                 { tytul: lang === 'pl' ? 'Ursynów, Wilanów, Białołęka' : 'Ursynow, Wilanow and Bialoleka', tresc: <p>{lang === 'pl' ? 'Dzielnice mieszkaniowe, w których klienci szukają usług blisko domu. Odległość działa tu na korzyść firm z sąsiedztwa, a opinie od osób z okolicy wzmacniają rozpoznawalność wizytówki.' : 'Residential districts where customers look for services close to home. Distance works in favour of businesses from the neighbourhood, and reviews from people nearby strengthen the prominence of the profile.'}</p> },
                 { tytul: lang === 'pl' ? 'Praga-Południe i Praga-Północ' : 'Praga-Poludnie and Praga-Polnoc', tresc: <p>{lang === 'pl' ? 'Gastronomia, rzemiosło i usługi. Regularne posty i odpowiedzi na opinie pomagają wyróżnić wizytówkę: według Google pozytywne opinie i pomocne odpowiedzi mogą pomóc firmie się wyróżnić.' : 'Restaurants, crafts and services. Regular posts and replies to reviews help a profile stand out: according to Google, positive reviews and helpful replies can help a business stand out.'}</p> },
               ]}
-            />
+          />
+          <div className="r12-waw-po">
             <p className="lb-tekst lb-cta">
               {lang === 'pl'
                   ? 'Jeśli obsługujesz klientów w całym mieście i nie masz lokalu z obsługą, konfigurujemy wizytówkę jako Service Area Business z obszarem obejmującym wszystkie dzielnice - wtedy o widoczność walczymy zasięgiem i opiniami, a nie adresem.'
                   : 'If you serve the whole city and have no walk-in location, we set the profile up as a Service Area Business covering every district - then visibility is won with service area and reviews rather than with an address.'}
             </p>
             <div className="lb-cta">
-              <a href={hash('kontakt', locale)} className="btn lb-btn-noc" data-cta="service_mid_warszawa_2">
-                {lang === 'pl' ? 'Zapytaj o wycenę - odpowiedź w 24 h' : 'Ask for a quote - reply within 24 h'}
+              <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_2">
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h') : zPodpisem('Get Proposal', 'Reply within 24 h')}
               </a>
             </div>
-          </Mapa>
+          </div>
         </Pas>
 
         {/* LO1 (OP-10, PLAN-v2 6.21): information gain z panelu - pomiar siatką 7×7 (49 punktów co 14 dni,
@@ -402,7 +417,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
           <Pas ton="brzoskwinia">
             <div className="lb-obraz">
               <div className="lb-bok-glowa">
-                <h2>
+                <h2 className="h-dlugi">
                   Jak mierzymy pozycjonowanie lokalne: siatka 7×7 w Mapach Google
                 </h2>
                 <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>
@@ -416,12 +431,12 @@ export default async function SeoLokalneWarszawaPage({ params }) {
               </div>
                 <figure style={{ margin: 0 }}>
                   <Image
-                    src="/images/panel/mapy.webp"
+                    src="/images/panel/mapy-bez-menu.webp"
                     alt="Zakładka Mapy Google w panelu klienta: dwie siatki 7×7 z pozycją wizytówki demonstracyjnej stolarni dla fraz „stolarz” i „meble na wymiar” (dane przykładowe)"
-                    width={1600}
+                    width={1269}
                     height={1025}
                     sizes="(max-width: 960px) 100vw, 900px"
-                    style={{ width: '100%', height: 'auto', aspectRatio: '1600 / 940', objectFit: 'cover', objectPosition: 'top', display: 'block', borderRadius: '16px', boxShadow: 'none' }}
+                    style={{ width: '100%', height: 'auto', aspectRatio: '1269 / 940', objectFit: 'cover', objectPosition: 'top', display: 'block', borderRadius: '12px', boxShadow: 'none' }}
                   />
                   <figcaption style={{ marginTop: '0.75rem', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>
                     Panel klienta, dane przykładowe: zielone punkty to miejsca, z których wizytówka jest w TOP 3 Map.
@@ -432,34 +447,37 @@ export default async function SeoLokalneWarszawaPage({ params }) {
         )}
 
         {/* Local SEO Strategy Section */}
-        <Pas>
-          <div className="lb-bok">
-            <div className="lb-bok-glowa">
+        <Pas ton="noc" className="rs-lokalne">
+          <div className="rs-siatka">
+            <div className="rs-glowa">
               <h2 className="w-kropka">{lang === 'pl' ? 'Lokalna Optymalizacja Wyszukiwarek' : 'Local Search Engine Optimization'}</h2>
-              <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>{lang === 'pl' ? 'Zaawansowane strategie dla firm szukających lokalnych rozwiązań SEO.' : 'Advanced strategies for businesses looking for local SEO solutions.'}</p>
+              <p>{lang === 'pl' ? 'Zaawansowane strategie dla firm szukających lokalnych rozwiązań SEO.' : 'Advanced strategies for businesses looking for local SEO solutions.'}</p>
             </div>
-            <div>
-              <div className="lb-duo">
-            <div>
-                <h3>{lang === 'pl' ? 'Firma SEO w Twojej Okolicy' : 'A local SEO company'}</h3>
-                <p>{lang === 'pl' ? 'Znalezienie wiarygodnego partnera jest kluczowe. Zapewniamy eksperckie strategie dominacji na lokalnym rynku, trafiając do klientów szukających usług w Twojej okolicy.' : 'Finding a reliable partner is crucial. If you are searching for SEO near me, we provide expert strategies to dominate your local market.'}</p>
-              </div>
-              <div>
-                <h3>{lang === 'pl' ? 'Najlepsze Lokalne SEO' : 'Leading local SEO'}</h3>
-                <p>{lang === 'pl' ? 'Nie gwarantujemy pozycji nr 1 - Google nas o zdanie nie pyta. Obiecujemy plan, robotę, panel klienta z mapami i wynikami organicznymi na bieżąco, comiesięczny raport oraz cel TOP 3 dla uzgodnionych fraz w 2-3 miesiące. Dedykowane usługi lokalnego SEO dopasowane do Twojego obszaru.' : 'We do not guarantee the #1 spot - Google does not ask our opinion. We promise a plan, the work, a client portal with map pack and organic results, a monthly report and a TOP 3 goal for agreed keywords within 2-3 months. Dedicated local SEO services tailored to your area.'}</p>
-              </div>
-              </div>
-              {lang === 'en' && (
-                <div className="lb-cta">
-                  <h2 id="local-seo-vs-national-seo" className="lb-podtytul">
-                    Local SEO vs national SEO
-                  </h2>
-                  <p className="lb-tekst">
-                    Local SEO targets searches tied to a location (near me, city or district queries, and the Google Maps local pack) and relies on your Google Business Profile, reviews, NAP consistency and local service pages. National SEO targets country-wide queries without a city modifier through topic hubs, technical SEO and domain-level links. Service businesses that sell both locally and remotely often combine both in one roadmap.
-                  </p>
-                </div>
-              )}
+            <div className="rs-okolica">
+              <h3>{lang === 'pl' ? 'Firma SEO w Twojej Okolicy' : 'A local SEO company'}</h3>
+              <p>{lang === 'pl' ? 'Znalezienie wiarygodnego partnera jest kluczowe. Zapewniamy eksperckie strategie dominacji na lokalnym rynku, trafiając do klientów szukających usług w Twojej okolicy.' : 'Finding a reliable partner is crucial. If you are searching for SEO near me, we provide expert strategies to dominate your local market.'}</p>
             </div>
+            <div className="rs-top3">
+              <h3>{lang === 'pl' ? 'Najlepsze Lokalne SEO' : 'Leading local SEO'}</h3>
+              <p>{lang === 'pl'
+                  ? <>Nie gwarantujemy pozycji nr 1 - Google nas o zdanie nie pyta. Obiecujemy plan, robotę, panel klienta z mapami i wynikami organicznymi na bieżąco, comiesięczny raport oraz <span className="rs-cel" tabIndex={0}>cel TOP 3 dla uzgodnionych fraz w 2-3 miesiące</span>. Dedykowane usługi lokalnego SEO dopasowane do Twojego obszaru.</>
+                  : <>We do not guarantee the #1 spot - Google does not ask our opinion. We promise a plan, the work, a client portal with map pack and organic results, a monthly report and <span className="rs-cel" tabIndex={0}>a TOP 3 goal for agreed keywords within 2-3 months</span>. Dedicated local SEO services tailored to your area.</>}</p>
+              <div className="rs-haslo" aria-hidden="true">
+                <span className="rs-wielkie">TOP 3</span>
+                <span className="rs-czas">{lang === 'pl' ? '2-3 miesiące' : '2-3 months'}</span>
+              </div>
+              <Tablica en={lang === 'en'} />
+            </div>
+            {lang === 'en' && (
+              <div className="rs-kraj">
+                <h2 id="local-seo-vs-national-seo" className="lb-podtytul">
+                  Local SEO vs national SEO
+                </h2>
+                <p className="lb-tekst">
+                  Local SEO targets searches tied to a location (near me, city or district queries, and the Google Maps local pack) and relies on your Google Business Profile, reviews, NAP consistency and local service pages. National SEO targets country-wide queries without a city modifier through topic hubs, technical SEO and domain-level links. Service businesses that sell both locally and remotely often combine both in one roadmap.
+                </p>
+              </div>
+            )}
           </div>
         </Pas>
 

@@ -1,0 +1,25 @@
+/* Lista wyników, w której firma idzie w górę (runda 13). Przedrostek poz-. */
+@layer sekcje {
+  .poz { --wiersz: clamp(46px, 13cqi, 64px); min-width: 0; padding: clamp(16px, 1.8vw, 26px); border-radius: var(--promien); background: var(--bialy); color: var(--czarny); }
+  .poz--goly { padding: 0; border-radius: 0; background: none; }
+  .poz-prace { display: grid; gap: 8px; }
+  .poz-prace button { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 6px 18px 6px 8px; border-radius: 999px; background: var(--brzoskwinia); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-align: left; cursor: pointer; transition: background-color var(--norma), color var(--norma); }
+  .poz-prace i { position: relative; flex: none; width: 58px; height: 34px; border-radius: 999px; background: var(--szary-jasny); transition: background-color var(--norma); }
+  .poz-prace i::before { content: ''; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--bialy); }
+  .poz-prace button[aria-pressed='true'] { background: var(--czarny); color: var(--bialy); }
+  .poz-prace button[aria-pressed='true'] i { background: var(--pomarancz); }
+  .poz-prace button[aria-pressed='true'] i::before { translate: 24px 0; }
+  .poz-prace button:focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 2px; }
+  .poz--goly .poz-prace button:not([aria-pressed='true']) { background: var(--bialy); }
+  .poz-lista { --k: calc(var(--wiersz) + 8px); position: relative; height: calc(var(--k) * 5 - 8px); margin-top: 18px; }
+  .poz-lista > span { position: absolute; inset: 0 0 auto; height: var(--wiersz); border-radius: 12px; }
+  .poz-inny { background: var(--szary-jasny); opacity: 0.55; translate: 0 calc(var(--i) * var(--k)); }
+  .poz-inny[data-nizej] { translate: 0 calc((var(--i) + 1) * var(--k)); }
+  .poz-ty { display: flex; align-items: center; padding-inline: 20px; background: var(--pomarancz); color: var(--czarny); translate: 0 calc((4 - var(--g) * 2) * var(--k)); }
+  .poz-ty b { font-size: var(--t-wstep); letter-spacing: -0.04em; }
+  .poz-podpis { margin-top: 12px; font-size: var(--t-przypis); color: var(--drugi); }
+  @media (prefers-reduced-motion: no-preference) {
+    .poz-inny, .poz-ty { transition: translate 560ms var(--luk); }
+    .poz-prace i::before { transition: translate var(--norma) var(--luk); }
+  }
+}

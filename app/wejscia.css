@@ -1,27 +1,36 @@
 /*
  * Wejścia sekcji (30.12.2026, runda 11): jeden system ruchu dla wszystkich podstron.
  * Stan nadaje lib/wejscia.js dopiero, gdy użytkownik przewija; bez JS i przy „ogranicz ruch” nic się nie chowa.
- * Tylko opacity, translate, scale i clip-path. Przesunięcie najwyżej 16 px, bez odbijania.
+ * Tylko opacity, translate, scale i clip-path, bez odbijania. Runda 13: ruch jest większy (nagłówek 44 px, karta 32 px,
+ * obraz ze skali 1,06), startuje, gdy element stoi już w oknie, a krzywa jest łagodniejsza, więc środek ruchu widać.
  */
 @media (prefers-reduced-motion: no-preference) {
   [data-wej='czeka'] { opacity: 0; }
 
   /* Zapas poza krawędzią (-20%), żeby maska nie ucinała liter z ogonkami ani elementów wystających z ramki. */
   @keyframes wej-tytul {
-    from { opacity: 0; translate: 0 16px; clip-path: inset(-10% -20% 100% -20%); }
+    from { translate: 0 44px; clip-path: inset(-10% -20% 100% -20%); }
     to { clip-path: inset(-10% -20% -25% -20%); }
   }
-  @keyframes wej-lead { from { opacity: 0; translate: 0 12px; } }
-  @keyframes wej-karta { from { opacity: 0; translate: 0 16px; } }
+  @keyframes wej-lead { from { opacity: 0; translate: 0 28px; } }
+  @keyframes wej-karta { from { opacity: 0; translate: 0 32px; } 55% { opacity: 1; } }
   @keyframes wej-obraz {
-    from { opacity: 0; scale: 0.985; clip-path: inset(-20% 100% -20% -20%); }
-    to { clip-path: inset(-20% -20% -20% -20%); }
+    from { scale: 1.06; clip-path: inset(-4% 100% -4% -4%); }
+    to { clip-path: inset(-4%); }
   }
 
-  [data-wej='tytul'] { animation: wej-tytul 760ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  [data-wej='lead'] { animation: wej-lead 620ms cubic-bezier(0.16, 1, 0.3, 1) 100ms backwards; }
-  [data-wej='karta'] { animation: wej-karta 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wej-i, 0) * 60ms) backwards; }
-  [data-wej='obraz'] { animation: wej-obraz 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  [data-wej='tytul'] { animation: wej-tytul 860ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  [data-wej='lead'] { animation: wej-lead 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 140ms backwards; }
+  [data-wej='karta'] { animation: wej-karta 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wej-i, 0) * 70ms) backwards; }
+  [data-wej='obraz'] { transform-origin: 0 50%; animation: wej-obraz 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+  /* Linia nad wierszem i znak listy rysują się raz, razem z wejściem wiersza. Nie są przypięte do przewijania:
+     zatrzymany ekran nigdy nie pokazuje urwanej kreski. Czas krótszy niż wej-karta, bo po niej znika atrybut. */
+  html.stary-uklad main :is(.lb-duo > div, .powiazane-lista > li, .scen-wiersz, .ai-zdania li, .ai-tak-nie li, .ai-technika li, .ai-skala li, .ai-raporty li, [class*='hub-module'][class$='__wiersz'], [class*='narzedzia-module'][class*='__poradniki'] li, .sz-powiazane > li, [class*='narzedzia-module'][class*='__kolumna'], .rzad, .wpis, .blog-autor, [class*='porownania-module'][class*='__karta'], .blog-powiazane-lista > li, .um-kolumny > *, .um-grupa, ul.um-wielkie > li)[data-wej='karta']::before,
+  html.stary-uklad main :is(.cn-top3-lista li, .om-wartosc, .pyt li, .cn-budzet .kolumny-tekstu > *, .om-standardy-lista p)[data-wej='karta']::after { animation: rys-linia 640ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wej-i, 0) * 70ms) backwards; }
+  html.stary-uklad main :is(.ub-liste:not(.ub-liste--num) li, .lb-lista-dost li, ul.um-lista > li)[data-wej='karta']::before { animation: rys-znak 420ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(160ms + var(--wej-i, 0) * 70ms) backwards; }
+  @keyframes rys-linia { from { scale: 0 1; } }
+  @keyframes rys-znak { from { scale: 0; } }
 }
 
 @media print { [data-wej] { opacity: 1; animation: none; } }

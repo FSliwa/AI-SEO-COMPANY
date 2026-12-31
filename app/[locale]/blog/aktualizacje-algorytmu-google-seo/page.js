@@ -10,6 +10,7 @@
 // (incidents/fU879N8NogSGvAqh2dqp). Artykuł leżał od 16.12 w katalogu głównym repo i zwracał 404;
 // data publikacji = dzień faktycznej publikacji.
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { LASTMOD } from '@/lib/lastmod';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -246,7 +247,7 @@ export default async function ArtykulAktualizacjeAlgorytmuGoogle({ params }) {
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
 

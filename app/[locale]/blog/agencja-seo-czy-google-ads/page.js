@@ -7,6 +7,7 @@
 // do porównania /porownania/seo-czy-google-ads (ten sam temat z danymi z naszej kampanii -
 // artykuł kieruje do niego, żeby obie strony nie konkurowały o to samo zapytanie).
 import { articleLanguages, articleRobots, blogPosts } from '@/lib/blogPosts';
+import { klasaH1 } from '@/lib/klasaH1';
 import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { LASTMOD } from '@/lib/lastmod';
 import Header from '@/components/Header';
@@ -232,7 +233,7 @@ export default async function ArtykulSeoCzyGoogleAds({ params }) {
               SEO i reklamy
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={klasaH1(H1)} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             {H1}
           </h1>
           <Byline sciezka={SCIEZKA} />

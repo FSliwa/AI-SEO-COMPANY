@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
+import { klasaH2 } from '@/lib/klasaH1';
 import Image from 'next/image';
 import { Reveal, RevealStagger, RevealItem } from '@/components/ScrollReveal';
 
@@ -14,7 +15,7 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
           <div className="section-tag" style={{ color: 'var(--color-primary)', marginBottom: '1rem', display: 'inline-flex' }}>
             <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {tag}
           </div>
-          <h2 style={{ 
+          <h2 className={klasaH2(title)} style={{ 
             fontSize: 'var(--w-h2)', 
             fontWeight: 700, 
             color: 'var(--w-tusz)', 
@@ -25,7 +26,7 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
             {title}
           </h2>
           {subtitle && (
-            <p style={{ fontSize: '1.125rem', color: 'var(--w-tusz-2)', marginBottom: '2.5rem', fontWeight: 500, maxWidth: '650px' }}>
+            <p style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', marginBottom: '2.5rem', fontWeight: 500, maxWidth: '650px' }}>
               {subtitle}
             </p>
           )}
@@ -50,16 +51,16 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
                 />
               </div>
               <div style={{ padding: '3rem 2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: 'var(--t-przypis)', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem' }}>
                   {heroItem.category}
                 </div>
-                <h3 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--w-tusz)', lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '1rem' }}>
+                <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 700, color: 'var(--w-tusz)', lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '1rem' }}>
                   {heroItem.title}
                 </h3>
-                <p style={{ color: 'var(--w-tusz-2)', fontSize: '1rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                <p style={{ color: 'var(--w-tusz-2)', fontSize: 'var(--t-tekst)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                   {heroItem.description}
                 </p>
-                <div style={{ fontSize: '0.8125rem', color: 'var(--w-tusz-2)', fontWeight: 500 }}>
+                <div style={{ fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', fontWeight: 500 }}>
                   {heroItem.date}
                 </div>
               </div>
@@ -72,7 +73,7 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
           {items.map((item, idx) => (
             <RevealItem key={idx}>
               <div className="w-tafla-szklo" style={{ 
-                borderRadius: '24px', 
+                borderRadius: '28px', 
                 overflow: 'hidden', 
                 height: '100%',
                 display: 'flex', 
@@ -88,17 +89,17 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
                 </div>
                 <div style={{ padding: '2rem 1.75rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: 'var(--t-przypis)', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.6rem' }}>
                       {item.category}
                     </div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--w-tusz)', lineHeight: 1.3, letterSpacing: '-0.01em', marginBottom: '0.75rem' }}>
+                    <h3 style={{ fontSize: 'var(--t-wstep)', fontWeight: 700, color: 'var(--w-tusz)', lineHeight: 1.3, letterSpacing: '-0.01em', marginBottom: '0.75rem' }}>
                       {item.title}
                     </h3>
-                    <p style={{ color: 'var(--w-tusz-2)', fontSize: '1rem', lineHeight: 1.55, margin: 0 }}>
+                    <p style={{ color: 'var(--w-tusz-2)', fontSize: 'var(--t-tekst)', lineHeight: 1.55, margin: 0 }}>
                       {item.description}
                     </p>
                   </div>
-                  <div style={{ fontSize: '0.8125rem', color: 'var(--w-tusz-2)', fontWeight: 500, marginTop: '1.5rem' }}>
+                  <div style={{ fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)', fontWeight: 500, marginTop: '1.5rem' }}>
                     {item.date}
                   </div>
                 </div>

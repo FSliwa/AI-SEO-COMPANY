@@ -5,14 +5,17 @@
 // /seo-dla-firm-szkoleniowych-i-iso). Header, Breadcrumbs i Footer renderuje page.js (wzorzec MazowszeClient.jsx).
 
 import { Fragment } from 'react';
+import { klasaH2 } from '@/lib/klasaH1';
 import { useLocale } from 'next-intl';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
-import AnswerBox from '@/components/AnswerBox';
+import Odpowiedz from '@/components/r13-rs-Odpowiedz';
+import Tabela from '@/components/r13-rs-Tabela';
 import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
-import { Reveal } from '@/components/ScrollReveal';
+import R12Hero from '@/components/R12Hero';
+import R12Slupki from '@/components/R12Slupki';
 import SeriaTygodniowaGsc from '@/components/SeriaTygodniowaGsc';
 import NextLink from 'next/link';
 import { Link } from '@/i18n/routing';
@@ -21,10 +24,26 @@ import { hrefJesliOpublikowana } from '@/lib/publikacja';
 import { BIURO } from '@/lib/firma';
 import { BRANZE_SEO } from '@/lib/branzeSeo';
 import { glownyKpi } from '@/lib/glownyKpi';
+import { CENY } from '@/lib/narzedziaLiczby';
 import Wiersze from '@/components/Wiersze';
 import { Pas, Glowa, Liczby, FIGURY_BRANZ } from '@/components/lokalne/Klocki';
+import '@/app/r13/uslugi.css';
 
 const kontener = { maxWidth: 'var(--w-kolumna)', margin: '0 auto' };
+
+// Liczby z akapitu „Krótka odpowiedź”, od najważniejszej. Komponent bierze te, które w tekście stoją.
+function liczbyOdpowiedzi(d, en) {
+  const m = d.gscMetryki;
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : ' ');
+  return [
+    ['8,8x', 'więcej kliknięć tygodniowo'], ['8.8x', 'more weekly clicks'],
+    ['14,5x', 'więcej kliknięć tygodniowo'], ['14.5x', 'more weekly clicks'],
+    [en ? String(m.position) : String(m.position).replace('.', ','), en ? 'average Google position' : 'średnia pozycja w Google'],
+    [fmt(m.totalImpr), en ? 'impressions' : 'wyświetleń'],
+    [fmt(m.totalClicks), en ? 'clicks' : 'kliknięć'],
+    [en ? `€${fmt(CENY.seoStandard.eur)}` : `${fmt(CENY.seoStandard.pln)} zł`, en ? 'net a month, from' : 'netto/mies., od'],
+  ];
+}
 
 export default function BranzaSeoClient({ kluczBranzy }) {
   const lang = useLocale();
@@ -34,6 +53,7 @@ export default function BranzaSeoClient({ kluczBranzy }) {
   if (!d) return null;
 
   const t = en ? d.en : d.pl;
+  const data = (iso) => (en ? iso.split('-').reverse().join('/') : iso.split('-').reverse().join('.'));
   const narzedziaAktywne = d.powiazaneNarz.filter((n) => hrefJesliOpublikowana(n.href));
   const uslugiAktywne = d.powiazaneUslugi.filter((u) => hrefJesliOpublikowana(u.href));
   const hrefCennik = hrefJesliOpublikowana('/cennik-pozycjonowania');
@@ -41,45 +61,60 @@ export default function BranzaSeoClient({ kluczBranzy }) {
 
   return (
     <main className="subpage-main lb-main" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
-      <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
-        <div className="container" style={kontener}>
-          {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
-          <Reveal className="hero-2kol hero-uklad">
-            <div className="section-tag">{t.tag}</div>
-            <h1>{t.h1}</h1>
-            <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '0 0 1.75rem' }}>
-              <a href={kontakt} className="hero-btn-primary" data-cta={`branza_${d.klucz}_hero`} data-plan="standard">
-                {t.ctaPrimary}{' '}<span aria-hidden="true">→</span>
-              </a>
-              <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta={`branza_${d.klucz}_gsc`}>
-                {t.ctaSecondary}
-              </a>
-            </div>
-            <p className="hero-dowod lb-dowod">
-              <span aria-hidden="true">GSC</span> <span>{t.gscBadge}</span>
-            </p>
-            <Byline sciezka={d.sciezka} takzeEn />
-            <div className="hero-bok">
-              <AnswerBox etykieta={en ? 'Short answer' : undefined}>
-                {t.answerBox}
-              </AnswerBox>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <R12Hero
+        tag={t.tag}
+        h1={t.h1}
+        przyciski={(
+          <>
+            <a href={kontakt} className="hero-btn-primary" data-cta={`branza_${d.klucz}_hero`} data-plan="standard">
+              {t.ctaPrimary}{' '}<span aria-hidden="true">→</span>
+            </a>
+            <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta={`branza_${d.klucz}_gsc`}>
+              {t.ctaSecondary}
+            </a>
+          </>
+        )}
+        dowod={(
+          <p className="hero-dowod lb-dowod">
+            <span aria-hidden="true">GSC</span> <span>{t.gscBadge}</span>
+          </p>
+        )}
+        autor={<Byline sciezka={d.sciezka} takzeEn />}
+        przedmiot={(
+          <div className="r12-wynik">
+            <span className="r12-wynik-liczba">{d.gscMetryki.totalClicks}</span>
+            <span className="r12-wynik-nazwa">{en ? 'clicks from Google' : 'kliknięć z Google'}, {d.gscMetryki.nazwa}</span>
+            <span className="r12-wynik-okres">{d.gscSeria.length} {en ? 'weeks' : 'tygodni'}: {data(d.gscSeria[0][0])} - {data(d.gscSeria[d.gscSeria.length - 1][1])}</span>
+            <R12Slupki seria={d.gscSeria} en={en} opis={en ? 'Weekly clicks from Google' : 'Kliknięcia z Google tydzień po tygodniu'} />
+          </div>
+        )}
+        odpowiedz={(
+          <Odpowiedz
+            tekst={t.answerBox}
+            etykieta={en ? 'Short answer' : undefined}
+            pokaz={en ? 'Show in the text' : 'Pokaż w tekście'}
+            liczby={liczbyOdpowiedzi(d, en)}
+          />
+        )}
+      />
 
       <Pas id={en ? 'pillars' : 'filary-strategii'}>
         <Glowa tag={en ? 'Strategy' : 'Strategia'} tytul={t.filaryTytul}>
           <p>{t.filaryWstep}</p>
         </Glowa>
         <Wiersze
+          className="r12-filary"
           pozycje={t.filary.map((f, i) => ({
             figura: FIGURY_BRANZ[d.klucz]?.[i],
             tytul: f.tytul,
             tresc: (
               <>
                 <p><strong>{f.nr}</strong></p>
-                <p>{f.opis}</p>
+                <p className="r12-zwin">{f.opis}</p>
+                <label className="r12-zwin-guzik">
+                  <input type="checkbox" />
+                  <span>{en ? 'Full description' : 'Cały opis'}</span>
+                </label>
                 {f.dostarczenie && <ul className="lb-lista-dost">{f.dostarczenie.map((el) => <li key={el}>{el}</li>)}</ul>}
               </>
             ),
@@ -99,7 +134,8 @@ export default function BranzaSeoClient({ kluczBranzy }) {
         <SeriaTygodniowaGsc seria={d.gscSeria} en={en} klientNazwa={d.gscMetryki.nazwa} />
       </Pas>
 
-      <Pas ton="bialy">
+      <Pas ton="bialy" className="rs-gsc">
+        <Tabela tryb="tygodnie" start={t.caseStudy.etapy.length - 1}>
         <CompareTable
           id={`tabela-gsc-${d.klucz}`}
           caption={en
@@ -109,12 +145,14 @@ export default function BranzaSeoClient({ kluczBranzy }) {
           rows={t.caseStudy.etapy}
           przypis={t.caseStudy.przypis}
         />
+        </Tabela>
       </Pas>
 
       <Pas ton="brzoskwinia" id={en ? 'comparison' : 'porownanie-kanalow'}>
         <Glowa tag={en ? 'Channel comparison' : 'Porównanie kanałów'} tytul={t.porownanie.tytul}>
           <p>{t.porownanie.wstep}</p>
         </Glowa>
+        <Tabela tryb="porownanie">
         <CompareTable
           id={`tabela-porownanie-${d.klucz}`}
           caption={t.porownanie.caption}
@@ -122,6 +160,7 @@ export default function BranzaSeoClient({ kluczBranzy }) {
           rows={t.porownanie.wiersze}
           przypis={t.porownanie.przypis}
         />
+        </Tabela>
         {(narzedziaAktywne.length > 0 || uslugiAktywne.length > 0) && (
           <div className="kolumny-tekstu">
             {narzedziaAktywne.length > 0 && (
@@ -157,14 +196,15 @@ export default function BranzaSeoClient({ kluczBranzy }) {
         )}
       </Pas>
 
-      <Pas id={en ? 'pricing' : 'cennik'}>
+      <Pas id={en ? 'pricing' : 'cennik'} className="rs-cennik">
         <div className="lb-bok">
           <div className="lb-bok-glowa">
-            <div className="section-tag">{en ? 'Pricing' : 'Cennik'}</div>
-            <h2 className={/[?!.]$/.test(t.cennik.tytul) ? undefined : 'w-kropka'}>{t.cennik.tytul}</h2>
+            <div className="section-tag">{en ? 'Budget' : 'Budżet'}</div>
+            <h2 className={[/[?!.]$/.test(t.cennik.tytul) ? undefined : 'w-kropka', klasaH2(t.cennik.tytul)].filter(Boolean).join(' ')}>{t.cennik.tytul}</h2>
             <p className="lb-tekst" style={{ marginTop: '1.5rem' }}>{t.cennik.wstep}</p>
           </div>
           <div>
+            <Tabela tryb="ceny" start={1}>
             <CompareTable
               id={`tabela-cennik-${d.klucz}`}
               caption={t.cennik.caption}
@@ -184,6 +224,7 @@ export default function BranzaSeoClient({ kluczBranzy }) {
               rows={t.cennik.wiersze}
               przypis={t.cennik.przypis}
             />
+            </Tabela>
             {(hrefCennik || hrefKalkulator) && (
               <p className="lb-tekst">
                 {en ? (

@@ -6,15 +6,17 @@
   .pf .odnosnik svg { width: 1.1em; height: 1.1em; }
 
   /* ---------- Wybór klienta ---------- */
-  .pf-etykieta { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--drugi); }
-  .pf-zakladki { display: flex; gap: calc(clamp(24px, 3.6vw, 60px) + 16px); padding-inline: 8px; margin-inline: -8px; margin-top: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .pf-zakladki button { flex: none; min-height: 56px; margin-inline: -8px; padding: 6px 8px; scroll-snap-align: start; font-size: clamp(2rem, 1rem + 1.8vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; white-space: nowrap; color: rgba(202, 198, 195, 0.55); transition: color var(--szybko); }
+  .pf-etykieta { font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.02em; color: var(--drugi); }
+  .pf-zakladki { position: relative; display: flex; gap: calc(clamp(20px, 2.4vw, 36px) + 16px); padding-inline: 8px; margin-inline: -8px; margin-top: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pf-zakladki button { flex: none; min-height: 48px; margin-inline: -8px; padding: 6px 8px; scroll-snap-align: start; font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; white-space: nowrap; color: rgba(202, 198, 195, 0.55); transition: color var(--szybko); }
   .pf-zakladki button[aria-selected="true"] { color: var(--bialy); }
+  /* Kreska 1 px skalowana do szerokości zakładki, więc rusza się tylko translate i scale. */
+  .pf-znacznik { position: absolute; bottom: 0; left: 0; width: 1px; height: 5px; background: var(--pomarancz); transform-origin: 0 50%; translate: calc(var(--zl, 0px) + 8px) 0; scale: max(0, var(--zw, 0) - 16) 1; }
   .pf-zakladki button:focus-visible { outline-offset: -3px; }
   @media (hover: hover) { .pf-zakladki button[aria-selected="false"]:hover { color: var(--szary-jasny); } }
 
   /* ---------- Scena: góra (tekst), pole krzywej, podstawa z liczbami ---------- */
-  .pf-scena { --x0: 5%; --x1: 52%; --amp: clamp(240px, 24vw, 340px); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--amp) auto; margin-top: clamp(28px, 3vw, 48px); }
+  .pf-scena { --x0: 5%; --x1: 52%; --amp: 230px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--amp) auto; margin-top: 28px; }
   .pf-pole { grid-area: 2 / 1; position: relative; z-index: 1; }
   .pf-podstawa { grid-area: 3 / 1; background: var(--pomarancz); }
   .pf-przed, .pf-po { position: absolute; bottom: -1px; height: calc(100% + 1px); transform-origin: 50% 100%; background: var(--pomarancz); }
@@ -26,7 +28,7 @@
   .pf-punkt { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 0; height: 0; pointer-events: none; }
   .pf-punkt .kropka { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-width: 6px; }
   /* Dymek przesuwa się względem kropki tak, że przy brzegach nie wychodzi poza krzywą. */
-  .pf-dymek { position: absolute; bottom: 22px; left: 0; translate: calc(var(--x) * -100%) 0; padding: 8px 18px; border-radius: 999px; background: var(--bialy); color: var(--czarny); font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-dymek { position: absolute; bottom: 22px; left: 0; translate: calc(var(--x) * -100%) 0; padding: 8px 18px; border-radius: 999px; background: var(--bialy); color: var(--czarny); font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pf-wykres:has(input:focus-visible) .kropka { outline: 3px solid var(--bialy); outline-offset: 4px; }
 
   .pf-panel { grid-area: 1 / 1 / 4 / 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); grid-template-rows: subgrid; column-gap: 40px; pointer-events: none; }
@@ -35,16 +37,20 @@
   /* Puste miejsce panelu nie może zasłaniać wykresu. */
   .pf-panel { z-index: 2; }
   .pf-gora { display: contents; }
-  .pf-glowa { grid-area: 1 / 1; min-height: 290px; padding-bottom: 80px; }
+  .pf-glowa { grid-area: 1 / 1; min-height: 220px; padding-bottom: 72px; }
   .pf-kat { display: flex; flex-wrap: wrap; column-gap: 20px; font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
   .pf-glowa h3 { margin-top: 10px; font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.042em; }
   .pf-opis { max-width: 48ch; margin-top: 12px; color: var(--drugi); }
   .pf-przelacznik { grid-area: 1 / 1; z-index: 3; align-self: end; pointer-events: none; }
-  .pf-miary { pointer-events: auto; display: inline-flex; gap: 4px; margin-bottom: 8px; padding: 4px; border: 2px solid var(--kreska); border-radius: 999px; }
-  .pf-miary button { min-height: 44px; padding-inline: 22px; border-radius: 999px; font-weight: 700; letter-spacing: -0.015em; transition: background-color var(--szybko), color var(--szybko); }
-  .pf-miary button[aria-pressed="true"] { background: var(--bialy); color: var(--czarny); }
+  .pf-miary { position: relative; pointer-events: auto; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; padding: 4px; border: 2px solid var(--kreska); border-radius: 999px; }
+  .pf-miary button { min-height: 44px; padding-inline: 22px; border-radius: 999px; font-weight: 700; letter-spacing: -0.015em; transition: color var(--norma), scale var(--szybko); }
+  .pf-miary button { position: relative; z-index: 1; }
+  .pf-miary button[aria-pressed="true"] { color: var(--czarny); }
+  .pf-miary button:active { scale: 0.97; }
+  .pf-miary::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 6px); border-radius: 999px; background: var(--bialy); }
+  .pf-miary[data-miara="klik"]::before { translate: calc(100% + 4px) 0; }
 
-  .pf-okno { grid-area: 1 / 2 / 3 / 3; align-self: start; margin-top: 28px; overflow: hidden; border-radius: 22px; background: var(--bialy); }
+  .pf-okno { grid-area: 1 / 2 / 3 / 3; align-self: start; margin-top: 0; margin-right: calc(-1 * var(--do-krawedzi)); overflow: hidden; border-radius: 28px 0 0 28px; background: var(--bialy); }
   .pf-okno-pasek { display: flex; align-items: center; gap: 8px; padding: 12px 18px; }
   .pf-okno-pasek i { width: 11px; height: 11px; border-radius: 50%; background: var(--pomarancz); }
   .pf-okno-pasek i:nth-child(2) { background: var(--czarny); }
@@ -52,25 +58,44 @@
   .pf-okno-pasek span { margin-left: 10px; padding: 3px 16px; border-radius: 999px; background: var(--brzoskwinia); color: var(--czarny); font-size: var(--t-przypis); font-weight: 600; }
   .pf-okno img { width: 100%; height: auto; }
 
-  .pf-baza { grid-area: 3 / 1 / 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); column-gap: 40px; align-items: end; padding-block: 36px 44px; color: var(--czarny); }
-  .pf-liczby { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px clamp(32px, 4.5vw, 80px); }
-  .pf-liczby > div { display: flex; flex-direction: column-reverse; gap: 10px; }
-  .pf-liczby dt { max-width: 18ch; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
-  .pf-liczby dd { font-size: clamp(3.5rem, 1rem + 6.4vw, 8rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pf-liczby small { font-size: 0.42em; letter-spacing: -0.04em; }
+  .pf-baza { grid-area: 3 / 1 / 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); column-gap: 40px; align-items: end; padding-block: 20px 36px; color: var(--czarny); }
+  .pf-glowna { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 20px; }
+  .pf-glowna b { font-size: var(--t-h2); line-height: 1; letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: proportional-nums; }
+  .pf-glowna span { max-width: 18ch; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+  .pf-glowna small, .pf-inne small { font-size: 1em; }
+  .pf-inne { margin-top: 8px; }
+  .pf-inne > p { max-width: 52ch; margin-top: 4px; }
+  .pf-opinia { grid-column: 1 / -1; }
   .pf-zrodlo { font-size: var(--t-przypis); font-weight: 600; line-height: 1.6; }
   .pf .pf-zrodlo .odnosnik { margin-top: 8px; font-size: var(--t-tekst); color: var(--czarny); text-decoration-color: rgba(17, 17, 17, 0.4); }
   .pf-baza :focus-visible { outline-color: var(--czarny); }
 
-  .pf-podpis { margin-top: 20px; }
-  .pf-podpis strong { color: var(--bialy); }
-
   /* ---------- Dwa rzędy zrzutów ---------- */
-  .pf-rzedy { --odstep: clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--odstep); margin-top: clamp(56px, 7vw, 112px); }
+  .pf-rzedy { --odstep: clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--odstep); margin-top: clamp(36px, 4vw, 60px); }
   .pf-rzad { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   .pf-tor { display: flex; gap: var(--odstep); width: max-content; }
-  .pf-tor li { flex: none; }
-  .pf-tor img { width: auto; max-width: none; height: clamp(210px, 22vw, 340px); border-radius: 20px; background: rgba(255, 255, 255, 0.08); }
+  .pf-tor li { position: relative; flex: none; overflow: hidden; border-radius: 28px; }
+  /* Strona pod kursorem zostaje jasna i mówi, czyja jest; reszta rzędu przygasa (nagrania 25 i 29). */
+  .pf-tor li::after { content: attr(data-nazwa); position: absolute; bottom: 16px; left: 0; padding: 9px 20px 9px 18px; border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny); font-weight: 700; letter-spacing: -0.02em; translate: -101% 0; }
+  .pf-tor img { width: auto; max-width: none; height: clamp(104px, 15vw, 224px); border-radius: 28px; background: rgba(255, 255, 255, 0.08); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pf-tor:has(li:hover) li:not(:hover) { opacity: 0.4; }
+    .pf-tor li:hover::after { translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-znacznik, .pf-miary::before { transition: translate 420ms var(--luk), scale 420ms var(--luk); }
+    .pf-tor li { transition: opacity var(--norma); }
+    .pf-tor li::after { transition: translate var(--norma) var(--luk); }
+    .pf-tor img { transition: scale 480ms var(--luk); }
+    .pf-tor li:hover img { scale: 1.04; }
+    /* Nowy klient: okno odsłania się od lewej, tekst i liczby dochodzą po nim. */
+    .pf-scena[data-zmiana] .pf-panel:not([hidden]) .pf-okno { animation: pf-odslon 560ms var(--luk) backwards; }
+    .pf-scena[data-zmiana] .pf-panel:not([hidden]) :is(.pf-glowa, .pf-zrodlo) { animation: pf-dojdz 420ms var(--luk) backwards; }
+    .pf-scena[data-zmiana] .pf-panel:not([hidden]) .pf-glowna b { animation: pf-dojdz 480ms var(--luk) 80ms backwards; }
+  }
+  @keyframes pf-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes pf-dojdz { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
 
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     @media (prefers-reduced-motion: no-preference) {
@@ -82,18 +107,14 @@
   @keyframes pf-przesuw { from { translate: 0 0; } to { translate: min(0px, 100cqw - 100%) 0; } }
 
   @media (max-width: 899.98px) {
-    .pf-scena { --x0: 7%; --x1: 92%; --amp: 260px; }
-    .pf-zakladki { gap: 52px; scroll-padding-inline: var(--margines); margin-inline: calc(-1 * var(--margines)); padding-inline: var(--margines); }
+    .pf-scena { --x0: 7%; --x1: 92%; --amp: 190px; }
+    .pf-zakladki { gap: 36px; scroll-padding-inline: var(--margines); margin-inline: calc(-1 * var(--margines)); padding-inline: var(--margines); }
     .pf-panel { grid-template-columns: minmax(0, 1fr); }
     .pf-gora { display: block; grid-area: 1 / 1; position: relative; z-index: 2; }
     .pf-glowa { min-height: 0; padding-bottom: 0; }
-    .pf-gora { padding-bottom: 86px; }
-    .pf-miary { margin-bottom: 22px; }
-    .pf-okno { margin-top: 24px; border-radius: 18px; }
-    .pf-baza { grid-area: 3 / 1; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 28px 32px; }
-    .pf-zakladki button { font-size: 2.25rem; }
-    .pf-liczby { flex-direction: column; align-items: flex-start; }
-    .pf-liczby dt { max-width: none; }
-    .pf-liczby dd { font-size: clamp(4rem, 21vw, 7rem); }
+    .pf-gora { padding-bottom: 92px; }
+    .pf-miary { margin-bottom: 16px; }
+    .pf-okno { margin-top: 24px; margin-right: calc(-1 * var(--margines)); border-radius: 28px 0 0 28px; }
+    .pf-baza { grid-area: 3 / 1; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 28px; }
   }
 }

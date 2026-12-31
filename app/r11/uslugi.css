@@ -46,7 +46,7 @@ html.stary-uklad main .wiersz-tresc .lb-lista-dost { margin-top: 16px; }
 @media (min-width: 1100px) {
   html.stary-uklad main .subpage-hero.tlo-gory-hero h1.hu-h1 { max-width: 16.5ch; }
   /* Biały hero z długim tytułem: mniejszy stopień, mniej wierszy. */
-  html.stary-uklad main section:not(.tlo-gory-hero) .hero-2kol.hero-uklad.hero-uklad > h1 { font-size: 3.75rem !important; }
+  html.stary-uklad main section:not(.tlo-gory-hero) .hero-2kol.hero-uklad.hero-uklad > h1 { font-size: var(--t-h2) !important; }
 }
 html.stary-uklad main .tlo-gory-hero .byline { margin-top: 24px !important; }
 
@@ -91,31 +91,23 @@ html.stary-uklad main .lb-duo > div { border-top-color: transparent; }
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (prefers-reduced-motion: no-preference) {
     /* Linie rysują się od lewej: stanowiska, listy usług powiązanych, scenariusze (rysuje się sama linia). */
-    html.stary-uklad main .lb-duo > div::before { animation: u-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 32%; }
     html.stary-uklad main :is(.powiazane-lista > li, .scen-wiersz) { position: relative; border-top-color: transparent; }
-    html.stary-uklad main :is(.powiazane-lista > li, .scen-wiersz)::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: #111111; transform-origin: 0 50%; animation: u-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+    html.stary-uklad main :is(.powiazane-lista > li, .scen-wiersz)::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: #111111; transform-origin: 0 50%; }
     /* Pierwsza kolumna tabeli (nazwy) wysuwa się od lewej. */
     html.stary-uklad main :is(.lb-sek, .st-pas, .au-cena, .ub-abschnitt) table tbody th { animation: u-kolumna linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* Liczby: ceny w tabelach i wyniki wjeżdżają z boku. */
     html.stary-uklad main :is(.au-cena table tbody td:first-of-type, .ub-tabela--preis td[data-preis]) { animation: u-bok linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    html.stary-uklad main .lb-liczby li:nth-child(2) { animation-range: entry 8% cover 27%; }
-    html.stary-uklad main .lb-liczby li:nth-child(3) { animation-range: entry 16% cover 30%; }
-    html.stary-uklad main .lb-liczby li:nth-child(4) { animation-range: entry 24% cover 33%; }
     /* Dwie strony decyzji schodzą się do środka; znaczniki list wyskakują. */
     html.stary-uklad main .ub-strona { animation: u-lewa linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     html.stary-uklad main .ub-strona + .ub-strona { animation-name: u-prawa; }
-    html.stary-uklad main .ub-liste:not(.ub-liste--num) li::before { animation: u-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 20% cover 30%; }
-    html.stary-uklad main .lb-lista-dost li::before { animation: u-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 24%; }
     /* Rysunek obok tekstu osiada. */
     html.stary-uklad main .st-pas--figura .st-figura > svg { animation: u-osiada linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
 }
-@keyframes u-linia { from { scale: 0 1; } }
 @keyframes u-kolumna { from { clip-path: inset(0 100% 0 0); } }
 @keyframes u-bok { from { translate: -16px 0; } }
 @keyframes u-lewa { from { translate: -24px 0; } }
 @keyframes u-prawa { from { translate: 24px 0; } }
-@keyframes u-kropka { from { scale: 0; } }
 @keyframes u-osiada { from { rotate: -6deg; scale: 0.9; } }
 
 /* Źródła po białej sekcji: zapas już jest u góry. */
@@ -128,7 +120,7 @@ html.stary-uklad main :is(.lb-sek--bialy, .ub-abschnitt:not(.ub-abschnitt--ton))
 }
 @media (min-width: 1100px) {
   /* Niemieckie tytuły są długie: mniejszy stopień, hero mieści się w oknie. */
-  html.stary-uklad[lang="de"] main .subpage-hero.tlo-gory-hero h1.hu-h1 { font-size: 3.75rem !important; }
+  html.stary-uklad[lang="de"] main .subpage-hero.tlo-gory-hero h1.hu-h1 { font-size: var(--t-h2) !important; }
 }
 @media (min-width: 1000px) {
   html.stary-uklad[lang="de"] main .ub-glowa h2 { hyphens: manual; }
@@ -161,19 +153,19 @@ html.stary-uklad main .tlo-gory-hero .r-odsl:has(> .cena-hero) { animation: none
 /* Cena w czarnym hero trzyma prawy margines strony (wystawała o 48 px), kwota mniejsza o jeden stopień. */
 @media (min-width: 1100px) {
   html.stary-uklad main .tlo-gory-hero .cena-hero { right: var(--margines); }
-  html.stary-uklad main .tlo-gory-hero .cena-hero-kwota { font-size: clamp(3.5rem, 5.2vw, 5.125rem); }
+  html.stary-uklad main .tlo-gory-hero .cena-hero-kwota { font-size: var(--t-h2); }
 }
 /* Karta filaru: wielki napis i nagłówek nie sklejają się przy dłuższym tekście. */
 @media (min-width: 900px) {
   html.stary-uklad main .filary-rzad { height: 500px; }
   html.stary-uklad main .filar-metryka { margin-bottom: 24px; }
 }
-html.stary-uklad main :is(.au-cena table tbody td:first-of-type, .ub-tabela--preis td[data-preis]) { font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
+html.stary-uklad main :is(.au-cena table tbody td:first-of-type, .ub-tabela--preis td[data-preis]) { font-size: var(--t-wstep); line-height: 1.3; font-weight: 600; }
 /* Notka o danych należy do ramki nad nią, ale jej nie dotyka. */
 html.stary-uklad main .hero-bok .answer-box + .dane-nota { margin-top: 14px !important; }
 html.stary-uklad main .subpage-hero:not(.tlo-gory-hero) .hero-cta-row { gap: 12px !important; }
 /* Telefon: długa nazwa domeny w nagłówku łamie się po „sc-”, a nie w środku nazwy. */
 @media (max-width: 480px) {
-  html.stary-uklad main h2:has(> span[style*='nowrap']) { font-size: 1.625rem !important; }
+  html.stary-uklad main h2:has(> span[style*='nowrap']) { font-size: var(--t-h4) !important; }
   html.stary-uklad main h2 > span[style*='nowrap'] { white-space: normal !important; }
 }

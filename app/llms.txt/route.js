@@ -99,6 +99,7 @@ function trescLlms() {
       ...(PROFILE_FIRMY.githubAutor ? [`- [GitHub (Filip Śliwa)](${PROFILE_FIRMY.githubAutor}): profil autora i repozytoria open-source.`] : []),
       ...(PROFILE_FIRMY.githubFirma ? [`- [GitHub (AI Crawler Presets)](${PROFILE_FIRMY.githubFirma}): otwarte szablony robots.txt i llms.txt dla botów AI.`] : []),
       ...(PROFILE_FIRMY.linkedinFirma ? [`- [LinkedIn](${PROFILE_FIRMY.linkedinFirma}): profil firmowy AI SEO COMPANY.`] : []),
+      ...(PROFILE_FIRMY.facebook ? [`- [Facebook](${PROFILE_FIRMY.facebook}): strona AI SEO COMPANY.`] : []),
     ].join('\n'),
 
     `## Panel klienta

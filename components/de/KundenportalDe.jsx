@@ -65,8 +65,8 @@ export default function KundenportalDe() {
     ],
     screenshot: {
       '@type': 'ImageObject',
-      url: 'https://www.ai-seo-company.pl/images/panel/en/przeglad.webp',
-      width: 1600,
+      url: 'https://www.ai-seo-company.pl/images/panel/en/przeglad-bez-menu.webp',
+      width: 1269,
       height: 1025,
     },
     provider: { '@id': 'https://www.ai-seo-company.pl/#organization' },
@@ -90,12 +90,12 @@ export default function KundenportalDe() {
 
         <div className="container panel-zrzut" style={{ marginTop: 0, marginBottom: 'var(--w-odstep)' }}>
           <Image
-            src="/images/panel/en/przeglad.webp"
+            src="/images/panel/en/przeglad-bez-menu.webp"
             alt="Übersichtsansicht im Kundenportal mit Beispieldaten"
-            width={1600}
+            width={1269}
             height={1025}
             sizes="(max-width: 1360px) 100vw, 1312px"
-            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '24px', border: '1px solid #E2E2E2' }}
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '28px' }}
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function KundenportalDe() {
         <section id="alle-module" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
           <div className="container">
             <div className="section-tag">Funktionen</div>
-            <h2 lang="de">Alle 12 Live-Module im Überblick (inklusive Smartphone-Ansicht)</h2>
+            <h2 className="h-dlugi" lang="de">Alle 12 Live-Module im Überblick (inklusive Smartphone-Ansicht)</h2>
             <Absatz>
               Das Portal läuft direkt im Browser auf Desktop und Smartphone ohne separate App-Installation. Hinweis zur Sprache: Die Benutzeroberfläche des Live-Portals ist auf <strong>Englisch und Polnisch</strong> gehalten; deutschsprachige Inhalte zur Freigabe, Ihre DACH-Keywords und der persönliche Austausch mit unserem Team erfolgen gewohnt auf Deutsch. Diese zwölf Bereiche stehen heute produktiv bereit:
             </Absatz>
@@ -203,7 +203,7 @@ export default function KundenportalDe() {
               Alle Ansichten jetzt in der Live-Demo prüfen
             </a>
           </div>
-          <h3 lang="de" style={{ fontSize: '1.5rem', fontWeight: 500, letterSpacing: '-0.03em', margin: '2.5rem 0 0.75rem' }}>Vorlagen & Paketpreise zum Nachprüfen</h3>
+          <h3 lang="de" style={{ fontSize: 'var(--t-h4)', fontWeight: 500, letterSpacing: '-0.03em', margin: '2.5rem 0 0.75rem' }}>Vorlagen & Paketpreise zum Nachprüfen</h3>
           <Absatz style={{ marginBottom: 0 }}>
             {maWersjeDe('/narzedzia/raport-seo') && (
               <>Welche Kennzahlen zusätzlich in jeden sauberen Monatsbericht gehören, zeigt unsere kostenlose <Link href="/narzedzia/raport-seo" style={LINK}>SEO Report Vorlage als PDF</Link>. </>
@@ -218,7 +218,7 @@ export default function KundenportalDe() {
         <section id="prueffragen" className="panel-pytania" style={{ marginBottom: 'var(--w-odstep)', scrollMarginTop: '110px' }}>
           <div className="container">
             <div className="section-tag">Auswahl</div>
-            <h2 lang="de">6 Prüffragen an jedes Agentur-Portal vor der Vertragsunterschrift</h2>
+            <h2 className="h-dlugi" lang="de">6 Prüffragen an jedes Agentur-Portal vor der Vertragsunterschrift</h2>
             <p lang="de" className="panel-wstep">
               Bitten Sie jede Agentur vor Vertragsabschluss um Einblick in ein echtes Demo-Konto mit Beispieldaten und gehen Sie diese sechs Fragen Punkt für Punkt durch:
             </p>

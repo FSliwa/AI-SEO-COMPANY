@@ -1,4 +1,5 @@
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -13,7 +14,7 @@ import { hrefWJezyku } from '@/lib/linkiEn';
 import { hubDla, porownaniaDla, akapitMetodyHubaDla, dataEn } from '@/lib/porownania.en';
 import kosm from '@/components/KosmetykaSekcji.module.css';
 import Naprzeciw from './Naprzeciw';
-import Rzedy from './Rzedy';
+import Rzedy, { stronyPorownania } from './Rzedy';
 import styles from './porownania.module.css';
 
 // Hub /porownania (5.11.2026; PLAN-v2 6.1, brief-hub-porownania.md, CB-09).
@@ -143,7 +144,9 @@ export default function PorownaniaHub({ locale = 'pl' }) {
     tytul: <Link href={`/porownania/${p.slug}`}>{p.nazwaKarty}</Link>,
     opis: p.teaser,
     znak: p.kryteria,
-    meta: <>{p.kryteria} · <span className={styles.bezLamania}>{t.aktualizacja}<time data-lastmod="pomin" dateTime={p.updated}>{en ? dataEn(p.updated) : dataSlownie(p.updated)}</time></span></>,
+    strony: p.columns?.length > 2 ? stronyPorownania(p.columns) : undefined,
+    // „N kryteriów” widać obok pigułek (znak); w tej linii zostaje w HTML dla czytników.
+    meta: <><span className="r12-ukryte">{p.kryteria} · </span><span className={styles.bezLamania}>{t.aktualizacja}<time data-lastmod="pomin" dateTime={p.updated}>{en ? dataEn(p.updated) : dataSlownie(p.updated)}</time></span></>,
   });
   // Pierwsze porównanie stoi duże, z rozwiązaniami naprzeciw siebie; reszta w grupach tych samych co skróty wyżej.
   const [pierwsze, ...dalsze] = lista;
@@ -153,6 +156,12 @@ export default function PorownaniaHub({ locale = 'pl' }) {
   const wGrupach = new Set(grupy.flatMap((g) => g.lista.map((p) => p.slug)));
   const reszta = dalsze.filter((p) => !wGrupach.has(p.slug));
   if (reszta.length) grupy.push({ klucz: 'pozostale', etykieta: null, lista: reszta });
+  // Tabela decyzji w tych samych grupach co lista (pierwsze porównanie wraca do swojej grupy).
+  const grupyDecyzji = GRUPY_SKROTOW
+    .map((g) => ({ etykieta: en ? g.en : g.pl, lista: lista.filter((p) => g.slugi.includes(p.slug)) }))
+    .filter((g) => g.lista.length);
+  const pozaGrupami = lista.filter((p) => !grupyDecyzji.some((g) => g.lista.includes(p)));
+  if (pozaGrupami.length) grupyDecyzji.push({ etykieta: null, lista: pozaGrupami });
   return (
     <main className="porown-strona hub-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
@@ -162,7 +171,7 @@ export default function PorownaniaHub({ locale = 'pl' }) {
       <div className="container hub-glowa hub-hero">
         <div>
           <div className="section-tag">{t.tag}</div>
-          <h1>
+          <h1 className={klasaH1(HUB.h1)}>
           {HUB.h1}
           </h1>
         </div>
@@ -215,12 +224,13 @@ export default function PorownaniaHub({ locale = 'pl' }) {
               { key: 'porownanie', label: t.kolumny.porownanie },
               { key: 'skrot', label: t.kolumny.skrot },
             ]}
-            rows={lista.map((p) => ({
+            rows={grupyDecyzji.flatMap((g) => g.lista.map((p) => ({
               id: p.slug,
+              grupa: g.etykieta ?? undefined,
               pytanie: p.decyzja.pytanie,
               porownanie: <Link href={`/porownania/${p.slug}`} style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>{p.nazwaKarty}</Link>,
               skrot: p.decyzja.skrot,
-            }))}
+            })))}
           />
         </div>
       </div>

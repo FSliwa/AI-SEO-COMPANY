@@ -5,6 +5,7 @@
 // Shopify vs WooCommerce sowie Ahrefs vs Semrush vs kostenlose SEO-Tools)
 // in einer Hub-and-Spoke-Architektur mit CollectionPage + ItemList JSON-LD und Entscheidungstabelle.
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -151,7 +152,7 @@ export default function VergleicheHubDe() {
       <div className="container hub-glowa hub-hero">
         <div>
           <div className="section-tag">SEO-Vergleiche</div>
-          <h1 lang="de">{wpis.h1}</h1>
+          <h1 className={klasaH1(wpis.h1)} lang="de">{wpis.h1}</h1>
         </div>
         <div className="hub-hero-bok">
           <BylineDe stand="2026-11-24" style={{ margin: '0 0 1rem' }} />

@@ -23,6 +23,7 @@
 // - różnice między źródłami: raport pokazuje obie liczby (playbook 11, PLAN-v2 9.1a); filtr marki
 //   tylko dla usług bez podkatalogu/subdomeny i z dużym ruchem (blog Google 20.11.2025).
 
+import R12Zakladki from './R12Zakladki';
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Image from 'next/image';
 import Header from '@/components/Header';
@@ -108,7 +109,7 @@ const FLAGI = [
   ['Dane tylko w PDF', 'Raport nie zastąpi dostępu do Search Console i Analytics na Twoim koncie. Bez niego po zakończeniu umowy zostajesz bez historii danych.'],
 ];
 
-const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '20px', boxShadow: 'var(--w-cien-okno)' };
+const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '28px', boxShadow: 'var(--w-cien-okno)' };
 
 export default function SzablonRaport({ locale = 'pl' }) {
   if (locale === 'en') return <RaportEn />;
@@ -134,7 +135,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
         description={wpis?.opis}
         datePublished={strona.opublikowano ?? pierwszaPublikacja(`${BASE}${SCIEZKA}`) ?? dataZmiany}
         dateModified={dataZmiany}
-        imageUrl="/images/panel/raporty.webp"
+        imageUrl="/images/panel/raporty-bez-menu.webp"
         extra={{
           hasPart: {
             '@type': 'DigitalDocument',
@@ -208,6 +209,11 @@ export default function SzablonRaport({ locale = 'pl' }) {
               Układ pochodzi ze struktury raportu miesięcznego z naszego playbooka SEO. Pierwsza strona to synteza, a wykresy i tabele fraz idą do załącznika albo panelu. Podobnie jest zbudowany komentarz miesięczny w naszym panelu klienta (przykład niżej).
             </p>
 
+            <R12Zakladki
+              nazwa="r12rap-0"
+              uklad="strona"
+              pozycje={[
+                { znak: 'Wynik', tresc: (<>
             <h3 id="sekcja-wynik" className="sz-h3">1. Wynik względem celu</h3>
             <p className="sz-akapit">
               Raport zaczyna się od liczby, na której zależy firmie. W firmie usługowej to zwykle zapytania od klientów z wyników organicznych (formularz, telefon, e-mail) i koszt jednego zapytania. W sklepie internetowym będą to przychód i liczba transakcji z Google, a w firmie lokalnej dochodzą połączenia i wyświetlenia wskazówek dojazdu z Profilu Firmy w Google. Obok stoi cel na miesiąc i ten sam miesiąc rok wcześniej. Porównanie rok do roku odsiewa sezonowość: słabszy grudzień nie oznacza spadku, jeśli jest lepszy od zeszłorocznego. Wystarczą trzy zdania: jaki był wynik, jak wypada względem celu i w którą stronę idzie trend.
@@ -215,7 +221,8 @@ export default function SzablonRaport({ locale = 'pl' }) {
             <p className="sz-akapit">
               Liczbę zapytań sprawdzaj w dwóch miejscach: w zdarzeniach kluczowych GA4 i w skrzynce albo CRM, do którego trafiają zgłoszenia. GA4 nie pokazuje zdarzeń osób, które odrzuciły pliki cookie analityczne, a przy małym ruchu nie uzupełnia ich szacunkiem, więc zwykle widzi mniej zapytań, niż naprawdę przyszło. Kliknięcie w numer telefonu to też jeszcze nie rozmowa. Jeśli możesz, dopisz, ile zapytań pasowało do oferty i ile skończyło się umową. Gdy firma w ogóle nie mierzy zapytań, pierwszy raport powinien wskazać to jako ryzyko i zaproponować konfigurację zdarzeń kluczowych w GA4.
             </p>
-
+                </>) },
+                { znak: 'Przyczyny', tresc: (<>
             <h3 id="sekcja-przyczyny" className="sz-h3">2. Co wpłynęło na wynik</h3>
             <p className="sz-akapit">
               Tu agencja podaje 3-5 przyczyn zmian, każdą z dowodem. Dowodem jest zrzut z Google Search Console z zaznaczoną datą, data wdrożenia zmiany na stronie albo aktualizacja algorytmu potwierdzona przez Google. Zdanie „pozycje wzrosły dzięki optymalizacji” bez daty i adresu strony niczego nie wyjaśnia. Dobra przyczyna mówi, co się zmieniło, kiedy i na których podstronach, np. „nowa sekcja z cenami na stronie usługi, wdrożona w połowie miesiąca; od tego dnia rosną kliknięcia z fraz o cenę”. Najczęściej przyczyną jest:
@@ -226,23 +233,29 @@ export default function SzablonRaport({ locale = 'pl' }) {
             <p className="sz-akapit">
               Przy spadku dobry raport sprawdza te przyczyny po kolei, zamiast od razu obwiniać Google.
             </p>
-
+                </>) },
+                { znak: 'Prace', tresc: (<>
             <h3 id="sekcja-prace" className="sz-h3">3. Wykonane prace i ich efekt</h3>
             <p className="sz-akapit">
               Lista prac z datami: nowe treści, poprawki techniczne, zdobyte linki, zmiany w wizytówce Google. Przy każdej pozycji warto wskazać podstronę, której dotyczy, i to, czy widać już efekt. Same nazwy zadań, np. „optymalizacja on-page”, nie wystarczą: z raportu ma wynikać, co dokładnie zmieniono. Jeśli rozliczasz się za godziny, raport powinien je podawać. Na takie informacje nie trzeba czekać do końca miesiąca: w naszym{' '}
               <Link href="/panel-klienta" className="sz-link">panelu klienta</Link>{' '}
               zapytania i dziennik prac są aktualizowane codziennie, a pozycje fraz co tydzień.
             </p>
-
+                </>) },
+                { znak: 'Plan', tresc: (<>
             <h3 id="sekcja-plan" className="sz-h3">4. Plan na kolejny miesiąc</h3>
             <p className="sz-akapit">
               Trzy najważniejsze zadania na następny miesiąc, wybrane z listy wszystkich zaplanowanych prac. Przy każdym: czego dotyczy, jaki efekt ma dać i po czym go poznasz. Plan z jednym punktem „dalsza optymalizacja” nie daje Ci nic do sprawdzenia. Dobry plan pozwala w kolejnym raporcie porównać zapowiedzi z wykonaniem.
             </p>
-
+                </>) },
+                { znak: 'Ryzyka', tresc: (<>
             <h3 id="sekcja-ryzyka" className="sz-h3">5. Ryzyka i potrzeby</h3>
             <p className="sz-akapit">
               Rzeczy, które mogą zatrzymać wyniki, i to, czego agencja potrzebuje od Ciebie: dostęp do strony albo programisty, akceptacja treści, budżet na artykuły, odpowiedzi na pytania o ofertę. Tu trafiają też zmiany poza kontrolą agencji, np. nowy konkurent w Mapach. Sekcja ryzyk chroni obie strony, bo problem zgłoszony w raporcie nikogo nie zaskoczy za trzy miesiące.
             </p>
+                </>) },
+              ]}
+            />
           </section>
 
           <section aria-labelledby="metryki" className="sz-sekcja">
@@ -288,9 +301,9 @@ export default function SzablonRaport({ locale = 'pl' }) {
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/przeglad.webp"
+                src="/images/panel/przeglad-bez-menu.webp"
                 alt="Przegląd miesiąca w demo panelu klienta: komentarz opiekuna w trzech częściach i kafelki z zapytaniami od klientów, kliknięciami z Google, frazami w TOP 3 i średnią pozycją"
-                width={1600}
+                width={1269}
                 height={1025}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
@@ -302,10 +315,10 @@ export default function SzablonRaport({ locale = 'pl' }) {
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/raporty.webp"
+                src="/images/panel/raporty-bez-menu.webp"
                 alt="Zakładka Raporty w demo panelu klienta: lista raportów miesięcznych PDF z liczbą zapytań i kliknięć oraz audyt startowy, każdy z przyciskiem pobrania"
-                width={1600}
-                height={1025}
+                width={1269}
+                height={830}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
@@ -446,7 +459,7 @@ function RaportEn() {
         description={wpis?.opis}
         datePublished={strona.opublikowano ?? pierwszaPublikacja(`${BASE}${SCIEZKA_EN}`) ?? dataZmiany}
         dateModified={dataZmiany}
-        imageUrl="/images/panel/raporty.webp"
+        imageUrl="/images/panel/raporty-bez-menu.webp"
         extra={{
           hasPart: {
             '@type': 'DigitalDocument',
@@ -520,6 +533,11 @@ function RaportEn() {
               The layout comes from the monthly report structure in our SEO playbook. The first page is the summary, while charts and keyword tables go into an appendix or the portal. The monthly comment in our client portal is built the same way (example below).
             </p>
 
+            <R12Zakladki
+              nazwa="r12rap-1"
+              uklad="strona"
+              pozycje={[
+                { znak: 'Result', tresc: (<>
             <h3 id="sekcja-wynik" className="sz-h3">1. Result against the goal</h3>
             <p className="sz-akapit">
               The report starts with the number the company cares about. For a service business, that is usually customer inquiries from organic results (form, phone, email) and the cost per inquiry. For an online shop, it is revenue and the number of transactions from Google, and a local business should add calls and direction requests from its Google Business Profile. Next to it sit the monthly goal and the same month a year earlier. A year-over-year comparison filters out seasonality: a weaker December is not a decline if it beats last year&apos;s. Three sentences are enough: what the result was, how it compares with the goal and which way the trend is going.
@@ -527,7 +545,8 @@ function RaportEn() {
             <p className="sz-akapit">
               Check the number of inquiries in two places: GA4 key events and the inbox or CRM where the inquiries land. GA4 does not show events from people who declined analytics cookies, and on a small site it does not fill the gap with modeled data, so it usually sees fewer inquiries than actually came in. A click on a phone number is not a call yet, either. If you can, add how many inquiries matched your offer and how many turned into a contract. If the company does not measure inquiries at all, the first report should flag that as a risk and propose setting up key events in GA4.
             </p>
-
+                </>) },
+                { znak: 'Causes', tresc: (<>
             <h3 id="sekcja-przyczyny" className="sz-h3">2. What influenced the result</h3>
             <p className="sz-akapit">
               This is where the agency gives 3-5 causes of the changes, each with evidence. Evidence is a Google Search Console screenshot with the date marked, the date a change went live on the site, or an algorithm update confirmed by Google. The sentence “rankings rose thanks to optimization” with no date and no page URL explains nothing. A good cause says what changed, when and on which pages, for example “a new pricing section on the service page, deployed mid-month; clicks on price-related keywords have been rising since that day”. The most common causes are:
@@ -538,23 +557,29 @@ function RaportEn() {
             <p className="sz-akapit">
               When results drop, a good report works through these causes one by one instead of blaming Google straight away.
             </p>
-
+                </>) },
+                { znak: 'Work', tresc: (<>
             <h3 id="sekcja-prace" className="sz-h3">3. Work done and its effect</h3>
             <p className="sz-akapit">
               A list of work with dates: new content, technical fixes, links acquired, changes to the Google Business Profile. For each item it is worth naming the page it concerns and whether the effect is already visible. Task names alone, such as “on-page optimization”, are not enough: the report should make clear what exactly was changed. If you pay by the hour, the report should state the hours. You do not have to wait until the end of the month for this kind of information: in our{' '}
               <Link href="/panel-klienta" className="sz-link">client portal</Link>,{' '}
               inquiries and the work log are updated daily and keyword rankings weekly.
             </p>
-
+                </>) },
+                { znak: 'Plan', tresc: (<>
             <h3 id="sekcja-plan" className="sz-h3">4. Plan for the next month</h3>
             <p className="sz-akapit">
               The three most important tasks for next month, chosen from the list of all planned work. For each one: what it concerns, what effect it should have and how you will know. A plan with a single item, “further optimization”, gives you nothing to check. A good plan lets you compare what was announced with what was delivered in the next report.
             </p>
-
+                </>) },
+                { znak: 'Risks', tresc: (<>
             <h3 id="sekcja-ryzyka" className="sz-h3">5. Risks and needs</h3>
             <p className="sz-akapit">
               Things that could stall results, and what the agency needs from you: access to the site or a developer, content approval, a budget for articles, answers to questions about your offer. Changes outside the agency&apos;s control also go here, such as a new competitor in Maps. A risk section protects both sides, because a problem flagged in a report will not surprise anyone three months later.
             </p>
+                </>) },
+              ]}
+            />
           </section>
 
           <section aria-labelledby="metryki" className="sz-sekcja">
@@ -600,9 +625,9 @@ function RaportEn() {
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/en/przeglad.webp"
+                src="/images/panel/en/przeglad-bez-menu.webp"
                 alt="Monthly overview in the client portal demo: the account manager's comment in three parts and tiles with customer inquiries, clicks from Google, keywords in the top 3 and the average position"
-                width={1600}
+                width={1269}
                 height={1025}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
@@ -614,10 +639,10 @@ function RaportEn() {
             </p>
             <figure className="sz-figura">
               <Image
-                src="/images/panel/en/raporty.webp"
+                src="/images/panel/en/raporty-bez-menu.webp"
                 alt="Reports tab in the client portal demo: a list of monthly PDF reports with the number of inquiries and clicks, plus the starting audit, each with a download button"
-                width={1600}
-                height={1025}
+                width={1269}
+                height={830}
                 sizes="(max-width: 900px) 100vw, 860px"
                 style={obraz}
               />

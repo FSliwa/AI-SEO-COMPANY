@@ -57,7 +57,7 @@ export default async function ArticleAttributionTools({ params }) {
               Attribution Tools
             </span>
           </div>
-          <h1 style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
+          <h1 className={'h-dlugi-tel'} style={{ fontSize: 'var(--w-h1)', fontWeight: 500, color: 'var(--w-tusz)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.02em', textAlign: 'left' }}>
             Best Marketing Attribution Tools for 2026: Full Buyer Guide
           </h1>
           <Byline sciezka="/blog/best-marketing-attribution-tools-for-2026" takzeEn />

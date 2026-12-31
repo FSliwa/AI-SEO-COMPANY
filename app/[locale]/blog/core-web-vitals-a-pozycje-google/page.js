@@ -38,6 +38,8 @@ import Byline from '@/components/Byline';
 import Zrodla from '@/components/Zrodla';
 import AppleFaq from '@/components/service/AppleFaq';
 import BlogCTA from '@/components/BlogCTA';
+import R12ProgiCWV from '@/components/R12ProgiCWV';
+import R13rtMetryki from '@/components/r13-rt-Metryki';
 import { Link } from '@/i18n/routing';
 import { LASTMOD } from '@/lib/lastmod';
 
@@ -144,6 +146,7 @@ export default async function ArticleCwvPage({ params }) {
               <ArticleTOC items={tocItemsEn} />
 
               <h2 id="progi-cwv">Core Web Vitals thresholds: field data vs lab data</h2>
+              <R12ProgiCWV en />
               <p>Google rates a page as good when, at the 75th percentile of real user visits across both mobile and desktop devices (Chrome UX Report), <strong>LCP is &lt;= 2.5 s</strong> (needs improvement up to 4.0 s), <strong>INP is &lt;= 200 ms</strong> (poor above 500 ms), and <strong>CLS is &lt;= 0.1</strong> (poor above 0.25) (<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">web.dev: Web Vitals</a>, accessed 20 November 2026). All three metrics must hit the green threshold at the 75th percentile for a URL group to pass.</p>
 
               <h2 id="field-vs-lab-data">Field data (CrUX) vs lab data (Lighthouse)</h2>
@@ -154,26 +157,28 @@ export default async function ArticleCwvPage({ params }) {
               <p>Google says its core ranking systems look to reward content that provides a good page experience, and Core Web Vitals are part of that assessment. They do not replace relevant content. A faster server also lets the crawler fetch more pages in the same time, which matters mostly on large sites (crawl budget).</p>
 
               <h2 id="kluczowe-wskazniki">Key indicators (CWV Metrics) and their optimization</h2>
-              <ul style={{ listStyle: 'none' }}>
+              <R13rtMetryki en>
+              <ul className="r12-metryki" style={{ listStyle: 'none' }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Render time of the largest visible element on the page. Google requires a score below 2.5 seconds. To achieve this, implement modern media formats (WebP, AVIF), preload critical resources, and deploy server-side rendering.</span>
                   </div>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Visual stability metric (ideal score is below 0.1). Most often results from asynchronously loading fonts (FOUT) or dynamically loading images and ads. Recipe: always declare fixed width and height attributes for all media.</span>
                   </div>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>A new standard replacing the outdated FID. It measures interaction delays. Optimizing INP requires breaking up Long Tasks in the main JavaScript thread and reducing unnecessary rendering in React/Next.js.</span>
                   </div>
                 </li>
               </ul>
+              </R13rtMetryki>
 
               <h2 id="znaczenie-ttfb">The importance of TTFB and Server-Side Rendering (SSR)</h2>
               <p>Simply reducing image sizes will not help if the server responds too slowly (TTFB). Migrating to more modern architectures (such as Next.js App Router with React Server Components) means that the entire burden of database logic processing is done once on the server and distributed.</p>
@@ -238,6 +243,7 @@ export default async function ArticleCwvPage({ params }) {
               <ArticleTOC items={tocItems} />
 
               <h2 id="progi-cwv">Progi Core Web Vitals oraz dane terenowe i laboratoryjne</h2>
+              <R12ProgiCWV />
               <p>Google ocenia stronę jako dobrą, gdy w 75. percentylu wizyt prawdziwych użytkowników na telefonach (mobile) oraz komputerach (desktop) w raporcie Chrome UX <strong>LCP wynosi &lt;= 2,5 s</strong> (wymaga poprawy do 4,0 s), <strong>INP &lt;= 200 ms</strong> (wynik słaby powyżej 500 ms), a <strong>CLS &lt;= 0,1</strong> (wynik słaby powyżej 0,25) (<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">web.dev: Web Vitals</a>, odczyt 20.11.2026). Aby grupa adresów URL uzyskała status „Dobre”, wszystkie trzy wskaźniki jednocześnie muszą mieścić się w zielonym progu.</p>
 
               <h2 id="dane-polowe-a-laboratoryjne">Dane polowe (CrUX) a laboratoryjne (Lighthouse)</h2>
@@ -257,13 +263,14 @@ export default async function ArticleCwvPage({ params }) {
                 Kluczowe wskaźniki (Metryki CWV) i ich optymalizacja
               </h2>
               
-              <ul style={{ listStyle: 'none' }}>
+              <R13rtMetryki>
+              <ul className="r12-metryki" style={{ listStyle: 'none' }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ marginTop: '0.25rem', width: '20px', height: '20px', background: 'var(--w-tusz)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>LCP (Largest Contentful Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Czas renderowania największego widocznego elementu na stronie (najczęściej jest to baner z obrazkiem lub duży nagłówek tekstowy). Google wymaga wyniku poniżej 2,5 sekundy. Aby to osiągnąć, wdroż nowoczesne formaty mediów (WebP, AVIF), wstępnie ładuj (preload) krytyczne zasoby i wdróż renderowanie serwerowe.</span>
                   </div>
                 </li>
@@ -272,7 +279,7 @@ export default async function ArticleCwvPage({ params }) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>CLS (Cumulative Layout Shift)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Miernik stabilności wizualnej (wynik idealny to poniżej 0,1). Wynika najczęściej z asynchronicznie ładujących się fontów (FOUT) lub z dynamicznie doczytujących się obrazków i reklam. Recepta: zadeklaruj zawsze stałą szerokość i wysokość atrybutów <code>width</code> i <code>height</code> dla wszystkich mediów oraz zablokuj miejsce pod ładowane z opóźnieniem skrypty (np. chat).</span>
                   </div>
                 </li>
@@ -281,11 +288,12 @@ export default async function ArticleCwvPage({ params }) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontSize: '1.125rem', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
+                    <span style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz)', fontWeight: 700, marginBottom: '0.25rem' }}>INP (Interaction to Next Paint)</span>
                     <span style={{ color: 'var(--color-text-main)', lineHeight: 1.5 }}>Nowy standard zastępujący przestarzały FID. Mierzy opóźnienia interakcji - to znaczy czas między np. kliknięciem przycisku rozwinięcia menu, a fizyczną reakcją ekranu. Optymalizacja INP wymaga rozbicia długich zadań (Long Tasks) w głównym wątku JavaScript, zmniejszenia ilości wtyczek i redukcji zbędnego renderowania w React/Next.js.</span>
                   </div>
                 </li>
               </ul>
+              </R13rtMetryki>
 
               <h2 id="znaczenie-ttfb">
                 Znaczenie TTFB i renderowania serwerowego (SSR)

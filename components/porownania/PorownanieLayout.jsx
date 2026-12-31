@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { klasaH1 } from '@/lib/klasaH1';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -14,6 +15,7 @@ import ComparisonSchema from '@/components/porownania/ComparisonSchema';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
 import Naprzeciw from './Naprzeciw';
+import { maKwoty, rozbierzListe, RpKoszt, RpRaporty, RpSprawdz, RpUmowa } from './RpSekcje';
 import styles from './porownania.module.css';
 
 // 9.11.2026: prop locale ('pl' | 'en'): dane EN z lib/porownania.en.js, ten sam układ.
@@ -45,19 +47,45 @@ function Obraz({ obraz: o }) {
   if (!o) return null;
   return (
     <figure style={{ margin: '1.25rem 0 0' }}>
-      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 900px) 92vw, 780px" style={{ width: '100%', height: 'auto', borderRadius: '16px', }} />
+      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 1340px) 92vw, 1296px" style={{ width: '100%', height: 'auto', borderRadius: '12px', }} />
       {o.podpis && <figcaption className={styles.uwaga}>{o.podpis}</figcaption>}
     </figure>
   );
 }
 
-export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl' }) {
+export { Tabela };
+
+// Runda 13: sekcje z własnym przedmiotem (RpSekcje.jsx). Reszta idzie przez zwykłą <Sekcja>.
+function sekcjaPorownania(s, p, locale) {
+  const czesci = rozbierzListe(s.html);
+  if (/^umowa(-i-dostep)?$/.test(s.id) && czesci) {
+    return (
+      <RpUmowa key={s.id} sekcja={s} czesci={czesci} locale={locale} dodatki={(
+        <>
+          {s.uwaga && <p className={styles.uwaga}>{s.uwaga}</p>}
+          {s.checklista && (
+            <div className="porown-checklista">
+              <p className="porown-checklista-tytul">{s.checklista.naglowek}</p>
+              <ChecklistForm plan={s.checklista.plan} idPrefiks={s.checklista.idPrefiks} />
+            </div>
+          )}
+        </>
+      )} />
+    );
+  }
+  if (s.id === 'raporty-i-konta') return <RpRaporty key={s.id} sekcja={s} locale={locale} />;
+  if (maKwoty(s.id)) return <RpKoszt key={s.id} sekcja={s} locale={locale} />;
+  if (s.id === 'jak-sprawdzic-agencje' && czesci) return <RpSprawdz key={s.id} sekcja={s} czesci={czesci} locale={locale} />;
+  return null;
+}
+
+export function Sekcja({ sekcja: s, porownanie: p, locale = 'pl', klasa = '' }) {
   const naglowekId = `${s.id}-naglowek`;
   // Strony o błędach (/bledy-seo): odsetek z treści rozdziału „Jak często to widzimy” powtórzony dużą liczbą
   // z paskiem. Ozdoba (aria-hidden), liczba pochodzi z tego samego akapitu.
   const odsetek = s.id === 'jak-czesto' ? /(\d{1,3}(?:[.,]\d+)?)\s?%/.exec(s.html || '')?.[1] : null;
   return (
-    <div id={s.id} className={`${styles.karta} karta-tresci`} role="region" aria-labelledby={naglowekId}>
+    <div id={s.id} className={`${styles.karta} karta-tresci${klasa}`} role="region" aria-labelledby={naglowekId}>
       {/* etykieta: tylko strony usług z StronaTresci (pole w danych sekcji); porównania i artykuły mają sam H2. */}
       {s.etykieta ? (
         <div className="kolumna-tytul">
@@ -106,9 +134,23 @@ export function BlokCta({ cta, dataCta, locale = 'pl' }) {
     'data-cta': dataCta,
     ...(cta.plan && !cta.href ? { 'data-plan': cta.plan } : {}),
   };
+  // Runda 12: na porównaniach karta ma przedmiot z treści (dwie oferty obok siebie) i cała jest polem dotyku.
+  const porownania = String(dataCta).startsWith('porownan');
   const srodek = (
     <>
       <span className="cta-wiersz-tekst">{cta.tekst}</span>
+      {porownania && (
+        <svg className="r12-oferty" viewBox="0 0 200 140" width="200" height="140" aria-hidden="true" focusable="false">
+          <g className="r12-oferta r12-oferta--1">
+            <rect x="22" y="14" width="76" height="108" rx="14" fill="#FBE6DD" />
+            <path d="M38 40h44M38 58h44M38 76h28" stroke="#111111" strokeWidth="7" strokeLinecap="round" />
+          </g>
+          <g className="r12-oferta r12-oferta--2">
+            <rect x="102" y="14" width="76" height="108" rx="14" fill="#E1532C" />
+            <path d="M118 40h44M118 58h44M118 76h44M118 100l8 8 16-18" stroke="#111111" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+        </svg>
+      )}
       <span className="cta-wiersz-strzalka" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -119,7 +161,7 @@ export function BlokCta({ cta, dataCta, locale = 'pl' }) {
   );
   return (
     <div className="container cta-kontener" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
-      <div className="cta-karta">
+      <div className={porownania ? 'cta-karta r12-karta' : 'cta-karta'}>
         {cta.href ? <Link href={cel} {...wiersz}>{srodek}</Link> : <a href={cel} {...wiersz}>{srodek}</a>}
         {cta.linki && cta.linki.length > 0 && (
           <div className="cta-linki">
@@ -137,6 +179,13 @@ export function BlokCta({ cta, dataCta, locale = 'pl' }) {
 
 export default function PorownanieLayout({ porownanie: p, locale = 'pl' }) {
   const en = locale === 'en';
+  // Dwie sąsiednie sekcje „Kiedy wybrać …” stoją obok siebie jako dwa pola (runda 12).
+  const kiedy = p.sections.map((s) => /^(kiedy|when)-/.test(s.id));
+  const wybor = (i) => {
+    if (kiedy[i] && kiedy[i + 1] && !kiedy[i - 1] && !kiedy[i + 2]) return ' r12-wybor r12-wybor--1';
+    if (kiedy[i] && kiedy[i - 1] && !kiedy[i - 2] && !kiedy[i + 1]) return ' r12-wybor r12-wybor--2';
+    return '';
+  };
   return (
     <main className="porown-strona" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
       <Header />
@@ -146,11 +195,11 @@ export default function PorownanieLayout({ porownanie: p, locale = 'pl' }) {
       <article>
         <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(0.75rem, 2.5vw, 1.75rem)', paddingBottom: '1.5rem' }}>
           <div className="section-tag">{p.tag}</div>
-          <h1 style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
+          <h1 className={klasaH1(p.h1)} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0.5rem 0 1rem', color: 'var(--w-tusz)' }}>
             {p.h1}
           </h1>
           {p.ujawnienie && (
-            <p style={{ margin: '0 0 0.75rem', fontSize: '1rem', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.ujawnienie}</p>
+            <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--t-tekst)', lineHeight: 1.5, color: 'var(--w-tusz-2)' }}>{p.ujawnienie}</p>
           )}
           <Byline sciezka={`/porownania/${p.slug}`} data={p.updated} takzeEn style={{ margin: '0 0 1.25rem' }} />
           <AnswerBox {...(en ? { etykieta: 'Short answer' } : {})}>
@@ -163,9 +212,8 @@ export default function PorownanieLayout({ porownanie: p, locale = 'pl' }) {
         <Naprzeciw porownanie={p} />
 
         <div className="container porown-sekcje" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto' }}>
-          {p.sections.map((s) => (
-            <Sekcja key={s.id} sekcja={s} porownanie={p} />
-          ))}
+          {p.sections.map((s, i) => sekcjaPorownania(s, p, locale)
+            ?? <Sekcja key={s.id} sekcja={s} porownanie={p} klasa={wybor(i)} />)}
         </div>
       </article>
 

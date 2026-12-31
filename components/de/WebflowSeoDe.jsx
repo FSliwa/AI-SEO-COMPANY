@@ -99,6 +99,7 @@ export default function WebflowSeoDe() {
           <Glowa lang="de" tag="Leistungen" tytul="Was wir in Ihrem Webflow-Projekt technisch und inhaltlich lösen">
             <p lang="de">Von indexierten Hilfs-Kollektionen über Localization-Hreflang bis zu validiertem Schema-Markup ohne Drittanbieter-Plugins.</p>
           </Glowa>
+          <div className="r12-cms">
           <Warstwy
             lang="de"
             pozycje={WF_HEBEL.map((k, i) => ({
@@ -113,6 +114,7 @@ export default function WebflowSeoDe() {
               ),
             }))}
           />
+          </div>
         </Pas>
 
         <CtaZeile text="Webflow-Audit & Angebot in 24 Std." />

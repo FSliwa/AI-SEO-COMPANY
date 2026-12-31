@@ -15,6 +15,7 @@
 // Nazw innych agencji nie ma (art. 16 UZNK); widełki rynku z poradnika podanego w podpisie.
 
 import Image from 'next/image';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import { useLocale } from 'next-intl';
 import Contact from '@/components/Contact';
 import AppleFaq from '@/components/service/AppleFaq';
@@ -23,8 +24,9 @@ import Byline from '@/components/Byline';
 import CompareTable from '@/components/CompareTable';
 import Zrodla from '@/components/Zrodla';
 import MapaKropek from './MapaKropek';
-import Wiersze from '@/components/Wiersze';
 import { UmHero, UmGlowa, UmKroki } from './uslugi-male/Klocki';
+import R12Czynniki, { podziel } from './uslugi-male/R12Czynniki';
+import R12Koniec from './uslugi-male/R12Koniec';
 import { ScenaWizytowka } from './uslugi-male/Sceny';
 import { Link } from '@/i18n/routing';
 import { hash } from '@/lib/anchors';
@@ -188,6 +190,11 @@ const KROKI_EN = [
 ];
 
 
+const TRAF_EN = 'Relevance describes how closely a profile matches the search term. According to Google, complete and detailed business information helps here. According to industry studies (not Google), the primary category is one of the stronger signals, because it tells Google what the business mainly does. Secondary categories describe the rest of your offer, and a list of services with short descriptions catches queries that no category covers. We write the business description for the customer: what you do, for whom and in which area.';
+const TRAF_PL = 'Trafność mówi, jak dokładnie profil pasuje do wpisanego hasła. Według Google pomagają w niej kompletne i szczegółowe informacje o firmie. Według badań branżowych (nie Google) jednym z silniejszych sygnałów jest kategoria główna, bo to ona mówi Google, czym firma zajmuje się przede wszystkim. Kategorie dodatkowe opisują resztę oferty, a lista usług z krótkimi opisami łapie zapytania, których nie pokrywa żadna kategoria. Opis firmy piszemy dla klienta: co robisz, dla kogo i w jakim obszarze.';
+const ROZ_EN = 'Prominence describes how well known the business is. Google’s help pages say it depends, among other things, on the number of websites linking to the business and on the number of reviews: the more there are and the better they are, the higher the likely ranking. That is why we work on three things at once: a steady flow of genuine reviews, mentions in directories and local media, and the company website those mentions point to.';
+const ROZ_PL = 'Rozpoznawalność opisuje, jak znana jest firma. Pomoc Google podaje, że zależy ona między innymi od liczby witryn z linkami do firmy i od liczby opinii: im jest ich więcej i im są lepsze, tym prawdopodobnie wyższa pozycja. Dlatego pracujemy nad trzema rzeczami naraz: stałym napływem prawdziwych opinii, wzmiankami w katalogach i mediach lokalnych oraz stroną firmy, którą te wzmianki wskazują.';
+
 export default function WizytowkaClient({ faqData }) {
   const lang = useLocale();
   const en = lang === 'en';
@@ -223,7 +230,7 @@ export default function WizytowkaClient({ faqData }) {
         przyciski={<>
               {/* data-plan="standard": AnalyticsEvents wysyła pricing_plan_click i ustawia pakiet w formularzu. */}
               <a href={kontakt} className="hero-btn-primary" data-cta="service_hero_wizytowka" data-plan="standard">
-                {en ? 'Ask about the package with profile management' : 'Zapytaj o pakiet z wizytówką'}{' '}<span aria-hidden="true">→</span>
+                {en ? zPodpisem('Get Proposal', 'Ask about the package with profile management') : zPodpisem('Wyceń projekt', 'Zapytaj o pakiet z wizytówką')}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href={`#${idCena}`} className="hero-btn-secondary" data-cta="service_hero_wizytowka_cena">
                 {en ? 'See what the price includes' : 'Sprawdź, co jest w cenie'}
@@ -365,42 +372,45 @@ export default function WizytowkaClient({ faqData }) {
               </p>
             )}
 </UmGlowa>
-<Wiersze pozycje={[
-{ figura: 'lupa', tytul: <>{en ? 'Relevance: primary category, services and description' : 'Trafność: kategoria główna, usługi i opis'}</>, tresc: (<>
-
-            <p className="um-p">
-              {en
-                ? 'Relevance describes how closely a profile matches the search term. According to Google, complete and detailed business information helps here. According to industry studies (not Google), the primary category is one of the stronger signals, because it tells Google what the business mainly does. Secondary categories describe the rest of your offer, and a list of services with short descriptions catches queries that no category covers. We write the business description for the customer: what you do, for whom and in which area.'
-                : 'Trafność mówi, jak dokładnie profil pasuje do wpisanego hasła. Według Google pomagają w niej kompletne i szczegółowe informacje o firmie. Według badań branżowych (nie Google) jednym z silniejszych sygnałów jest kategoria główna, bo to ona mówi Google, czym firma zajmuje się przede wszystkim. Kategorie dodatkowe opisują resztę oferty, a lista usług z krótkimi opisami łapie zapytania, których nie pokrywa żadna kategoria. Opis firmy piszemy dla klienta: co robisz, dla kogo i w jakim obszarze.'}
-            </p>
-            <p className="um-p">
+<R12Czynniki pozycje={[
+  {
+    figura: 'lupa',
+    tytul: en ? 'Relevance: primary category, services and description' : 'Trafność: kategoria główna, usługi i opis',
+    zdanie: podziel(en ? TRAF_EN : TRAF_PL)[0],
+    reszta: (<>
+      <p>{podziel(en ? TRAF_EN : TRAF_PL)[1]}</p>
+      <p className="um-p">
               {en
                 ? 'Adding keywords to your business name is a risk not worth taking. Google’s guidelines prohibit unnecessary information in the name and state plainly that it can lead to a profile suspension. The name in your profile should match the one on your sign and in your company documents.'
                 : 'Dopisywanie fraz do nazwy firmy to ryzyko, którego nie warto podejmować. Wytyczne Google zabraniają podawania zbędnych informacji w nazwie i mówią wprost, że może to skończyć się zawieszeniem profilu. Nazwa w profilu ma być taka sama jak na szyldzie i w dokumentach firmy.'}
             </p>
-</>) },
-{ figura: 'mapa', tytul: <>{en ? 'Distance: what you cannot change and how to work with it' : 'Odległość: czego nie zmienisz i jak z tym pracować'}</>, tresc: (<>
-
-            {en ? (
+    </>),
+  },
+  {
+    figura: 'mapa',
+    tytul: en ? 'Distance: what you cannot change and how to work with it' : 'Odległość: czego nie zmienisz i jak z tym pracować',
+    zdanie: en ? 'Distance is the gap between the business and the searcher.' : 'Odległość to dystans między firmą a szukającym.',
+    reszta: (<>
+      {en ? (
               <p className="um-p">
-                Distance is the gap between the business and the searcher. If the customer does not share their location, Google uses other available information about where they are. You cannot optimize this factor: a business usually ranks higher in its own district than at the other end of the city. What you can do is measure how far from your address your visibility reaches and widen that reach through prominence. Businesses that travel to customers show a service area instead of an address. How the ranking is calculated in that case is explained in{' '}
+                If the customer does not share their location, Google uses other available information about where they are. You cannot optimize this factor: a business usually ranks higher in its own district than at the other end of the city. What you can do is measure how far from your address your visibility reaches and widen that reach through prominence. Businesses that travel to customers show a service area instead of an address. How the ranking is calculated in that case is explained in{' '}
                 <a href={`#${idFirmaBezLokalu}`}>the question about a business without a storefront</a>.
               </p>
             ) : (
               <p className="um-p">
-                Odległość to dystans między firmą a szukającym. Jeśli klient nie udostępni swojej lokalizacji, Google korzysta z innych dostępnych informacji o tym, gdzie jest. Tego czynnika nie da się wypozycjonować: firma zwykle jest wyżej we własnej dzielnicy niż na drugim końcu miasta. Da się za to zmierzyć, jak daleko od adresu sięga jej widoczność, i poszerzać ten zasięg rozpoznawalnością. Firmy, które dojeżdżają do klientów, zamiast adresu pokazują obszar obsługi. Jak wtedy liczy się pozycja, wyjaśniamy w{' '}
+                Jeśli klient nie udostępni swojej lokalizacji, Google korzysta z innych dostępnych informacji o tym, gdzie jest. Tego czynnika nie da się wypozycjonować: firma zwykle jest wyżej we własnej dzielnicy niż na drugim końcu miasta. Da się za to zmierzyć, jak daleko od adresu sięga jej widoczność, i poszerzać ten zasięg rozpoznawalnością. Firmy, które dojeżdżają do klientów, zamiast adresu pokazują obszar obsługi. Jak wtedy liczy się pozycja, wyjaśniamy w{' '}
                 <a href="#wizytowka-firmy-bez-lokalu">pytaniu o firmę bez lokalu</a>.
               </p>
             )}
-</>) },
-{ figura: 'rozmowa', tytul: <>{en ? 'Prominence: reviews, mentions and your website' : 'Rozpoznawalność: opinie, wzmianki i strona www'}</>, tresc: (<>
-
-            <p className="um-p">
-              {en
-                ? 'Prominence describes how well known the business is. Google’s help pages say it depends, among other things, on the number of websites linking to the business and on the number of reviews: the more there are and the better they are, the higher the likely ranking. That is why we work on three things at once: a steady flow of genuine reviews, mentions in directories and local media, and the company website those mentions point to.'
-                : 'Rozpoznawalność opisuje, jak znana jest firma. Pomoc Google podaje, że zależy ona między innymi od liczby witryn z linkami do firmy i od liczby opinii: im jest ich więcej i im są lepsze, tym prawdopodobnie wyższa pozycja. Dlatego pracujemy nad trzema rzeczami naraz: stałym napływem prawdziwych opinii, wzmiankami w katalogach i mediach lokalnych oraz stroną firmy, którą te wzmianki wskazują.'}
-            </p>
-            {en ? (
+    </>),
+  },
+  {
+    figura: 'rozmowa',
+    tytul: en ? 'Prominence: reviews, mentions and your website' : 'Rozpoznawalność: opinie, wzmianki i strona www',
+    zdanie: podziel(en ? ROZ_EN : ROZ_PL)[0],
+    reszta: (<>
+      <p>{podziel(en ? ROZ_EN : ROZ_PL)[1]}</p>
+      {en ? (
               <p className="um-p">
                 Google also lists replying to reviews as a way for a business to stand out from the competition. How to ask a customer for a review and how to answer critical ones is covered in our guide on{' '}
                 <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik">how to get Google reviews</Link>.
@@ -411,7 +421,8 @@ export default function WizytowkaClient({ faqData }) {
                 <Link href="/blog/jak-pozyskiwac-opinie-google-poradnik">jak pozyskiwać opinie Google</Link>.
               </p>
             )}
-</>) }
+    </>),
+  },
 ]} />
 </div>
 </section>
@@ -422,7 +433,7 @@ export default function WizytowkaClient({ faqData }) {
       <>
 <section className="um-sek um-sek--pomarancz um-pomiar">
 <div className="um-srodek">
-<UmGlowa tag={en ? 'Measurement' : 'Pomiar'} id={idEl('siatka-7x7', 'map-grid')} h2={en ? 'How we measure your ranking: the 7×7 grid' : 'Jak mierzymy pozycję wizytówki: siatka 7×7'}>
+<UmGlowa tag={en ? 'Tracking' : 'Pomiar'} id={idEl('siatka-7x7', 'map-grid')} h2={en ? 'How we measure your ranking: the 7×7 grid' : 'Jak mierzymy pozycję wizytówki: siatka 7×7'}>
 <p className="um-p">
               {en
                 ? 'When you check your profile from the office or your own phone, you see the ranking for a single point on the map. A customer a few kilometers away sees a different list, because Google calculates distance from them, not from you. A single check therefore misleads in both directions: your profile can be first at your own address and invisible a few blocks away.'
@@ -473,7 +484,13 @@ export default function WizytowkaClient({ faqData }) {
 </div>
 </div>
 
-              <figure className="um-zrzut">
+              <figure className="um-zrzut r12-zrzut">
+                <fieldset className="r12-pigulki">
+                  <legend className="sr-only">{en ? 'Keyword shown in the screenshot' : 'Fraza na zrzucie'}</legend>
+                  <label><input type="radio" name="r12-fraza" value="stolarz" defaultChecked /><span>{en ? '“stolarz”' : '„stolarz”'}</span></label>
+                  <label><input type="radio" name="r12-fraza" value="meble" /><span>{en ? '“meble na wymiar”' : '„meble na wymiar”'}</span></label>
+                </fieldset>
+                <div className="r12-kadr">
                 <Image
                   src="/images/panel/mapy.webp"
                   alt={en
@@ -481,9 +498,9 @@ export default function WizytowkaClient({ faqData }) {
                     : 'Zakładka Mapy Google w demo panelu klienta: dwie siatki 7×7 z pozycją wizytówki w każdym z 49 punktów, zielone punkty to TOP 3 (dane przykładowe)'}
                   width={1600}
                   height={1025}
-                  sizes="(max-width: 900px) 100vw, 850px"
-                  style={{ width: '100%', height: 'auto', borderRadius: '16px' }}
-                />
+                  sizes="(max-width: 900px) 260vw, 1600px"
+                                  />
+                </div>
                 <figcaption className="um-podpis">
                   {en
                     ? '7×7 grid: the position of the fictional Stolarnia Demo (Demo Carpentry) profile at 49 points 1 km apart, scan from October 27, 2026, sample data from the demo portal.'
@@ -633,7 +650,7 @@ export default function WizytowkaClient({ faqData }) {
             )}
             <div className="um-przycisk">
               <a href={kontakt} className="btn btn-primary" data-cta="service_cena_wizytowka" data-plan="standard">
-                {en ? 'Ask about the package with profile management - reply within 24 h' : <>Zapytaj o pakiet z wizytówką - odpowiedź w{' '}24{' '}h</>}
+                {en ? zPodpisem('Get Proposal', 'Ask about the package with profile management - reply within 24 h') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet z wizytówką - odpowiedź w{' '}24{' '}h</>)}
               </a>
             </div>
 </div>
@@ -649,7 +666,7 @@ export default function WizytowkaClient({ faqData }) {
 <p className="um-p">
               {en
                 ? 'We checked where the links go when ChatGPT recommends a business. On November 4-5, 2026 we asked it 10 requests to recommend a business, including a carpenter, a plumber, an accounting firm and an SEO agency in Warsaw, Kraków and Poznań, plus questions about prices, rankings and service features.'
-                : 'Sprawdziliśmy, dokąd prowadzą linki, gdy ChatGPT poleca firmę. W dniach 4-5 listopada 2026 zadaliśmy mu 10 próśb o polecenie firmy, m.in. stolarza, hydraulika, biura rachunkowego i agencji SEO w Warszawie, Krakowie i Poznaniu, oraz pytania o ceny, rankingi i funkcje usług.'}
+                : <>Sprawdziliśmy, dokąd prowadzą linki, <Link href="/raporty-ai/indeks-polecen-ai">gdy ChatGPT poleca firmę</Link>. W dniach 4-5 listopada 2026 zadaliśmy mu 10 próśb o polecenie firmy, m.in. stolarza, hydraulika, biura rachunkowego i agencji SEO w Warszawie, Krakowie i Poznaniu, oraz pytania o ceny, rankingi i funkcje usług.</>}
             </p>
 </UmGlowa>
 <div className="um-tekst um-szeroko">
@@ -767,18 +784,11 @@ export default function WizytowkaClient({ faqData }) {
       />
 
       {/* CTA przed formularzem: pakiet SEO Standard wybrany w formularzu (data-plan). */}
-      <section className="um-koniec">
-<div className="um-srodek">
-            <p>
-              {en
-                ? 'Want more customers nearby to find you in Maps? Tell us what you do and where, and we will reply within 24 hours on business days.'
-                : 'Chcesz, żeby klienci z okolicy częściej znajdowali Cię w Mapach? Napisz, czym się zajmujesz i gdzie, a odpowiemy w ciągu 24 godzin w dni robocze.'}
-            </p>
-            <a href={kontakt} className="btn btn-primary" data-cta="service_bottom_wizytowka" data-plan="standard">
-              {en ? 'Ask about the package with profile management' : 'Zapytaj o pakiet z wizytówką'}
-            </a>
-          </div>
-</section>
+      <R12Koniec href={kontakt} cta="service_bottom_wizytowka" przycisk={en ? zPodpisem('Get Proposal', 'Ask about the package with profile management') : zPodpisem('Wyceń projekt', 'Zapytaj o pakiet z wizytówką')}>
+        {en
+          ? 'Want more customers nearby to find you in Maps? Tell us what you do and where, and we will reply within 24 hours on business days.'
+          : 'Chcesz, żeby klienci z okolicy częściej znajdowali Cię w Mapach? Napisz, czym się zajmujesz i gdzie, a odpowiemy w ciągu 24 godzin w dni robocze.'}
+      </R12Koniec>
 
       <Contact />
     </main>

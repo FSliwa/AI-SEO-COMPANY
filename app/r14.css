@@ -1,0 +1,94 @@
+/* Runda 14 (31.12.2026): zasady wspólne dla wszystkich podstron. Wczytywany po arkuszach r11 i r12, więc wygrywa kolejnością. */
+/* ---------- Runda 14: wiersz tekstu do 75 znaków, liczby w kolumnach o stałej szerokości, bez kropkowanych teł ---------- */
+html.stary-uklad main :is(p, li, dd):is(.porown-przypis, .porown-podpis,  .dane-nota, .um-podpis, .sz-przypis, .ai-przypis, .narz-mikro, .rzad-opis, .ai-opis, .um-p, .r12-wpis-opis, .sz-formaty__opis, .sz-akapit, #_),
+html.stary-uklad main :is(.article-content, .lb-tekst, .kolumny-tekstu, .ub-tabela, .ub-tresc, .ai-tekst, .de-dalej, .spoke-sekcja, .prawo-tekst, .answer-box, .cn-de-tabele, .blog-powiazane-wiersz, .cn-tekst, .cn-budzet-wstep) :is(p, li),
+html.stary-uklad main :is(.lb-tekst, #_),
+html.stary-uklad main [class*='porownania-module'][class*='__tresc'] > :is(p, ul, ol),
+html.stary-uklad main [class*='hub-module'] > :is(p, [class$='__po']),
+html.stary-uklad main .container > p:not(#_ *),
+html.stary-uklad main .lead { max-width: 37em; }
+html.stary-uklad main :is(.st-pas .karta-tresci > div, .prawo-tekst, .spoke-sekcja, .cn-budzet-wstep, .ap-problem, .um-tekst, .de-dalej, [class*='porownania-module'][class*='__tresc']) > :is(p, li, dd, ul, ol):not(#_, [style*='max-width']),
+html.stary-uklad main .rg-ag-lead:not(#_) { max-width: 37em; }
+html.stary-uklad main .porown-podpis { line-height: 1.45; }
+html.stary-uklad main td { font-variant-numeric: tabular-nums; }
+
+/* Długi nagłówek (klasa h-dlugi z komponentu) i H2 w wąskiej kolumnie bocznej biorą o stopień mniejsze pismo: najwyżej 3 wiersze. */
+/* H1 powyżej 75 znaków: stopień H2, żeby tytuł nie zajął całego pierwszego ekranu. */
+h1.h-dlugi { --w-h1: var(--t-h2); --w-h1-art: var(--t-h2); --t-h1-pod: var(--t-h2); }
+@media (max-width: 699.98px) { h1.h-dlugi-tel { --w-h1: var(--t-h2); --w-h1-art: var(--t-h2); --t-h1-pod: var(--t-h2); } }
+h2.h-dlugi { --t-h2: var(--t-h3); --w-h2: var(--t-h3); --w-h2-sub: var(--t-h3); }
+:is(h3, p).h-dlugi { --t-h3: var(--t-h4); }
+html.stary-uklad main :is(.lb-bok-glowa, .ub-glowa) { --t-h2: var(--t-h3); --w-h2: var(--t-h3); --w-h2-sub: var(--t-h3); }
+html.stary-uklad main :is(.um-h2, #_) { --t-h2: var(--t-h3); --w-h2: var(--t-h3); --w-h2-sub: var(--t-h3); }
+
+/* Źródła: jedna kolumna z wierszem do 75 znaków. */
+html.stary-uklad main .zrodla-sekcja :is(ol, ul):not(#_) > li { max-width: 40em; margin-bottom: 10px; }
+
+/* Telefon: bardzo długi tytuł ma ponad 6 wierszy, a tylu „balance” już nie wyrówna. „pretty” pilnuje ostatniego wiersza. */
+@media (max-width: 699.98px) { .stary-uklad main h1:not(.strefa-nowa *) { text-wrap: pretty; } .stary-uklad .subpage-hero.tlo-gory-hero h1.hu-h1 { max-width: none; } }
+
+/* Telefon: pole dotyku co najmniej 44 px. */
+@media (max-width: 899.98px) {
+  html.stary-uklad main :is(.sz-pobierz__form a:not(.btn, label *), .ai-ceny-pod a, .narz-filtry button, .tabela-przewijana :is(td, th) :is(a:only-child, strong > a, b > a), .tabela-przewijana th > a) { display: inline-flex; align-items: center; min-height: 44px; }
+  html.stary-uklad main :is([class*='hub-module'][class*='__kroki'] li > a, [class*='__poradniki'] a) { display: flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 899.98px) { html.stary-uklad main .narz-wybor input { min-width: 44px; } }
+html.stary-uklad main :is(code, sup, sub, small):not(h1 *, h2 *, h3 *, .r12-krotka *) { font-size: var(--t-przypis); }
+/* Tekst bez własnego rozmiaru brał 16 px z html, a reszta strony ma 17. */
+html.stary-uklad body { font-size: var(--t-tekst); }
+
+/* Narzędzia: karta bez cienkiej ramki, oddziela ją jasne pole. */
+html.stary-uklad main :is(.cwv-suwaki, .sp2-suwaki-siatka, .sp2-qr-uklad, .cpg-karta, .cas-karta, .jlk-karta, .cwv-wyciek-karta, .rai-odznaka-box) { border: 0; background: #FDF3EE; }
+html.stary-uklad main :is(.sp2-qr-podglad, .jlk-kod, .przeglad-kadr, .sz-formaty__lista > a, .rp-kod, [class*='__snippetKod'], [class*='narzedzia-module'] pre, .kalk-jcurve, .cwv-wyciek-boks) { border: 0; }
+
+/* Kursywa i cienka ramka w podsumowaniach narzędzi: sam kolor pola wystarcza. */
+html.stary-uklad main :is([class*='narzedzia-module'][class*='__sekcja'], .sz-aside, .spoke-sekcja > ul, .ai-zdania, .ap-rysunek > img, .llms-narz > form):not(#_) { border: 0; }
+
+/* Telefon: pod nagłówkiem nie przykleja się drugi pasek (spis rozdziałów narzędzi i szablonów). Na dole jest już pasek z przyciskiem. */
+@media (max-width: 699.98px) { html.stary-uklad main [class*='narzedzia-module'][class*='__nawBok']:not(#_) { display: none; } html.stary-uklad main .sz-nav:not(#_) { position: static; } }
+html.stary-uklad main .wiersze--pola > li.wiersz:nth-child(4n+3) .um-dostawa li::before { background: #111111; }
+
+/* Pojemnik bez wypełnienia nie ma zaokrąglenia: róg z overflow ścinał pierwszą literę („Spis treści”, nagłówki tabel szablonów). */
+html.stary-uklad main :is(.toc, .sz-tabela):not(#_) { border-radius: 0; }
+
+/* Przycisk nie rozciąga się do wysokości rzędu, a napis w dwóch wierszach w przycisku z obrysem stoi na środku jak jednowierszowy. */
+html.stary-uklad main :is(.hero-btn-primary, .hero-btn-secondary) { align-self: start; }
+html.stary-uklad main .hero-btn-secondary { text-align: center; }
+
+/* Tablet: tytuł na całą szerokość, bo w wąskiej kolumnie ostatnie słowo zostawało samo („Audyt SEO - Analiza i Optymalizacja / SEO”). */
+@media (min-width: 700px) and (max-width: 999.98px) { html.stary-uklad main .hu-h1:not(#_) { max-width: none; } }
+
+/* Szablony: okruszki na tym samym polu co początek strony, bez białego paska nad nim. */
+html.stary-uklad main.sz > .breadcrumbs:has(~ .sz-hero) { background: #FBE6DD; }
+@media (max-width: 699.98px) { html.stary-uklad main .sc-miary dd { font-size: var(--t-h4); overflow-wrap: normal; } }
+
+/* Tabele z długimi słowami (DE): słowo od 14 liter może się dzielić, więc kolumny mieszczą się w ramce, a ostatnia nie jest ucięta. */
+@media (min-width: 768px) {
+  html.stary-uklad main .tabela-przewijana table :is(th, td) { hyphens: auto; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 5; hyphenate-limit-chars: 14 6 5; }
+}
+
+/* Jedna strzałka w całym serwisie: ten sam rysunek i ta sama wielkość w kole. */
+.stary-uklad :is(.pw-strzalka, .blog-powiazane-strzalka, .blog-glowny-strzalka) svg { width: 24px; height: 24px; }
+
+/* Karta „Krótka odpowiedź” w raportach nie dotyka czarnej sekcji pod nią. */
+html.stary-uklad main > .container:has(> .r12-raporty-hero) { padding-bottom: var(--o-pole); }
+
+/* Portret autora nie ściska się w wąskiej kolumnie. */
+.stary-uklad .byline-portret { flex: none; object-fit: cover; }
+
+/* Demo otwiera się w przeglądarce, więc przycisk ma strzałkę, nie słuchawkę. */
+.stary-uklad main :is(.btn-primary, .hero-btn-primary)[data-cta*='demo']:not(button)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E"); }
+
+/* Kalkulator bez wyniku: przycisk stoi pod ostatnim pytaniem, a nie na środku formularza. */
+.stary-uklad .narz-app .narz-kalkulator .kalk-akcja:has(.kalk-biezacy--pusty) { position: static; }
+
+@media (max-width: 767.98px) {
+  /* Pionowy przełącznik kolumn ma 3 wiersze i przyklejony zasłaniał tytuły kart. */
+  html.stary-uklad main .porown-tabela.r12-przel.r12-pion .r12-przelacznik.r12-przelacznik { position: static; }
+  /* Nagłówki kolumn jadą razem z tabelą, więc przy „nie” i „rzadko” wiadomo, o którą kolumnę chodzi. */
+  html.stary-uklad main .panel-porownanie .rn-p table thead { position: sticky; top: 64px; z-index: 2; background: #FFFFFF; }
+}
+
+/* Raport błędów: odpowiedź o kilkanaście pikseli szersza. Przy 629 px akapit leżał na granicy czwartego i piątego wiersza,
+   więc po podmianie fontu treść pod nim zjeżdżała o wiersz (0,142 na /bledy-seo/tekst-alternatywny-alt). */
+@media (min-width: 1000px) { html.stary-uklad main > article .answer-box.answer-box:has(+ .dane-nota) p + p:is(p, #_) { max-width: 646px; } }

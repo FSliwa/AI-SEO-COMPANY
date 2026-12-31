@@ -21,7 +21,7 @@ html.stary-uklad main .um-boki { gap: var(--o-glowa); }
   html.stary-uklad main :is(.um-glowa:has(> .um-glowa-obok), .um-boki, .um-pisanie) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; align-items: start; }
   html.stary-uklad main .um-boki .um-glowa { display: block; }
   /* Wąska kolumna: długie tytuły w 3-4 wierszach, bez łamania słów w środku. */
-  html.stary-uklad main :is(.um-glowa:has(> .um-glowa-obok), .um-boki > .um-glowa) .um-h2 { font-size: clamp(2rem, 2.9vw, 2.625rem); }
+  html.stary-uklad main :is(.um-glowa:has(> .um-glowa-obok), .um-boki > .um-glowa) .um-h2 { font-size: var(--t-h2); }
   html.stary-uklad main .um .um-odpowiedz .answer-box, html.stary-uklad main.um .um-odpowiedz .answer-box { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; }
   /* Pierwszy wiersz prawej kolumny stoi na wysokości H2, nie etykiety (etykieta 30 + 14). */
   html.stary-uklad main .um-srodek:not(.um-boki) > .um-glowa:has(.section-tag) > .um-glowa-obok { padding-top: 44px; }
@@ -120,14 +120,8 @@ html.stary-uklad main .um-grupa::before { background: #111111; }
     /* Linia wyprzedza czytanie, kropki wyskakują za nią. */
     html.stary-uklad main :is(.um-boki, .um-srodek) > ol.um-kroki:not(.um-kroki--2)::before,
     html.stary-uklad main .um-boki > div > ol.um-kroki::before { animation-range: cover 4% cover 52%; }
-    html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li::after { animation: um11-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 100% cover 34%; }
+    html.stary-uklad main ol.um-kroki:not(.um-kroki--2) > li::after { animation: um11-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     html.stary-uklad main ol.um-kroki.um-kroki--2 > li::before { animation: um11-wjazd linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-
-    /* Linie rysują się od lewej. */
-    html.stary-uklad main :is(.um-kolumny > *, .um-grupa, ul.um-wielkie > li)::before { animation: um11-linia linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 10% cover 24%; }
-
-    /* Punkty listy. */
-    html.stary-uklad main ul.um-lista > li::before { animation: um11-kropka linear both; animation-duration: auto; animation-timeline: view(); animation-range: entry 100% cover 30%; }
 
     /* Wyróżniona kolumna tabeli wsuwa się wiersz po wierszu. */
     @media (min-width: 700px) {
@@ -144,7 +138,6 @@ html.stary-uklad main .um-grupa::before { background: #111111; }
   }
 }
 @keyframes um11-kropka { from { scale: 0; } }
-@keyframes um11-linia { from { transform: scaleX(0); } }
 @keyframes um11-kolumna { from { clip-path: inset(0 100% 0 0); } }
 @keyframes um11-zrzut { from { clip-path: inset(0 0 55% 0); } }
 @keyframes um11-wjazd { from { translate: 0 16px; } }
@@ -160,7 +153,7 @@ html.stary-uklad main .um-grupa::before { background: #111111; }
 @media (max-width: 699.98px) {
   html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table { table-layout: fixed; width: 100%; min-width: 0 !important; }
   html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table :is(th, td) { padding-inline: 6px !important; overflow-wrap: break-word; hyphens: auto; }
-  html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table :is(th, td):first-child { width: 42%; padding-left: 0 !important; font-size: 0.875rem; }
+  html.stary-uklad main .um .ub-tabela > div:not(.tabela-karty) table :is(th, td):first-child { width: 42%; padding-left: 0 !important; font-size: var(--t-przypis); }
 }
 /* Strona niemieckiej wizytówki Google korzysta ze źródeł um-*, ale nie ma klasy .um. */
 html.stary-uklad main:not(.um):not(:has(.um)) .um-zrodla { padding-block: var(--o-pole); }

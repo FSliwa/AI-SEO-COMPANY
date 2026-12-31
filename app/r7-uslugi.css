@@ -112,7 +112,7 @@ html[lang="de"] .naglowek-rozdzialu > h2 { overflow-wrap: break-word; }
 .hero-2kol > .hero-wstep { max-width: 60ch !important; }
 .hero-2kol .answer-box > p { max-width: none !important; }
 /* „Krótka odpowiedź” wygląda tak samo na każdej podstronie (na części reguła .section-header p dawała szary tekst 18 px). */
-.hero-2kol .answer-box:not(.hero-ramka) > p:not(:first-child) { color: var(--w-tusz) !important; font-size: 1rem !important; line-height: 1.65 !important; }
+.hero-2kol .answer-box:not(.hero-ramka) > p:not(:first-child) { color: var(--w-tusz) !important; font-size: var(--t-tekst) !important; line-height: 1.65 !important; }
 /* Rok w H1 cennika nie zostaje sam w trzecim wierszu: druga część tytułu jest osobnym blokiem i sama się równoważy. */
 .hero-2kol h1 > br + span { display: block; text-wrap: balance; }
 
@@ -190,7 +190,7 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
     gap: 12px;
     min-height: 56px;
     padding: 6px 6px 6px 16px;
-    border-radius: 16px;
+    border-radius: 12px;
     background: #111111;
     color: #FFFFFF !important;
     text-decoration: none !important;
@@ -205,8 +205,8 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
   .dobor-pasek.is-widoczny { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition: opacity var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease), visibility 0s var(--r-ease); }
   .dobor-pasek:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; }
   .dobor-pasek-tekst { display: grid; gap: 2px; min-width: 0; }
-  .dobor-pasek-nazwa { font-size: 0.8125rem; line-height: 1.2; color: #CAC6C3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .dobor-pasek-cena { font-size: 1rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dobor-pasek-nazwa { font-size: var(--t-przypis); line-height: 1.2; color: #CAC6C3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dobor-pasek-cena { font-size: var(--t-tekst); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .dobor-pasek-akcja {
     display: inline-flex;
     align-items: center;
@@ -219,7 +219,7 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
     border-radius: 12px;
     background: #E1532C;
     color: #111111;
-    font-size: 0.875rem;
+    font-size: var(--t-przypis);
     font-weight: 600;
     white-space: nowrap;
   }
@@ -277,7 +277,7 @@ main .hero-2kol.hero-uklad.hero-uklad > h1 { margin: 0 0 24px !important; font-s
   main .hero-2kol.hero-uklad.hero-uklad > h1 { line-height: 1.1 !important; }
   .hero-2kol.hero-uklad > .hero-cta-row { order: 1 !important; }
   .hero-2kol.hero-uklad > .cena-hero { order: 2 !important; margin: 0 0 24px !important; }
-  .hero-2kol.hero-uklad > .hero-wstep { order: 3 !important; font-size: 1rem !important; }
+  .hero-2kol.hero-uklad > .hero-wstep { order: 3 !important; font-size: var(--t-tekst) !important; }
   .hero-2kol.hero-uklad > :is(.hero-beweis, .hero-dowod) { order: 4 !important; }
   .hero-2kol.hero-uklad > .byline { order: 5 !important; }
   .hero-2kol.hero-uklad > .hero-bok { order: 6 !important; }

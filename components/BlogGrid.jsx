@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 
 import { useLocale } from 'next-intl';
 import { postsForLocale } from '@/lib/blogPosts';
 import Figura from './Figura';
 import { figuraWpisu } from '@/lib/figuraWpisu';
 import { Link } from '@/i18n/routing';
+import Misja from './r13-rt-Misja';
+import Spis from './r13-rt-Spis';
+import '@/app/r13/tresc.css';
+import Ikona from '@/components/nowa/Ikony';
 
 // Barwa dużego wpisu według tematu.
 const MOTYW = { audyt: 'noc', ai: 'pomarancz', web: 'brzoskwinia', ceny: 'noc', lokalne: 'pomarancz' };
@@ -33,7 +36,7 @@ function kategoriaWpisu(post) {
 
 export default function BlogGrid() {
   const lang = useLocale();
-  const [expandedMissionCard, setExpandedMissionCard] = useState(null);
+  const [filtrowane, setFiltrowane] = useState(false);
   const [activeCat, setActiveCat] = useState('all');
 
   const missionCards = [
@@ -42,32 +45,28 @@ export default function BlogGrid() {
       tagPl: 'Edukacja', tagEn: 'Education',
       titlePl: 'Wiedza, która napędza Twój zysk w internecie', titleEn: 'Knowledge that drives your online profit',
       textPl: 'Blog AI SEO COMPANY to miejsce, w którym na bieżąco analizujemy rynek marketingu internetowego. Dzielimy się sprawdzonymi metodami, innowacyjnymi strategiami biznesowymi oraz narzędziami ułatwiającymi codzienną pracę z pozycjonowaniem stron.',
-      textEn: 'The AI SEO COMPANY Blog is a place where we continuously analyze the digital marketing market. We share proven methods, innovative business strategies, and tools that facilitate daily work with website positioning.',
-      figura: 'tekst'
+      textEn: 'The AI SEO COMPANY Blog is a place where we continuously analyze the digital marketing market. We share proven methods, innovative business strategies, and tools that facilitate daily work with website positioning.'
     },
     {
       id: 'metodologia',
       tagPl: 'Metodologia', tagEn: 'Methodology',
       titlePl: 'Twarde dane i testy A/B', titleEn: 'Hard data and A/B tests',
       textPl: 'Nasze wpisy opierają się na danych z Google Search Console i dokumentacji Google; dane własne oznaczamy datami i oknami pomiaru.',
-      textEn: 'Our posts are based on Google Search Console data and Google documentation; we label our own data with dates and measurement windows.',
-      figura: 'lista'
+      textEn: 'Our posts are based on Google Search Console data and Google documentation; we label our own data with dates and measurement windows.'
     },
     {
       id: 'zakres',
       tagPl: 'Zakres wiedzy', tagEn: 'Scope of knowledge',
       titlePl: 'Kompleksowe podejście', titleEn: 'Comprehensive approach',
       textPl: 'Odkrywamy kulisy działania algorytmów AI i tłumaczymy trudne zjawiska technologiczne przystępnym językiem. Oprócz artykułów związanych stricte z SEO, poruszamy zagadnienia UX, CRO oraz copywritingu sprzedażowego.',
-      textEn: 'We reveal the behind-the-scenes workings of AI algorithms and explain complex technological phenomena. In addition to articles strictly related to SEO, we tackle topics of UX, CRO, and sales copywriting.',
-      figura: 'klaster'
+      textEn: 'We reveal the behind-the-scenes workings of AI algorithms and explain complex technological phenomena. In addition to articles strictly related to SEO, we tackle topics of UX, CRO, and sales copywriting.'
     },
     {
       id: 'rezultaty',
       tagPl: 'Rezultaty', tagEn: 'Results',
       titlePl: 'Bądź o krok przed konkurencją', titleEn: 'Stay one step ahead',
       textPl: 'Nie czekaj dłużej, zacznij aplikować nasze rozwiązania i patrz, jak rosną Twoje słupki w Google Analytics oraz Google Search Console. Bądź konsekwentny, cierpliwy i metodyczny: to zwiększa szanse na osiągnięcie zaplanowanych celów biznesowych i wizerunkowych.',
-      textEn: 'Do not wait any longer, start applying our solutions today and watch your metrics grow in Google Analytics and GSC. Be consistent, patient, and methodical, and that increases your chances of reaching your planned business and image goals.',
-      figura: 'wzrost'
+      textEn: 'Do not wait any longer, start applying our solutions today and watch your metrics grow in Google Analytics and GSC. Be consistent, patient, and methodical, and that increases your chances of reaching your planned business and image goals.'
     }
   ];
 
@@ -76,8 +75,6 @@ export default function BlogGrid() {
 
   const introTextPl = 'Nasz Blog to praktyczny Poradnik, stworzony przez ekspertów AI SEO COMPANY. Przeczytaj nasze Najnowsze Artykuły o SEO i Web Designie. Publikujemy tutaj sprawdzone strategie pozyskiwania ruchu organicznego, analizujemy najnowsze aktualizacje algorytmów Google oraz dzielimy się wiedzą z zakresu budowy konwertujących interfejsów B2B. Zrozumienie mechanizmów wyszukiwarki pozwala nie tylko na zwiększenie widoczności, ale przede wszystkim na budowanie długofalowej przewagi konkurencyjnej w internecie.';
   const introTextEn = 'Our Blog is a practical SEO and Web Design Guide, created by AI SEO COMPANY experts. Read our latest articles on optimization. We publish proven organic traffic strategies, analyze Google algorithm updates, and share knowledge on building converting B2B interfaces. Understanding search engine mechanisms allows not only to increase visibility, but above all to build a long-term competitive advantage online.';
-
-  const mounted = typeof document !== 'undefined';
 
   // Zaznaczenie filtra to jeden element, który przesuwa się pod wybraną kategorię.
   const filtrRef = useRef(null);
@@ -134,22 +131,36 @@ export default function BlogGrid() {
     kategoria: kategoriaWpisu(p),
   });
 
+  const doSpisu = (p) => {
+    const d = dataJezyka(p, lang);
+    const g = getPostData(p);
+    const miesiac = d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'pl-PL', { month: 'long', timeZone: 'UTC' });
+    return {
+      slug: g.slug, tytul: g.title, temat: g.tag, data: g.date, minuty: g.minuty, kat: g.kategoria,
+      motyw: MOTYW[g.kategoria] ?? 'brzoskwinia', figura: figuraWpisu(g.slug),
+      miesiac: miesiac.charAt(0).toUpperCase() + miesiac.slice(1), rok: d.getUTCFullYear(),
+      miesiacKlucz: `${d.getUTCFullYear()}-${d.getUTCMonth()}`,
+    };
+  };
+  const intro = lang === 'pl' ? introTextPl : introTextEn;
+
   if (!heroPost) return null;
   const heroData = getPostData(heroPost);
 
-  // Wiersz listy: data, tytuł, miniatura, czas czytania, strzałka. Cały wiersz jest jednym polem dotyku.
-  const wiersz = (post, Tytul) => {
+  // Wpis: rysunek na polu koloru, tytuł i jedna linia „temat · data · czas”. Całość jest jednym polem dotyku.
+  const wiersz = (post, Tytul, i = 0) => {
     const d = getPostData(post);
     return (
-      <li key={post.slug} className="wpis">
-        <span className="wpis-data">{d.date}</span>
+      <li key={post.slug} className="wpis r12-wpis" style={{ '--i': Math.min(i, 6) }}>
+        <span className="wpis-miniatura" data-motyw={MOTYW[d.kategoria] ?? 'brzoskwinia'}><Figura nazwa={figuraWpisu(d.slug)} /></span>
         <div className="wpis-srodek">
           <Tytul className="wpis-tytul"><Link href={d.slug}>{d.title}</Link></Tytul>
-          <span className="wpis-temat">{d.tag}</span>
+          <p className="r12-wpis-meta">
+            <span className="wpis-temat">{d.tag}</span>{' '}
+            <span className="wpis-data">{d.date}</span>{' '}
+            {d.minuty ? <span className="wpis-czas">{d.minuty} min</span> : null}
+          </p>
         </div>
-        <span className="wpis-miniatura" data-motyw={MOTYW[d.kategoria] ?? 'brzoskwinia'}><Figura nazwa={figuraWpisu(d.slug)} /></span>
-        <span className="wpis-czas">{d.minuty ? `${d.minuty} min` : ''}</span>
-        <span className="wpis-strzalka" aria-hidden="true">→</span>
       </li>
     );
   };
@@ -168,7 +179,7 @@ export default function BlogGrid() {
             <h3><Link href={heroData.slug}>{heroData.title}</Link></h3>
             <div className="blog-glowny-meta">
               <span>{heroData.date}{heroData.minuty ? ` · ${heroData.minuty} min` : ''}</span>
-              <span className="blog-glowny-strzalka" aria-hidden="true">→</span>
+              <span className="blog-glowny-strzalka" aria-hidden="true"><Ikona nazwa="strzalka" /></span>
             </div>
           </div>
           <div className="blog-glowny-figura">
@@ -188,7 +199,7 @@ export default function BlogGrid() {
                 type="button"
                 className="blog-filtr-przycisk"
                 aria-pressed={activeCat === kat.id}
-                onClick={() => setActiveCat(kat.id)}
+                onClick={() => { setActiveCat(kat.id); setFiltrowane(true); }}
               >
                 <span>{kat.etykieta}</span>
                 <span className="blog-filtr-liczba">{kat.liczba}</span>
@@ -206,7 +217,7 @@ export default function BlogGrid() {
       <div className="container blog-najnowsze">
         {/* Śródtytuł trzyma hierarchię: po H1 idą H2 i H3 wpisów. */}
         <h2 className="blog-h2">{lang === 'en' ? 'Latest articles' : 'Najnowsze artykuły'}</h2>
-        <ul className="wpisy">{gridPosts.map((p) => wiersz(p, 'h3'))}</ul>
+        <ul key={activeCat} className="wpisy r12-karty" data-filtrowane={filtrowane ? '' : undefined}>{gridPosts.map((p, i) => wiersz(p, 'h3', i))}</ul>
       </div>
 
       {/* Pełna lista pozostałych wpisów: siatka wyżej pokazuje cztery najnowsze, więc bez tej listy
@@ -214,7 +225,13 @@ export default function BlogGrid() {
       {sortedPosts.length > 4 && (
         <div id="wszystkie-artykuly" className="container blog-spis">
           <h2 className="blog-h2">{lang === 'pl' ? 'Wszystkie artykuły' : 'All articles'}</h2>
-          <ul className="wpisy">{sortedPosts.slice(4).map((p) => wiersz(p, 'p'))}</ul>
+          <Spis
+            wpisy={sortedPosts.slice(4).map(doSpisu)}
+            kategorie={kategorieZNaliczaniem}
+            wybrana={activeCat}
+            onWybierz={(id) => { setActiveCat(id); setFiltrowane(true); }}
+            en={lang === 'en'}
+          />
         </div>
       )}
 
@@ -224,86 +241,25 @@ export default function BlogGrid() {
             {lang === 'pl' ? 'Misja' : 'Mission'}
             {' '}
             {/* eslint-disable-next-line @next/next/no-img-element -- statyczny SVG logo */}
-            <img src="/nowa/logo-z-napisem-na-ciemne.svg" alt="" width={137} height={42} className="blog-misja-logo" />
+            <img src="/marka/logo-na-ciemne.svg" alt="" width={198} height={48} className="blog-misja-logo" />
           </h2>
 
-          {/* Cztery zasady jako wiersze. Plus otwiera okno z pełnym tekstem. */}
-          <div className="blog-misja-lista">
-            {missionCards.map((card) => (
-              <div
-                key={card.id}
-                className="blog-misja-karta"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedMissionCard(card); } }}
-                onClick={() => setExpandedMissionCard(card)}
-              >
-                <span className="blog-misja-etykieta">{lang === 'pl' ? card.tagPl : card.tagEn}</span>
-                <h3 className="blog-misja-tytul">{lang === 'pl' ? card.titlePl : card.titleEn}</h3>
-                <p className="blog-misja-tekst">{lang === 'pl' ? card.textPl : card.textEn}</p>
-                <span className="blog-misja-plus" aria-hidden="true">+</span>
-              </div>
-            ))}
+          <Misja
+            karty={missionCards}
+            wpisy={sortedPosts.slice(0, 3).map(doSpisu)}
+            kategorie={kategorieZNaliczaniem.filter((k) => k.id !== 'all')}
+            en={lang === 'en'}
+          />
+
+          <div className="rt-dopisek">
+            <p>
+              <span>{intro.slice(0, intro.indexOf('. ') + 1)}</span>
+              {intro.slice(intro.indexOf('. ') + 1)}
+            </p>
+            <p>{lang === 'pl' ? extraQualityTextPl : extraQualityTextEn}</p>
           </div>
         </div>
       </div>
-
-        {expandedMissionCard && mounted && createPortal(
-          <div style={{ 
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
-            backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 2147483647, 
-            display: 'flex', alignItems: 'center', justifyContent: 'center', 
-            padding: '1rem', WebkitBackdropFilter: 'blur(10px)', backdropFilter: 'blur(10px)' 
-          }} onClick={() => setExpandedMissionCard(null)}>
-            <div style={{ 
-              backgroundColor: 'var(--w-karta)', border: '1px solid var(--w-linia)', borderRadius: '24px', 
-              width: '100%', maxWidth: '800px', 
-              maxHeight: '90vh', overflowY: 'auto', overflowX: 'hidden', position: 'relative',
-              boxShadow: 'var(--w-cien-okno)'
-            }} role="dialog" aria-modal="true" aria-label={lang === 'pl' ? expandedMissionCard.titlePl : expandedMissionCard.titleEn} onClick={e => e.stopPropagation()}>
-              <button 
-                onClick={() => setExpandedMissionCard(null)} 
-                type="button"
-                style={{ 
-                  position: 'absolute', top: '1rem', right: '1rem', 
-                  width: '44px', height: '44px', borderRadius: '50%', 
-                  backgroundColor: '#FDF3EE', border: 'none', 
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', 
-                  cursor: 'pointer', zIndex: 10
-                }}
-                aria-label={lang === 'pl' ? 'Zamknij' : 'Close'}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-              
-              <div className="blog-okno-rysunek" data-motyw="noc"><Figura nazwa={expandedMissionCard.figura} /></div>
-              
-              <div style={{ padding: 'clamp(2rem, 5vw, 4rem)' }}>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--w-tusz-2)', marginBottom: '1rem', display: 'block' }}>
-                  {lang === 'pl' ? expandedMissionCard.tagPl : expandedMissionCard.tagEn}
-                </span>
-                <h3 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.25rem)', fontWeight: 600, color: 'var(--w-tusz)', marginBottom: '2rem', lineHeight: 1.15, letterSpacing: '-0.025em' }}>
-                  {lang === 'pl' ? expandedMissionCard.titlePl : expandedMissionCard.titleEn}
-                </h3>
-                <p style={{ color: 'var(--w-tusz)', fontSize: '1.125rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                  {lang === 'pl' ? expandedMissionCard.textPl : expandedMissionCard.textEn}
-                </p>
-                <p style={{ color: 'var(--w-tusz)', fontSize: '1.125rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                  {lang === 'pl' ? introTextPl : introTextEn}
-                </p>
-                
-                <div style={{ height: '1px', backgroundColor: 'var(--w-linia)', margin: '2rem 0' }} />
-                
-                <p style={{ color: 'var(--w-tusz-2)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-                  {lang === 'pl' ? extraQualityTextPl : extraQualityTextEn}
-                </p>
-              </div>
-            </div>
-          </div>, document.body
-        )}
 
     </section>
   );

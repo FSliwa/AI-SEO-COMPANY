@@ -6,7 +6,7 @@
   align-items: stretch;
   margin: 2rem 0;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border-radius: 24px;
+  border-radius: 28px;
   background: #E1532C;
   color: #111111;
 }
@@ -15,7 +15,7 @@
 
 .mapa-kropek-haslo {
   margin: 0;
-  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  font-size: var(--t-h2);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -23,7 +23,7 @@
 }
 
 .mapa-kropek-haslo strong { font-weight: 700; }
-.mapa-kropek figcaption { max-width: 34ch; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.mapa-kropek figcaption { max-width: 34ch; font-size: var(--t-tekst); font-weight: 500; line-height: 1.5; }
 .mapa-kropek svg { display: block; width: 100%; height: auto; }
 .mapa-kropek text { font-family: var(--font-geist), system-ui, sans-serif; }
 

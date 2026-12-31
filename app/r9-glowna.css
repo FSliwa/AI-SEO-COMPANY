@@ -1,7 +1,7 @@
 /* RUNDA 9: strona główna i sekcje wspólne (cennik, pytania, kontakt, nagłówek). Ładuje się po r9.css. */
 
 /* ---------- Nagłówek: czysta biel zamiast szkła, które nad czernią robiło się brudnoszare ---------- */
-.header .header-hire-btn.header-hire-btn { font-size: 1rem; }
+.header .header-hire-btn.header-hire-btn { font-size: var(--t-tekst); }
 
 /* ---------- Hero: kafle reagują na mysz, każdy na inną głębokość; góry idą w przeciwną stronę ---------- */
 

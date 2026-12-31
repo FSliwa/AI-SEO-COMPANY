@@ -19,6 +19,7 @@
 
 import '@/app/ruch.css'; // tokeny i utility ruchu: tylko trasy narzędzi i szablonów (nie CSS strony głównej)
 import Header from '@/components/Header';
+import { klasaH1 } from '@/lib/klasaH1';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -39,6 +40,7 @@ import { obrazKarty } from '@/lib/narzedziaObrazy';
 import AudytSeoClient from './AudytSeoClient';
 import Poradniki from './Poradniki';
 import { HubNarzedzie, HubSzablon } from './HubKarty';
+import Spis from './r13-rn-Spis';
 import h from './hub.module.css';
 import st from './narzedzia.module.css';
 import * as s from './styl';
@@ -50,6 +52,18 @@ function odmiana(n, [jeden, kilka, wiele]) {
   const dd = n % 100;
   return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? kilka : wiele;
 }
+
+// Liczba i jej jednostka z własnego zdania narzędzia w spisie „Skąd narzędzia biorą dane” (ozdoba, aria-hidden): [liczba, pl, en].
+const LICZBY_DANYCH = {
+  'audyt-seo': [AUDYT.regul, 'reguł', 'rules'],
+  'sprawdzarka-ai': [WIDOCZNOSC.pytan, 'pytania', 'questions'],
+  'generator-llms-txt': [GENERATOR.adresow, 'adresów', 'URLs'],
+  'autorytet-domeny': [100, 'skala 0-100', '0-100 scale'],
+  'tester-robotow-ai-robots-txt': [ROBOTY_AI.botow, 'botów AI', 'AI bots'],
+  'test-core-web-vitals-porownanie': [POROWNYWARKA_CWV.dniCrux, 'dni', 'days'],
+  'sprawdz-cytowalnosc-strony-ai': [6, 'kryteriów', 'criteria'],
+  'sprawdz-przekierowania-hreflang': [4, 'warianty', 'variants'],
+};
 
 const TEKSTY = {
   pl: {
@@ -174,7 +188,7 @@ const TEKSTY = {
 // i na ekranie nie mieściło się jedno narzędzie. Na komputerze blok stoi jak dotąd, treść jest zawsze w HTML.
 const CO_DOSTAJESZ = { pl: 'Co dostajesz', en: 'What you get', de: 'Das bekommen Sie' };
 
-function Karta({ karta, t, locale, duze, ciemne }) {
+function Karta({ karta, t, locale }) {
   const narzedzie = karta.sekcja === 'narzedzia';
   const wspolne = {
     href: karta.href ? hrefWJezyku(karta.href, locale) ?? karta.href : null,
@@ -185,7 +199,7 @@ function Karta({ karta, t, locale, duze, ciemne }) {
   // Karty narzędzi stoją pod H3 grupy (Z-H6), więc ich nazwa to H4; karty szablonów stoją pod H2.
   if (!narzedzie) return <HubSzablon {...wspolne} slug={String(karta.href ?? '').split('/').pop()} jezyk={locale} />;
   return (
-    <HubNarzedzie {...wspolne} Naglowek="h4" duze={duze} ciemne={ciemne} obraz={obrazKarty(karta.id, locale)} etykieta={CO_DOSTAJESZ[locale] ?? CO_DOSTAJESZ.pl}>
+    <HubNarzedzie {...wspolne} Naglowek="h4" obraz={obrazKarty(karta.id, locale)} etykieta={CO_DOSTAJESZ[locale] ?? CO_DOSTAJESZ.pl}>
       {karta.odRazu ? (
         <>
           <p><strong>{t.odRazu}</strong> {karta.odRazu}.</p>
@@ -254,7 +268,7 @@ export default function NarzedziaHub({ locale = 'pl' }) {
             <div className="section-tag" style={s.tag}>
               <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t.tag}
             </div>
-            <h1 style={s.h1}>{H1}</h1>
+            <h1 className={klasaH1(H1)} style={s.h1}>{H1}</h1>
           </div>
           <p className={st.lead} style={{ ...s.lead, margin: '0 0 1.1rem' }}>{t.lead(liczbaSzablonow)}</p>
 
@@ -295,10 +309,9 @@ export default function NarzedziaHub({ locale = 'pl' }) {
             {grupy.map((g, nr) => (
               <div key={g.id}>
                 <h3 id={`grupa-${g.id}`} className={h.grupa}>{t.grupy[g.id]}</h3>
-                <Karta karta={g.karty[0]} t={t} locale={locale} duze ciemne={nr === 0} />
-                <div className={h.wiersze}>
-                  {g.karty.slice(1).map((k) => <Karta key={k.id} karta={k} t={t} locale={locale} />)}
-                </div>
+                <Spis odwrot={nr === 1} obrazy={g.karty.map((k) => obrazKarty(k.id, locale))}>
+                  {g.karty.map((k) => <Karta key={k.id} karta={k} t={t} locale={locale} />)}
+                </Spis>
               </div>
             ))}
           </section>
@@ -325,9 +338,18 @@ export default function NarzedziaHub({ locale = 'pl' }) {
           <section aria-labelledby="dane-i-ograniczenia" className={`${h.blok} ${h.noc}`}>
             <h2 id="dane-i-ograniczenia">{t.h2Dane}</h2>
             <p>{t.pDane}</p>
-            <ul className={h.dane}>
+            <ul className={h.spisDanych}>
               {daneNarzedzi.map((k) => (
-                <li key={k.id}><strong>{t.krotko[k.id]}:</strong> {t.dane[k.id]()}</li>
+                <li key={k.id}>
+                  <details>
+                    <summary>
+                      <span className={h.danaLiczba} aria-hidden="true">{LICZBY_DANYCH[k.id]?.[0]}{LICZBY_DANYCH[k.id] && <small>{LICZBY_DANYCH[k.id][locale === 'en' ? 2 : 1]}</small>}</span>
+                      <strong>{t.krotko[k.id]}<span className={h.dwukropek}>:</span></strong>
+                      <i aria-hidden="true" />
+                    </summary>
+                    <p>{t.dane[k.id]()}</p>
+                  </details>
+                </li>
               ))}
             </ul>
           </section>
@@ -335,7 +357,7 @@ export default function NarzedziaHub({ locale = 'pl' }) {
           <section id="szablony" aria-labelledby="szablony-naglowek" data-header-box="" className={h.blok}>
             <h2 id="szablony-naglowek">{t.h2Szablony}</h2>
             <p>{t.pSzablony}</p>
-            <div className={h.szablony}>
+            <div className={h.polka}>
               {szablony.map((k) => <Karta key={k.id} karta={k} t={t} locale={locale} />)}
             </div>
           </section>
