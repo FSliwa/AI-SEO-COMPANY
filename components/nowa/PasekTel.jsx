@@ -85,7 +85,7 @@ export default function PasekTel() {
   const cel = bezFormularza(sciezka) ? (lang === 'pl' ? '/#kontakt' : lang === 'de' ? '/de#kontakt' : '/en#contact') : hash('kontakt', lang);
 
   return (
-    <div ref={karta} className="pt" data-widoczny={widoczny ? '' : undefined} inert={!widoczny}>
+    <div data-lastmod="pomin" ref={karta} className="pt" data-widoczny={widoczny ? '' : undefined} inert={!widoczny}>
       <a href={cel} className="pt-wycena" data-cta="sticky_mobile_quote">
         {t('Wyceń projekt', 'Get Proposal', 'Angebot anfragen')}
         <Ikona nazwa="strzalka" />

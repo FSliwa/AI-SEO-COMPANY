@@ -82,6 +82,15 @@ test('data starsza niż baza przy równym odcisku zostaje (korekta wsteczna z mi
   assert.equal(policzDaty({ dzis: '2026-11-12', ...s, lokalne }).adresy[U('/b')].lastmod, '2026-11-01');
 });
 
+test('zmiana samego układu: nowe lastmod, tresc zostaje', () => {
+  const s = scenariusz();
+  s.manifest.adresy[U('/c')] = { lastmod: '2026-11-04', tresc: '2026-11-04' };
+  const lokalne = new Map([[U('/c'), o('c2', 'tc2')]]);
+  const w = policzDaty({ dzis: '2026-11-12', ...s, lokalne, trescBezZmian: new Set([U('/c')]) });
+  assert.equal(w.adresy[U('/c')].lastmod, '2026-11-12');
+  assert.equal(w.adresy[U('/c')].tresc, '2026-11-04');
+});
+
 test('tresc nigdy nie jest późniejsza niż lastmod', () => {
   const s = scenariusz();
   s.manifest.adresy[U('/c')] = { lastmod: '2026-11-04', tresc: '2026-11-09' };

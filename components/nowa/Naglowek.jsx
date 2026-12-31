@@ -152,7 +152,7 @@ function MenuTelefonu({ m, dialog }) {
   const wycena = (e) => { zamknij(); odblokuj(); m.goToContact(e); };
 
   return (
-    <dialog ref={dialog} id="menu-nowe" className="nm pole-czarne" aria-label="Menu" onClose={poZamknieciu}>
+    <dialog data-lastmod="pomin" ref={dialog} id="menu-nowe" className="nm pole-czarne" aria-label="Menu" onClose={poZamknieciu}>
       <div className="nm-gora">
         <Logo lang={m.lang} onClick={zamknij} />
         <a href={`tel:${TELEFON}`} className="ng-sluchawka" aria-label={m.x('Zadzwoń', 'Call us', 'Anrufen')} data-cta="menu"><Ikona nazwa="sluchawka" /></a>
@@ -206,7 +206,7 @@ export default function Naglowek() {
 
   return (
     <>
-      <header className="ng pole-czarne">
+      <header data-lastmod="pomin" className="ng pole-czarne">
         <div className="ng-pas szer">
           <Logo lang={m.lang} />
           <NawKomputer m={m} />

@@ -23,7 +23,7 @@ export default function Kontakt({ lang, isMainContent = false, dane = true }) {
   const numer = lang === 'pl' ? '518 815 055' : '+48 518 815 055';
 
   return (
-    <Tag className="nk pole-pomarancz" id={sectionId('kontakt', lang)} {...dodatki}>
+    <Tag data-lastmod="pomin" className="nk pole-pomarancz" id={sectionId('kontakt', lang)} {...dodatki}>
       <div className="szer nk-uklad">
         <Tytul className="nk-glowa" nad={t('tag')} wstep={t('subtitle')}>
           {zdania.join('\n')}

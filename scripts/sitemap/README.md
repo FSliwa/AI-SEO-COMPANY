@@ -29,6 +29,10 @@ a IndexNow dostaje zmienione adresy z crona Vercel następnego ranka po wdrożen
 7. W Google Search Console „Sprawdź URL → Poproś o zindeksowanie” dla najważniejszych nowych
    adresów (limit około 10 dziennie). Google nie ma odpowiednika IndexNow, czyta sitemapę sam.
 
+**Przebudowa samego układu** (np. 31.12.2026): `npm run wydanie -- --potwierdzam-masowa-zmiane
+--tresc-bez-zmian=<plik>`. Plik to pełne adresy, po jednym w wierszu, w których treść się nie zmieniła.
+Dostają dzisiejsze `lastmod` (sitemapa), a podpis „aktualizacja” i `dateModified` zostają.
+
 Jeśli push przesunie się na inny dzień niż `npm run wydanie`, uruchom wydanie ponownie w dniu
 pusha: daty zmienionych adresów przesuną się na ten dzień (bazą jest produkcja, która jeszcze się
 nie zmieniła). Drugie uruchomienie tego samego dnia bez zmian w kodzie daje identyczny plik.

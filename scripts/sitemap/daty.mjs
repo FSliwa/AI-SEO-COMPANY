@@ -26,9 +26,10 @@ export function wpis(lastmod, tresc, pierwszy) {
  * @param {Map<string,{h:string,ht:string}|null>} p.lokalne   adres lokalnej sitemapy -> odcisk lokalnego buildu
  * @param {Map<string,string|undefined>} p.bazaWpisy          adres sitemapy bazy (produkcji) -> jej lastmod
  * @param {Map<string,{h:string,ht:string}|null>} p.bazaOdciski adres -> odcisk HTML-a bazy (null = nie 200)
+ * @param {Set<string>} [p.trescBezZmian]                 adresy, w których zmienił się tylko układ: nowe lastmod, stara tresc
  * @returns {{ adresy: object, zmienione: object[], usuniete: string[], korekty: object[], bezZmian: number, wydanie: object }}
  */
-export function policzDaty({ dzis, manifest, lokalne, bazaWpisy, bazaOdciski }) {
+export function policzDaty({ dzis, manifest, lokalne, bazaWpisy, bazaOdciski, trescBezZmian = new Set() }) {
   const stare = manifest?.adresy || {};
   const adresy = {};
   const zmienione = [];
@@ -47,7 +48,7 @@ export function policzDaty({ dzis, manifest, lokalne, bazaWpisy, bazaOdciski }) 
     const fp = bazaOdciski.get(url);
     if (!fl || !fp || fl.h !== fp.h) {
       const czesci = !fl || !fp ? ['brak-odcisku'] : Object.keys(fl.czesci || {}).filter((k) => fl.czesci[k] !== fp.czesci?.[k]);
-      const trescZmieniona = !fl || !fp || fl.ht !== fp.ht;
+      const trescZmieniona = !fl || !fp || (fl.ht !== fp.ht && !trescBezZmian.has(url));
       adresy[url] = wpis(dzis, trescZmieniona ? dzis : min(m?.tresc, pl) || pl || dzis, m?.pierwszy);
       zmienione.push({ url, powod: 'zmiana', czesci, tresc: trescZmieniona });
       continue;

@@ -12,6 +12,8 @@
 //   --dzis RRRR-MM-DD           data wydania (domyślnie dziś w Europe/Warsaw) - testy
 //   --port <n>                  port lokalnego `next start` (domyślnie wolny)
 //   --raport <plik.json>        szczegóły (odciski, części, kontrole) do pliku
+//   --tresc-bez-zmian=<plik>    adresy (po jednym w wierszu), w których zmienił się tylko układ: lastmod dzisiejsze,
+//                               ale tresc (podpis „aktualizacja”, dateModified) zostaje. Np. przebudowa wyglądu
 //   --potwierdzam-masowa-zmiane zgoda na zmianę ponad 40% adresów (np. aktualizacja Next/React)
 //   --pomin-kontrole            zapis mimo błędów kontroli sitemapy (tylko w awarii, opisać w commicie)
 // Kody wyjścia: 0 OK, 1 błędy kontroli / --sprawdz z różnicami, 2 warunki wstępne, 3 bezpiecznik.
@@ -202,7 +204,8 @@ try {
   }
 
   const manifest = czytajJson(PLIK, { _wydanie: null, adresy: {} });
-  const wynik = policzDaty({ dzis: DZIS, manifest, lokalne: odciski, bazaWpisy: baza.wpisy, bazaOdciski });
+  const trescBezZmian = new Set(wartosci['tresc-bez-zmian'] ? readFileSync(resolve(wartosci['tresc-bez-zmian']), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean) : []);
+  const wynik = policzDaty({ dzis: DZIS, manifest, lokalne: odciski, bazaWpisy: baza.wpisy, bazaOdciski, trescBezZmian });
   const nowe = wynik.zmienione.filter((z) => z.powod === 'nowy');
   const zmiany = wynik.zmienione.filter((z) => z.powod === 'zmiana');
 

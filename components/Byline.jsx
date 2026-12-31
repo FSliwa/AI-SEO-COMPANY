@@ -2,7 +2,7 @@
 
 // Podpis autora i data aktualizacji (PLAN-v2 6.0; OP-14, MSA-13):
 // „Opracował: Filip Śliwa, specjalista SEO · aktualizacja: 20 listopada 2026”.
-// Data = LASTMOD z lib/lastmod.js (ta sama co lastmod w sitemapie i dateModified w JSON-LD),
+// Data = LASTMOD z lib/lastmod.js (data zmiany treści, ta sama co dateModified w JSON-LD),
 // więc zmienia się tylko przy realnej zmianie treści - nigdy „dzisiaj” (CLAUDE.md).
 // Import z lib/lastmod.js, NIE z lib/sitemapEntries.js: inaczej do bundla klienta trafia blogPosts.
 // Bez wpisu w LASTMOD (np. nowa strona przed wdrożeniem) pokazuje samego autora.

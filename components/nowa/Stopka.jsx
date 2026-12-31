@@ -123,7 +123,7 @@ export default function Stopka() {
   }, []);
 
   return (
-    <footer className="st pole-czarne" ref={ref}>
+    <footer data-lastmod="pomin" className="st pole-czarne" ref={ref}>
       <div className="st-gora szer">
         <a href={`tel:${TELEFON}`} className="pasek st-tel" data-cta="footer">{numer}</a>
         <a href={`mailto:${MAIL}`} className="st-mail" data-cta="footer">{MAIL}</a>
