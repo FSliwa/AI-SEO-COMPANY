@@ -155,7 +155,6 @@ function MenuTelefonu({ m, dialog }) {
     <dialog data-lastmod="pomin" ref={dialog} id="menu-nowe" className="nm pole-czarne" aria-label="Menu" onClose={poZamknieciu}>
       <div className="nm-gora">
         <Logo lang={m.lang} onClick={zamknij} />
-        <a href={`tel:${TELEFON}`} className="ng-sluchawka" aria-label={m.x('Zadzwoń', 'Call us', 'Anrufen')} data-cta="menu"><Ikona nazwa="sluchawka" /></a>
         <button type="button" className="ng-menu nm-zamknij" onClick={zamknij} onBlur={(e) => e.currentTarget.removeAttribute('data-dotyk')} aria-label={tr(m.lang, 'Zamknij menu', 'Close menu')}>
           <Ikona nazwa="x" />
         </button>
@@ -216,7 +215,6 @@ export default function Naglowek() {
             <Guzik href={m.kontakt.href} onClick={m.kontakt.onClick} jasny className="ng-cta" data-cta="header">{m.tekstCta}</Guzik>
           </div>
           <div className="ng-tel">
-            <a href={`tel:${TELEFON}`} className="ng-sluchawka" aria-label={m.x('Zadzwoń', 'Call us', 'Anrufen')} data-cta="header"><Ikona nazwa="sluchawka" /></a>
             <button type="button" className="ng-menu" onClick={otworz} aria-haspopup="dialog" aria-controls="menu-nowe">
               <span>Menu</span>
               <span className="ng-kreski" aria-hidden="true" />

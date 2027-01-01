@@ -127,8 +127,6 @@
   .strefa-nowa.strefa-nowa .ng-jezyki a[aria-current] { color: var(--bialy); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.5rem; }
   .strefa-nowa.strefa-nowa .ng-login { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-tekst); font-weight: 600; white-space: nowrap; }
   .strefa-nowa.strefa-nowa .ng-tel { display: flex; align-items: center; gap: 0.625rem; }
-  .strefa-nowa.strefa-nowa .ng-sluchawka { display: grid; flex: none; place-items: center; width: 2.875rem; height: 2.875rem; border-radius: 50%; background: var(--pomarancz); color: var(--bialy); }
-  .strefa-nowa.strefa-nowa .ng-sluchawka svg { width: 1.3125rem; height: 1.3125rem; }
   .strefa-nowa.strefa-nowa .ng-menu { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-width: 2.875rem; min-height: 2.875rem; padding-left: 0.625rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
   .strefa-nowa.strefa-nowa .ng-kreski { display: grid; gap: 0.375rem; width: 1.5rem; }
   .strefa-nowa.strefa-nowa .ng-kreski::before, .strefa-nowa.strefa-nowa .ng-kreski::after { content: ""; height: 3px; border-radius: 2px; background: currentColor; }
