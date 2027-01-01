@@ -144,7 +144,7 @@ function demoLokalneNap(surowyUrl, parametryOpinii, en) {
         telefon: '+48 518 815 055',
         adres: 'ul. Grzybowska 5A, 00-132 Warszawa',
         nip: '5253090237',
-        godziny: 'Pn-Sob 07:00-23:00',
+        godziny: 'Pn-Nd 07:00-23:00',
         geo: '52.2368322, 21.0004942',
       },
       napSchema: {
@@ -152,7 +152,7 @@ function demoLokalneNap(surowyUrl, parametryOpinii, en) {
         telefon: '+48518815055',
         adres: 'ul. Grzybowska 5A, 00-132 Warszawa, PL',
         nip: '5253090237',
-        godziny: 'Mo-Sa 07:00-23:00',
+        godziny: 'Mo-Su 07:00-23:00',
         geo: '52.2368322, 21.0004942',
       },
       spojnosc: { nazwa: 'ok', telefon: 'ok', adres: 'ok', nip: 'ok', godziny: 'ok', geo: 'ok' },

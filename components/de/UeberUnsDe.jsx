@@ -130,7 +130,7 @@ export default function UeberUnsDe() {
             ['REGON', FIRMA.regon],
             ['Telefon', <a key="t" href={KONTAKT.telHref} style={{ textDecoration: 'underline' }}>{KONTAKT.tel}</a>],
             ['E-Mail', <a key="m" href={`mailto:${KONTAKT.mail}`} style={{ textDecoration: 'underline' }}>{KONTAKT.mail}</a>],
-            ['Erreichbarkeit', 'Montag bis Samstag, 7 bis 23 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an 7 Tagen die Woche, meist schneller'],
+            ['Erreichbarkeit', 'Täglich 7 bis 23 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an 7 Tagen die Woche, meist schneller'],
           ]}
         />
       </Abschnitt>
