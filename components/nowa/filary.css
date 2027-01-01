@@ -2,30 +2,30 @@
   .uf { padding-top: var(--rytm); }
   .uf-razem { white-space: nowrap; }
   .uf-slupki { position: relative; display: grid; }
-  .uf-slupek { min-width: 0; padding: 32px var(--margines) 40px; }
+  .uf-slupek { min-width: 0; padding: 2rem var(--margines) 2.5rem; }
   .uf-slupek.pole-bialy { background: var(--pomarancz); color: var(--czarny); --drugi: var(--czarny); }
   .uf-nazwa { font-size: var(--t-h2); font-weight: 700; line-height: 0.98; letter-spacing: -0.06em; }
-  .uf-nazwa button { min-height: 44px; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-  .uf-nazwa button:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; border-radius: 6px; }
-  .uf-etykieta { margin-top: 8px; font-weight: 600; color: var(--drugi); }
-  .uf-spod { margin-top: 24px; }
-  .uf-spod h3 { margin-top: 24px; font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; }
-  .uf-opis { max-width: 46ch; margin-top: 10px; font-size: var(--t-tekst); line-height: 1.55; color: var(--drugi); }
+  .uf-nazwa button { min-height: 2.75rem; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+  .uf-nazwa button:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; border-radius: 0.375rem; }
+  .uf-etykieta { margin-top: 0.5rem; font-weight: 600; color: var(--drugi); }
+  .uf-spod { margin-top: 1.5rem; }
+  .uf-spod h3 { margin-top: 1.5rem; font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; }
+  .uf-opis { max-width: 46ch; margin-top: 0.625rem; font-size: var(--t-tekst); line-height: 1.55; color: var(--drugi); }
 
   /* ---------- Rysunki ---------- */
-  .uf-obraz { height: 220px; container-type: size; }
+  .uf-obraz { height: 13.75rem; container-type: size; }
   .uf-obraz > * { width: 100%; height: 100%; }
   .uf-obraz svg { overflow: visible; }
-  .uf-frazy { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-  .uf-frazy span { display: flex; align-items: center; gap: 14px; width: calc(100% - var(--i) * 9%); min-height: 60px; padding: 8px 22px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-size: clamp(1rem, 4.6cqi, 1.375rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; }
+  .uf-frazy { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+  .uf-frazy span { display: flex; align-items: center; gap: 0.875rem; width: calc(100% - var(--i) * 9%); min-height: 3.75rem; padding: 0.5rem 1.375rem; border-radius: 62.4375rem; background: var(--czarny); color: var(--bialy); font-size: clamp(1rem, 4.6cqi, 1.375rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; }
   .uf-frazy span:first-child { background: var(--pomarancz); color: var(--czarny); }
   .uf-frazy span:last-child { background: var(--bialy); color: var(--drugi); }
-  .uf-frazy svg { flex: none; width: 24px; height: 24px; }
-  .uf-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; }
-  .uf-podium span { position: relative; display: grid; place-items: start center; height: calc(38% + var(--i) * 15%); padding-top: 12px; border-radius: 28px 28px 0 0; background: var(--czarny); color: var(--bialy); font-size: var(--t-h2); font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+  .uf-frazy svg { flex: none; width: 1.5rem; height: 1.5rem; }
+  .uf-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.625rem; }
+  .uf-podium span { position: relative; display: grid; place-items: start center; height: calc(38% + var(--i) * 15%); padding-top: 0.75rem; border-radius: 1.75rem 1.75rem 0 0; background: var(--czarny); color: var(--bialy); font-size: var(--t-h2); font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
   .uf-podium span:nth-child(2) { background: var(--bialy); color: var(--czarny); }
-  .uf-podium i { position: absolute; bottom: calc(100% + 6px); display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--czarny); color: var(--bialy); }
-  .uf-podium i svg { width: 28px; height: 28px; }
+  .uf-podium i { position: absolute; bottom: calc(100% + 0.375rem); display: grid; place-items: center; width: 3.625rem; height: 3.625rem; border-radius: 50%; background: var(--czarny); color: var(--bialy); }
+  .uf-podium i svg { width: 1.75rem; height: 1.75rem; }
   .uf-klaster path { stroke: var(--szary-jasny); stroke-width: 8; }
   .uf-klaster circle { fill: var(--bialy); }
   .uf-klaster .uf-srodek { fill: var(--pomarancz); }
@@ -34,35 +34,35 @@
   .uf-linki circle { fill: var(--bialy); }
   .uf-linki .uf-ptaszek { stroke-width: 16; stroke-linejoin: round; }
 
-  @media (min-width: 700px) and (max-width: 999.98px) {
-    .uf-slupek { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; padding-block: 44px; }
+  @media (min-width: 43.75em) and (max-width: 62.49875em) {
+    .uf-slupek { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; padding-block: 2.75rem; }
     .uf-spod { margin-top: 0; }
   }
 
   /* Komputer: cztery słupki, każda karta leży na poprzedniej. --z to szerokość zwiniętej, --o rozsuniętej. */
-  @media (min-width: 1000px) and (scripting: enabled) {
-    .uf-slupki { --z: 18vw; --o: calc(100vw - 3 * var(--z)); height: 700px; overflow: clip; margin-top: -60px; }
-    .uf-slupek { position: absolute; left: 0; bottom: 0; width: var(--o); height: calc(556px + var(--nr) * 44px); padding: 32px clamp(24px, 2.4vw, 40px) 40px; border-radius: 0 28px 0 0; cursor: pointer; translate: calc(var(--nr) * var(--z)) 0; }
-    .uf-slupek + .uf-slupek { border-radius: 28px 28px 0 0; }
+  @media (min-width: 62.5em) and (scripting: enabled) {
+    .uf-slupki { --z: 18vw; --o: calc(100vw - 3 * var(--z)); height: 43.75rem; overflow: clip; margin-top: -3.75rem; }
+    .uf-slupek { position: absolute; left: 0; bottom: 0; width: var(--o); height: calc(34.75rem + var(--nr) * 2.75rem); padding: 2rem clamp(1.5rem, 2.4vw, 2.5rem) 2.5rem; border-radius: 0 1.75rem 0 0; cursor: pointer; translate: calc(var(--nr) * var(--z)) 0; }
+    .uf-slupek + .uf-slupek { border-radius: 1.75rem 1.75rem 0 0; }
     .uf-slupek[data-za] { translate: calc(var(--o) + (var(--nr) - 1) * var(--z)) 0; }
     .uf-slupek:first-child { padding-left: var(--margines); }
     .uf-slupek[data-czynny] { cursor: default; }
-    .uf-szczyt { max-width: calc(var(--z) - 24px); }
-    .uf-slupek:first-child .uf-szczyt { max-width: calc(var(--z) + 24px); }
+    .uf-szczyt { max-width: calc(var(--z) - clamp(1.5rem, 2.4vw, 2.5rem) - 0.5rem); }
+    .uf-slupek:first-child .uf-szczyt { max-width: calc(var(--z) + 1.5rem); }
     .uf-nazwa { font-size: var(--t-h3); }
-    .uf-spod { position: absolute; left: clamp(24px, 2.4vw, 40px); right: clamp(24px, 2.4vw, 40px); bottom: 40px; margin: 0; }
-    .uf-slupek:first-child .uf-spod { left: min(var(--margines), 48px); }
+    .uf-spod { position: absolute; left: clamp(1.5rem, 2.4vw, 2.5rem); right: clamp(1.5rem, 2.4vw, 2.5rem); bottom: 2.5rem; margin: 0; }
+    .uf-slupek:first-child .uf-spod { left: min(var(--margines), 3rem); }
     .uf-slupek:not([data-czynny]) .uf-spod { opacity: 0; }
-    .uf-obraz { height: 224px; }
-    .uf-slupek:nth-child(n + 3) .uf-obraz { height: 270px; }
+    .uf-obraz { height: 14rem; }
+    .uf-slupek:nth-child(n + 3) .uf-obraz { height: 16.875rem; }
     .uf-spod h3 { font-size: var(--t-h3); }
-    .uf-gora .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .uf-gora .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .uf-gora .tytul .tytul-h, .uf-gora .wstep { max-width: 46vw; }
     .uf-gora .wstep { max-width: 34ch; }
   }
-  @media (min-width: 1000px) and (scripting: none) {
-    .uf-slupki { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; }
-    .uf-slupek { padding: 32px 24px 40px; }
+  @media (min-width: 62.5em) and (scripting: none) {
+    .uf-slupki { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 3rem; }
+    .uf-slupek { padding: 2rem 1.5rem 2.5rem; }
     .uf-nazwa { font-size: var(--t-h3); }
     .uf-obraz { display: none; }
   }
@@ -75,9 +75,9 @@
     .uf-klaster circle { transform-box: fill-box; transform-origin: center; }
   }
   /* Rysunek układa się, gdy karta się rozsuwa. */
-  @media (min-width: 1000px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 62.5em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .uf-slupek:not([data-czynny]) .uf-frazy span { translate: -60% 0; }
-    .uf-slupek:not([data-czynny]) .uf-podium i { translate: 0 90px; }
+    .uf-slupek:not([data-czynny]) .uf-podium i { translate: 0 5.625rem; }
     .uf-slupek:not([data-czynny]) .uf-klaster circle:not(.uf-srodek) { translate: var(--dx) var(--dy); }
     .uf-slupek:not([data-czynny]) .uf-linki g { clip-path: inset(0 100% 0 0); }
     .uf-slupek[data-czynny] :is(.uf-frazy span, .uf-klaster circle, .uf-linki g) { transition-delay: calc(120ms + var(--i, 0) * 60ms); }
@@ -86,4 +86,21 @@
     .uf-slupki[data-faza='gra'] .uf-slupek { animation: uf-rosnie 800ms var(--luk) calc(var(--nr) * 90ms) backwards; }
   }
   @keyframes uf-rosnie { from { transform: translateY(100%); } }
+
+  /* Wąska karta łamie opis na więcej wierszy, więc słupki są wyższe, żeby frazy nie weszły na etykietę. */
+  @media (min-width: 62.5em) and (max-width: 83.74875em) and (scripting: enabled) {
+    .uf-slupki { height: 48.75rem; }
+    .uf-slupek { height: calc(39.75rem + var(--nr) * 2.75rem); }
+  }
+
+  /* Szeroki ekran: od 1600 px pojemnik przestaje rosnąć, więc przedmioty kończą się w nim, a do krawędzi okna idzie sam kolor. */
+  @media (min-width: 100em) and (scripting: enabled) {
+    .uf-slupki { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); --w: calc(100vw - 2 * var(--zew)); --z: calc(0.19 * var(--w)); --o: calc(var(--w) - 3 * var(--z)); }
+    .uf-slupek { left: var(--zew); }
+    .uf-slupek:first-child { left: 0; width: calc(var(--zew) + var(--o)); padding-left: var(--zew); }
+    .uf-slupek:first-child .uf-spod { left: var(--zew); }
+    .uf-slupek:first-child .uf-szczyt { max-width: var(--z); }
+    .uf-slupek:last-child { width: calc(var(--o) + var(--zew)); }
+    .uf-slupek:last-child .uf-spod { right: var(--zew); }
+  }
 }

@@ -191,6 +191,30 @@ Krótka wersja wytycznych, według których sprawdzamy każdą stronę. Test w n
 - **K. Zaufanie.** Klauzula o danych stoi nad przyciskiem wysłania.
 - **L. Spójność.** Ten sam komponent wygląda tak samo w PL, EN i DE. Poprawka idzie do źródła, nie na jedną stronę.
 
+## Szerokie ekrany
+
+Monitor właściciela ma 3440 × 1265 px. Układ sprawdzamy od 320 do 5120 px, także przy niskim oknie.
+
+**Skala i pojemnik (`app/skala.css`).** Wymiary piszemy w `rem`. Powyżej 1920 px rośnie `rem`, więc cały projekt powiększa się naraz. Skala bierze mniejszą z dwóch miar, szerokość i wysokość okna. Pojemnik to `--szer`: 90rem, na monitorach 21:9 98rem. Od 1600 px pojemnik przestaje rosnąć razem z oknem, dlatego 1600 px (100em) jest jedynym progiem reguł „szeroki ekran” w `components/nowa/`.
+
+**Progi w `em`.** Warunki `@media` piszemy w `em` (1000 px = 62.5em), a `@container` w `rem`. Kto ma w przeglądarce większe pismo, dostaje układ jak przy powiększeniu strony, a nie nagłówek wychodzący poza okno. To samo dotyczy `matchMedia` w skryptach. Narzędzie: `~/Projekty/ai-seo-prace/szerokie/progi-na-em.mjs`.
+
+1. **Jeden układ odniesienia.** Krzywa, kropka, karta, liczba i napis jednej sceny liczą położenie od pojemnika: `--zew: max(var(--margines), calc((100vw - var(--szer)) / 2))`. Nie mieszamy `vw` i `%` okna z kolumną treści.
+2. **Do krawędzi okna idzie kolor i płaskie przedłużenie kształtu.** Dane, punkty, podpisy, okna, telefony i zrzuty mieszczą się w pojemniku całe i mają wtedy pełne zaokrąglenie. Pasek od lewej krawędzi zostaje, ale kończy się przy swojej treści.
+3. **Pary stoją razem:** karta i kropka, liczba i podpis, nazwa i wartość, cena i przycisk. Dziura między nimi nie przekracza jednej trzeciej pojemnika.
+4. **Nadmiar miejsca dostaje treść,** nie przerwy. Wiersz tekstu ma do 75 znaków, akapitów nie rozciągamy.
+5. **Strony do czytania:** tekst ze spisem treści albo boczną kolumną to jedna wyśrodkowana całość. Tabela ma szerokość ze swojej treści. Rząd kart nie kończy się samotną kartą.
+6. **Sekcja nie puchnie w pionie.** Nagłówek, menu, stopka i formularz trzymają te same krawędzie co treść.
+7. **Zdjęcia** nie są większe niż plik. Sprawdzamy `sizes`. Zrzuty ze stron z limitem szerokości w kodzie dostają limit w `rem`.
+8. **Do 1440 px** reguły szerokiego ekranu niczego nie zmieniają.
+9. **Szwy.** Przy powiększonym piśmie krawędź sekcji z `overflow: clip` wypada w połowie piksela i prześwituje pod nią biel. Czarna sekcja pod czarną dostaje 2 px zakładki. Sprawdza to `szwy.mjs`.
+10. **Wejście zza krawędzi** liczymy od krawędzi okna (`--do-krawedzi`), nie od marginesu strony, bo na szerokim ekranie przedmiot stoi od niej daleko.
+11. Bez `zoom`, `transform: scale`, kolumn na cały monitor i ozdób do zapełnienia pustki.
+
+**Wąskie okna.** 900-1239 px na pierwszym ekranie strony głównej: krzywa zaczyna się za tekstem, karta stoi nad polem, podpowiedź leży na polu obok kropki. Długie niemieckie słowa dzielimy przez `hyphens: auto` z `hyphenate-limit-chars: 14 5 5`.
+
+**Gdzie co leży.** Wspólne sekcje: `components/nowa/*.css`. Podstrony w starym układzie: `app/r16/{uslugi,branze,narzedzia,tresc}.css`, ładowane jako ostatnie. Sprawdzanie: `~/Projekty/ai-seo-prace/szerokie/nakladanie.mjs`.
+
 ## Decyzje właściciela z 31.12.2026 (runda 15)
 
 - **Pierwszy ekran.** Pod przyciskiem i dopiskiem o wycenie stoi wiersz „dla kogo i od ilu” (`dlaKogo` w `lib/heroNarzedzia.js`), cena z `lib/narzedziaLiczby.js`. Komputer PL i EN: jeden wiersz. Telefon i cały DE: dwa wiersze, żeby cena nie łamała się w połowie i nie wchodziła na krzywą.

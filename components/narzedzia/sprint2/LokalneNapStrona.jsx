@@ -186,7 +186,7 @@ export function LokalneNapStrona({ locale = 'pl' } = {}) {
                   ? 'Zero tracking redirects in the QR code - your printed stands and stickers work forever.'
                   : 'Zero ukrytych przekierowań i zero abonamentów - wydrukowane stojaki i wizytówki z kodem QR działają na zawsze.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

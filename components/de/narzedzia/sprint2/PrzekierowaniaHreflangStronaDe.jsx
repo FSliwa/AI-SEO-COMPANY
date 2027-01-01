@@ -144,7 +144,7 @@ export function PrzekierowaniaHreflangStronaDe() {
                 ]}
                 przypis="Teilbarer Diagnose-Link (?url=...) für die direkte Abstimmung mit IT, Hosting oder Agentur."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="typische-weiterleitungs-und-canonical-fehler" tytul="4 häufige Weiterleitungs- & hreflang-Fehler im DACH-Mittelstand">

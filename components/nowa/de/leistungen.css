@@ -4,67 +4,67 @@
   .d-le-lista { position: relative; display: grid; align-content: start; }
   .d-le-lista > li { min-width: 0; border-top: 1.5px solid var(--kreska); }
   .d-le-lista > li:last-child { border-bottom: 1.5px solid var(--kreska); }
-  .d-le-glowka { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nad kolo' 'nazwa kolo'; align-items: center; column-gap: 16px; row-gap: 4px; min-height: 88px; padding-block: 14px; }
+  .d-le-glowka { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nad kolo' 'nazwa kolo'; align-items: center; column-gap: 1rem; row-gap: 0.25rem; min-height: 5.5rem; padding-block: 0.875rem; }
   .d-le-nad { grid-area: nad; align-self: end; font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; color: var(--drugi); }
   .d-le h3 { grid-area: nazwa; align-self: start; font-size: var(--t-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; hyphens: auto; hyphenate-limit-chars: var(--dziel); overflow-wrap: break-word; }
   .d-le h3 button { color: var(--drugi); font-weight: 700; text-align: left; hyphens: auto; hyphenate-limit-chars: var(--dziel); transition: color var(--szybko); }
   .d-le h3 button::after { content: ''; position: absolute; inset: 0; }
   .d-le h3 button:focus-visible { outline: none; }
-  .d-le h3 button:focus-visible::after { outline: 3px solid var(--pomarancz); outline-offset: -3px; border-radius: 12px; }
+  .d-le h3 button:focus-visible::after { outline: 3px solid var(--pomarancz); outline-offset: -3px; border-radius: 0.75rem; }
   .d-le-lista > li[data-on] h3 button { color: var(--bialy); }
-  .d-le-kolo { grid-area: kolo; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--kreska); rotate: 90deg; transition: rotate var(--norma) var(--luk), background-color var(--szybko), color var(--szybko); }
+  .d-le-kolo { grid-area: kolo; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--kreska); rotate: 90deg; transition: rotate var(--norma) var(--luk), background-color var(--szybko), color var(--szybko); }
   .d-le-kolo svg { width: 46%; height: 46%; }
   .d-le-lista > li[data-on] .d-le-kolo { background: var(--pomarancz); color: var(--czarny); box-shadow: none; rotate: -90deg; }
   .d-le-lista > li[data-zwiniete] .d-le-kolo { rotate: 90deg; }
 
   .d-le-pole { color: var(--czarny); }
-  .d-le-wnetrze { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-height: 0; padding: 24px; border-radius: var(--promien); background: var(--pomarancz); }
+  .d-le-wnetrze { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; min-height: 0; padding: 1.5rem; border-radius: var(--promien); background: var(--pomarancz); }
   .d-le-tekst { max-width: 40ch; font-size: var(--t-h4); font-weight: 600; line-height: 1.5; letter-spacing: -0.015em; }
-  .d-le-fakty { display: flex; flex-wrap: wrap; gap: 8px; }
-  .d-le-fakty li { padding: 8px 16px; border-radius: 999px; background: var(--bialy); font-size: var(--t-tekst); font-weight: 700; line-height: 1.35; }
-  .d-le-dalej { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 24px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-weight: 700; line-height: 1.25; }
-  .d-le-dalej svg { flex: none; width: 20px; height: 20px; transition: translate var(--szybko) var(--luk); }
+  .d-le-fakty { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .d-le-fakty li { padding: 0.5rem 1rem; border-radius: 62.4375rem; background: var(--bialy); font-size: var(--t-tekst); font-weight: 700; line-height: 1.35; }
+  .d-le-dalej { display: inline-flex; align-items: center; gap: 0.875rem; min-height: 3.5rem; padding: 0.625rem 1.5rem; border-radius: 62.4375rem; background: var(--czarny); color: var(--bialy); font-weight: 700; line-height: 1.25; }
+  .d-le-dalej svg { flex: none; width: 1.25rem; height: 1.25rem; transition: translate var(--szybko) var(--luk); }
   .d-le-dalej:focus-visible { outline: 3px solid var(--czarny); }
-  @media (hover: hover) and (pointer: fine) { .d-le-dalej:hover svg { translate: 6px 0; } }
+  @media (hover: hover) and (pointer: fine) { .d-le-dalej:hover svg { translate: 0.375rem 0; } }
 
-  .d-le-obj { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; }
-  .d-le-obj p { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 20px; }
+  .d-le-obj { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; align-self: stretch; }
+  .d-le-obj p { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.375rem 1.25rem; }
   .d-le-liczba { font-size: var(--t-h3); font-weight: 700; line-height: 0.86; letter-spacing: -0.075em; white-space: nowrap; }
   .d-le-podpis { font-size: var(--t-wstep); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
-  .d-le-obj ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .d-le-obj ul li { padding: 8px 16px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-size: var(--t-tekst); font-weight: 700; line-height: 1.3; }
-  .d-le-raster { display: grid; grid-template-columns: repeat(7, 18px); gap: 8px; }
-  .d-le-raster i { width: 18px; height: 18px; border-radius: 50%; background: var(--czarny); }
+  .d-le-obj ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .d-le-obj ul li { padding: 0.5rem 1rem; border-radius: 62.4375rem; background: var(--czarny); color: var(--bialy); font-size: var(--t-tekst); font-weight: 700; line-height: 1.3; }
+  .d-le-raster { display: grid; grid-template-columns: repeat(7, 1.125rem); gap: 0.5rem; }
+  .d-le-raster i { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--czarny); }
   .d-le-raster i:nth-child(25) { background: var(--bialy); box-shadow: 0 0 0 4px var(--czarny); }
-  .d-le-ceny { display: grid; gap: 8px; align-self: stretch; }
-  .d-le-ceny li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 14px 22px; border-radius: 28px; background: var(--bialy); font-weight: 700; }
+  .d-le-ceny { display: grid; gap: 0.5rem; align-self: stretch; }
+  .d-le-ceny li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.875rem 1.375rem; border-radius: 1.75rem; background: var(--bialy); font-weight: 700; }
   .d-le-ceny b { font-size: var(--t-h3); line-height: 1; letter-spacing: -0.055em; }
 
-  .d-le-po { display: grid; gap: 12px; margin-top: clamp(40px, 5vw, 72px); }
+  .d-le-po { display: grid; gap: 0.75rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   .d-le-mocne { max-width: 56ch; font-size: var(--t-h4); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
   .d-le-dalsze { max-width: 62ch; color: var(--drugi); }
 
   /* Telefon i tablet: harmonijka. Zwinięta pozycja zostaje w HTML. */
-  @media (max-width: 999.98px) {
+  @media (max-width: 62.49875em) {
     .d-le-pole { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 480ms var(--luk), visibility 480ms; }
     .d-le-wnetrze { overflow: hidden; padding-block: 0; }
     .d-le-lista > li[data-on]:not([data-zwiniete]) .d-le-pole { grid-template-rows: 1fr; visibility: visible; }
-    .d-le-lista > li[data-on]:not([data-zwiniete]) .d-le-wnetrze { padding-block: 24px; margin-bottom: 20px; }
+    .d-le-lista > li[data-on]:not([data-zwiniete]) .d-le-wnetrze { padding-block: 1.5rem; margin-bottom: 1.25rem; }
   }
-  @media (min-width: 640px) and (max-width: 999.98px) {
-    .d-le-lista > li[data-on]:not([data-zwiniete]) .d-le-wnetrze { padding: 32px; }
+  @media (min-width: 40em) and (max-width: 62.49875em) {
+    .d-le-lista > li[data-on]:not([data-zwiniete]) .d-le-wnetrze { padding: 2rem; }
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 62.5em) {
     /* Kolumny z tą samą lewą krawędzią co reszta strony; pole leży po prawej na całej wysokości listy. */
-    .d-le-lista { --lewa: calc((100% - 2 * var(--margines)) * 0.43); min-height: 560px; }
-    .d-le-lista::before { content: ''; position: absolute; top: 0; left: calc(var(--margines) - 20px); width: 6px; height: 100px; border-radius: 999px; background: var(--pomarancz); translate: 0 var(--zy, 0); scale: 1 var(--zs, 0.96); transform-origin: top; transition: translate var(--norma) var(--luk), scale var(--norma) var(--luk); }
+    .d-le-lista { --lewa: calc((100% - 2 * var(--margines)) * 0.43); min-height: 35rem; }
+    .d-le-lista::before { content: ''; position: absolute; top: 0; left: calc(var(--margines) - 1.25rem); width: 0.375rem; height: 6.25rem; border-radius: 62.4375rem; background: var(--pomarancz); translate: 0 var(--zy, 0); scale: 1 var(--zs, 0.96); transform-origin: top; transition: translate var(--norma) var(--luk), scale var(--norma) var(--luk); }
     .d-le-lista > li { width: var(--lewa); }
     .d-le-kolo { rotate: 0deg; }
     .d-le-lista > li[data-on] .d-le-kolo { rotate: -45deg; }
-    .d-le-pole { position: absolute; top: 0; bottom: 0; right: var(--margines); left: calc(var(--margines) + var(--lewa) + clamp(32px, 4vw, 64px)); display: grid; visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity var(--norma) var(--luk), translate var(--norma) var(--luk), visibility var(--norma); }
+    .d-le-pole { position: absolute; top: 0; bottom: 0; right: var(--margines); left: calc(var(--margines) + var(--lewa) + clamp(2rem, 4vw, 4rem)); display: grid; visibility: hidden; opacity: 0; translate: 0 0.75rem; transition: opacity var(--norma) var(--luk), translate var(--norma) var(--luk), visibility var(--norma); }
     .d-le-lista > li[data-on] .d-le-pole { visibility: visible; opacity: 1; translate: 0 0; }
-    .d-le-wnetrze { justify-content: flex-end; gap: 24px; padding: clamp(32px, 3.4vw, 56px); }
+    .d-le-wnetrze { justify-content: flex-end; gap: 1.5rem; padding: clamp(2rem, 3.4vw, 3.5rem); }
     .d-le-obj, .d-le-ceny { margin-bottom: auto; }
   }
 
@@ -73,7 +73,7 @@
     .d-le-lista > li[data-on] .d-le-raster i { animation: d-le-punkt var(--norma) var(--luk) calc(var(--i) * 45ms) backwards; }
     .d-le-lista > li[data-on] .d-le-liczba { display: inline-block; animation: d-le-liczba var(--dlugo) var(--luk) backwards; }
   }
-  @keyframes d-le-wchodzi { from { opacity: 0; translate: -20px 0; } }
+  @keyframes d-le-wchodzi { from { opacity: 0; translate: -1.25rem 0; } }
   @keyframes d-le-punkt { from { scale: 0; } }
   @keyframes d-le-liczba { from { clip-path: inset(-10% 100% -20% -10%); } to { clip-path: inset(-10% -10% -20% -10%); } }
 

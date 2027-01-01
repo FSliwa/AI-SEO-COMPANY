@@ -22,7 +22,7 @@ import '@/components/narzedzia/ruch-c.css';
 const API = '/api/llms-txt';
 const KOLOR = { ok: '#047857', uwaga: '#B45309', blad: '#b3261e' };
 const OCENA = { ok: 'OK', uwaga: 'Achtung', blad: 'Problem' };
-const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '52px', borderRadius: '12px', border: '1px solid #8B8B8B', fontSize: 'var(--t-tekst)', background: '#FDF3EE', color: 'var(--w-tusz)' };
+const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '3.25rem', borderRadius: '0.75rem', border: '1px solid #8B8B8B', fontSize: 'var(--t-tekst)', background: '#FDF3EE', color: 'var(--w-tusz)' };
 const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: 'var(--t-tekst)' };
 
 const adressen = (n) => `${liczba(n, 'de')} ${n === 1 ? 'Adresse' : 'Adressen'}`;
@@ -398,7 +398,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
               {`Sehen Sie die Datei durch, bevor Sie sie hochladen.${maOptional ? ' AGB und Richtlinien stehen im Abschnitt „## Optional“, den ein Modell überspringen darf, wenn der Platz knapp ist.' : ''} ${edycja.model ? 'Im Editor unten deaktivieren Sie' : 'Entfernen Sie'} Unterseiten ohne Wert für Kunden (Login, Tags), ${maOpis ? 'prüfen Sie den Satz unter der Überschrift dazu, was das Unternehmen tut' : 'ergänzen Sie unter der Überschrift einen Satz dazu, was das Unternehmen tut (im Format „> Ein Satz“)'}, und laden Sie die Datei als /llms.txt hoch.`}
             </p>
             {edycja.model && (
-              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
+              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '0.75rem', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
                 <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                   Datei vor dem Download bearbeiten
                   <span style={{ display: 'block', fontWeight: 400, fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
@@ -471,7 +471,7 @@ export default function LlmsTxtClientDe({ hrefSprawdzarki = null, hrefAudytu = n
               </span>
             </div>
 
-            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
+            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '0.75rem', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                 Einrichtung in 60 Sekunden (Anleitung)
                 <span style={{ display: 'block', fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)' }}>

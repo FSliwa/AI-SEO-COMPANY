@@ -14,7 +14,7 @@ function Scena({ stan, refek, podpis }) {
     <div className="fs" data-scena={stan} ref={refek} aria-hidden="true" data-bez-wejscia="">
       {Array.from({ length: 25 }, (_, i) => <span className="fs-el" key={i} />)}
       <span className="fs-znak"><Ikona nazwa="sluchawka" /></span>
-      <span className="fs-strona"><Image src="/projects/mosaic/fix-a-v2.webp" width={1200} height={520} sizes="(min-width: 1000px) 560px, 90vw" alt="" /></span>
+      <span className="fs-strona"><Image src="/projects/mosaic/fix-a-v2.webp" width={1200} height={520} sizes="(min-width: 1921px) 840px, (min-width: 1000px) 560px, 90vw" alt="" /></span>
       <span className="fs-telefon"><Image unoptimized src="/nowa/tel-babushkina.webp" width={760} height={1694} alt="" /></span>
       <span className="fs-liczba"><b>0<Ikona nazwa="strzalka" />532</b><span>{podpis}</span></span>
     </div>

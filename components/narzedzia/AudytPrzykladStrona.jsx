@@ -145,7 +145,7 @@ export default function AudytPrzykladStrona() {
                 alt="Free SEO audit report for www.ai-seo-company.pl: score 95 out of 100, technical 100, content 100, performance 77, AI readiness 100, and three performance warnings with fix instructions"
                 width={OBRAZ.width}
                 height={OBRAZ.height}
-                sizes="(min-width: 900px) 820px, 100vw"
+                sizes="(min-width: 1921px) 1230px, (min-width: 900px) 820px, 100vw"
               />
               <figcaption>The report as our free audit tool displays it, rendered from the saved result of the 18 November 2026 run for www.ai-seo-company.pl, without the site header. It is the part a visitor sees without giving an e-mail. Here that is the whole list, because the audit found only three issues. When it finds more, the first three are shown and the rest, with the affected page URLs and an e-mailed report, are unlocked with an e-mail address.</figcaption>
             </figure>

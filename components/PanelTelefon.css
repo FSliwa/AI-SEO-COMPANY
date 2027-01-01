@@ -6,7 +6,7 @@
   overflow: hidden;
   margin-top: 3rem;
   padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1.5rem, 4.5vw, 3.75rem) 0;
-  border-radius: 28px;
+  border-radius: 1.75rem;
   background: #111111;
   color: #FFFFFF;
 }
@@ -33,7 +33,7 @@
 .panel-telefon-pigulka {
   display: inline-block;
   padding: 0.6rem 1.1rem;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: #FFFFFF;
   color: #111111;
   font-size: var(--t-tekst);
@@ -52,30 +52,30 @@
 .panel-telefon-ekrany {
   container-type: inline-size;
   position: relative;
-  min-height: 460px;
+  min-height: 28.75rem;
 }
 
 .panel-telefon-ekran {
   position: absolute;
   top: 0;
-  width: min(44cqw, 250px);
+  width: min(44cqw, 15.625rem);
   height: auto;
 }
 
-.panel-telefon-ekran--przeglad { left: 0; top: 64px; }
-.panel-telefon-ekran--ai { right: 0; top: 64px; }
+.panel-telefon-ekran--przeglad { left: 0; top: 4rem; }
+.panel-telefon-ekran--ai { right: 0; top: 4rem; }
 .panel-telefon-ekran--akceptacje { left: 50%; translate: -50% 0; z-index: 1; }
 
-@media (max-width: 899.98px) {
+@media (max-width: 56.24875em) {
   .panel-telefon { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .panel-telefon-ekrany { width: min(560px, 100%); margin: 0 auto; }
+  .panel-telefon-ekrany { width: min(35rem, 100%); margin: 0 auto; }
 }
 
 /* Telefon: dwa ekrany, żeby napisy były czytelne. */
-@media (max-width: 599.98px) {
-  .panel-telefon-ekrany { min-height: 400px; }
+@media (max-width: 37.49875em) {
+  .panel-telefon-ekrany { min-height: 25rem; }
   .panel-telefon-ekran { width: 66cqw; }
   .panel-telefon-ekran--ai { display: none; }
-  .panel-telefon-ekran--akceptacje { left: auto; right: -5cqw; top: 56px; translate: none; z-index: 0; }
+  .panel-telefon-ekran--akceptacje { left: auto; right: -5cqw; top: 3.5rem; translate: none; z-index: 0; }
   .panel-telefon-ekran--przeglad { left: -2cqw; top: 0; z-index: 1; }
 }

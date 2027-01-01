@@ -5,9 +5,9 @@
 
 /* ---------- Pasek zgody: biały przedmiot 28 px ---------- */
 body .cookie-banner {
-  right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px;
-  max-width: 1080px; margin-inline: auto; padding: 7px 7px 7px 24px;
-  border: 2px solid #111111; border-radius: 28px;
+  right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); left: 1rem;
+  max-width: 67.5rem; margin-inline: auto; padding: 0.4375rem 0.4375rem 0.4375rem 1.5rem;
+  border: 2px solid #111111; border-radius: 1.75rem;
   background: #FFFFFF; color: #111111; -webkit-backdrop-filter: none; backdrop-filter: none;
   font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
   transition: opacity 180ms;
@@ -15,21 +15,21 @@ body .cookie-banner {
 body .cookie-banner[data-znika] { opacity: 0; }
 body .cookie-banner .cookie-banner__wnetrze { max-width: none; }
 body .cookie-banner .cookie-banner__tekst { color: #111111; font-size: var(--t-przypis); font-weight: 500; line-height: 1.45; }
-body .cookie-banner .cookie-banner__link { position: relative; padding-block: 0; color: #111111; font-weight: 700; text-underline-offset: 4px; }
-body .cookie-banner .cookie-banner__link::after { content: ""; position: absolute; inset: -13px -4px; } /* pole dotyku 44 px bez podnoszenia wiersza */
-body .cookie-banner .cookie-banner__przyciski { gap: 6px; }
+body .cookie-banner .cookie-banner__link { position: relative; padding-block: 0; color: #111111; font-weight: 700; text-underline-offset: 0.25rem; }
+body .cookie-banner .cookie-banner__link::after { content: ""; position: absolute; inset: -0.8125rem -0.25rem; } /* pole dotyku 44 px bez podnoszenia wiersza */
+body .cookie-banner .cookie-banner__przyciski { gap: 0.375rem; }
 /* Zgoda i odrzucenie: ta sama klasa, ten sam rozmiar, kolor i waga. */
-body .cookie-banner .cookie-banner__btn { min-height: 44px; padding: 6px 20px; border: 2px solid #111111; background: #111111; color: #FFFFFF; font-size: var(--t-przypis); font-weight: 700; letter-spacing: -0.01em; transition: background-color 160ms; }
+body .cookie-banner .cookie-banner__btn { min-height: 2.75rem; padding: 0.375rem 1.25rem; border: 2px solid #111111; background: #111111; color: #FFFFFF; font-size: var(--t-przypis); font-weight: 700; letter-spacing: -0.01em; transition: background-color 160ms; }
 body .cookie-banner .cookie-banner__btn:hover { background: #E1532C; border-color: #E1532C; color: #111111; }
 body .cookie-banner :focus-visible { outline: 3px solid #E1532C; outline-offset: 2px; }
 /* Zapas pod stopką daje stopka.css (czarne), nie body (byłby biały pas). */
 body.has-cookie-banner { padding-bottom: 0; }
-@media (max-width: 600.98px) {
-  body .cookie-banner { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 8px; padding: 10px; }
-  body .cookie-banner .cookie-banner__wnetrze { gap: 8px; }
-  body .cookie-banner .cookie-banner__tekst { padding-inline: 6px; line-height: 1.35; }
-  body .cookie-banner .cookie-banner__btn { padding: 4px 6px; white-space: normal; }
-  @media (min-width: 360px) { body .cookie-banner .cookie-banner__btn { white-space: nowrap; } }
+@media (max-width: 37.56125em) {
+  body .cookie-banner { right: 0.5rem; bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); left: 0.5rem; padding: 0.625rem; }
+  body .cookie-banner .cookie-banner__wnetrze { gap: 0.5rem; }
+  body .cookie-banner .cookie-banner__tekst { padding-inline: 0.375rem; line-height: 1.35; }
+  body .cookie-banner .cookie-banner__btn { padding: 0.25rem 0.375rem; white-space: normal; }
+  @media (min-width: 22.5em) { body .cookie-banner .cookie-banner__btn { white-space: nowrap; } }
 }
 
 /* ---------- Okno ustawień (style w komponencie czytają te zmienne) ---------- */
@@ -38,38 +38,38 @@ body .zgoda-tlo, body .cookie-manage-trigger {
   --w-pomarancz-tekst: #111111; --font-geist: var(--font-montserrat);
   --w-cien-karta: none; --w-cien-okno: none;
 }
-body .zgoda-panel { clip-path: inset(0 round 28px); }
+body .zgoda-panel { clip-path: inset(0 round 1.75rem); }
 body .zgoda-panel h3 { letter-spacing: -0.035em; }
-body .zgoda-panel div:last-child > button { min-height: 52px; text-align: center; clip-path: inset(0 round 999px); }
+body .zgoda-panel div:last-child > button { min-height: 3.25rem; text-align: center; clip-path: inset(0 round 62.4375rem); }
 body .zgoda-panel input[type="checkbox"] { flex: none; }
 body .zgoda-panel div:last-child > button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; }
 
 /* ---------- Pływający przycisk zgody: biały, z czarną obwódką (styl wpisany w komponent przykrywa ::before) ---------- */
 body .cookie-manage-trigger { -webkit-text-fill-color: #111111; }
-body .cookie-manage-trigger::before { content: ""; position: absolute; inset: -1px; z-index: -1; border: 2px solid #111111; border-radius: 999px; background: #FFFFFF; }
+body .cookie-manage-trigger::before { content: ""; position: absolute; inset: -1px; z-index: -1; border: 2px solid #111111; border-radius: 62.4375rem; background: #FFFFFF; }
 body .cookie-manage-trigger svg { stroke: #111111; }
 body .cookie-manage-trigger:focus-visible { outline: 3px solid #E1532C; outline-offset: 3px; }
 /* Telefon, tablet i widoczna stopka: przycisk zasłaniałby treść; ustawienia są w stopce. */
-@media (max-width: 1179.98px) { body .cookie-manage-trigger { visibility: hidden; } }
+@media (max-width: 73.74875em) { body .cookie-manage-trigger { visibility: hidden; } }
 body.stopka-w-oknie .cookie-manage-trigger { visibility: hidden; }
 
 /* ---------- Popup newslettera (components/NewsletterPopup.jsx) ---------- */
 body .nlp-okno::backdrop { background: rgba(17, 17, 17, 0.72); }
-body .nlp-karta, body .nlp-pasek { border-radius: 28px; background: #FFFFFF; box-shadow: none; color: #111111; }
-body .nlp-karta { padding: 32px 28px 28px; }
-body .nlp-arkusz .nlp-karta { border-radius: 28px 28px 0 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); }
-body .nlp-pasek { border: 2px solid #111111; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)) 20px; }
-body .nlp-karta .nlp-kicker, body .nlp-pasek .nlp-kicker { margin-bottom: 4px; color: #5B5B5B; font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
-body .nlp-karta .nlp-tytul { margin-bottom: 12px; font-size: var(--t-h4); line-height: 1.12; letter-spacing: -0.04em; }
-body .nlp-pasek .nlp-tytul { margin-bottom: 10px; font-size: var(--t-tekst); line-height: 1.25; letter-spacing: -0.03em; }
-body .nlp-karta .nlp-zamknij, body .nlp-pasek .nlp-zamknij { top: 10px; right: 10px; background: #FBE6DD; color: #111111; }
+body .nlp-karta, body .nlp-pasek { border-radius: 1.75rem; background: #FFFFFF; box-shadow: none; color: #111111; }
+body .nlp-karta { padding: 2rem 1.75rem 1.75rem; }
+body .nlp-arkusz .nlp-karta { border-radius: 1.75rem 1.75rem 0 0; padding: 1.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+body .nlp-pasek { border: 2px solid #111111; padding: 1rem 0.875rem calc(0.875rem + env(safe-area-inset-bottom)) 1.25rem; }
+body .nlp-karta .nlp-kicker, body .nlp-pasek .nlp-kicker { margin-bottom: 0.25rem; color: #5B5B5B; font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+body .nlp-karta .nlp-tytul { margin-bottom: 0.75rem; font-size: var(--t-h4); line-height: 1.12; letter-spacing: -0.04em; }
+body .nlp-pasek .nlp-tytul { margin-bottom: 0.625rem; font-size: var(--t-tekst); line-height: 1.25; letter-spacing: -0.03em; }
+body .nlp-karta .nlp-zamknij, body .nlp-pasek .nlp-zamknij { top: 0.625rem; right: 0.625rem; background: #FBE6DD; color: #111111; }
 body .nlp-karta .nlp-zamknij:focus-visible, body .nlp-pasek .nlp-zamknij:focus-visible { outline: 3px solid #E1532C; }
 body .nlp-karta .nlp-etykieta { font-weight: 700; }
-body .nlp-karta .nlp-pole { min-height: 54px; padding-inline: 22px; border: 2px solid #111111; border-radius: 999px; }
+body .nlp-karta .nlp-pole { min-height: 3.375rem; padding-inline: 1.375rem; border: 2px solid #111111; border-radius: 62.4375rem; }
 body .nlp-karta .nlp-zgoda { color: #333333; font-size: var(--t-przypis); }
-body .nlp-karta .nlp-zgoda input { width: 22px; height: 22px; accent-color: #111111; }
+body .nlp-karta .nlp-zgoda input { width: 1.375rem; height: 1.375rem; accent-color: #111111; }
 body .nlp-karta .nlp-obietnica { font-size: var(--t-przypis); font-weight: 700; }
 /* Przyciski popupu mają klasy starego układu (btn btn-primary), których tu nie ma. */
-body .nlp-karta .nlp-wyslij, body .nlp-pasek .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 10px 24px; border: 0; border-radius: 999px; background: #111111; color: #FFFFFF; font-weight: 700; letter-spacing: -0.02em; text-align: center; cursor: pointer; }
-body .nlp-pasek .btn { min-height: 48px; }
+body .nlp-karta .nlp-wyslij, body .nlp-pasek .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.5rem; padding: 0.625rem 1.5rem; border: 0; border-radius: 62.4375rem; background: #111111; color: #FFFFFF; font-weight: 700; letter-spacing: -0.02em; text-align: center; cursor: pointer; }
+body .nlp-pasek .btn { min-height: 3rem; }
 body .nlp-karta .nlp-wyslij:disabled { opacity: 0.6; }

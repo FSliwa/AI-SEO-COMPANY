@@ -69,30 +69,30 @@
   }
 
   /* ---------- Lista filarów ---------- */
-  .ff { position: relative; display: grid; gap: 32px; }
+  .ff { position: relative; display: grid; gap: 2rem; }
   .ff-poz { min-width: 0; }
   .ff .nu-nazwa { animation: none; }
-  .ff .nu-nazwa button { font: inherit; letter-spacing: inherit; min-height: 44px; text-align: left; cursor: pointer; }
-  .ff .nu-nazwa button:focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 6px; border-radius: 6px; }
+  .ff .nu-nazwa button { font: inherit; letter-spacing: inherit; min-height: 2.75rem; text-align: left; cursor: pointer; }
+  .ff .nu-nazwa button:focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 6px; border-radius: 0.375rem; }
   .ff .nu-filar-tekst { margin-top: 2px; }
   /* Telefon: jedna scena, przy ostatnim filarze. */
-  .ff-poz .fs { width: min(100%, 300px); margin-top: 16px; }
+  .ff-poz .fs { width: min(100%, 18.75rem); margin-top: 1rem; }
   .ff-poz:not(:last-child) .fs { display: none; }
   .ff-scena { display: none; }
-  @media (min-width: 1000px) {
-    .ff-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(48px, 6vw, 104px); align-items: center; }
+  @media (min-width: 62.5em) {
+    .ff-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); gap: clamp(3rem, 6vw, 6.5rem); align-items: center; }
     .ff-poz .fs { display: none; }
     .ff-scena { display: block; }
     .ff { gap: 0; }
-    .ff-poz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0 32px; padding: 18px 0 18px 28px; }
-    .ff .nu-filar-tekst { margin-top: 10px; }
-    .ff-znacznik { position: absolute; left: 0; top: 0; width: 8px; height: var(--h, 33%); border-radius: 999px; background: var(--pomarancz); translate: 0 var(--y, 0); }
+    .ff-poz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0 2rem; padding: 1.125rem 0 1.125rem 1.75rem; }
+    .ff .nu-filar-tekst { margin-top: 0.625rem; }
+    .ff-znacznik { position: absolute; left: 0; top: 0; width: 0.5rem; height: var(--h, 33%); border-radius: 62.4375rem; background: var(--pomarancz); translate: 0 var(--y, 0); }
   }
-  @media (max-width: 999.98px) { .ff-znacznik { display: none; } }
-  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 62.49875em) { .ff-znacznik { display: none; } }
+  @media (min-width: 62.5em) and (prefers-reduced-motion: no-preference) {
     .ff-znacznik { transition: translate 480ms var(--luk), height 480ms var(--luk); }
     .ff-poz :is(.nu-nazwa, .nu-haslo, .nu-filar-tekst, .nu-filar-tekst span) { transition: color var(--norma); }
     .ff .nu-nazwa { transition: translate var(--norma) var(--luk), color var(--norma); }
-    .ff-poz[data-czynny] .nu-nazwa { translate: 6px 0; }
+    .ff-poz[data-czynny] .nu-nazwa { translate: 0.375rem 0; }
   }
 }

@@ -1,0 +1,62 @@
+/* Szerokie ekrany i nakładanie: uslugi. Zasady: DESIGN-NOWA.md, rozdział „Szerokie ekrany”. */
+/* Potrojona klasa .stary-uklad: arkusze podstron ładują się po układzie, więc przy równej sile selektora wygrywałyby z tym plikiem. */
+
+/* Przedmioty „przed i po” w wąskim polu: progi liczone od szerokości sceny, nie okna.
+   Przy 1440 px najwęższa scena ma około 16,9 rem, więc układ wzorcowy się nie zmienia. */
+html.stary-uklad.stary-uklad.stary-uklad main .zm-scena { container-type: inline-size; }
+
+/* Drzewko nagłówków: długi nagłówek łamie się na dwa wiersze zamiast być ucinany. */
+@container (max-width: 17.5rem) {
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-drzewo .zm-galaz { gap: 0.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-drzewo .zm-galaz .zm-tekst { white-space: normal; }
+}
+
+@container (max-width: 16rem) {
+  /* Formularz i zgłoszenia: mniejsze odstępy, żeby nazwa mieściła się w jednym wierszu. */
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-formy { gap: 0.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-formy .zm-formularz { padding: 0.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-formy .zm-zgloszenia div { gap: 0.375rem; padding: 0 0.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-formy .zm-zgloszenia b { flex-basis: 0.75rem; height: 0.75rem; }
+  /* Strona i baza: węższy drut i słupek bazy oddają miejsce ciemnemu polu strony. */
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-headless { grid-template-columns: minmax(0, 1fr) 2rem 4rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-headless .zm-strona { padding: 0.625rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-uklad { gap: 0.375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-uklad i { font-size: 0.8125rem; letter-spacing: -0.045em; }
+}
+
+/* Sieć linków: koło w środku mieści się między bocznymi polami. */
+@container (max-width: 16rem) {
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-siec > b { width: 30cqw; height: 30cqw; margin: -15cqw; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-siec > span { width: 34%; }
+}
+
+/* Dzielnice: ciaśniejsze pigułki, żeby nie wchodziły pod przełącznik Przed i Po. */
+@container (max-width: 15rem) {
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-lokalne { gap: 0.375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-lokalne span { padding: 0.25rem 0.5rem; font-size: var(--t-przypis); }
+  html.stary-uklad.stary-uklad.stary-uklad main .zm-lokalne code { padding: 0.375rem 0.625rem; }
+}
+
+/* Podpis odpowiedzi asystenta: słowo „przykład” nie pęka. */
+html.stary-uklad.stary-uklad.stary-uklad main .rg-zr-odp figcaption span:last-child { flex: none; white-space: nowrap; }
+
+/* Pasek „Twoja firma” na najwęższych telefonach w jednym wierszu. */
+@media (max-width: 22.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .rs-pasek--firma { font-size: var(--t-h4); white-space: nowrap; }
+}
+
+/* Miary scenariusza w dwóch wąskich kolumnach: mniejszy stopień, słowo w całości. */
+@media (min-width: 43.75em) and (max-width: 62.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .sc-miary dd { font-size: var(--t-h4); overflow-wrap: normal; }
+}
+
+/* Dowody z Search Console: w trzech wąskich kolumnach opis i daty stoją pod liczbą, nie obok. */
+@media (min-width: 43.75em) and (max-width: 59.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .dowody-gsc-karta { grid-template-columns: minmax(0, 1fr); }
+  html.stary-uklad.stary-uklad.stary-uklad main .dowody-gsc-liczba { grid-row: auto; margin-bottom: 0.375rem; }
+}
+
+/* Długie niemieckie słowo w pytaniu na telefonie dzielone z łącznikiem. */
+@media (max-width: 24.99875em) {
+  html[lang|='de'].stary-uklad.stary-uklad.stary-uklad main .py-pytanie { hyphens: auto; }
+}

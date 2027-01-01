@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 export default function Zwin({ do: granica = 999, children, ...reszta }) {
   const ref = useRef(null);
   useEffect(() => {
-    if (window.matchMedia(`(max-width: ${granica}.98px)`).matches) ref.current?.removeAttribute('open');
+    if (window.matchMedia(`(max-width: ${(granica + 0.98) / 16}em)`).matches) ref.current?.removeAttribute('open');
   }, [granica]);
   return <details ref={ref} open {...reszta}>{children}</details>;
 }

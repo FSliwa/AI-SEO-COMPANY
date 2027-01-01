@@ -37,7 +37,7 @@
 }
 
 .karta {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 6.875rem;
   min-width: 0;
   max-width: 100%;
 }
@@ -59,7 +59,7 @@
   letter-spacing: -0.02em;
   margin: 1.75rem 0 0.75rem;
   color: var(--w-tusz);
-  scroll-margin-top: 110px;
+  scroll-margin-top: 6.875rem;
 }
 
 .uwaga {

@@ -89,7 +89,7 @@ export default function ReferenzenLiveDe({ liste }) {
         return (
           <RevealItem key={r.id} className="de-ref-karte">
             <div className="de-ref-kopf">
-              <Image unoptimized src={r.logo} alt={r.name} width={r.logoW} height={r.logoH} style={{ height: 'auto', width: 'auto', maxHeight: '34px', maxWidth: '160px', objectFit: 'contain' }} />
+              <Image unoptimized src={r.logo} alt={r.name} width={r.logoW} height={r.logoH} style={{ height: 'auto', width: 'auto', maxHeight: '2.125rem', maxWidth: '10rem', objectFit: 'contain' }} />
               <span className="de-ref-quelle">
                 <span className="de-ref-punkt" data-live={liveAktiv ? '' : undefined} aria-hidden="true" />
                 GSC API

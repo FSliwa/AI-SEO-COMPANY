@@ -25,7 +25,7 @@ export default function Spis({ obrazy, odwrot, children }) {
   const nowy = useRef(false);
   const przed = (e) => {
     const w = e.target.closest?.('.rn-s-gniazdo');
-    nowy.current = e.pointerType !== 'mouse' && Boolean(w) && !w.hasAttribute('data-on') && window.matchMedia('(min-width: 900px)').matches;
+    nowy.current = e.pointerType !== 'mouse' && Boolean(w) && !w.hasAttribute('data-on') && window.matchMedia('(min-width: 56.25em)').matches;
   };
   const stop = (e) => {
     const a = e.target.closest?.('a');
@@ -45,7 +45,7 @@ export default function Spis({ obrazy, odwrot, children }) {
           {obrazy.map((o, i) => o ? (
             <figure key={o.src} data-on={akt === i ? '' : undefined}>
               {/* eslint-disable-next-line @next/next/no-img-element -- gotowe pliki WebP w trzech szerokościach */}
-              <img src={o.src} srcSet={o.srcSet} sizes="(max-width: 899px) 1px, 760px" alt="" width={o.width} height={o.height} loading="lazy" decoding="async" />
+              <img src={o.src} srcSet={o.srcSet} sizes="(min-width: 1921px) 1140px, (max-width: 899px) 1px, 760px" alt="" width={o.width} height={o.height} loading="lazy" decoding="async" />
               <figcaption>{o.podpis}</figcaption>
             </figure>
           ) : null)}

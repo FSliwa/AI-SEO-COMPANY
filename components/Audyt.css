@@ -5,10 +5,10 @@ section.au-obszary.au-obszary { background: #111111; color: #FFFFFF; padding-blo
 .au-obszary .section-header a, .au-obszary .obsz-tresc a { color: #F06A45; text-decoration: underline; text-underline-offset: 3px; }
 .au-obszary .obsz-tresc { color: #CAC6C3; }
 .au-obszary .obsz-tresc strong { color: #FFFFFF; }
-.au-obszary .au-cta { margin-top: 48px; }
+.au-obszary .au-cta { margin-top: 3rem; }
 
 section.au-cena.au-cena { background: #FDF3EE; padding-block: var(--w-odstep) !important; }
-.au-cena h2 { margin: 0 0 var(--o-wstep, 24px); font-size: var(--w-h2-sub); line-height: 1.06; font-weight: 700; letter-spacing: -0.045em; color: #111111; }
-.au-cena h3 { margin: 48px 0 12px; font-size: var(--t-h4); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+.au-cena h2 { margin: 0 0 var(--o-wstep, 1.5rem); font-size: var(--w-h2-sub); line-height: 1.06; font-weight: 700; letter-spacing: -0.045em; color: #111111; }
+.au-cena h3 { margin: 3rem 0 0.75rem; font-size: var(--t-h4); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
 .au-cena .au-tekst { max-width: 66ch; margin: 0; font-size: var(--t-tekst); line-height: 1.65; color: #111111; }
 .au-cena .au-tekst a { color: #B63A18; text-decoration: underline; text-underline-offset: 3px; }

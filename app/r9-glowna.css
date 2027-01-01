@@ -8,15 +8,15 @@
 /* ---------- Kafle wyników: po najechaniu fala podnosi się, po wejściu w okno odsłania się od lewej ---------- */
 
 /* ---------- Usługi: figura zamiast ikonki, lista z liniami zamiast gwiazdek ---------- */
-.header .header-hire-btn > span[aria-hidden='true'] { margin-left: 8px; }
+.header .header-hire-btn > span[aria-hidden='true'] { margin-left: 0.5rem; }
 
 /* ---------- Dlaczego my: obraz w każdej karcie, bez ramek ---------- */
 
 /* Kropka wybranego klienta pulsuje trzy razy i staje: stały ruch odciągał wzrok od wykresu. */
 
 /* ---------- Realizacje i ściana projektów: kolumny idą w różnym tempie razem z przewijaniem ---------- */
-@keyframes sciana-gora { from { transform: translateY(70px); } to { transform: translateY(-10px); } }
-@keyframes sciana-dol { from { transform: translateY(-24px); } to { transform: translateY(44px); } }
+@keyframes sciana-gora { from { transform: translateY(4.375rem); } to { transform: translateY(-0.625rem); } }
+@keyframes sciana-dol { from { transform: translateY(-1.5rem); } to { transform: translateY(2.75rem); } }
 
 /* ---------- Tarcza: pierścienie obracają się z przewijaniem i zatrzymują na swoich miejscach ---------- */
 @keyframes tarcza-obrot { from { transform: rotate(var(--kat)); } }

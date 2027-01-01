@@ -1,13 +1,13 @@
 /* Krzywa klienta w hero podstron (components/TloGory.jsx). Zmienne jak w components/nowa/hero.css. */
-.stary-uklad .tlo-krzywa.strefa-nowa { --baza: 40px; --amp: min(48%, 360px); --x0: 50%; --xk: 65%; position: absolute; inset: 0; z-index: 0; display: block; overflow: clip; pointer-events: none; }
+.stary-uklad .tlo-krzywa.strefa-nowa { --baza: 2.5rem; --amp: min(48%, 22.5rem); --pl: max(0px, calc((100vw - var(--szer)) / 2)); --ps: min(100vw, var(--szer)); --x0: calc(var(--pl) + 0.5 * var(--ps)); --xk: calc(var(--pl) + 0.65 * var(--ps)); position: absolute; inset: 0; z-index: 0; display: block; overflow: clip; pointer-events: none; }
 .tlo-krzywa i { position: absolute; bottom: 0; background: var(--pomarancz); }
 .tlo-krzywa .tk-podstawa { left: 0; right: 0; height: var(--baza); }
 .tlo-krzywa .tk-szczyt { left: calc(var(--xk) - 2px); right: 0; height: calc(var(--baza) + var(--amp)); }
 .stary-uklad .tlo-krzywa svg { position: absolute; left: var(--x0); width: calc(var(--xk) - var(--x0)); max-width: none; bottom: calc(var(--baza) - 1px); height: calc(var(--amp) + 1px); overflow: visible; fill: var(--pomarancz); }
 .stary-uklad .tlo-krzywa .kropka { position: absolute; }
-.stary-uklad .tlo-krzywa .tk-start { left: calc(var(--x0) - 9px); bottom: calc(var(--baza) - 9px); }
-.stary-uklad .tlo-krzywa .tk-koniec { left: calc(var(--xk) - 12px); bottom: calc(var(--baza) + var(--amp) - 12px); width: 26px; height: 26px; border-width: 6px; }
-.stary-uklad .tlo-krzywa .tk-karta { position: absolute; right: max(var(--margines), calc((100vw - 1312px) / 2)); bottom: calc(var(--baza) + var(--amp) - 40px); min-height: 0; margin: 0; }
+.stary-uklad .tlo-krzywa .tk-start { left: calc(var(--x0) - 0.5625rem); bottom: calc(var(--baza) - 0.5625rem); }
+.stary-uklad .tlo-krzywa .tk-koniec { left: calc(var(--xk) - 0.75rem); bottom: calc(var(--baza) + var(--amp) - 0.75rem); width: 1.625rem; height: 1.625rem; border-width: 6px; }
+.stary-uklad .tlo-krzywa .tk-karta { position: absolute; right: max(var(--margines), calc((100vw - var(--szer)) / 2)); bottom: calc(var(--baza) + var(--amp) - 2.5rem); min-height: 0; margin: 0; }
 .stary-uklad .tlo-krzywa .tk-karta .kolo svg { position: static; left: auto; bottom: auto; width: 46%; height: 46%; fill: none; }
 .stary-uklad .tlo-gory-hero { position: relative; overflow: clip; }
 .stary-uklad .tlo-gory-hero > .container { position: relative; z-index: 2; }
@@ -15,8 +15,12 @@
   .tlo-krzywa svg { transform-origin: 50% 100%; animation: tk-rosnie 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 }
 @keyframes tk-rosnie { from { transform: scaleY(0.35); } }
-@media (max-width: 1099.98px) {
-  .stary-uklad .tlo-gory-hero { padding-bottom: 300px; }
-  .stary-uklad .tlo-krzywa.strefa-nowa { --baza: 28px; --amp: 190px; --x0: 8%; --xk: 74%; }
-  .stary-uklad .tlo-krzywa .tk-karta { right: 20px; bottom: calc(var(--baza) + var(--amp) + 18px); }
+@media (max-width: 68.74875em) {
+  .stary-uklad .tlo-gory-hero { padding-bottom: 18.75rem; }
+  .stary-uklad .tlo-krzywa.strefa-nowa { --baza: 1.75rem; --amp: 11.875rem; --x0: 8%; --xk: 74%; }
+  .stary-uklad .tlo-krzywa .tk-karta { right: 1.25rem; bottom: calc(var(--baza) + var(--amp) + 1.125rem); }
 }
+/* Mały laptop: karta stoi nad polem, żeby nie dotykała kropki na końcu krzywej. */
+@media (min-width: 68.75em) and (max-width: 79.99875em) { .stary-uklad .tlo-krzywa .tk-karta { bottom: calc(var(--baza) + var(--amp) + 1.5rem); } }
+/* Powiększone pismo daje krawędzie w połowie piksela, a pod spodem jest biel. Dwa piksele zakładki zamykają szew nad czarnym polem. */
+@media (min-width: 120.0625em) { .stary-uklad .tlo-gory-hero { margin-top: -2px; border-top: 2px solid #111111; } }

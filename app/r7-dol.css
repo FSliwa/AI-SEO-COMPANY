@@ -23,11 +23,11 @@
 
 /* Odstępy sekcji: góra jak inne sekcje strony głównej, dół liczony od szczytów pasma gór (56-64 px nad nimi).
    Grafika ma 5760 × 512 px, górne 25% jest puste, więc szczyty sięgają 6,67% szerokości okna. */
-@media (min-width: 992.02px) {
-  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: calc(56px + 6.67vw) !important; }
+@media (min-width: 62.00125em) {
+  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: calc(3.5rem + 6.67vw) !important; }
 }
-@media (max-width: 992px) {
-  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: 112px !important; }
+@media (max-width: 62em) {
+  html :is(aside, section):is(#kontakt, #contact).contact { padding-bottom: 7rem !important; }
 }
 /* Link ma 44 px pola dotyku, ale nie podnosi wiersza (ujemny margines mieści go w 48 px). */
 /* 320-359 px: etykieta nad wartością, bo w 140 px adres e-mail łamał się w połowie. */
@@ -48,6 +48,6 @@
    ========================================================================== */
 
 /* Logo i przycisk menu stoją na marginesie treści (20 px), także po przewinięciu, gdy pasek staje się pigułką. */
-@media (max-width: 359.98px) {
-  .header { --logo-h: 14px; }
+@media (max-width: 22.49875em) {
+  .header { --logo-h: 0.875rem; }
 }

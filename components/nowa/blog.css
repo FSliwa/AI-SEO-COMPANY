@@ -1,53 +1,53 @@
 @layer sekcje {
   .nb-gora { padding-top: var(--rytm); }
-  .nb-gora .wstep { display: grid; justify-items: start; gap: 16px; }
-  .nb-tematy { display: flex; flex-wrap: wrap; gap: 0 28px; color: var(--czarny); }
+  .nb-gora .wstep { display: grid; justify-items: start; gap: 1rem; }
+  .nb-tematy { display: flex; flex-wrap: wrap; gap: 0 1.75rem; color: var(--czarny); }
 
-  .nb-lista { display: grid; gap: 40px; }
-  .nb-wpis { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: end; gap: 12px 20px; }
-  .nb-obraz { grid-column: 1 / -1; display: grid; place-items: center; overflow: hidden; border-radius: 28px; }
+  .nb-lista { display: grid; gap: 2.5rem; }
+  .nb-wpis { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: end; gap: 0.75rem 1.25rem; }
+  .nb-obraz { grid-column: 1 / -1; display: grid; place-items: center; overflow: hidden; border-radius: 1.75rem; }
   .nb-obraz[data-motyw='pomarancz'] { background: var(--pomarancz); }
   .nb-obraz[data-motyw='brzoskwinia'] { background: var(--brzoskwinia); }
   .nb-wpis--duzy .nb-obraz { aspect-ratio: 16 / 9; }
   .nb-wpis:not(.nb-wpis--duzy) .nb-obraz { aspect-ratio: 16 / 8; }
   .nb-obraz .figura { width: 52%; }
-  .nb-data { grid-column: 1 / -1; margin-top: 10px; font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
+  .nb-data { grid-column: 1 / -1; margin-top: 0.625rem; font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
   .nb-tresc { grid-column: 1 / -1; min-width: 0; }
   .nb-tresc h3 { font-size: var(--t-h4); font-weight: 700; line-height: 1.16; letter-spacing: -0.04em; text-wrap: balance; }
   .nb-wpis--duzy h3 { font-size: var(--t-h3); line-height: 1.08; letter-spacing: -0.045em; }
-  .nb-tresc p { max-width: 60ch; margin-top: 8px; color: var(--drugi); }
-  .nb-czas { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
+  .nb-tresc p { max-width: 60ch; margin-top: 0.5rem; color: var(--drugi); }
+  .nb-czas { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: var(--t-przypis); line-height: 1.5; color: var(--drugi); }
   .nb-czas span:last-child { font-weight: 700; color: var(--czarny); }
-  .nb-strzalka { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: background-color var(--szybko), color var(--szybko), translate var(--norma) var(--luk); }
+  .nb-strzalka { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: background-color var(--szybko), color var(--szybko), translate var(--norma) var(--luk); }
   .nb-strzalka svg { width: 46%; height: 46%; }
 
   /* Cały wpis jest celem: link z tytułu rozciąga się na kafel. */
   .nb-link::after { content: ''; position: absolute; inset: 0; }
   .nb-link:focus-visible { outline: none; }
-  .nb-wpis:has(.nb-link:focus-visible) { outline: 3px solid var(--pomarancz); outline-offset: 8px; border-radius: 28px; }
+  .nb-wpis:has(.nb-link:focus-visible) { outline: 3px solid var(--pomarancz); outline-offset: 8px; border-radius: 1.75rem; }
 
-  .nb-dol { padding-block: clamp(32px, 4vw, 56px) var(--rytm); }
+  .nb-dol { padding-block: clamp(2rem, 4vw, 3.5rem) var(--rytm); }
   .nb-wszystkie { font-size: var(--t-h4); }
 
   /* Telefon: starsze wpisy jako niskie wiersze z małym rysunkiem. */
-  @media (max-width: 699.98px) {
-    .nb-gora .wstep { gap: 8px; }
-    .nb-lista { gap: 24px; }
-    .nb-wpis:not(.nb-wpis--duzy) { grid-template-columns: 88px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
-    .nb-wpis:not(.nb-wpis--duzy) .nb-obraz { grid-column: 1; grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; border-radius: 28px; }
+  @media (max-width: 43.74875em) {
+    .nb-gora .wstep { gap: 0.5rem; }
+    .nb-lista { gap: 1.5rem; }
+    .nb-wpis:not(.nb-wpis--duzy) { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; }
+    .nb-wpis:not(.nb-wpis--duzy) .nb-obraz { grid-column: 1; grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; border-radius: 1.75rem; }
     .nb-wpis:not(.nb-wpis--duzy) .nb-obraz .figura { width: 74%; }
     .nb-wpis:not(.nb-wpis--duzy) :is(.nb-data, .nb-tresc, .nb-czas) { grid-column: 2; margin-top: 0; }
     .nb-wpis:not(.nb-wpis--duzy) .nb-strzalka { display: none; }
     .nb-wpis:not(.nb-wpis--duzy) h3 { font-size: var(--t-wstep); }
     .nb-wpis:not(.nb-wpis--duzy) .nb-tresc p { font-size: var(--t-przypis); line-height: 1.45; }
   }
-  @media (min-width: 900px) {
-    .nb-lista { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 48px clamp(32px, 5vw, 80px); }
+  @media (min-width: 56.25em) {
+    .nb-lista { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); }
     .nb-wpis--duzy { grid-row: 1 / span 2; }
     .nb-wpis--duzy .nb-obraz { aspect-ratio: 16 / 10; }
   }
-  @media (min-width: 1200px) {
-    .nb-wpis:not(.nb-wpis--duzy) { grid-template-columns: 200px minmax(0, 1fr) auto; column-gap: 28px; }
+  @media (min-width: 75em) {
+    .nb-wpis:not(.nb-wpis--duzy) { grid-template-columns: 12.5rem minmax(0, 1fr) auto; column-gap: 1.75rem; }
     .nb-wpis:not(.nb-wpis--duzy) .nb-obraz { grid-column: 1; grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; }
     .nb-wpis:not(.nb-wpis--duzy) .nb-obraz .figura { width: 74%; }
     .nb-wpis:not(.nb-wpis--duzy) :is(.nb-data, .nb-tresc) { grid-column: 2 / -1; margin-top: 0; }
@@ -59,7 +59,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .nb-wpis:hover .figura { scale: 1.06; }
-    .nb-wpis:hover .nb-strzalka { translate: 6px 0; background: var(--pomarancz); color: var(--czarny); }
-    .nb-wpis:hover h3 a { text-decoration: underline; text-decoration-color: var(--pomarancz); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+    .nb-wpis:hover .nb-strzalka { translate: 0.375rem 0; background: var(--pomarancz); color: var(--czarny); }
+    .nb-wpis:hover h3 a { text-decoration: underline; text-decoration-color: var(--pomarancz); text-decoration-thickness: 3px; text-underline-offset: 0.3125rem; }
   }
 }

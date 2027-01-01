@@ -140,7 +140,7 @@ export default function ChecklistForm({
         <form onSubmit={onSubmit} className="um-form">
           <label htmlFor={`${idPrefiks}-email`} className="um-form-etykieta">{etykieta}</label>
           <input id={`${idPrefiks}-email`} name="email" type="email" required maxLength={200} placeholder={en ? EN.placeholder : 'ty@firma.pl'} className="um-form-pole" />
-          <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+          <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-624.9375rem', width: 1, height: 1, opacity: 0 }} />
           <label className="um-form-zgoda">
             <input type="checkbox" name="consent" required />
             <span>

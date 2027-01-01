@@ -38,7 +38,7 @@ export default function Portfolio({ lang }) {
               {rzad.map((k) => {
                 const z = ZRZUTY[k];
                 return (
-                  <li key={k} data-nazwa={NAZWY[k]}>
+                  <li key={k} data-nazwa={NAZWY[k]} style={{ '--proporcja': +(z.w / z.h).toFixed(4) }}>
                     <Image unoptimized src={(lang === 'en' && z.srcEn) || z.src} alt={lang === 'pl' ? z.alt : z.altEn} width={z.w} height={z.h} />
                   </li>
                 );

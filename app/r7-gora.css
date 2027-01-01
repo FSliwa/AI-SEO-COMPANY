@@ -23,7 +23,7 @@
 /* Tablet (600-899 px), dwa kafle w rzędzie: proporcje jak na komputerze. Układ telefonu dawał tu kafle 358 x 320 px
    i liczby większe od H1. */
 /* Okres na kaflu nie schodzi poniżej 13 px (przy czterech wąskich kaflach miał 12 px). */
-@media (min-width: 600px) and (max-width: 899.98px) {
+@media (min-width: 37.5em) and (max-width: 56.24875em) {
   .glowna .kafle-wynikow { gap: var(--g-przerwa); }
 }
 
@@ -48,7 +48,7 @@
 
 /* „Dlaczego my”: krótsze przejście z czerni, grafika podciągnięta tak, żeby etykieta stała na jasnym tle. */
 .glowna #why-us.why-us { padding-top: var(--r7-wu-gora) !important; background-position: center calc(-1 * max(9vw, 24vw - var(--r7-wu-gora))) !important; }
-.glowna #why-us.why-us::before { height: calc(var(--r7-wu-gora) + 8px); }
+.glowna #why-us.why-us::before { height: calc(var(--r7-wu-gora) + 0.5rem); }
 
 /* ==========================================================================
    USŁUGI
@@ -64,7 +64,7 @@
    przylegała do ostatniego wiersza poprzedniego. */
 
 /* Telefon: H2 ma 12 słów i przy 32 px zajmował 8 wierszy na 320 px. Rozmiar dalej idzie z --w-h2, tu z niższą wartością. */
-@media (max-width: 479.98px) {
+@media (max-width: 29.99875em) {
   .glowna #why-us { --w-h2: var(--t-h2); }
   .glowna #why-us .section-header.section-header > h2 { line-height: 1.12 !important; }
 }

@@ -1,46 +1,46 @@
 /* Filary usługi: components/service/ServiceCarousel.jsx */
 .filary { padding-block: var(--w-odstep); overflow: clip; }
-.fl { display: grid; gap: 16px; }
-.fl-pole { display: flex; flex-direction: column; gap: 28px; min-width: 0; padding: 28px 20px 20px; border-radius: 28px; background: var(--fi-tlo); color: var(--fi-tekst); }
+.fl { display: grid; gap: 1rem; }
+.fl-pole { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; padding: 1.75rem 1.25rem 1.25rem; border-radius: 1.75rem; background: var(--fi-tlo); color: var(--fi-tekst); }
 .fl-pole[data-motyw='noc'] { --fi-tlo: #111111; --fi-tekst: #FFFFFF; --fi-tekst-2: #CAC6C3; }
 .fl-pole[data-motyw='pomarancz'] { --fi-tlo: #E1532C; --fi-tekst: #111111; --fi-tekst-2: #111111; }
 .fl-pole[data-motyw='brzoskwinia'] { --fi-tlo: #FBE6DD; --fi-tekst: #111111; --fi-tekst-2: #111111; }
 .fl-tresc { min-width: 0; }
-.fl-pole .fl-etykieta { margin: 0 0 12px; font-size: var(--t-tekst); line-height: 1.4; font-weight: 600; color: var(--fi-tekst-2); }
+.fl-pole .fl-etykieta { margin: 0 0 0.75rem; font-size: var(--t-tekst); line-height: 1.4; font-weight: 600; color: var(--fi-tekst-2); }
 .fl-metryka { font-size: var(--t-h2); line-height: 1.02; font-weight: 700; letter-spacing: -0.055em; text-wrap: balance; overflow-wrap: break-word; }
-.fl-pole h3 { margin: 16px 0 8px !important; font-size: var(--t-h4); line-height: 1.2; font-weight: 700; letter-spacing: -0.03em; color: inherit; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: var(--dziel); }
+.fl-pole h3 { margin: 1rem 0 0.5rem !important; font-size: var(--t-h4); line-height: 1.2; font-weight: 700; letter-spacing: -0.03em; color: inherit; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: var(--dziel); }
 .fl-pole .fl-opis { margin: 0; max-width: 52ch; font-size: var(--t-tekst); line-height: 1.6; color: var(--fi-tekst-2); }
 .fl-przedmiot { margin-top: auto; min-width: 0; }
-@media (min-width: 640px) {
-  .fl-pole { padding: 32px; }
+@media (min-width: 40em) {
+  .fl-pole { padding: 2rem; }
 }
-@media (min-width: 640px) and (max-width: 899.98px) {
+@media (min-width: 40em) and (max-width: 56.24875em) {
   .fl-pole { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .fl { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .fl-pole { grid-column: span 6; }
   .fl[data-ile='3'] .fl-pole { grid-column: span 4; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) { grid-column: span 7; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(2), :nth-child(3)) { grid-column: span 5; }
 }
-@media (min-width: 1200px) {
-  .fl-pole { padding: 40px; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+@media (min-width: 75em) {
+  .fl-pole { padding: 2.5rem; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: stretch; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-tresc { display: flex; flex-direction: column; }
   /* Biały przedmiot bierze całą wysokość kafla, więc pod nim nie zostaje pusta czerń. */
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot { display: grid; margin-top: 0; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm { grid-template-rows: 1fr auto; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-scena { align-self: center; margin: 24px 24px 8px; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-scena:is(.zm-scena--progi, :has(.zm-ttfb)) { align-self: stretch; height: auto; min-height: 232px; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-scena { align-self: center; margin: 1.5rem 1.5rem 0.5rem; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-scena:is(.zm-scena--progi, :has(.zm-ttfb)) { align-self: stretch; height: auto; min-height: 14.5rem; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-scena--progi { align-content: space-evenly; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-prog { grid-template-columns: 52px minmax(0, 1fr) 84px; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-prog { grid-template-columns: 3.25rem minmax(0, 1fr) 5.25rem; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-prog b { font-size: var(--t-wstep); letter-spacing: -0.03em; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-prog em { font-size: var(--t-tekst); }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-ttfb { gap: 32px; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-ttfb { gap: 2rem; }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-ttfb b { font-size: var(--t-h2); }
   .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-ttfb em { font-size: var(--t-tekst); }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-os { height: 72px; border-radius: 28px; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-os i { border-radius: 28px; }
-  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-fale i { height: 48px; border-radius: 12px; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-os { height: 4.5rem; border-radius: 1.75rem; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-os i { border-radius: 1.75rem; }
+  .fl[data-ile='4'] .fl-pole:is(:nth-child(1), :nth-child(4)) .fl-przedmiot > .zm .zm-fale i { height: 3rem; border-radius: 0.75rem; }
 }

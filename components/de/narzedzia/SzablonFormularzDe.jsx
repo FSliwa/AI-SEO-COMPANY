@@ -11,7 +11,7 @@ import { Link } from '@/i18n/routing';
 import { track } from '@/lib/track';
 import { SIEDZIBA } from '@/lib/firma';
 
-const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1px solid rgba(17, 17, 17, 0.15)', fontSize: 'var(--t-tekst)', background: '#FFFFFF', color: 'var(--w-tusz)' };
+const field = { width: '100%', padding: '0.8rem 1rem', borderRadius: '0.75rem', border: '1px solid rgba(17, 17, 17, 0.15)', fontSize: 'var(--t-tekst)', background: '#FFFFFF', color: 'var(--w-tusz)' };
 
 export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, idPrefiks, etykieta, przycisk, komunikatOk, przedmiot, cta, kategoria = 'Template' }) {
   const [state, setState] = useState({ status: 'idle', error: null });
@@ -54,7 +54,7 @@ export default function SzablonFormularzDe({ endpoint, plik, plikPdfDe, plan, id
     <form onSubmit={onSubmit} style={{ display: 'grid', gap: '0.9rem' }}>
       <label htmlFor={`${idPrefiks}-email`} style={{ fontWeight: 600, color: 'var(--color-text-dark)' }}>{etykieta}</label>
       <input id={`${idPrefiks}-email`} name="email" type="email" required {...WALID_DE} maxLength={200} placeholder="sie@firma.de" style={field} />
-      <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      <input name="nick" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-624.9375rem', width: 1, height: 1, opacity: 0 }} />
       <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontSize: '0.875rem', lineHeight: 1.5, color: 'var(--color-text-main)' }}>
         <input type="checkbox" name="consent" required {...WALID_DE} style={{ marginTop: '0.25rem', width: 18, height: 18, flexShrink: 0 }} />
         <span>

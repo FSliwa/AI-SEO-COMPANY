@@ -148,7 +148,7 @@ export default async function ArticleCennikPage({ params }) {
 
           <div className="article-content">
               <AnswerBox etykieta="Short answer">
-                In 2026, our review of 17 Polish SEO agencies (as of November 4, 2026) shows published entry rates from PLN 490 net/month for Google Business Profile-only plans to PLN 4,000+ net/month for full-site retainers. At AI SEO COMPANY, full monthly SEO packages cost €450-€590 net per month (PLN 1,900-2,500 net) with cancel-anytime terms.
+                In 2026, our review of 17 Polish SEO agencies (as of November 4, 2026) shows published entry rates from PLN 490 net/month for Google Business Profile-only plans to PLN 4,000+ net/month for full-site retainers. At AI SEO COMPANY, full monthly SEO packages cost €450-€590 net per month (PLN 1,900-2,500 net) with cancellation at the end of the paid period.
               </AnswerBox>
               <p style={{ padding: '1rem 1.25rem', backgroundColor: 'var(--w-papier-2)', borderLeft: '3px solid var(--color-primary)', borderRadius: '0 12px 12px 0', margin: '0 0 1.75rem' }}>
                 Looking for transparent monthly deliverables and exact rates right away? Compare our <Link href="/cennik-pozycjonowania" style={{ color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'underline' }}>SEO pricing packages from €450/month</Link> with month-to-month billing and no lock-in contracts.

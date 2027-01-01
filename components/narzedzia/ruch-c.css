@@ -39,7 +39,7 @@
   .mak-ramka:not([data-gotowa]) iframe { opacity: 0; }
   .mak-ramka:not([data-gotowa]) .mak-ramka-szk { display: block; }
   .mak-ramka-szk {
-    position: absolute; inset: 34px 0 0; pointer-events: none;
+    position: absolute; inset: 2.125rem 0 0; pointer-events: none;
     background: linear-gradient(180deg, var(--w-papier, #FFFFFF) 0%, var(--w-papier-2, #FDF3EE) 100%);
   }
   .mak-ramka-szk::after {
@@ -54,7 +54,7 @@
   @keyframes mak-panel { from { opacity: 0; } }
 }
 /* atrapa makiety rezerwuje wysokość pełnej treści (CLS kroku bramki) */
-.mak-zablok .narz-makieta-atrapa div { min-height: 120px; }
+.mak-zablok .narz-makieta-atrapa div { min-height: 7.5rem; }
 
 /* ---------- Widoczność AI ---------- */
 /* atrapa odpowiedzi: wiersze o wysokości zbliżonej do prawdziwych (CLS kroku bramki) */
@@ -75,7 +75,7 @@
   /* przesunięty link: krótkie podświetlenie (opacity nakładki, bez zmiany układu) */
   .llms-wiersz { position: relative; }
   .llms-wiersz[data-przesuniety]::before {
-    content: ''; position: absolute; inset: 0 -0.4rem; border-radius: 12px; pointer-events: none;
+    content: ''; position: absolute; inset: 0 -0.4rem; border-radius: 0.75rem; pointer-events: none;
     background: rgba(225, 83, 44, 0.1); animation: llms-podswietl var(--r-d-wej) var(--r-ease) both;
   }
   @keyframes llms-podswietl { 0% { opacity: 1; } 100% { opacity: 0; } }

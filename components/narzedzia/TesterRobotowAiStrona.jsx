@@ -199,7 +199,7 @@ export function TesterRobotowAiStrona({ locale = 'pl' } = {}) {
                   ? 'Zero email gate: every metric, diagnostic table and generated configuration file is unlocked immediately.'
                   : 'Zero bramki e-mail: pełną macierz 15 botów, diagnozę SSR i wygenerowany plik robots.txt pobierasz od razu.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

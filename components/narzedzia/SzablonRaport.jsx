@@ -109,7 +109,7 @@ const FLAGI = [
   ['Dane tylko w PDF', 'Raport nie zastąpi dostępu do Search Console i Analytics na Twoim koncie. Bez niego po zakończeniu umowy zostajesz bez historii danych.'],
 ];
 
-const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '28px', boxShadow: 'var(--w-cien-okno)' };
+const obraz = { width: '100%', height: 'auto', display: 'block', borderRadius: '1.75rem', boxShadow: 'var(--w-cien-okno)' };
 
 export default function SzablonRaport({ locale = 'pl' }) {
   if (locale === 'en') return <RaportEn />;
@@ -305,7 +305,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
                 alt="Przegląd miesiąca w demo panelu klienta: komentarz opiekuna w trzech częściach i kafelki z zapytaniami od klientów, kliknięciami z Google, frazami w TOP 3 i średnią pozycją"
                 width={1269}
                 height={1025}
-                sizes="(max-width: 900px) 100vw, 860px"
+                sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
               <figcaption className="sz-przypis">Przegląd miesiąca w panelu klienta. Dane przykładowe.</figcaption>
@@ -319,7 +319,7 @@ export default function SzablonRaport({ locale = 'pl' }) {
                 alt="Zakładka Raporty w demo panelu klienta: lista raportów miesięcznych PDF z liczbą zapytań i kliknięć oraz audyt startowy, każdy z przyciskiem pobrania"
                 width={1269}
                 height={830}
-                sizes="(max-width: 900px) 100vw, 860px"
+                sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
               <figcaption className="sz-przypis">Lista raportów PDF w panelu klienta. Dane przykładowe.</figcaption>
@@ -629,7 +629,7 @@ function RaportEn() {
                 alt="Monthly overview in the client portal demo: the account manager's comment in three parts and tiles with customer inquiries, clicks from Google, keywords in the top 3 and the average position"
                 width={1269}
                 height={1025}
-                sizes="(max-width: 900px) 100vw, 860px"
+                sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
               <figcaption className="sz-przypis">Monthly overview in the client portal (sample data).</figcaption>
@@ -643,7 +643,7 @@ function RaportEn() {
                 alt="Reports tab in the client portal demo: a list of monthly PDF reports with the number of inquiries and clicks, plus the starting audit, each with a download button"
                 width={1269}
                 height={830}
-                sizes="(max-width: 900px) 100vw, 860px"
+                sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px"
                 style={obraz}
               />
               <figcaption className="sz-przypis">List of PDF reports in the client portal (sample data).</figcaption>

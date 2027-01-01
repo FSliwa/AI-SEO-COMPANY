@@ -1,130 +1,130 @@
 /* Kontakt: pomarańczowe pole, czarny telefon i biały arkusz. Przedrostek nk-. */
 @layer sekcje {
-  .nk { --blad: #B3261E; padding-block: clamp(56px, 6vw, 88px) clamp(40px, 4vw, 64px); }
-  .nk-uklad { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "glowa" "arkusz" "lista" "ekran" "dane"; row-gap: 40px; }
-  .nk .nk-glowa { grid-area: glowa; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 0; }
+  .nk { --blad: #B3261E; padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 4rem); }
+  .nk-uklad { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "glowa" "arkusz" "lista" "ekran" "dane"; row-gap: 2.5rem; }
+  .nk .nk-glowa { grid-area: glowa; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 0; }
   .nk .nk-glowa .tytul-h { max-width: none; font-size: var(--t-h2); line-height: 1; letter-spacing: -0.05em; }
   .nk .nk-glowa .tytul-h { white-space: pre-line; }
   .nk .nk-glowa:has(.tytul-nad) > .wstep { max-width: 46ch; padding-top: 0; }
   .nk-razem { white-space: nowrap; }
 
   /* ---------- Arkusz formularza ---------- */
-  .nk-arkusz { --drugi: var(--szary); --kreska: var(--linia); grid-area: arkusz; position: relative; display: flex; flex-direction: column; padding: clamp(32px, 4vw, 56px) clamp(22px, 4vw, 56px); border-radius: 28px; background: var(--bialy); }
+  .nk-arkusz { --drugi: var(--szary); --kreska: var(--linia); grid-area: arkusz; position: relative; display: flex; flex-direction: column; padding: clamp(2rem, 4vw, 3.5rem) clamp(1.375rem, 4vw, 3.5rem); border-radius: 1.75rem; background: var(--bialy); }
   .nk-formularz { display: flex; flex: 1; flex-direction: column; }
-  .nk-obietnica { display: flex; gap: 12px; margin-bottom: 36px; font-size: var(--t-tekst); font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
-  .nk-obietnica::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: 0.34em; border-radius: 50%; background: var(--pomarancz); }
-  .nk-komunikaty { scroll-margin-top: 110px; }
-  .nk-pola:not([hidden]) { display: flex; flex: 1; flex-direction: column; gap: 28px; }
+  .nk-obietnica { display: flex; gap: 0.75rem; margin-bottom: 2.25rem; font-size: var(--t-tekst); font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .nk-obietnica::before { content: ''; flex: none; width: 0.75rem; height: 0.75rem; margin-top: 0.34em; border-radius: 50%; background: var(--pomarancz); }
+  .nk-komunikaty { scroll-margin-top: 6.875rem; }
+  .nk-pola:not([hidden]) { display: flex; flex: 1; flex-direction: column; gap: 1.75rem; }
 
   .nk-pole { display: flex; flex-direction: column; }
   .nk-pole:has(textarea) { flex: 1; }
   .nk-etykieta { font-size: var(--t-tekst); font-weight: 600; line-height: 1.4; color: var(--szary); }
   .nk-opcja { font-weight: 500; }
   .nk .nk-wpis {
-    display: block; width: 100%; min-height: 54px; padding: 8px 0 10px; border: 0; border-bottom: 2px solid var(--czarny); border-radius: 0; background-color: transparent;
+    display: block; width: 100%; min-height: 3.375rem; padding: 0.5rem 0 0.625rem; border: 0; border-bottom: 2px solid var(--czarny); border-radius: 0; background-color: transparent;
     font-size: var(--t-wstep); line-height: 1.4; letter-spacing: -0.015em; text-overflow: ellipsis; outline: 2px solid transparent; outline-offset: 6px;
     transition: border-color var(--szybko), box-shadow var(--szybko);
   }
-  .nk textarea.nk-wpis { flex: 1; min-height: 112px; resize: vertical; }
+  .nk textarea.nk-wpis { flex: 1; min-height: 7rem; resize: vertical; }
   .nk .nk-wpis::placeholder { color: #767676; }
   .nk .nk-wpis:focus { border-bottom-color: var(--pomarancz); box-shadow: 0 2px 0 var(--pomarancz); }
   .nk .nk-wpis[aria-invalid="true"] { border-bottom-color: var(--blad); box-shadow: 0 2px 0 var(--blad); }
-  .nk .nk-wybor { appearance: none; padding-right: 36px; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 4px center / 20px; }
-  .nk-blad { margin-top: 10px; font-size: var(--t-tekst); font-weight: 600; line-height: 1.4; color: var(--blad); }
+  .nk .nk-wybor { appearance: none; padding-right: 2.25rem; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 0.25rem center / 1.25rem; }
+  .nk-blad { margin-top: 0.625rem; font-size: var(--t-tekst); font-weight: 600; line-height: 1.4; color: var(--blad); }
 
-  .nk-wiecej summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
-  .nk-plus { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk); }
-  .nk-plus svg { width: 18px; height: 18px; }
+  .nk-wiecej summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .nk-plus { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--czarny); color: var(--bialy); transition: rotate var(--norma) var(--luk); }
+  .nk-plus svg { width: 1.125rem; height: 1.125rem; }
   .nk-wiecej[open] .nk-plus { rotate: 45deg; }
-  .nk-wiecej-pola { display: grid; gap: 24px; padding-top: 20px; }
-  .nk-pulapka { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nk-wiecej-pola { display: grid; gap: 1.5rem; padding-top: 1.25rem; }
+  .nk-pulapka { position: absolute; left: -625rem; width: 1px; height: 1px; overflow: hidden; }
 
   .nk-rodo { max-width: 37em; font-size: var(--t-przypis); line-height: 1.6; color: var(--szary); }
   .nk-rodo a { font-weight: 600; color: var(--czarny); text-decoration: underline; text-underline-offset: 3px; }
-  .nk .nk-wyslij { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 100%; min-height: 76px; padding-left: 32px; font-size: var(--t-h4); }
-  .nk-wyslij .kolo { width: 60px; height: 60px; }
-  .nk-wyslij .kolo svg { width: 24px; height: 24px; }
+  .nk .nk-wyslij { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 100%; min-height: 4.75rem; padding-left: 2rem; font-size: var(--t-h4); }
+  .nk-wyslij .kolo { width: 3.75rem; height: 3.75rem; }
+  .nk-wyslij .kolo svg { width: 1.5rem; height: 1.5rem; }
   .nk-wyslij:disabled { opacity: 0.7; cursor: not-allowed; }
-  .nk-potem { max-width: 37em; margin-inline: auto; text-wrap: balance; margin-top: -12px; font-size: var(--t-przypis); line-height: 1.5; color: var(--szary); text-align: center; }
+  .nk-potem { max-width: 37em; margin-inline: auto; text-wrap: balance; margin-top: -0.75rem; font-size: var(--t-przypis); line-height: 1.5; color: var(--szary); text-align: center; }
 
-  .nk-awaria { margin-bottom: 28px; padding: 18px 22px; border: 2px solid var(--blad); border-radius: 28px; font-weight: 700; line-height: 1.45; color: var(--blad); }
-  .nk-sukces { display: grid; justify-items: start; align-content: center; gap: 32px; min-height: clamp(340px, 46svh, 480px); outline: 2px solid transparent; }
-  .nk-sukces-znak { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--pomarancz); color: var(--czarny); }
-  .nk-sukces-znak svg { width: 46px; height: 46px; stroke-width: 3; }
+  .nk-awaria { margin-bottom: 1.75rem; padding: 1.125rem 1.375rem; border: 2px solid var(--blad); border-radius: 1.75rem; font-weight: 700; line-height: 1.45; color: var(--blad); }
+  .nk-sukces { display: grid; justify-items: start; align-content: center; gap: 2rem; min-height: clamp(21.25rem, 46svh, 30rem); outline: 2px solid transparent; }
+  .nk-sukces-znak { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: var(--pomarancz); color: var(--czarny); }
+  .nk-sukces-znak svg { width: 2.875rem; height: 2.875rem; stroke-width: 3; }
   .nk-sukces p { max-width: 20ch; font-size: var(--t-h3); font-weight: 700; line-height: 1.18; letter-spacing: -0.04em; }
   .nk-jeszcze { justify-self: start; }
 
   /* ---------- Lista ---------- */
   .nk-lista { grid-area: lista; }
-  .nk-lista-tytul { margin-bottom: 16px; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
-  .nk-lista li { position: relative; padding: 14px 0 14px 42px; border-top: 1px solid var(--kreska); line-height: 1.45; }
-  .nk-lista li::before { content: ''; position: absolute; top: 13px; left: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--czarny); }
-  .nk-lista li::after { content: ''; position: absolute; top: 19px; left: 9px; width: 8px; height: 13px; border: solid var(--bialy); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+  .nk-lista-tytul { margin-bottom: 1rem; font-size: var(--t-h4); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+  .nk-lista li { position: relative; padding: 0.875rem 0 0.875rem 2.625rem; border-top: 1px solid var(--kreska); line-height: 1.45; }
+  .nk-lista li::before { content: ''; position: absolute; top: 0.8125rem; left: 0; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--czarny); }
+  .nk-lista li::after { content: ''; position: absolute; top: 1.1875rem; left: 0.5625rem; width: 0.5rem; height: 0.8125rem; border: solid var(--bialy); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
 
   /* ---------- Telefon: ekran połączenia leży na polu ---------- */
-  .nk-ekran { grid-area: ekran; position: relative; display: flex; flex-direction: column; align-items: center; justify-self: center; width: 100%; max-width: 440px; min-height: 480px; padding: 18px 24px 32px; border-radius: 28px; background: var(--czarny); color: var(--bialy); text-align: center; }
-  .nk-wyspa { width: 108px; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
-  .nk-portret { width: 160px; height: 160px; margin-top: 24px; overflow: hidden; border-radius: 50%; background: var(--pomarancz); }
+  .nk-ekran { grid-area: ekran; position: relative; display: flex; flex-direction: column; align-items: center; justify-self: center; width: 100%; max-width: 27.5rem; min-height: 30rem; padding: 1.125rem 1.5rem 2rem; border-radius: 1.75rem; background: var(--czarny); color: var(--bialy); text-align: center; }
+  .nk-wyspa { width: 6.75rem; height: 1.875rem; border-radius: 62.4375rem; background: rgba(255, 255, 255, 0.12); }
+  .nk-portret { width: 10rem; height: 10rem; margin-top: 1.5rem; overflow: hidden; border-radius: 50%; background: var(--pomarancz); }
   .nk-portret img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 100%; scale: 1.08; }
-  .nk-osoba { margin-top: 22px; font-size: var(--t-wstep); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary-jasny); }
+  .nk-osoba { margin-top: 1.375rem; font-size: var(--t-wstep); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--szary-jasny); }
   .nk-numer { margin-top: 2px; font-size: var(--t-h3); font-weight: 700; line-height: 1.1; letter-spacing: -0.055em; white-space: nowrap; }
   .nk-numer--dlugi { font-size: var(--t-h3); line-height: 1.5; }
-  .nk .nk-dzwon { display: grid; justify-items: center; gap: 14px; margin-top: auto; padding-top: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; outline: 2px solid transparent; }
-  .nk-dzwon::after { content: ''; position: absolute; inset: 0; border-radius: 28px; }
+  .nk .nk-dzwon { display: grid; justify-items: center; gap: 0.875rem; margin-top: auto; padding-top: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; outline: 2px solid transparent; }
+  .nk-dzwon::after { content: ''; position: absolute; inset: 0; border-radius: 1.75rem; }
   .nk .nk-dzwon:focus-visible::after { outline: 3px solid var(--bialy); outline-offset: -10px; }
-  .nk-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 92px; height: 92px; transition: scale var(--szybko) var(--luk); }
-  .nk-dzwon .kolo svg { width: 38px; height: 38px; }
+  .nk-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 5.75rem; height: 5.75rem; transition: scale var(--szybko) var(--luk); }
+  .nk-dzwon .kolo svg { width: 2.375rem; height: 2.375rem; }
   .nk-dzwon:active .kolo { scale: 0.95; }
   @media (hover: hover) and (pointer: fine) { .nk-dzwon:hover .kolo { scale: 1.07; } }
 
   /* ---------- Dane firmy: jeden rząd na dole pola ---------- */
-  .nk-dane { grid-area: dane; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px 32px; padding-top: 28px; border-top: 2px solid var(--czarny); line-height: 1.45; }
-  .nk-dane dt { margin-bottom: 4px; font-size: var(--t-przypis); font-weight: 700; }
-  .nk-dane a { display: inline-block; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .nk-dane { grid-area: dane; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 1.25rem 2rem; padding-top: 1.75rem; border-top: 2px solid var(--czarny); line-height: 1.45; }
+  .nk-dane dt { margin-bottom: 0.25rem; font-size: var(--t-przypis); font-weight: 700; }
+  .nk-dane a { display: inline-block; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25rem; overflow-wrap: anywhere; }
 
   /* Telefon: ciaśniej. Sekcja ma być na tyle niska, żeby 25% mieściło się na ekranie 375 × 667 (zdarzenie view_contact_section). */
-  @media (max-width: 699.98px) {
-    .nk { padding-block: 48px 24px; }
-    .nk-uklad { row-gap: 28px; }
-    .nk .nk-glowa { gap: 12px; }
-    .nk-arkusz { margin-inline: -6px; padding: 28px 20px; border-radius: 28px; }
-    .nk-obietnica { margin-bottom: 22px; font-size: var(--t-tekst); }
-    .nk-pola:not([hidden]) { gap: 20px; }
-    .nk textarea.nk-wpis { min-height: 88px; }
+  @media (max-width: 43.74875em) {
+    .nk { padding-block: 3rem 1.5rem; }
+    .nk-uklad { row-gap: 1.75rem; }
+    .nk .nk-glowa { gap: 0.75rem; }
+    .nk-arkusz { margin-inline: -0.375rem; padding: 1.75rem 1.25rem; border-radius: 1.75rem; }
+    .nk-obietnica { margin-bottom: 1.375rem; font-size: var(--t-tekst); }
+    .nk-pola:not([hidden]) { gap: 1.25rem; }
+    .nk textarea.nk-wpis { min-height: 5.5rem; }
     .nk .nk-wpis { font-size: var(--t-tekst); }
     .nk-rodo { line-height: 1.5; }
-    .nk .nk-wyslij { gap: 10px; min-height: 68px; padding-left: 22px; font-size: var(--t-tekst); letter-spacing: -0.03em; }
-    .nk-wyslij .kolo { width: 52px; height: 52px; }
-    .nk-potem { max-width: 37em; margin-inline: auto; margin-top: -8px; }
-    .nk-lista li { padding-block: 10px; }
-    .nk-lista li::before { top: 9px; }
-    .nk-lista li::after { top: 15px; }
+    .nk .nk-wyslij { gap: 0.625rem; min-height: 4.25rem; padding-left: 1.375rem; font-size: var(--t-tekst); letter-spacing: -0.03em; }
+    .nk-wyslij .kolo { width: 3.25rem; height: 3.25rem; }
+    .nk-potem { max-width: 37em; margin-inline: auto; margin-top: -0.5rem; }
+    .nk-lista li { padding-block: 0.625rem; }
+    .nk-lista li::before { top: 0.5625rem; }
+    .nk-lista li::after { top: 0.9375rem; }
     /* Telefon: karta połączenia w dwóch wierszach zamiast pełnego ekranu. */
-    .nk-ekran { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; justify-items: start; gap: 0 16px; min-height: 0; padding: 20px; border-radius: 28px; text-align: left; }
+    .nk-ekran { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; justify-items: start; gap: 0 1rem; min-height: 0; padding: 1.25rem; border-radius: 1.75rem; text-align: left; }
     .nk-wyspa { display: none; }
-    .nk-portret { grid-row: 1 / 3; width: 72px; height: 72px; margin: 0; }
+    .nk-portret { grid-row: 1 / 3; width: 4.5rem; height: 4.5rem; margin: 0; }
     .nk-osoba { align-self: end; margin: 0; }
     .nk-numer { align-self: start; margin: 0; font-size: var(--t-h3); }
     .nk-numer--dlugi { font-size: var(--t-wstep); }
-    .nk .nk-dzwon { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid var(--kreska); }
-    .nk-dzwon::after { border-radius: 28px; }
-    .nk-dzwon .kolo { width: 52px; height: 52px; }
-    .nk-dzwon .kolo svg { width: 22px; height: 22px; }
-    .nk-dane { gap: 14px; padding-top: 20px; font-size: var(--t-tekst); }
+    .nk .nk-dzwon { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.875rem; margin-top: 1rem; padding-top: 1rem; border-top: 1.5px solid var(--kreska); }
+    .nk-dzwon::after { border-radius: 1.75rem; }
+    .nk-dzwon .kolo { width: 3.25rem; height: 3.25rem; }
+    .nk-dzwon .kolo svg { width: 1.375rem; height: 1.375rem; }
+    .nk-dane { gap: 0.875rem; padding-top: 1.25rem; font-size: var(--t-tekst); }
     .nk-dane dt { margin-bottom: 0; }
-    .nk-dane a { margin-block: -12px; padding-block: 12px; }
+    .nk-dane a { margin-block: -0.75rem; padding-block: 0.75rem; }
   }
-  @media (min-width: 700px) and (max-width: 1099.98px) {
-    .nk-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); grid-template-areas: "glowa glowa" "arkusz arkusz" "lista ekran" "dane dane"; column-gap: 40px; }
+  @media (min-width: 43.75em) and (max-width: 68.74875em) {
+    .nk-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem); grid-template-areas: "glowa glowa" "arkusz arkusz" "lista ekran" "dane dane"; column-gap: 2.5rem; }
     .nk-lista { align-self: center; }
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     /* Po lewej nagłówek, lista i telefon, po prawej arkusz od samej góry: równe górą i dołem. */
-    .nk-uklad { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "glowa arkusz" "lista arkusz" "ekran arkusz" "dane dane"; column-gap: clamp(48px, 6vw, 96px); }
+    .nk-uklad { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "glowa arkusz" "lista arkusz" "ekran arkusz" "dane dane"; column-gap: clamp(3rem, 6vw, 6rem); }
     .nk .nk-glowa { margin-bottom: 0; }
     .nk-ekran { align-self: end; justify-self: start; }
     .nk-arkusz:has(.nk-sukces) { align-self: start; }
-    .nk-dane { grid-template-columns: repeat(5, auto); justify-content: space-between; margin-top: 24px; }
+    .nk-dane { grid-template-columns: repeat(5, auto); justify-content: space-between; margin-top: 1.5rem; }
     .nk-dane dd { max-width: 24ch; }
     .nk-dane dd:has(a) { max-width: none; white-space: nowrap; }
   }
@@ -141,7 +141,7 @@
   @keyframes nk-obrot { to { rotate: 1turn; } }
   @keyframes nk-wyskok { from { scale: 0; } }
   @keyframes nk-rysuj { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -20% -20% 0); } }
-  @keyframes nk-dojdz { from { opacity: 0; translate: 0 12px; } }
+  @keyframes nk-dojdz { from { opacity: 0; translate: 0 0.75rem; } }
   @media (forced-colors: active) {
     .nk .nk-wpis:focus { outline: 2px solid CanvasText; }
     .nk-ekran { border: 2px solid CanvasText; }

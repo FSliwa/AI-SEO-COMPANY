@@ -59,7 +59,7 @@ export default function LinkBuildingClient({ faqData }) {
         { id: 'tresci', co: 'Content pieces a month', standard: '2', premium: '4' },
         { id: 'frazy', co: 'Keywords', standard: 'up to 20', premium: 'up to 50' },
         { id: 'strategia', co: 'Link building strategy', standard: 'yes', premium: 'yes, with expert article expansion' },
-        { id: 'umowa', co: 'Contract', standard: 'monthly, cancel at any time', premium: 'monthly, cancel at any time' },
+        { id: 'umowa', co: 'Contract', standard: 'monthly, cancellation at the end of the paid period', premium: 'monthly, cancellation at the end of the paid period' },
       ]
     : [
         { id: 'cena', co: 'Cena', standard: 'od 1 900 zł netto miesięcznie', premium: '2 500 zł netto miesięcznie' },
@@ -67,7 +67,7 @@ export default function LinkBuildingClient({ faqData }) {
         { id: 'tresci', co: 'Treści miesięcznie', standard: '2', premium: '4' },
         { id: 'frazy', co: 'Frazy', standard: 'do 20', premium: 'do 50' },
         { id: 'strategia', co: 'Strategia link buildingu', standard: 'tak', premium: 'tak, z rozbudową artykułów eksperckich' },
-        { id: 'umowa', co: 'Umowa', standard: 'miesięczna, rezygnacja w każdej chwili', premium: 'miesięczna, rezygnacja w każdej chwili' },
+        { id: 'umowa', co: 'Umowa', standard: 'miesięczna, wypowiedzenie na koniec opłaconego okresu', premium: 'miesięczna, wypowiedzenie na koniec opłaconego okresu' },
       ];
 
   const wierszeKryteria = en

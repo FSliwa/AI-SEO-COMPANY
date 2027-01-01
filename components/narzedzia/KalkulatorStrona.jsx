@@ -138,11 +138,11 @@ export function KalkulatorStrona({ locale = 'pl' } = {}) {
         poEmailu={['Zestawienie e-mailem: wynik, założenia, źródła i krótki plan działań']}
         przypis="Wynik liczy Twoja przeglądarka. Adres e-mail podajesz tylko wtedy, gdy chcesz dostać zestawienie."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             przyklad="kalkulator"
             {...ZRZUT.pl}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Kalkulator strat SEO: przykładowe wyliczenie straty zysku z rozbiciem na Google, AI i klientów oraz koszt i miesiąc zwrotu pakietu SEO Standard"
             podpis={`Przykładowe wyliczenie dla firmy remontowej z przykładu niżej: ${R.wyszukiwania.toLocaleString('pl-PL')} wyszukiwań, ${R.ruch} wejść z Google, ${R.konwersja}% konwersji, zlecenie ${R.wartosc.toLocaleString('pl-PL')} zł, marża ${R.marza}%, pakiet SEO Standard i pełny efekt po 12 miesiącach. Liczby są przykładowe, to nie wynik prawdziwej firmy. Zrzut z 19.11.2026 (ceny z tego dnia).`}
           />
@@ -307,11 +307,11 @@ function KalkulatorEn() {
         poEmailu={['A summary by email: the result, assumptions, sources and a short action plan']}
         przypis="Your browser calculates the result. You only enter an email address if you want the summary."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             przyklad="kalkulator"
             {...ZRZUT.en}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="SEO loss calculator: an example calculation of lost profit split into Google, AI and customers, with the cost and payback month of the SEO Standard package"
             podpis={`An example calculation for the renovation company from the example below: ${R.wyszukiwania.toLocaleString('en-US')} searches, ${R.ruch} visits from Google, ${R.konwersja}% conversion, a PLN ${R.wartosc.toLocaleString('en-US')} job, ${R.marza}% margin, the SEO Standard package and full effect after 12 months. The numbers are illustrative, not a real company's result. Screenshot from November 19, 2026 (prices as of that day).`}
           />

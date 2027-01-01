@@ -1,8 +1,8 @@
 /* Droga klienta (runda 13). Przedrostek dk-. Słupy to etapy, kula to klient. */
 @layer sekcje {
-  .dk { display: flex; flex-direction: column; min-width: 0; padding: clamp(16px, 1.8vw, 26px); border-radius: var(--promien); background: var(--pomarancz); color: var(--czarny); container-type: inline-size; }
+  .dk { display: flex; flex-direction: column; min-width: 0; padding: clamp(1rem, 1.8vw, 1.625rem); border-radius: var(--promien); background: var(--pomarancz); color: var(--czarny); container-type: inline-size; }
   .dk--goly { padding: 0; border-radius: 0; background: none; color: inherit; }
-  .dk-pole { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 2cqi; height: clamp(230px, 62cqi, 340px); }
+  .dk-pole { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 2cqi; height: clamp(14.375rem, 62cqi, 21.25rem); }
   .dk-slup { display: grid; place-items: end center; height: calc(26% + var(--i) * 13%); padding-bottom: 4.5cqi; border-radius: 4.5cqi; background: rgba(17, 17, 17, 0.16); color: var(--czarny); transition: background-color var(--norma), color var(--norma); }
   .dk-slup svg { width: 9cqi; height: 9cqi; }
   .dk-slup[data-jest] { background: var(--czarny); color: var(--bialy); }
@@ -14,8 +14,8 @@
   .dk-kula { position: absolute; left: 0; bottom: 0; width: calc((100% - 6cqi) / 4); height: 100%; translate: calc(var(--e) * (100% + 2cqi)) calc(-1 * (26% + var(--e) * 13%)); }
   .dk-kula::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 15cqi; height: 15cqi; margin-left: -7.5cqi; border-radius: 50%; background: var(--bialy); }
   .dk--goly .dk-kula::before { background: var(--pomarancz); }
-  .dk-etapy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqi; margin-top: 10px; }
-  .dk-etapy button { min-height: 44px; text-align: center; border-radius: 999px; font-size: clamp(0.875rem, 3.5cqi, 1.125rem); font-weight: 700; letter-spacing: -0.035em; cursor: pointer; transition: background-color var(--norma), color var(--norma); }
+  .dk-etapy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqi; margin-top: 0.625rem; }
+  .dk-etapy button { min-height: 2.75rem; text-align: center; border-radius: 62.4375rem; font-size: clamp(0.875rem, 3.5cqi, 1.125rem); font-weight: 700; letter-spacing: -0.035em; cursor: pointer; transition: background-color var(--norma), color var(--norma); }
   .dk-etapy button[aria-pressed='true'] { background: var(--bialy); color: var(--czarny); }
   .dk-etapy button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -29,4 +29,14 @@
   @keyframes dk-rosnie { from { translate: 0 100%; opacity: 0; } }
   @keyframes dk-dzwoni { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: -16deg; } 40%, 80% { rotate: 16deg; } }
   @keyframes dk-ladowanie { 50% { scale: 1.12 0.86; } }
+
+  /* Wąska karta: podpisy etapów w dwóch rzędach, na zmianę, żeby się nie zlewały. */
+  @container (max-width: 19rem) {
+    .dk-etapy { row-gap: 0; }
+    .dk-etapy button { grid-row: 1; }
+    .dk-etapy button:nth-child(even) { grid-row: 2; }
+    .dk-etapy button:nth-child(2) { grid-column: 2; }
+    .dk-etapy button:nth-child(3) { grid-column: 3; }
+    .dk-etapy button:nth-child(4) { grid-column: 4; }
+  }
 }

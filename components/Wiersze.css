@@ -1,16 +1,16 @@
 /* Wiersze: components/Wiersze.jsx */
 .wiersze { margin: 0; padding: 0; list-style: none; }
-.wiersz { position: relative; display: grid; gap: 12px; max-width: none; margin: 0; padding: 28px 0 32px; }
+.wiersz { position: relative; display: grid; gap: 0.75rem; max-width: none; margin: 0; padding: 1.75rem 0 2rem; }
 .wiersz::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: currentColor; transform-origin: 0 50%; }
 .wiersz-tytul { margin: 0; font-size: var(--t-h3); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em; color: inherit; text-wrap: balance; }
 .wiersz-tresc { max-width: 62ch; font-size: var(--t-tekst); line-height: 1.6; color: var(--w-tusz-2); }
 .wiersz-tresc p { margin: 0; }
-.wiersz-tresc p + p { margin-top: 12px; }
+.wiersz-tresc p + p { margin-top: 0.75rem; }
 .w-ciemne .wiersz-tresc { color: var(--w-noc-tekst); }
-.wiersz-figura { width: 132px; }
-@media (min-width: 900px) {
-  .wiersz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; padding: 36px 0 44px; }
-  .wiersze--figury .wiersz { grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.wiersz-figura { width: 8.25rem; }
+@media (min-width: 56.25em) {
+  .wiersz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; padding: 2.25rem 0 2.75rem; }
+  .wiersze--figury .wiersz { grid-template-columns: 11.25rem minmax(0, 1fr) minmax(0, 1.2fr); gap: 3.5rem; align-items: center; }
   .wiersze--figury .wiersz-figura { width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -20,12 +20,12 @@
 
 /* ---------- Runda 12: pola zamiast listy z kreskami (tylko listy z komponentu, klasa --pola) ---------- */
 .wiersze-miejsce { container: wiersze / inline-size; width: 100%; min-width: 0; }
-main .wiersze.wiersze--pola { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+main .wiersze.wiersze--pola { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz {
   --wp-tlo: #FBE6DD; --wp-tusz: #111111; --wp-tusz-2: #111111; --wp-link: #111111;
   --w-tusz: var(--wp-tusz); --w-tusz-2: var(--wp-tusz-2); --w-pomarancz-tekst: var(--wp-link);
-  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 16px;
-  max-width: none; min-width: 0; margin: 0; padding: 28px 24px 32px; border: 0; border-radius: 28px;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1rem;
+  max-width: none; min-width: 0; margin: 0; padding: 1.75rem 1.5rem 2rem; border: 0; border-radius: 1.75rem;
   background: var(--wp-tlo); color: var(--wp-tusz);
 }
 main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz::before { content: none; }
@@ -34,9 +34,9 @@ main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-tresc { max-width: 62ch
 main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-tresc :is(p, strong, li) { color: var(--wp-tusz); }
 main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-tresc a { color: var(--wp-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* Bez przedmiotu: gruby znak nad tytułem, rośnie pod kursorem. */
-main .wiersze.wiersze--pola:not(.wiersze--figury) > li.wiersz.wiersz::after { content: ''; order: -1; width: 100%; height: 12px; border-radius: 999px; background: #E1532C; transform-origin: 0 50%; scale: 0.16 1; }
+main .wiersze.wiersze--pola:not(.wiersze--figury) > li.wiersz.wiersz::after { content: ''; order: -1; width: 100%; height: 0.75rem; border-radius: 62.4375rem; background: #E1532C; transform-origin: 0 50%; scale: 0.16 1; }
 /* Przedmiot: duża figura na polu karty. */
-main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-figura { order: -1; width: min(100%, 320px); height: 210px; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; aspect-ratio: auto; display: flex; align-items: center; justify-content: flex-start; }
+main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-figura { order: -1; width: min(100%, 20rem); height: 13.125rem; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; aspect-ratio: auto; display: flex; align-items: center; justify-content: flex-start; }
 main .wiersze.wiersze--pola > li > .wiersz-figura .figura { width: 100%; height: 100%; --f1: #111111; --f2: #E1532C; --f3: #FFFFFF; --f4: #FFFFFF; --f5: #FBE6DD; --fna: #111111; }
 
 /* Kolory pól na jasnym tle. */
@@ -61,12 +61,12 @@ main :is(.lb-sek--brzoskwinia, .lb-sek--pomarancz) .wiersze.wiersze--pola:not(.w
 main .lb-sek--pomarancz .wiersze.wiersze--pola.wiersze--figury > li.wiersz.wiersz:nth-child(4n+3) { --wp-tlo: #FBE6DD; }
 main .lb-sek--pomarancz .wiersze.wiersze--pola > li.wiersz:nth-child(4n+3) > .wiersz-figura .figura { --f2: #E1532C; --f3: #FFFFFF; }
 
-@container wiersze (min-width: 640px) {
-  main .wiersze.wiersze--pola { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@container wiersze (min-width: 40rem) {
+  main .wiersze.wiersze--pola { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
   main .wiersze.wiersze--pola:is([data-ile='1'], [data-ile='3'], [data-ile='5']) > li.wiersz:last-child { grid-column: 1 / -1; }
-  main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz { padding: 36px 32px 40px; }
+  main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz { padding: 2.25rem 2rem 2.5rem; }
 }
-@container wiersze (min-width: 1000px) {
+@container wiersze (min-width: 62.5rem) {
   /* Trzy: trzy kolumny. Cztery: 7/5, potem 5/7. Pięć: dwa szerokie i trzy wąskie. */
   main .wiersze.wiersze--pola[data-ile='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   main .wiersze.wiersze--pola[data-ile='3'] > li.wiersz:last-child { grid-column: auto; }
@@ -77,8 +77,8 @@ main .lb-sek--pomarancz .wiersze.wiersze--pola > li.wiersz:nth-child(4n+3) > .wi
   main .wiersze.wiersze--pola:is([data-ile='5'], [data-ile='6'], [data-ile='7']) > li.wiersz { grid-column: span 2; }
   main .wiersze.wiersze--pola[data-ile='5'] > li.wiersz:nth-child(-n+2) { grid-column: span 3; }
   main .wiersze.wiersze--pola[data-ile='5'] > li.wiersz:nth-child(5):last-child { grid-column: span 2; }
-  main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz { padding: 44px 40px 48px; gap: 20px; }
-  main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-figura { height: 250px; width: min(100%, 370px); }
+  main .wiersze.wiersze--pola.wiersze--pola > li.wiersz.wiersz { padding: 2.75rem 2.5rem 3rem; gap: 1.25rem; }
+  main .wiersze.wiersze--pola.wiersze--pola > li > .wiersz-figura { height: 15.625rem; width: min(100%, 23.125rem); }
 }
 @media (hover: hover) and (pointer: fine) {
   main .wiersze.wiersze--pola.wiersze--pola > li.wiersz > .wiersz-tytul:is(h2, h3, p, div) { translate: none; }

@@ -6,7 +6,7 @@
   align-items: stretch;
   margin: 2rem 0;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border-radius: 28px;
+  border-radius: 1.75rem;
   background: #E1532C;
   color: #111111;
 }
@@ -27,7 +27,7 @@
 .mapa-kropek svg { display: block; width: 100%; height: auto; }
 .mapa-kropek text { font-family: var(--font-geist), system-ui, sans-serif; }
 
-@media (max-width: 699.98px) {
+@media (max-width: 43.74875em) {
   .mapa-kropek { grid-template-columns: minmax(0, 1fr); }
   .mapa-kropek-tekst { display: contents; }
   .mapa-kropek figcaption { order: 3; max-width: none; }

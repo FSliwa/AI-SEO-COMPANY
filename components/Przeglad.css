@@ -3,30 +3,30 @@
 .przeglad-poz { border-top: 1px solid var(--w-linia); }
 .przeglad-poz:last-child { border-bottom: 1px solid var(--w-linia); }
 .przeglad-tytul { margin: 0; font-size: inherit; }
-.przeglad-przycisk { display: flex; align-items: center; width: 100%; min-height: 60px; padding: 12px 0; border: 0; background: none; font: 500 var(--t-wstep)/1.25 var(--w-sans); letter-spacing: -0.025em; color: var(--w-tusz); text-align: left; cursor: pointer; }
+.przeglad-przycisk { display: flex; align-items: center; width: 100%; min-height: 3.75rem; padding: 0.75rem 0; border: 0; background: none; font: 500 var(--t-wstep)/1.25 var(--w-sans); letter-spacing: -0.025em; color: var(--w-tusz); text-align: left; cursor: pointer; }
 /* Znak rozwijania: plus przechodzi w minus. */
-.przeglad-przycisk { position: relative; padding-right: 36px; }
-.przeglad-przycisk::before, .przeglad-przycisk::after { content: ''; position: absolute; right: 4px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: var(--w-pomarancz); }
+.przeglad-przycisk { position: relative; padding-right: 2.25rem; }
+.przeglad-przycisk::before, .przeglad-przycisk::after { content: ''; position: absolute; right: 0.25rem; top: 50%; width: 0.875rem; height: 2px; margin-top: -1px; background: var(--w-pomarancz); }
 .przeglad-przycisk::after { rotate: 90deg; }
 .przeglad-poz[data-wybrana] .przeglad-przycisk::after { rotate: 0deg; }
-.przeglad-przycisk:focus-visible { outline: 3px solid var(--w-pomarancz-tekst); outline-offset: -3px; border-radius: 12px; }
+.przeglad-przycisk:focus-visible { outline: 3px solid var(--w-pomarancz-tekst); outline-offset: -3px; border-radius: 0.75rem; }
 .przeglad-zwin { display: grid; grid-template-rows: 0fr; }
 .przeglad-poz[data-wybrana] .przeglad-zwin { grid-template-rows: 1fr; }
 .przeglad-srodek { min-height: 0; overflow: hidden; }
-.przeglad-opis { padding-bottom: 20px; font-size: var(--t-tekst); line-height: 1.6; color: var(--w-tusz-2); }
+.przeglad-opis { padding-bottom: 1.25rem; font-size: var(--t-tekst); line-height: 1.6; color: var(--w-tusz-2); }
 .przeglad-opis p { margin: 0; }
-.przeglad-kadr { overflow: hidden; border-radius: 28px; }
+.przeglad-kadr { overflow: hidden; border-radius: 1.75rem; }
 .przeglad-kadr :is(img, video) { display: block; max-width: 100%; }
-@media (max-width: 999.98px) { .przeglad-kadr:not([data-stan='jest']) { display: none; } .przeglad-kadr { margin-bottom: 24px; } }
-@media (min-width: 1000px) {
-  .przeglad { min-height: 560px; }
-  .przeglad-lista { width: calc(38% - 32px); }
+@media (max-width: 62.49875em) { .przeglad-kadr:not([data-stan='jest']) { display: none; } .przeglad-kadr { margin-bottom: 1.5rem; } }
+@media (min-width: 62.5em) {
+  .przeglad { min-height: 35rem; }
+  .przeglad-lista { width: calc(38% - 2rem); }
   .przeglad-poz[data-wybrana] .przeglad-przycisk { font-size: var(--t-h4); }
-  .przeglad-przycisk { min-height: 48px; padding-block: 8px; }
-  .przeglad-kadr { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; border-radius: 28px; background: var(--w-papier-2); visibility: hidden; clip-path: inset(100% 0 0 0 round 32px); z-index: 0; }
+  .przeglad-przycisk { min-height: 3rem; padding-block: 0.5rem; }
+  .przeglad-kadr { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; border-radius: 1.75rem; background: var(--w-papier-2); visibility: hidden; clip-path: inset(100% 0 0 0 round 2rem); z-index: 0; }
   .przeglad-kadr[data-stan] { visibility: visible; }
-  .przeglad-kadr[data-stan='byl'] { clip-path: inset(0 0 0 0 round 32px); z-index: 1; }
-  .przeglad-kadr[data-stan='jest'] { clip-path: inset(0 0 0 0 round 32px); z-index: 2; }
+  .przeglad-kadr[data-stan='byl'] { clip-path: inset(0 0 0 0 round 2rem); z-index: 1; }
+  .przeglad-kadr[data-stan='jest'] { clip-path: inset(0 0 0 0 round 2rem); z-index: 2; }
 }
 @media (hover: hover) { .przeglad-przycisk:hover { color: var(--w-pomarancz-tekst); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -35,9 +35,9 @@
   .przeglad-zwin { transition: grid-template-rows var(--r-d-wyj) var(--r-ease-in); }
   .przeglad-poz[data-wybrana] .przeglad-zwin { transition: grid-template-rows 420ms var(--r-ease); }
 }
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 62.5em) and (prefers-reduced-motion: no-preference) {
   .przeglad-kadr[data-stan='jest'][data-od='dol'] { animation: kadr-dol 620ms var(--r-ease) both; }
   .przeglad-kadr[data-stan='jest'][data-od='gora'] { animation: kadr-gora 620ms var(--r-ease) both; }
 }
-@keyframes kadr-dol { from { clip-path: inset(100% 0 0 0 round 32px); } }
-@keyframes kadr-gora { from { clip-path: inset(0 0 100% 0 round 32px); } }
+@keyframes kadr-dol { from { clip-path: inset(100% 0 0 0 round 2rem); } }
+@keyframes kadr-gora { from { clip-path: inset(0 0 100% 0 round 2rem); } }

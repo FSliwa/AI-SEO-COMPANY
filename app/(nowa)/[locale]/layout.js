@@ -1,6 +1,7 @@
 import '../nowa.css';
 import '@/app/wejscia.css';
 import '@/components/nowa/zgody.css';
+import '../../skala.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Montserrat } from 'next/font/google';

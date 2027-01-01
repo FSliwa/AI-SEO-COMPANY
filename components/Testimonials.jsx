@@ -125,7 +125,7 @@ export default function Testimonials() {
       <div className="container" style={{ maxWidth: 'var(--container-width)' }}>
         <Reveal>
           <div style={{ position: 'relative', marginBottom: '3.5rem', width: '100%' }}>
-            <div className="section-header" style={{ maxWidth: '840px' }}>
+            <div className="section-header" style={{ maxWidth: '52.5rem' }}>
               <div className="section-tag" style={{ color: 'var(--color-primary)', marginBottom: '1rem', display: 'inline-flex' }}>
                 <span className="asterisk" style={{ color: 'var(--color-primary)' }}>✳</span> {t('tag')}
               </div>
@@ -147,12 +147,12 @@ export default function Testimonials() {
             </div>
             
             {/* Navigation Arrows */}
-            <div className="testimonials-arrows" style={{ position: 'absolute', right: 0, bottom: '10px', display: 'flex', gap: '10px', alignItems: 'center', zIndex: 10 }}>
+            <div className="testimonials-arrows" style={{ position: 'absolute', right: 0, bottom: '0.625rem', display: 'flex', gap: '0.625rem', alignItems: 'center', zIndex: 10 }}>
               <button 
                 onClick={scrollPrev}
                 style={{
-                  width: '44px',
-                  height: '44px',
+                  width: '2.75rem',
+                  height: '2.75rem',
                   borderRadius: '50%',
                   background: 'var(--w-papier-2)',
                   border: 'none',
@@ -174,8 +174,8 @@ export default function Testimonials() {
               <button 
                 onClick={scrollNext}
                 style={{
-                  width: '44px',
-                  height: '44px',
+                  width: '2.75rem',
+                  height: '2.75rem',
                   borderRadius: '50%',
                   background: 'var(--w-papier-2)',
                   border: 'none',
@@ -227,10 +227,10 @@ export default function Testimonials() {
                 style={{
                   flex: isExpanded ? '0 0 min(90vw, 800px)' : '0 0 min(85vw, 400px)',
                   transition: 'flex var(--r-d-wej) var(--r-ease)',
-                  minHeight: '600px',
+                  minHeight: '37.5rem',
                   scrollSnapAlign: 'start',
                   background: '#111111', 
-                  borderRadius: '28px',
+                  borderRadius: '1.75rem',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
@@ -238,7 +238,7 @@ export default function Testimonials() {
                   position: 'relative'
                 }}
               >
-                <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '2.5rem', position: 'relative', zIndex: 1, minHeight: '600px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '2.5rem', position: 'relative', zIndex: 1, minHeight: '37.5rem' }}>
                   {/* Full Background Image */}
                   <div style={{ position: 'absolute', inset: 0, zIndex: -1 }}>
                     <Image src={item.image} alt={item.name} fill style={{ objectFit: 'cover' }} />
@@ -264,14 +264,14 @@ export default function Testimonials() {
                     transition: 'opacity var(--r-d-std) var(--r-ease), max-height var(--r-d-wej) var(--r-ease)',
                     color: '#FFFFFF'
                   }}>
-                    <p style={{ fontSize: 'var(--t-tekst)', lineHeight: 1.6, opacity: 0.9, maxWidth: '500px' }}>
+                    <p style={{ fontSize: 'var(--t-tekst)', lineHeight: 1.6, opacity: 0.9, maxWidth: '31.25rem' }}>
                       {lang === 'pl' ? item.bodyPl : item.bodyEn}
                     </p>
                     
                     {/* Client Signature */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginTop: '2rem' }}>
                       <div style={{
-                        width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255,255,255,0.2)',
+                        width: '2.625rem', height: '2.625rem', borderRadius: '50%', background: 'rgba(255,255,255,0.2)',
                         backdropFilter: 'blur(10px)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFF', fontWeight: 700, fontSize: '0.875rem'
                       }}>
@@ -300,7 +300,7 @@ export default function Testimonials() {
                     <button 
                       onClick={() => setExpandedIndex(isExpanded ? null : idx)}
                       style={{ 
-                        width: '44px', height: '44px', flexShrink: 0, borderRadius: '50%', 
+                        width: '2.75rem', height: '2.75rem', flexShrink: 0, borderRadius: '50%', 
                         background: 'rgba(255,255,255,0.25)', 
                         backdropFilter: 'blur(10px)',
                         display: 'flex', justifyContent: 'center', alignItems: 'center',

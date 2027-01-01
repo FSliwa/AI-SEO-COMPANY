@@ -1,0 +1,87 @@
+/* Szerokie ekrany i nakładanie: narzedzia. Zasady: DESIGN-NOWA.md, rozdział „Szerokie ekrany”. */
+/* Potrojona klasa .stary-uklad: arkusze podstron ładują się po układzie, więc przy równej sile selektora wygrywałyby z tym plikiem. */
+
+@media (min-width: 93.75em) {
+  /* Przykład wyniku i zrzut mają w kodzie limit 640px: przy większym piśmie liczby wychodziły z kart. Limit w rem rośnie razem z projektem. */
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='narzedzia-module'] div:has(> figure[class*='__zrzut']) { max-width: 40rem !important; }
+  /* Narzędzia DE i EN mają w kodzie limit 1000px: suwaki ściskały się i łamały słowa („Durchschni-tt”). */
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='narzedzia-module'] .narz-app:is([style*='1000px'], [style*='62.5rem']) { max-width: 62.5rem !important; }
+  /* Panel klienta: wysokość sceny z kadrem liczona z jej szerokości, żeby kadr nie zachodził na „Na telefonie też”. */
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-przeglad { container-type: inline-size; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-przeglad .przeglad { min-height: max(43.125rem, 48.4cqw); }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-przeglad .przeglad-kadr { width: 58%; }
+  /* Okno w tabeli porównania: odsunięcie od „tak” w skrypcie jest w px (116), tu rośnie z pismem. */
+  html.stary-uklad.stary-uklad.stary-uklad main .rn-p-okno { margin-left: calc(7.25rem - 116px); width: calc(var(--w) - (7.25rem - 116px)); }
+}
+
+/* Monitory 21:9: kolumna tekstu obok spisu szersza, żeby między spisem a treścią nie zostawała dziura na jedną trzecią pojemnika. */
+@media (min-aspect-ratio: 11/5) and (min-width: 137.5em) {
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='narzedzia-module'][class*='__tresc']:not([class*='__trescGlowna']) { grid-template-columns: minmax(14.5rem, 1fr) minmax(0, 58rem); }
+}
+
+/* Hub: obok odpowiedzi nie ma miejsca na podpis autora (przy 1000 px miał 36 px i stał w słupku liter). */
+@media (min-width: 62.5em) and (max-width: 74.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__podSzukaj'] { grid-template-columns: minmax(0, 50rem); gap: 1rem; }
+}
+
+/* Hub: opis wskazanego narzędzia stoi absolutnie pod podglądem, a sekcja rezerwowała na niego za mało i tekst wchodził na następny nagłówek. */
+@media (min-width: 56.25em) and (max-width: 62.49875em) { html.stary-uklad.stary-uklad.stary-uklad main .rn-s { min-height: calc(var(--h, 30rem) + 31rem); } }
+@media (min-width: 62.5em) and (max-width: 68.74875em) { html.stary-uklad.stary-uklad.stary-uklad main .rn-s { min-height: calc(var(--h, 30rem) + 27.5rem); } }
+@media (min-width: 68.75em) and (max-width: 85.37375em) { html.stary-uklad.stary-uklad.stary-uklad main .rn-s { min-height: calc(var(--h, 30rem) + 23.5rem); } }
+
+/* Tabela porównania panelu: od 768 do 999 px wiersze układają się jak na telefonie, bo tylko wtedy robi się miejsce na okno pod wierszem. */
+@media (min-width: 48em) and (max-width: 62.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table { display: block; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table :is(thead, tbody) { display: block; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6.375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table :is(th, td) { height: auto; padding: 0.625rem 0.5rem 0.875rem 0 !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th { align-content: end; font-size: var(--t-przypis) !important; line-height: 1.3; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:last-child { grid-column: 3; padding: 0.875rem 0.625rem !important; border-radius: 1.75rem 1.75rem 0 0; font-size: var(--t-przypis) !important; letter-spacing: -0.01em; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:nth-child(2) { padding-left: 0.25rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table tbody th { grid-column: 1 / 3; grid-row: 1; padding: 1rem 0.625rem 0 0.5rem !important; border-bottom: 0 !important; font-size: var(--t-tekst) !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table tbody td { grid-row: 2; padding-left: 0.5rem !important; font-size: var(--t-przypis) !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table tbody td:last-child { grid-column: 3; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; padding: 0.5rem !important; font-size: var(--t-tekst) !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .rn-p tbody td:last-child::before { margin: -0.25rem 0.75rem 0 0; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table tbody th { width: auto !important; max-width: none !important; }
+}
+
+/* 1000-1099 px: środkowe kolumny po 12% były za wąskie, „z pozycjami” wchodziło pod czarną kolumnę. */
+@media (min-width: 62.5em) and (max-width: 68.74875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:nth-child(1) { width: 30%; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:nth-child(2) { width: 15%; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:nth-child(3) { width: 15%; }
+  html.stary-uklad.stary-uklad.stary-uklad main .panel-porownanie .rn-p table thead th:nth-child(4) { width: 40%; }
+}
+
+/* Telefon 320 px: słowa i liczby nie pękają w środku. */
+@media (max-width: 22.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='narzedzia-module'][class*='__kafelNazwa'] { font-size: 1.25rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary { grid-template-columns: 3.75rem minmax(0, 1fr) 2rem; gap: 0.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary small { white-space: normal; letter-spacing: -0.02em; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary [class*='__danaLiczba'] small { font-size: 0.75rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary i { width: 2rem; height: 2rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary i::before, html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] summary i::after { left: 0.5625rem; top: 0.9375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main [class*='hub-module'][class*='__spisDanych'] strong { font-size: 0.9375rem; letter-spacing: -0.03em; }
+  html.stary-uklad.stary-uklad.stary-uklad main .pp-warstwa ul.pp-liczby { gap: 0.375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .pp-warstwa ul.pp-liczby b { font-size: 1.25rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .pp-warstwa ul.pp-liczby span { font-size: 0.8125rem; letter-spacing: -0.01em; }
+}
+
+/* 768 do 999 px: cztery suwaki w rzędzie łamały niemieckie słowa. */
+@media (min-width: 48em) and (max-width: 62.49875em) { html.stary-uklad.stary-uklad.stary-uklad main .narz-app .sp2-suwaki-siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Telefon: przycisk „Copy code” leżał na pierwszej linii kodu. */
+@media (max-width: 29.99875em) { html.stary-uklad.stary-uklad.stary-uklad main .sz-pre-wrap pre { padding-top: 3.5rem !important; } }
+@media (max-width: 22.49875em) { html.stary-uklad.stary-uklad.stary-uklad main:lang(de) .btn { hyphens: auto; } }
+/* Zrzut panelu pod nagłówkiem: nie rośnie ponad szerokość z układu wzorcowego, bo plik ma 1269 px. */
+@media (min-width: 100em) { html.stary-uklad.stary-uklad.stary-uklad main .panel-zrzut img { max-width: 81rem; margin-inline: auto; } }
+/* Szeroki ekran: pola formularza najwyżej w dwóch kolumnach, żeby ostatnie nie zostawało samo w trzeciej. */
+@media (min-width: 100em) { html.stary-uklad.stary-uklad.stary-uklad main .narz-siatka-formularza { grid-template-columns: repeat(auto-fit, minmax(max(17.5rem, 50% - 1rem), 1fr)); } }
+/* Źródła pod pytaniami stały poza kolumną treści, przy krawędzi okna. */
+html.stary-uklad.stary-uklad.stary-uklad main.sz .sz-faq > .zrodla-sekcja { margin-inline: max(var(--margines), calc((100vw - var(--szer)) / 2)) !important; }
+/* Wersja angielska kalkulatora: kwoty „PLN 16-7,806” są dłuższe niż polskie i wychodziły z białych pól. */
+@container (min-width: 31.25rem) {
+  html[lang|='en'].stary-uklad.stary-uklad.stary-uklad main .r12w-kol li { padding-inline: 1rem; }
+  html[lang|='en'].stary-uklad.stary-uklad.stary-uklad main .r12w-kol b { font-size: var(--t-h4); }
+}

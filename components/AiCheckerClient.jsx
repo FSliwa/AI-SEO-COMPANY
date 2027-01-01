@@ -167,7 +167,7 @@ export default function AiCheckerClient() {
       {/* Z-02 pkt 3 / Z-W8: okruszek przez hub (BreadcrumbList 3 poziomy jak pozostałe narzędzia). */}
       <Breadcrumbs pl="Sprawdź widoczność w AI" en="AI Visibility Check" parent={RODZIC_HUBA} />
 
-      <section className={st.hero} style={{ paddingTop: 'clamp(112px, 12vw, 152px)', paddingBottom: '80px' }}>
+      <section className={st.hero} style={{ paddingTop: 'clamp(7rem, 12vw, 9.5rem)', paddingBottom: '5rem' }}>
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
             <div className="section-tag">{en ? 'Free check' : 'Bezpłatne sprawdzenie'}</div>
@@ -243,11 +243,11 @@ export default function AiCheckerClient() {
                 ? 'the sites on the sources list are where a mention is worth having. The businesses on the list are your competitors in AI answers, even if you do not see them in Google.'
                 : 'strony z listy źródeł to miejsca, w których warto mieć wzmiankę. Firmy z listy to Twoja konkurencja w odpowiedziach AI, nawet jeśli nie widzisz ich w Google.'}
             </p>
-            <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+            <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
               <ZrzutWyniku
             przyklad="widocznosc"
                 {...(en ? ZRZUT.en : ZRZUT.pl)}
-                sizes="(max-width: 700px) 100vw, 640px"
+                sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
                 alt={en
                   ? 'AI visibility checker: an example answer grid for ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews, with the businesses the models name and the sites they cite most often'
                   : 'Sprawdzarka widoczności w AI: przykładowa siatka odpowiedzi ChatGPT, Gemini, Perplexity, Claude i przeglądu AI w Google z firmami, które modele wymieniają, i stronami, które cytują najczęściej'}

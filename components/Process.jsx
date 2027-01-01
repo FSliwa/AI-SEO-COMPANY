@@ -129,7 +129,7 @@ export default function Process() {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    borderRadius: '9999px',
+                    borderRadius: '624.9375rem',
                     background: 'var(--color-primary)',
                     zIndex: -1
                   }}

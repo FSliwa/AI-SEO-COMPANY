@@ -29,7 +29,7 @@ const API = '/api/llms-txt';
 const KOLOR = { ok: '#047857', uwaga: '#B45309', blad: '#b3261e' };
 const OCENA = { ok: 'OK', uwaga: 'Uwaga', blad: 'Problem' };
 const OCENA_EN = { ok: 'OK', uwaga: 'Warning', blad: 'Problem' };
-const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '52px', borderRadius: '12px', border: '1px solid #8B8B8B', fontSize: 'var(--t-tekst)', background: '#FDF3EE', color: 'var(--w-tusz)' };
+const pole = { width: '100%', padding: '0.8rem 1rem', minHeight: '3.25rem', borderRadius: '0.75rem', border: '1px solid #8B8B8B', fontSize: 'var(--t-tekst)', background: '#FDF3EE', color: 'var(--w-tusz)' };
 const malyPrzycisk = { padding: '0.6rem 1.1rem', fontSize: 'var(--t-tekst)' };
 
 // Odmiana po polsku: 1 adres, 2-4 adresy, 5+ adresów (12-14 adresów).
@@ -398,7 +398,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
 
   return (
     <div className="llms-narz">
-      <form onSubmit={onSubmit} style={{ padding: 'clamp(20px, 3vw, 40px)', display: 'grid', gap: '1rem' }} aria-describedby="llms-opis-formularza">
+      <form onSubmit={onSubmit} style={{ padding: 'clamp(1.25rem, 3vw, 2.5rem)', display: 'grid', gap: '1rem' }} aria-describedby="llms-opis-formularza">
         <div>
           <label htmlFor="llms-adres" style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--color-text-dark)' }}>{en ? 'Website address' : 'Adres strony'}</label>
           <input ref={poleRef} id="llms-adres" aria-describedby={stan.status === 'error' ? 'llms-blad' : undefined} name="url" type="text" inputMode="url" autoComplete="url" required minLength={4} maxLength={300} placeholder={en ? 'e.g. company.com' : 'np. firma.pl'} className="c-pole" style={pole} />
@@ -481,7 +481,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
                 : `Przejrzyj plik przed wgraniem.${maOptional ? ' Regulamin i polityki są w sekcji „## Optional”, którą model może pominąć, gdy ma mało miejsca.' : ''} ${edycja.model ? 'W edytorze niżej odznacz' : 'Usuń'} podstrony bez wartości dla klientów (logowanie, tagi), ${maOpis ? 'sprawdź zdanie pod nagłówkiem o tym, czym zajmuje się firma' : 'dopisz pod nagłówkiem zdanie o tym, czym zajmuje się firma (w formacie „> Jedno zdanie”)'}, i wgraj plik jako /llms.txt.`}
             </p>
             {edycja.model && (
-              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
+              <details id="llms-edytor" className="llms-edytor" style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '0.75rem', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', margin: '0 0 1rem', background: 'var(--color-bg-surface)' }}>
                 <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                   {en ? 'Edit the file before downloading' : 'Edytuj plik przed pobraniem'}
                   <span style={{ display: 'block', fontWeight: 400, fontSize: '0.875rem', color: 'var(--w-tusz-2)' }}>
@@ -562,7 +562,7 @@ export default function LlmsTxtClient({ hrefSprawdzarki = null, hrefAudytu }) {
               </span>
             </div>
 
-            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
+            <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '0.75rem', padding: '0.85rem clamp(0.6rem, 2.5vw, 1rem)', marginTop: '0.9rem', background: 'var(--color-bg-surface)' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--color-text-dark)', lineHeight: 1.45 }}>
                 {en ? '60-second deployment guide' : 'Instrukcja wdrożenia w 60 sekund'}
                 <span style={{ display: 'block', fontWeight: 400, fontSize: 'var(--t-przypis)', color: 'var(--w-tusz-2)' }}>

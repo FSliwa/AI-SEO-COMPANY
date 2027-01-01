@@ -2,6 +2,6 @@
 @layer sekcje {
   .str { padding-block: var(--rytm); }
   .str .naglowek-sekcji { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 359.98px) { .str .tytul .tytul-h { font-size: var(--t-h3); } }
-  .str-guzik { margin-top: clamp(32px, 4vw, 56px); }
+  @media (max-width: 22.49875em) { .str .tytul .tytul-h { font-size: var(--t-h3); } }
+  .str-guzik { margin-top: clamp(2rem, 4vw, 3.5rem); }
 }

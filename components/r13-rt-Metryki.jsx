@@ -40,7 +40,7 @@ export default function Metryki({ en = false, children }) {
             {wybor === 0 && (
               <>
                 <p className="rt-str-h">{t.head}</p>
-                <span className="rt-str-obraz"><Image src="/projects/mosaic/fix-a-v2.webp" width={1200} height={520} sizes="(min-width: 700px) 520px, 90vw" alt="" /></span>
+                <span className="rt-str-obraz"><Image src="/projects/mosaic/fix-a-v2.webp" width={1200} height={520} sizes="(min-width: 1921px) 780px, (min-width: 700px) 520px, 90vw" alt="" /></span>
               </>
             )}
             {wybor === 1 && (

@@ -105,7 +105,7 @@ export default function Stopka() {
   // Telefon: otwarta tylko pierwsza grupa. Komputer: wszystkie, a nagłówek grupy nie jest przystankiem Tab.
   const ref = useRef(null);
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767.98px)');
+    const mq = window.matchMedia('(max-width: 47.99875em)');
     const ustaw = () => ref.current?.querySelectorAll('.st-grupa').forEach((d, i) => {
       d.open = !mq.matches || i === 0;
       d.firstElementChild.tabIndex = mq.matches ? 0 : -1;

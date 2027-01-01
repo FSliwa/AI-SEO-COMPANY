@@ -142,7 +142,7 @@ export function LokalneNapStronaDe() {
                 ]}
                 przypis="Ohne Abo-Falle und ohne Weiterleitungsserver: Einmal gedruckte Aufsteller funktionieren dauerhaft."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="drei-faktoren-fuer-google-maps-top-3" tytul="Was über Top-3-Plätze in Google Maps und lokalen KI-Antworten entscheidet">

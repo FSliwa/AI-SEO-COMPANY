@@ -1,0 +1,16 @@
+/* Szerokie ekrany i nakładanie: branze. Zasady: DESIGN-NOWA.md, rozdział „Szerokie ekrany”. */
+/* Potrojona klasa .stary-uklad: arkusze podstron ładują się po układzie, więc przy równej sile selektora wygrywałyby z tym plikiem. */
+
+/* Mazowsze: opis nad ostatnim słupkiem ma trzy wiersze, słupki nie mogą go zakrywać. */
+html.stary-uklad.stary-uklad.stary-uklad main .r12-para .r12-wynik .r12-slupki.r12-slupki { --sl-wys: 12.375rem; padding-top: 4.5rem; }
+
+/* Telefony i tablety: bardzo długa nazwa schematu dzieli się z łącznikiem. */
+@media (max-width: 56.24875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-filary .wiersz-tresc > p.r12-zwin { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 20 8 8; }
+}
+
+/* Najwęższe telefony: liczby jedna pod drugą, tytuł etapu o stopień mniejszy. */
+@media (max-width: 22.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .b2b-liczby { grid-template-columns: minmax(0, 1fr); }
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-droga .r12-droga-tytul { font-size: var(--t-h4); }
+}

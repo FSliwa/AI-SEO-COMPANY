@@ -94,8 +94,8 @@ export default function KundenportalDe() {
             alt="Übersichtsansicht im Kundenportal mit Beispieldaten"
             width={1269}
             height={1025}
-            sizes="(max-width: 1360px) 100vw, 1312px"
-            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '28px' }}
+            sizes="(min-width: 1921px) 1968px, (max-width: 1360px) 100vw, 1312px"
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '1.75rem' }}
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function KundenportalDe() {
 
         <Rozlozony lang="de" />
 
-        <section id="kernbereiche" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+        <section id="kernbereiche" className="panel-de-sekcja" style={{ scrollMarginTop: '6.875rem' }}>
           <div className="container">
             <div className="section-tag">Kundenportal</div>
             <h2 lang="de">Vier Kernbereiche gegen die typische Agentur-Blackbox</h2>
@@ -142,7 +142,7 @@ export default function KundenportalDe() {
           </div>
         </section>
 
-        <section id="alle-module" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+        <section id="alle-module" className="panel-de-sekcja" style={{ scrollMarginTop: '6.875rem' }}>
           <div className="container">
             <div className="section-tag">Funktionen</div>
             <h2 className="h-dlugi" lang="de">Alle 12 Live-Module im Überblick (inklusive Smartphone-Ansicht)</h2>
@@ -178,7 +178,7 @@ export default function KundenportalDe() {
 
         <CtaZeile text="Angebot inkl. 24/7-Kundenportal in 24 Std." />
 
-        <section id="vergleich" className="panel-de-sekcja" style={{ scrollMarginTop: '110px' }}>
+        <section id="vergleich" className="panel-de-sekcja" style={{ scrollMarginTop: '6.875rem' }}>
           <div className="container">
             <div className="section-tag">Transparenz</div>
             <h2 lang="de">Was ein reiner PDF-Monatsbericht verschweigt: Marktvergleich</h2>
@@ -215,7 +215,7 @@ export default function KundenportalDe() {
           </div>
         </section>
 
-        <section id="prueffragen" className="panel-pytania" style={{ marginBottom: 'var(--w-odstep)', scrollMarginTop: '110px' }}>
+        <section id="prueffragen" className="panel-pytania" style={{ marginBottom: 'var(--w-odstep)', scrollMarginTop: '6.875rem' }}>
           <div className="container">
             <div className="section-tag">Auswahl</div>
             <h2 className="h-dlugi" lang="de">6 Prüffragen an jedes Agentur-Portal vor der Vertragsunterschrift</h2>

@@ -62,7 +62,7 @@ export default function RechtstextDe({ schluessel, brotkrumen, daten, children }
     <>
       <Header />
       <Breadcrumbs pl={brotkrumen} en={brotkrumen} de={brotkrumen} />
-      <main className="subpage-main prawo-main" style={{ paddingTop: '96px', minHeight: '80vh', background: 'var(--w-papier)' }}>
+      <main className="subpage-main prawo-main" style={{ paddingTop: '6rem', minHeight: '80vh', background: 'var(--w-papier)' }}>
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
         <div className="container r12-prawo" style={{ maxWidth: 'var(--w-kolumna)', padding: '1.5rem 1.5rem 4.5rem' }}>
           <h1 className="prawo-h1">

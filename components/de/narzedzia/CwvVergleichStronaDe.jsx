@@ -150,7 +150,7 @@ export function CwvVergleichStronaDe() {
                 ]}
                 przypis="Keine Registrierung und kein E-Mail-Gate: Alle Messdaten und Kostenvergleiche sind sofort sichtbar."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="crux-felddaten-vs-lighthouse-labor" tytul="CrUX 28-Tage-Felddaten vs. synthetischer Lighthouse-Test">

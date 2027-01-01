@@ -113,10 +113,10 @@ export function AutorytetStrona({ locale = 'pl' } = {}) {
         ]}
         przypis="E-mail niczego nie odblokowuje na stronie: cały wynik widzisz bez niego. Przy każdym wyniku podajemy źródło danych i wydanie grafu."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.pl}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Sprawdzanie autorytetu domeny: przykładowy wynik 23 na 100 z miejscem wśród domen .pl i porównaniem z trzema konkurentami na wykresie słupkowym"
             podpis="Przykładowy wynik w trybie demonstracyjnym: domeny przyklad-firmy.pl i konkurent-a.pl, konkurent-b.pl, konkurent-c.pl są fikcyjne, a liczby pokazują typowe wartości dla takich wyników, nie dane prawdziwych stron. Wynik i porównanie widzisz bez e-maila; e-mailem wysyłamy raport z planem działania. Zrzut z 12.11.2026."
           />
@@ -322,10 +322,10 @@ function AutorytetEn() {
         ]}
         przypis="The email does not unlock anything on the page: you see the whole result without it. Every score comes with its data source and the graph release."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT.en}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Domain authority checker: an example score of 23 out of 100 with the position in the link graph and a comparison with three competitors on a bar chart"
             podpis="An example result in demo mode: your-company.example and the competitor domains are fictional, and the numbers show typical values for such scores, not data for real websites. You see the result and the comparison without an email; by email we send a report with an action plan. Screenshot from November 12, 2026."
           />

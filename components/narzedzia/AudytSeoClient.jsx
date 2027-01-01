@@ -606,22 +606,22 @@ export default function AudytSeoClient() {
                 : w.psi.przebiegi === 1 ? (en ? ' Performance comes from a single run; a single run can vary by about 10 points.' : ' Wydajność pochodzi z jednego pomiaru; pojedynczy pomiar może się różnić o ok. 10 punktów.') : null}</p>
           )}
           {cruxPole && (cruxPole.lcpMs != null || cruxPole.inpMs != null || cruxPole.cls != null) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'var(--w-papier-2, #FDF3EE)', fontSize: 'var(--t-przypis)', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem 0.75rem', alignItems: 'center', padding: '0.6rem 0.85rem', borderRadius: '0.75rem', background: 'var(--w-papier-2, #FDF3EE)', fontSize: 'var(--t-przypis)', fontVariantNumeric: 'tabular-nums' }}>
               <strong style={{ color: 'var(--w-tusz)' }}>
                 {en ? 'Chrome CrUX field data (28d):' : 'Dane polowe Chrome CrUX (28 dni):'}
               </strong>
               {cruxPole.lcpMs != null && (
-                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '999px', fontWeight: 600, background: cruxPole.lcpMs <= 2500 ? 'rgba(4,120,87,0.12)' : cruxPole.lcpMs <= 4000 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.lcpMs <= 2500 ? '#047857' : cruxPole.lcpMs <= 4000 ? '#b45309' : '#b3261e' }}>
+                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '62.4375rem', fontWeight: 600, background: cruxPole.lcpMs <= 2500 ? 'rgba(4,120,87,0.12)' : cruxPole.lcpMs <= 4000 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.lcpMs <= 2500 ? '#047857' : cruxPole.lcpMs <= 4000 ? '#b45309' : '#b3261e' }}>
                   LCP {(cruxPole.lcpMs / 1000).toLocaleString(en ? 'en-US' : 'pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s
                 </span>
               )}
               {cruxPole.inpMs != null && (
-                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '999px', fontWeight: 600, background: cruxPole.inpMs <= 200 ? 'rgba(4,120,87,0.12)' : cruxPole.inpMs <= 500 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.inpMs <= 200 ? '#047857' : cruxPole.inpMs <= 500 ? '#b45309' : '#b3261e' }}>
+                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '62.4375rem', fontWeight: 600, background: cruxPole.inpMs <= 200 ? 'rgba(4,120,87,0.12)' : cruxPole.inpMs <= 500 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.inpMs <= 200 ? '#047857' : cruxPole.inpMs <= 500 ? '#b45309' : '#b3261e' }}>
                   INP {Math.round(cruxPole.inpMs)} ms
                 </span>
               )}
               {cruxPole.cls != null && (
-                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '999px', fontWeight: 600, background: cruxPole.cls <= 0.1 ? 'rgba(4,120,87,0.12)' : cruxPole.cls <= 0.25 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.cls <= 0.1 ? '#047857' : cruxPole.cls <= 0.25 ? '#b45309' : '#b3261e' }}>
+                <span style={{ padding: '0.12rem 0.5rem', borderRadius: '62.4375rem', fontWeight: 600, background: cruxPole.cls <= 0.1 ? 'rgba(4,120,87,0.12)' : cruxPole.cls <= 0.25 ? 'rgba(180,83,9,0.13)' : 'rgba(179,38,30,0.13)', color: cruxPole.cls <= 0.1 ? '#047857' : cruxPole.cls <= 0.25 ? '#b45309' : '#b3261e' }}>
                   CLS {Number(cruxPole.cls).toLocaleString(en ? 'en-US' : 'pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               )}
@@ -759,7 +759,7 @@ export default function AudytSeoClient() {
               </div>
 
               {fixPack && (
-                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '12px', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
+                <details style={{ border: '1px solid rgba(17, 17, 17, 0.12)', borderRadius: '0.75rem', padding: '0.85rem 1rem', background: 'var(--w-papier-2, #FDF3EE)', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--w-tusz)' }}>
                     {en ? 'Copy-Paste Fix Pack (ready snippets for your site)' : 'Copy-Paste Fix Pack (gotowe bloki kodu do wdrożenia)'}
                   </summary>
@@ -799,7 +799,7 @@ export default function AudytSeoClient() {
                         {skopiowanoFix ? (en ? 'Copied!' : 'Skopiowano!') : (en ? 'Copy code' : 'Kopiuj kod')}
                       </button>
                     </div>
-                    <pre style={{ margin: 0, padding: '0.8rem 0.95rem', borderRadius: '12px', background: '#111111', color: '#FFFFFF', fontSize: '0.875rem', lineHeight: 1.5, overflowX: 'auto', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' }}>
+                    <pre style={{ margin: 0, padding: '0.8rem 0.95rem', borderRadius: '0.75rem', background: '#111111', color: '#FFFFFF', fontSize: '0.875rem', lineHeight: 1.5, overflowX: 'auto', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' }}>
                       <code>{fixPack[zakladkaFix] || ''}</code>
                     </pre>
                   </div>
@@ -829,7 +829,7 @@ export default function AudytSeoClient() {
                     width={236}
                     height={32}
                     onError={() => setBladObrazkaBadge(true)}
-                    style={{ display: 'block', height: '32px', width: 'auto' }}
+                    style={{ display: 'block', height: '2rem', width: 'auto' }}
                   />
                 ) : (
                   <svg width="236" height="32" viewBox="0 0 236 32" role="img" aria-label={`SEO Score ${w.wynik}/100`} style={{ flexShrink: 0 }}>
@@ -842,7 +842,7 @@ export default function AudytSeoClient() {
                 )}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', marginTop: '0.55rem', minWidth: 0, maxWidth: '100%' }}>
-                <code style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '6px', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
+                <code style={{ flex: '1 1 16.25rem', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', padding: '0.45rem 0.65rem', borderRadius: '0.375rem', background: '#ffffff', border: '1px solid rgba(17, 17, 17, 0.12)', fontSize: '0.875rem', fontFamily: 'var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace)', overflowX: 'auto', whiteSpace: 'nowrap' }}>
                   {kodHtmlBadge}
                 </code>
                 <button

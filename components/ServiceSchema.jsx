@@ -42,7 +42,7 @@ const USLUGI = {
   },
   'cennik': {
     pl: { name: 'Pakiety pozycjonowania stron', desc: 'Cennik pozycjonowania stron: abonamentowe pakiety SEO Standard i SEO Premium z miesięczną subskrypcją i możliwością rezygnacji.' },
-    en: { name: 'SEO packages', desc: 'SEO pricing: Standard and Premium subscription packages with monthly billing and cancellation at any time.' },
+    en: { name: 'SEO packages', desc: 'SEO pricing: Standard and Premium subscription packages with monthly billing and cancellation at the end of the paid period.' },
     typ: 'Search engine optimization',
     url: { pl: `${BASE}/cennik-pozycjonowania`, en: `${BASE}/en/seo-pricing` },
     cena: null,

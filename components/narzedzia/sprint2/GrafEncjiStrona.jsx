@@ -190,7 +190,7 @@ export function GrafEncjiStrona({ locale = 'pl' } = {}) {
                   ? 'Pair with our static JSON-LD reference library for Article, Product and BreadcrumbList schemas.'
                   : 'Wszystkie wyniki i wygenerowany kod JSON-LD są dostępne natychmiast, bez bramki e-mail.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

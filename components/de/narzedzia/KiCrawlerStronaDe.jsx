@@ -151,7 +151,7 @@ export function KiCrawlerStronaDe() {
                 ]}
                 przypis="Kein E-Mail-Gate: Alle Messwerte, Tabellen und generierten Konfigurationsdateien stehen sofort bereit."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="ki-suchbots-vs-trainings-scraper" tytul="KI-Suchbots, Nutzer-Agenten und Trainings-Scraper richtig trennen">

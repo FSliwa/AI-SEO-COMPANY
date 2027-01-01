@@ -190,7 +190,7 @@ export function PrzekierowaniaHreflangStrona({ locale = 'pl' } = {}) {
                   ? 'Free diagnostic permalink (?url=...) ready to send straight to your developer or DevOps team.'
                   : 'Darmowy link diagnostyczny (?url=...) gotowy do wysłania bezpośrednio programiście lub administratorowi.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

@@ -136,7 +136,7 @@ const WIERSZE_CENY_PL = [
     ? [{ id: 'pomiar', zakres: 'Pomiar pozycji w Mapach', rynek: 'różnie', pakiet: '49 punktów co 14 dni w panelu' }]
     : []),
   { id: 'raport', zakres: 'Raport', rynek: 'różnie', pakiet: 'panel klienta 24/7 i raport miesięczny' },
-  { id: 'umowa', zakres: 'Umowa', rynek: 'różnie', pakiet: 'miesięczna, rezygnacja w każdej chwili' },
+  { id: 'umowa', zakres: 'Umowa', rynek: 'różnie', pakiet: 'miesięczna, wypowiedzenie na koniec opłaconego okresu' },
 ];
 
 // EN: te same wiersze i ta sama flaga SIATKA_W_SEO_STANDARD.
@@ -149,7 +149,7 @@ const WIERSZE_CENY_EN = [
     ? [{ id: 'pomiar', zakres: 'Map ranking measurement', rynek: 'varies', pakiet: '49 points every 14 days in the client portal' }]
     : []),
   { id: 'raport', zakres: 'Reporting', rynek: 'varies', pakiet: 'client portal 24/7 and a monthly report' },
-  { id: 'umowa', zakres: 'Contract', rynek: 'varies', pakiet: 'monthly, cancel at any time' },
+  { id: 'umowa', zakres: 'Contract', rynek: 'varies', pakiet: 'monthly, cancellation at the end of the paid period' },
 ];
 
 // Pomiar poleceń ChatGPT (CB-01 po weryfikacji: 2 wiersze, liczby odtworzone z plików pomiaru
@@ -498,7 +498,7 @@ export default function WizytowkaClient({ faqData }) {
                     : 'Zakładka Mapy Google w demo panelu klienta: dwie siatki 7×7 z pozycją wizytówki w każdym z 49 punktów, zielone punkty to TOP 3 (dane przykładowe)'}
                   width={1600}
                   height={1025}
-                  sizes="(max-width: 900px) 260vw, 1600px"
+                  sizes="(min-width: 1921px) 2400px, (max-width: 900px) 260vw, 1600px"
                                   />
                 </div>
                 <figcaption className="um-podpis">

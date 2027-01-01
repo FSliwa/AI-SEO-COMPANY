@@ -136,10 +136,10 @@ export default function GeneratorLlmsTxtDe() {
         przypis="Es gibt hier nichts per E-Mail freizuschalten: Das ganze Ergebnis steht auf der Seite. Wir speichern weder die Adresse noch das Ergebnis."
       >
         {ZRZUT && (
-          <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+          <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
             <ZrzutWyniku
               {...ZRZUT}
-              sizes="(max-width: 700px) 100vw, 640px"
+              sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
               alt="llms.txt Generator: Ergebnis für ai-seo-company.pl mit Sitemap, Bewertung der vorhandenen Datei und Zugriffstest für 7 KI-Bots und Bingbot"
               podpis="Ergebnis des Generators für unsere eigene Website: Sitemap, vorhandene Datei und der Test mit 7 KI-Bots und Bingbot. Unter der Tabelle stehen die fertige Datei und der Editor."
             />

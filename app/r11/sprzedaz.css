@@ -5,17 +5,17 @@
 html.stary-uklad main > section.sekcja-po-okruszkach.cn-hero { padding-bottom: 0 !important; }
 
 /* konfigurator: więcej powietrza w polach wyboru i przed wynikiem */
-html.stary-uklad main .cn-dobor .cn-grupa-nazwa { margin-bottom: 16px; }
-html.stary-uklad main .cn-dobor .cn-opcje { padding: 12px; border-radius: 28px; }
-html.stary-uklad main .cn-dobor .cn-znacznik { top: 12px; left: 12px; right: 12px; border-radius: 12px; }
-html.stary-uklad main .cn-dobor .cn-opcja { border-radius: 12px; }
+html.stary-uklad main .cn-dobor .cn-grupa-nazwa { margin-bottom: 1rem; }
+html.stary-uklad main .cn-dobor .cn-opcje { padding: 0.75rem; border-radius: 1.75rem; }
+html.stary-uklad main .cn-dobor .cn-znacznik { top: 0.75rem; left: 0.75rem; right: 0.75rem; border-radius: 0.75rem; }
+html.stary-uklad main .cn-dobor .cn-opcja { border-radius: 0.75rem; }
 html.stary-uklad main .cn-dobor .cn-wynik { margin-top: var(--o-grupa); }
 html.stary-uklad main .cn-wybor { margin-bottom: var(--o-glowa); }
 
 /* tabela stawek: wyższe wiersze, kwoty mniej łamane */
-@media (min-width: 1000px) {
-  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody :is(th, td) { padding-block: 32px; }
-  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki thead th { padding-bottom: 16px; }
+@media (min-width: 62.5em) {
+  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody :is(th, td) { padding-block: 2rem; }
+  html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki thead th { padding-bottom: 1rem; }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki tbody th { width: 25%; }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki .tabela-cennik-pakiet { width: 14%; }
   html.stary-uklad main .cn-stawki.cn-stawki.cn-stawki .tabela-cennik-cena { width: 29%; }
@@ -23,18 +23,18 @@ html.stary-uklad main .cn-wybor { margin-bottom: var(--o-glowa); }
 }
 
 /* zakres: nad H3 wyraźnie więcej niż pod nim */
-html.stary-uklad main .cn-tekst > h3 { margin: 56px 0 12px !important; }
+html.stary-uklad main .cn-tekst > h3 { margin: 3.5rem 0 0.75rem !important; }
 html.stary-uklad main .cn-tekst > h3:first-child { margin-top: 0 !important; }
 
 /* budżet: kolumny oddzielone od dużego akapitu */
-html.stary-uklad main .cn-budzet .kolumny-tekstu > * { padding-top: 32px; }
-html.stary-uklad main .cn-budzet .kolumny-tekstu h3 { margin: 0 0 12px !important; }
+html.stary-uklad main .cn-budzet .kolumny-tekstu > * { padding-top: 2rem; }
+html.stary-uklad main .cn-budzet .kolumny-tekstu h3 { margin: 0 0 0.75rem !important; }
 
 html.stary-uklad main .cn-dopisek-umowa { margin-top: var(--o-grupa); }
 
 /* DE: tabele bez tła w pierwszej kolumnie (tekst stał przy krawędzi pola), H3 bliżej swojej tabeli */
-html.stary-uklad main .cn-de-tabele { gap: 72px; }
-html.stary-uklad main .cn-de-tabele h3 { margin: 0 0 -52px !important; }
+html.stary-uklad main .cn-de-tabele { gap: 4.5rem; }
+html.stary-uklad main .cn-de-tabele h3 { margin: 0 0 -3.25rem !important; }
 html.stary-uklad main .cn-de-tabele table tr > :first-child { background: none !important; padding-left: 0 !important; }
 
 /* DE: linia z przyciskiem między sekcjami nie dubluje zapasu */
@@ -46,11 +46,11 @@ html.stary-uklad main:has(.cn-zakres) > section.cn-tabela + section.cn-zakres { 
 /* widok rozłożony: zapas dają sąsiednie sekcje, scena nie ma własnych pustych pól */
 html.stary-uklad main > .rz { padding-block: 0 !important; }
 @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
-  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 1000px) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 40em) and (min-width: 62.5em) {
     html.stary-uklad main > .rz { height: 200vh; }
-    html.stary-uklad main > .rz .rz-lepka { height: min(680px, calc(100svh - 80px)); top: calc(80px + max(0px, (100svh - 760px) / 2)); }
-    html.stary-uklad main > section:has(+ .rz) { padding-bottom: 64px !important; }
-    html.stary-uklad main > .rz + section { padding-top: 64px !important; }
+    html.stary-uklad main > .rz .rz-lepka { height: min(42.5rem, calc(100svh - 5rem)); top: calc(5rem + max(0px, (100svh - 47.5rem) / 2)); }
+    html.stary-uklad main > section:has(+ .rz) { padding-bottom: 4rem !important; }
+    html.stary-uklad main > .rz + section { padding-top: 4rem !important; }
   }
 }
 
@@ -61,11 +61,11 @@ html.stary-uklad main > .panel-zrzut + section { padding-top: 0 !important; }
 html.stary-uklad main .panel-porownanie { border-top: 0 !important; }
 
 /* lista funkcji: tytuł i opis to grupa, przerwa między pozycjami większa */
-html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 14px; }
-html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 24px 8px; }
-html.stary-uklad main .panel-przeglad .przeglad-opis { padding-bottom: 32px; }
-html.stary-uklad main section:has(> * .panel-przeglad) { padding-bottom: 64px !important; }
-html.stary-uklad main section:has(> * .panel-przeglad) + .panel-porownanie { padding-top: 64px !important; }
+html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 0.875rem; }
+html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 1.5rem 0.5rem; }
+html.stary-uklad main .panel-przeglad .przeglad-opis { padding-bottom: 2rem; }
+html.stary-uklad main section:has(> * .panel-przeglad) { padding-bottom: 4rem !important; }
+html.stary-uklad main section:has(> * .panel-przeglad) + .panel-porownanie { padding-top: 4rem !important; }
 html.stary-uklad main .panel-przeglad ~ .panel-telefon { margin-top: var(--o-glowa); }
 
 /* kolejne białe sekcje: jeden zapas */
@@ -75,7 +75,7 @@ html.stary-uklad main > .cta-zeile + .panel-de-sekcja { padding-top: var(--o-gru
 
 /* DE: porównanie jak w PL (bez tła pod nazwami wierszy, nasza kolumna wyróżniona) */
 html.stary-uklad main .panel-de-sekcja .tabela-porownanie table tr > :first-child { background: none !important; padding-left: 0 !important; }
-html.stary-uklad main .panel-de-sekcja .tabela-porownanie table tr > :last-child { background: #FBE6DD !important; padding-inline: 16px !important; }
+html.stary-uklad main .panel-de-sekcja .tabela-porownanie table tr > :last-child { background: #FBE6DD !important; padding-inline: 1rem !important; }
 
 /* DE: źródła od tej samej lewej krawędzi co reszta */
 html.stary-uklad main:has(.rz) > .container:has(> .zrodla-sekcja) { max-width: var(--container-width) !important; }
@@ -85,36 +85,36 @@ html.stary-uklad main section.om-sekcja.om-sekcja--zasady { padding-top: 0 !impo
 html.stary-uklad main .om-de-hero + section.om-sekcja { padding-top: var(--o-pole) !important; }
 
 /* proces: cieńsza linia do krawędzi siatki, kamienie milowe zamiast drobnych kropek */
-@media (min-width: 900px) {
-  html.stary-uklad main .om-noc .proces::before { height: 8px; right: 0; }
-  html.stary-uklad main .om-noc .proces-punkt { width: 24px; height: 24px; left: 0; top: -80px; background: #FFFFFF; border: 6px solid #E1532C; box-sizing: border-box; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .om-noc .proces::before { height: 0.5rem; right: 0; }
+  html.stary-uklad main .om-noc .proces-punkt { width: 1.5rem; height: 1.5rem; left: 0; top: -5rem; background: #FFFFFF; border: 0.375rem solid #E1532C; box-sizing: border-box; }
 }
 
 /* zespół: węższy rysunek, szerszy tekst, karty niższe i bez pustych pól */
-@media (min-width: 960px) {
+@media (min-width: 60em) {
 }
 
 /* autor: nazwisko po lewej, tekst po prawej, ta sama siatka co standardy */
-@media (min-width: 900px) {
-  html.stary-uklad main .om-autor .om-szer { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .om-autor .om-szer { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
   html.stary-uklad main .om-autor .om-autor-glowa { flex-direction: column; align-items: flex-start; margin: 0; }
   html.stary-uklad main .om-autor .om-autor-glowa > div { flex: none; }
-  html.stary-uklad main .om-autor .om-autor-portret { width: 176px; height: 176px; }
+  html.stary-uklad main .om-autor .om-autor-portret { width: 11rem; height: 11rem; }
   html.stary-uklad main .om-autor .om-autor-tekst { columns: auto; }
-  html.stary-uklad main .om-autor .om-autor-tekst p { max-width: 680px; }
+  html.stary-uklad main .om-autor .om-autor-tekst p { max-width: 42.5rem; }
 }
 
 /* standardy: linie przez całą kolumnę */
-html.stary-uklad main .om-standardy-lista p { max-width: none !important; margin: 0 !important; padding-block: 32px; }
-html.stary-uklad main .om-standardy-lista p > strong:first-child { margin-bottom: 10px; }
+html.stary-uklad main .om-standardy-lista p { max-width: none !important; margin: 0 !important; padding-block: 2rem; }
+html.stary-uklad main .om-standardy-lista p > strong:first-child { margin-bottom: 0.625rem; }
 
-@media (max-width: 899.98px) {
-  html.stary-uklad main .om-wartosc { padding-block: 40px; }
-  html.stary-uklad main .om-standardy-lista p { padding-block: 28px; }
+@media (max-width: 56.24875em) {
+  html.stary-uklad main .om-wartosc { padding-block: 2.5rem; }
+  html.stary-uklad main .om-standardy-lista p { padding-block: 1.75rem; }
 }
 
 /* DE: dane spółki, długie słowo nagłówka bez dzielenia */
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   html.stary-uklad main:has(.om-de-hero) .ub-glowa h2 { hyphens: manual; font-size: var(--t-h3) !important; }
 }
 
@@ -138,11 +138,11 @@ html.stary-uklad main .om-standardy-lista p::after { content: ''; position: abso
 }
 @keyframes r11s-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes r11s-dol { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes r11s-gora { from { translate: 0 32px; } }
+@keyframes r11s-gora { from { translate: 0 2rem; } }
 @keyframes r11s-skala { from { scale: 0.7; } }
 
 /* telefon: długa cena jednorazowa nie może krzyczeć jak kwota abonamentu */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   html.stary-uklad main .cn-stawki.cn-stawki tbody tr:last-child .tabela-cennik-cena { font-size: var(--t-h4) !important; line-height: 1.25; }
 }
 
@@ -151,32 +151,32 @@ html.stary-uklad main .om-wartosci .om-wartosc.om-wartosc::after { background: #
 /* zespół i autor leżą na tej samej bieli: jeden zapas */
 html.stary-uklad main section.om-sekcja.om-autor { padding-top: 0 !important; }
 
-@media (max-width: 899.98px) {
+@media (max-width: 56.24875em) {
   /* proces: te same kamienie milowe co na komputerze */
-  html.stary-uklad main .om-noc .proces::before { width: 8px; }
-  html.stary-uklad main .om-noc .proces-punkt { left: -6px; top: 10px; width: 20px; height: 20px; background: #FFFFFF; border: 5px solid #E1532C; box-sizing: border-box; }
+  html.stary-uklad main .om-noc .proces::before { width: 0.5rem; }
+  html.stary-uklad main .om-noc .proces-punkt { left: -0.375rem; top: 0.625rem; width: 1.25rem; height: 1.25rem; background: #FFFFFF; border: 0.3125rem solid #E1532C; box-sizing: border-box; }
 }
-@media (max-width: 959.98px) {
+@media (max-width: 59.99875em) {
   /* zespół: rysunek mały przy lewej krawędzi, karta bez pustych pól */
 }
 
 html.stary-uklad main .panel-porownanie::before { display: none; }
 
 /* 960-1199: karty zespołu w kolumnie, inaczej tekst ma po 3 słowa w wierszu */
-@media (min-width: 960px) and (max-width: 1199.98px) {
+@media (min-width: 60em) and (max-width: 74.99875em) {
 }
 /* 1000-1279: zwarta lista funkcji, żeby nie wystawała daleko pod kadr */
-@media (min-width: 1000px) and (max-width: 1279.98px) {
-  html.stary-uklad main .panel-przeglad .przeglad-lista { width: calc(42% - 24px); }
+@media (min-width: 62.5em) and (max-width: 79.99875em) {
+  html.stary-uklad main .panel-przeglad .przeglad-lista { width: calc(42% - 1.5rem); }
   html.stary-uklad main .panel-przeglad .przeglad-kadr { width: 58%; }
-  html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 10px; font-size: var(--t-tekst); }
-  html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 20px 8px; font-size: var(--t-wstep); }
+  html.stary-uklad main .panel-przeglad .przeglad-przycisk { padding-block: 0.625rem; font-size: var(--t-tekst); }
+  html.stary-uklad main .panel-przeglad .przeglad-poz[data-wybrana] .przeglad-przycisk { padding-block: 1.25rem 0.5rem; font-size: var(--t-wstep); }
 }
 
 /* ---------- Odbiór (30.12.2026) ---------- */
 /* „100%” nachodziło na tytuł: kolumna na rysunek 148 px (arkusz uslugi) jest za wąska na wielkie hasło. */
-@media (min-width: 900px) {
-  html.stary-uklad main .wiersze--figury.om-zasady > .wiersz { grid-template-columns: clamp(176px, 18vw, 272px) minmax(0, 1fr) minmax(0, 1.35fr); }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .wiersze--figury.om-zasady > .wiersz { grid-template-columns: clamp(11rem, 18vw, 17rem) minmax(0, 1fr) minmax(0, 1.35fr); }
 }
 
 /* Tabela stawek: wiersz pod kursorem i wyraźna cena (nagrania 22 i 24). */

@@ -1,36 +1,36 @@
 @layer sekcje {
-  .d-re-glowa { padding-block: var(--rytm) clamp(8px, 2vw, 32px); }
-  .d-re-glowa .naglowek-sekcji { margin-bottom: clamp(24px, 3vw, 48px); }
+  .d-re-glowa { padding-block: var(--rytm) clamp(0.5rem, 2vw, 2rem); }
+  .d-re-glowa .naglowek-sekcji { margin-bottom: clamp(1.5rem, 3vw, 3rem); }
   .d-re-kafle { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .d-re-kafel { --lewa: var(--margines); --prawa: var(--margines); --amp: 150px; display: flex; flex-direction: column; min-width: 0; }
+  .d-re-kafel { --lewa: var(--margines); --prawa: var(--margines); --amp: 9.375rem; display: flex; flex-direction: column; min-width: 0; }
   .d-re-kafel--0 { --gora: var(--czarny); --dol: var(--pomarancz); --na-gorze: var(--bialy); --na-dole: var(--czarny); --cichy: var(--szary-jasny); }
   .d-re-kafel--1 { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
   .d-re-kafel--2 { --gora: var(--bialy); --dol: var(--czarny); --na-gorze: var(--czarny); --na-dole: var(--bialy); --cichy: var(--szary); }
   .d-re-kafel--3 { --gora: var(--brzoskwinia); --dol: var(--pomarancz); --na-gorze: var(--czarny); --na-dole: var(--czarny); --cichy: var(--szary); }
 
-  .d-re-gora { padding-top: clamp(40px, 4vw, 64px); background: var(--gora); color: var(--na-gorze); }
+  .d-re-gora { padding-top: clamp(2.5rem, 4vw, 4rem); background: var(--gora); color: var(--na-gorze); }
   .d-re-art { padding-inline: var(--lewa) var(--prawa); font-size: var(--t-h4); font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--cichy); }
-  .d-re-liczba { margin-top: 12px; padding-inline: var(--lewa) var(--prawa); font-size: var(--t-h2); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; font-variant-numeric: proportional-nums; white-space: nowrap; }
+  .d-re-liczba { margin-top: 0.75rem; padding-inline: var(--lewa) var(--prawa); font-size: var(--t-h2); font-weight: 700; line-height: 0.9; letter-spacing: -0.065em; font-variant-numeric: proportional-nums; white-space: nowrap; }
   .d-re-liczba small { font-size: var(--t-tekst); letter-spacing: -0.04em; }
 
   /* Fala: płasko od lewej, potem tygodnie klienta, na szczycie koło z logo. */
-  .d-re-fala { --x0: 34%; --xk: calc(100% - var(--prawa) - 44px); position: relative; height: var(--amp); margin-top: 8px; }
+  .d-re-fala { --x0: 34%; --xk: calc(100% - var(--prawa) - 2.75rem); position: relative; height: var(--amp); margin-top: 0.5rem; }
   .d-re-fala::before { content: ''; position: absolute; left: 0; bottom: 0; width: calc(var(--x0) + 1px); height: 1px; background: var(--dol); }
   .d-re-fala svg { position: absolute; left: var(--x0); bottom: 0; width: calc(var(--xk) - var(--x0)); height: 100%; overflow: visible; transform-origin: bottom; }
   .d-re-fala path { fill: var(--dol); }
   .d-re-szczyt { position: absolute; left: calc(var(--xk) - 1px); right: 0; top: 0; bottom: -1px; background: var(--dol); transform-origin: bottom; }
-  .d-re-start { position: absolute; left: calc(var(--x0) - 9px); bottom: -9px; }
-  .d-re-logo { position: absolute; z-index: 1; left: var(--xk); top: 0; translate: -50% -50%; display: grid; place-items: center; width: clamp(88px, 8vw, 116px); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--bialy); background: var(--bialy); overflow: hidden; }
+  .d-re-start { position: absolute; left: calc(var(--x0) - 0.5625rem); bottom: -0.5625rem; }
+  .d-re-logo { position: absolute; z-index: 1; left: var(--xk); top: 0; translate: -50% -50%; display: grid; place-items: center; width: clamp(5.5rem, 8vw, 7.25rem); aspect-ratio: 1; border-radius: 50%; border: 0.25rem solid var(--bialy); background: var(--bialy); overflow: hidden; }
   .d-re-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
   .d-re-logo--napis img { width: 84%; height: auto; border-radius: 0; object-fit: contain; }
 
-  .d-re-dol { flex: 1; padding: 28px var(--prawa) clamp(40px, 4vw, 60px) var(--lewa); background: var(--dol); color: var(--na-dole); --do-krawedzi: var(--lewa); }
-  .d-re-tekst { max-width: 44ch; margin-top: 20px; font-size: var(--t-h4); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
-  .d-re-zrodlo { margin-top: 14px; font-size: var(--t-przypis); line-height: 1.5; }
+  .d-re-dol { flex: 1; padding: 1.75rem var(--prawa) clamp(2.5rem, 4vw, 3.75rem) var(--lewa); background: var(--dol); color: var(--na-dole); --do-krawedzi: var(--lewa); }
+  .d-re-tekst { max-width: 44ch; margin-top: 1.25rem; font-size: var(--t-h4); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
+  .d-re-zrodlo { margin-top: 0.875rem; font-size: var(--t-przypis); line-height: 1.5; }
 
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .d-re-kafle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .d-re-kafel { --amp: 180px; --lewa: clamp(32px, 4vw, 64px); --prawa: clamp(32px, 4vw, 64px); }
+    .d-re-kafel { --amp: 11.25rem; --lewa: clamp(2rem, 4vw, 4rem); --prawa: clamp(2rem, 4vw, 4rem); }
     .d-re-kafel:nth-child(odd) { --lewa: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
     .d-re-kafel:nth-child(even) { --prawa: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
   }
@@ -42,10 +42,10 @@
   }
   @keyframes d-re-rosnie { from { transform: scaleY(0.3); } }
   /* Telefon: niższa krzywa i mniejsze odstępy, cztery pola pod sobą krótsze o ćwierć ekranu. */
-  @media (max-width: 599.98px) {
-    .d-re-kafel { --amp: 104px; }
-    .d-re-gora { padding-top: 28px; }
-    .d-re-dol { padding-block: 24px; }
-    .d-re-tekst { margin-top: 16px; }
+  @media (max-width: 37.49875em) {
+    .d-re-kafel { --amp: 6.5rem; }
+    .d-re-gora { padding-top: 1.75rem; }
+    .d-re-dol { padding-block: 1.5rem; }
+    .d-re-tekst { margin-top: 1rem; }
   }
 }

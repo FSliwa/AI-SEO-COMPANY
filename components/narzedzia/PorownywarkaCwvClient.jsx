@@ -19,33 +19,33 @@ import Zwin from './Zwin';
 import st from './narzedzia.module.css';
 
 const CSS_CWV = `
-.cwv-pola-url { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.9rem; }
-.cwv-suwaki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; padding: 1rem 1.15rem; border-radius: 12px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
+.cwv-pola-url { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 0.9rem; }
+.cwv-suwaki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 1rem; padding: 1rem 1.15rem; border-radius: 0.75rem; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
 .cwv-suwak-naglowek { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem; }
 .cwv-suwak-wartosc { font-weight: 700; font-size: var(--t-tekst); color: var(--w-tusz); font-variant-numeric: tabular-nums; }
 .cwv-tabela th, .cwv-tabela td { padding: 0.75rem 0.7rem; vertical-align: top; }
 .cwv-kol-next { background: rgba(225, 83, 44, 0.06); }
-.cwv-metr { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700; font-size: var(--t-przypis); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cwv-metr { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 62.4375rem; font-weight: 700; font-size: var(--t-przypis); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cwv-metr--dobra { background: rgba(4, 120, 87, 0.12); color: #047857; }
 .cwv-metr--srednia { background: rgba(180, 83, 9, 0.13); color: #b45309; }
 .cwv-metr--slaba { background: rgba(179, 38, 30, 0.13); color: #b3261e; }
 .cwv-metr--brak { background: rgba(17, 17, 17, 0.07); color: var(--w-tusz-2); }
 .cwv-wtyczki { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; margin-top: 0.25rem; }
-.cwv-wtyczka { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); font-size: var(--t-przypis); color: var(--w-tusz); }
-.cwv-wyciek-karta { padding: clamp(1.2rem, 3vw, 1.65rem); border-radius: 28px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; gap: 1rem; }
-.cwv-wyciek-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
-.cwv-wyciek-boks { padding: 0.95rem 1.05rem; border-radius: 12px; background: #ffffff; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
-.cwv-tco-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; }
-.cwv-tco-kol { min-width: 0; padding: 1.15rem 1.25rem; border-radius: 28px; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); background: #ffffff; display: grid; gap: 0.55rem; align-content: start; }
+.cwv-wtyczka { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 62.4375rem; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); font-size: var(--t-przypis); color: var(--w-tusz); }
+.cwv-wyciek-karta { padding: clamp(1.2rem, 3vw, 1.65rem); border-radius: 1.75rem; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); display: grid; gap: 1rem; }
+.cwv-wyciek-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 0.75rem; }
+.cwv-wyciek-boks { padding: 0.95rem 1.05rem; border-radius: 0.75rem; background: #ffffff; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
+.cwv-tco-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); gap: 0.9rem; }
+.cwv-tco-kol { min-width: 0; padding: 1.15rem 1.25rem; border-radius: 1.75rem; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); background: #ffffff; display: grid; gap: 0.55rem; align-content: start; }
 .cwv-tco-kol .btn { width: 100%; max-width: 100%; white-space: normal; text-align: center; justify-content: center; height: auto; line-height: 1.3; }
 .cwv-tco-kol--booster { background: #111111; color: #ffffff; border-color: transparent; }
 .cwv-tco-kol--booster p, .cwv-tco-kol--booster li { color: rgba(255, 255, 255, 0.88); }
 .cwv-tco-lista { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.35rem; font-size: var(--t-przypis); line-height: 1.5; }
 .cwv-crux-wrap { margin-top: 0.45rem; display: grid; gap: 0.22rem; text-align: left; font-variant-numeric: tabular-nums; }
-.cwv-crux-pasek { display: flex; width: 100%; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(17, 17, 17, 0.08); }
+.cwv-crux-pasek { display: flex; width: 100%; height: 0.4375rem; border-radius: 62.4375rem; overflow: hidden; background: rgba(17, 17, 17, 0.08); }
 .cwv-crux-opis { font-size: var(--t-przypis); line-height: 1.35; color: var(--w-tusz-2); }
-.cwv-selektor { display: block; max-width: 100%; margin-top: 0.38rem; padding: 0.2rem 0.45rem; border-radius: 6px; background: rgba(17, 17, 17, 0.06); font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--t-przypis); color: var(--w-tusz); overflow-wrap: anywhere; text-align: left; }
-.cwv-odznaka-cache { display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(17, 17, 17, 0.06); border: 1px solid rgba(17, 17, 17, 0.12); font-size: var(--t-przypis); font-weight: 600; color: var(--w-tusz-2); font-variant-numeric: tabular-nums; }
+.cwv-selektor { display: block; max-width: 100%; margin-top: 0.38rem; padding: 0.2rem 0.45rem; border-radius: 0.375rem; background: rgba(17, 17, 17, 0.06); font-family: var(--w-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--t-przypis); color: var(--w-tusz); overflow-wrap: anywhere; text-align: left; }
+.cwv-odznaka-cache { display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; border-radius: 62.4375rem; background: rgba(17, 17, 17, 0.06); border: 1px solid rgba(17, 17, 17, 0.12); font-size: var(--t-przypis); font-weight: 600; color: var(--w-tusz-2); font-variant-numeric: tabular-nums; }
 `;
 
 const BENCHMARK_DOMYSLNY = {
@@ -426,7 +426,7 @@ export function PorownywarkaCwvClient() {
   ] : [];
 
   return (
-    <div className="narz-app" id="narzedzie" style={{ maxWidth: '1040px' }}>
+    <div className="narz-app" id="narzedzie" style={{ maxWidth: '65rem' }}>
       <style>{CSS_CWV}</style>
       <PasekDemo />
 
@@ -616,11 +616,11 @@ export function PorownywarkaCwvClient() {
               <table className="narz-tabela cwv-tabela">
                 <thead>
                   <tr>
-                    <th scope="col" style={{ textAlign: 'left', minWidth: '155px' }}>
+                    <th scope="col" style={{ textAlign: 'left', minWidth: '9.6875rem' }}>
                       {en ? 'Metric / Technical Layer' : 'Metryka / Warstwa techniczna'}
                     </th>
                     {kolumny.map((k) => (
-                      <th key={k.klucz} scope="col" className={k.next ? 'cwv-kol-next' : undefined} style={{ minWidth: '185px' }}>
+                      <th key={k.klucz} scope="col" className={k.next ? 'cwv-kol-next' : undefined} style={{ minWidth: '11.5625rem' }}>
                         <span style={{ display: 'block', fontSize: 'var(--t-przypis)', color: k.next ? 'var(--w-pomarancz)' : 'var(--w-tusz-2)' }}>
                           {k.naglowek}
                         </span>

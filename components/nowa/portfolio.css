@@ -1,22 +1,22 @@
 @layer sekcje {
   .pf { overflow: clip; padding-block: var(--rytm); }
   .pf .tytul em { font-style: normal; color: var(--pomarancz); }
-  .pf .wstep { display: grid; gap: 14px; font-size: var(--t-tekst); }
-  .pf .odnosnik { gap: 10px; justify-self: start; color: var(--bialy); }
+  .pf .wstep { display: grid; gap: 0.875rem; font-size: var(--t-tekst); }
+  .pf .odnosnik { gap: 0.625rem; justify-self: start; color: var(--bialy); }
   .pf .odnosnik svg { width: 1.1em; height: 1.1em; }
 
   /* ---------- Wybór klienta ---------- */
   .pf-etykieta { font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.02em; color: var(--drugi); }
-  .pf-zakladki { position: relative; display: flex; gap: calc(clamp(20px, 2.4vw, 36px) + 16px); padding-inline: 8px; margin-inline: -8px; margin-top: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .pf-zakladki button { flex: none; min-height: 48px; margin-inline: -8px; padding: 6px 8px; scroll-snap-align: start; font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; white-space: nowrap; color: rgba(202, 198, 195, 0.55); transition: color var(--szybko); }
+  .pf-zakladki { position: relative; display: flex; gap: calc(clamp(1.25rem, 2.4vw, 2.25rem) + 1rem); padding-inline: 0.5rem; margin-inline: -0.5rem; margin-top: 0.375rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pf-zakladki button { flex: none; min-height: 3rem; margin-inline: -0.5rem; padding: 0.375rem 0.5rem; scroll-snap-align: start; font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; white-space: nowrap; color: rgba(202, 198, 195, 0.55); transition: color var(--szybko); }
   .pf-zakladki button[aria-selected="true"] { color: var(--bialy); }
   /* Kreska 1 px skalowana do szerokości zakładki, więc rusza się tylko translate i scale. */
-  .pf-znacznik { position: absolute; bottom: 0; left: 0; width: 1px; height: 5px; background: var(--pomarancz); transform-origin: 0 50%; translate: calc(var(--zl, 0px) + 8px) 0; scale: max(0, var(--zw, 0) - 16) 1; }
+  .pf-znacznik { position: absolute; bottom: 0; left: 0; width: 1px; height: 0.3125rem; background: var(--pomarancz); transform-origin: 0 50%; translate: calc(var(--zl, 0px) + 0.5rem) 0; scale: max(0, var(--zw, 0) - 16) 1; }
   .pf-zakladki button:focus-visible { outline-offset: -3px; }
   @media (hover: hover) { .pf-zakladki button[aria-selected="false"]:hover { color: var(--szary-jasny); } }
 
   /* ---------- Scena: góra (tekst), pole krzywej, podstawa z liczbami ---------- */
-  .pf-scena { --x0: 5%; --x1: 52%; --amp: 230px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--amp) auto; margin-top: 28px; }
+  .pf-scena { --x0: 5%; --x1: 52%; --amp: 14.375rem; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--amp) auto; margin-top: 1.75rem; }
   .pf-pole { grid-area: 2 / 1; position: relative; z-index: 1; }
   .pf-podstawa { grid-area: 3 / 1; background: var(--pomarancz); }
   .pf-przed, .pf-po { position: absolute; bottom: -1px; height: calc(100% + 1px); transform-origin: 50% 100%; background: var(--pomarancz); }
@@ -24,60 +24,60 @@
   .pf-po { left: calc(var(--x1) - 1px); right: 0; transform: scaleY(var(--yk)); }
   .pf-wykres { position: absolute; top: 0; bottom: 0; left: var(--x0); width: calc(var(--x1) - var(--x0)); }
   .pf-wykres svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--pomarancz); }
-  .pf-wykres input { position: absolute; inset: 0 -12px; width: calc(100% + 24px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .pf-wykres input { position: absolute; inset: 0 -0.75rem; width: calc(100% + 1.5rem); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .pf-punkt { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 0; height: 0; pointer-events: none; }
-  .pf-punkt .kropka { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-width: 6px; }
+  .pf-punkt .kropka { position: absolute; left: -0.8125rem; top: -0.8125rem; width: 1.625rem; height: 1.625rem; border-width: 6px; }
   /* Dymek przesuwa się względem kropki tak, że przy brzegach nie wychodzi poza krzywą. */
-  .pf-dymek { position: absolute; bottom: 22px; left: 0; translate: calc(var(--x) * -100%) 0; padding: 8px 18px; border-radius: 999px; background: var(--bialy); color: var(--czarny); font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-dymek { position: absolute; bottom: 1.375rem; left: 0; translate: calc(var(--x) * -100%) 0; padding: 0.5rem 1.125rem; border-radius: 62.4375rem; background: var(--bialy); color: var(--czarny); font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pf-wykres:has(input:focus-visible) .kropka { outline: 3px solid var(--bialy); outline-offset: 4px; }
 
-  .pf-panel { grid-area: 1 / 1 / 4 / 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); grid-template-rows: subgrid; column-gap: 40px; pointer-events: none; }
+  .pf-panel { grid-area: 1 / 1 / 4 / 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); grid-template-rows: subgrid; column-gap: 2.5rem; pointer-events: none; }
   .pf-panel[hidden] { display: none; }
   .pf-panel button, .pf-panel a, .pf-okno { pointer-events: auto; }
   /* Puste miejsce panelu nie może zasłaniać wykresu. */
   .pf-panel { z-index: 2; }
   .pf-gora { display: contents; }
-  .pf-glowa { grid-area: 1 / 1; min-height: 220px; padding-bottom: 72px; }
-  .pf-kat { display: flex; flex-wrap: wrap; column-gap: 20px; font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
-  .pf-glowa h3 { margin-top: 10px; font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.042em; }
-  .pf-opis { max-width: 48ch; margin-top: 12px; color: var(--drugi); }
+  .pf-glowa { grid-area: 1 / 1; min-height: 13.75rem; padding-bottom: 4.5rem; }
+  .pf-kat { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: var(--t-przypis); font-weight: 600; color: var(--drugi); }
+  .pf-glowa h3 { margin-top: 0.625rem; font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.042em; }
+  .pf-opis { max-width: 48ch; margin-top: 0.75rem; color: var(--drugi); }
   .pf-przelacznik { grid-area: 1 / 1; z-index: 3; align-self: end; pointer-events: none; }
-  .pf-miary { position: relative; pointer-events: auto; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; padding: 4px; border: 2px solid var(--kreska); border-radius: 999px; }
-  .pf-miary button { min-height: 44px; padding-inline: 22px; border-radius: 999px; font-weight: 700; letter-spacing: -0.015em; transition: color var(--norma), scale var(--szybko); }
+  .pf-miary { position: relative; pointer-events: auto; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-bottom: 0.5rem; padding: 0.25rem; border: 2px solid var(--kreska); border-radius: 62.4375rem; }
+  .pf-miary button { min-height: 2.75rem; padding-inline: 1.375rem; border-radius: 62.4375rem; font-weight: 700; letter-spacing: -0.015em; transition: color var(--norma), scale var(--szybko); }
   .pf-miary button { position: relative; z-index: 1; }
   .pf-miary button[aria-pressed="true"] { color: var(--czarny); }
   .pf-miary button:active { scale: 0.97; }
-  .pf-miary::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 6px); border-radius: 999px; background: var(--bialy); }
-  .pf-miary[data-miara="klik"]::before { translate: calc(100% + 4px) 0; }
+  .pf-miary::before { content: ""; position: absolute; inset: 0.25rem auto 0.25rem 0.25rem; width: calc(50% - 0.375rem); border-radius: 62.4375rem; background: var(--bialy); }
+  .pf-miary[data-miara="klik"]::before { translate: calc(100% + 0.25rem) 0; }
 
-  .pf-okno { grid-area: 1 / 2 / 3 / 3; align-self: start; margin-top: 0; margin-right: calc(-1 * var(--do-krawedzi)); overflow: hidden; border-radius: 28px 0 0 28px; background: var(--bialy); }
-  .pf-okno-pasek { display: flex; align-items: center; gap: 8px; padding: 12px 18px; }
-  .pf-okno-pasek i { width: 11px; height: 11px; border-radius: 50%; background: var(--pomarancz); }
+  .pf-okno { grid-area: 1 / 2 / 3 / 3; align-self: start; margin-top: 0; margin-right: calc(-1 * var(--do-krawedzi)); overflow: hidden; border-radius: 1.75rem 0 0 1.75rem; background: var(--bialy); }
+  .pf-okno-pasek { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.125rem; }
+  .pf-okno-pasek i { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: var(--pomarancz); }
   .pf-okno-pasek i:nth-child(2) { background: var(--czarny); }
   .pf-okno-pasek i:nth-child(3) { background: var(--szary-jasny); }
-  .pf-okno-pasek span { margin-left: 10px; padding: 3px 16px; border-radius: 999px; background: var(--brzoskwinia); color: var(--czarny); font-size: var(--t-przypis); font-weight: 600; }
+  .pf-okno-pasek span { margin-left: 0.625rem; padding: 3px 1rem; border-radius: 62.4375rem; background: var(--brzoskwinia); color: var(--czarny); font-size: var(--t-przypis); font-weight: 600; }
   .pf-okno img { width: 100%; height: auto; }
 
-  .pf-baza { grid-area: 3 / 1 / 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); column-gap: 40px; align-items: end; padding-block: 20px 36px; color: var(--czarny); }
-  .pf-glowna { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 20px; }
+  .pf-baza { grid-area: 3 / 1 / 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 43%); column-gap: 2.5rem; align-items: end; padding-block: 1.25rem 2.25rem; color: var(--czarny); }
+  .pf-glowna { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.25rem 1.25rem; }
   .pf-glowna b { font-size: var(--t-h2); line-height: 1; letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: proportional-nums; }
   .pf-glowna span { max-width: 18ch; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
   .pf-glowna small, .pf-inne small { font-size: 1em; }
-  .pf-inne { margin-top: 8px; }
-  .pf-inne > p { max-width: 52ch; margin-top: 4px; }
+  .pf-inne { margin-top: 0.5rem; }
+  .pf-inne > p { max-width: 52ch; margin-top: 0.25rem; }
   .pf-opinia { grid-column: 1 / -1; }
   .pf-zrodlo { font-size: var(--t-przypis); font-weight: 600; line-height: 1.6; }
-  .pf .pf-zrodlo .odnosnik { margin-top: 8px; font-size: var(--t-tekst); color: var(--czarny); text-decoration-color: rgba(17, 17, 17, 0.4); }
+  .pf .pf-zrodlo .odnosnik { margin-top: 0.5rem; font-size: var(--t-tekst); color: var(--czarny); text-decoration-color: rgba(17, 17, 17, 0.4); }
   .pf-baza :focus-visible { outline-color: var(--czarny); }
 
   /* ---------- Dwa rzędy zrzutów ---------- */
-  .pf-rzedy { --odstep: clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--odstep); margin-top: clamp(36px, 4vw, 60px); }
+  .pf-rzedy { --odstep: clamp(0.75rem, 1.4vw, 1.25rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--odstep); margin-top: clamp(2.25rem, 4vw, 3.75rem); }
   .pf-rzad { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   .pf-tor { display: flex; gap: var(--odstep); width: max-content; }
-  .pf-tor li { position: relative; flex: none; overflow: hidden; border-radius: 28px; }
+  .pf-tor li { position: relative; flex: none; overflow: hidden; border-radius: 1.75rem; }
   /* Strona pod kursorem zostaje jasna i mówi, czyja jest; reszta rzędu przygasa (nagrania 25 i 29). */
-  .pf-tor li::after { content: attr(data-nazwa); position: absolute; bottom: 16px; left: 0; padding: 9px 20px 9px 18px; border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny); font-weight: 700; letter-spacing: -0.02em; translate: -101% 0; }
-  .pf-tor img { width: auto; max-width: none; height: clamp(104px, 15vw, 224px); border-radius: 28px; background: rgba(255, 255, 255, 0.08); }
+  .pf-tor li::after { content: attr(data-nazwa); position: absolute; bottom: 1rem; left: 0; padding: 0.5625rem 1.25rem 0.5625rem 1.125rem; border-radius: 0 62.4375rem 62.4375rem 0; background: var(--bialy); color: var(--czarny); font-weight: 700; letter-spacing: -0.02em; translate: -101% 0; }
+  .pf-tor img { width: auto; max-width: none; height: clamp(6.5rem, 15vw, 14rem); border-radius: 1.75rem; background: rgba(255, 255, 255, 0.08); }
 
   @media (hover: hover) and (pointer: fine) {
     .pf-tor:has(li:hover) li:not(:hover) { opacity: 0.4; }
@@ -95,7 +95,7 @@
     .pf-scena[data-zmiana] .pf-panel:not([hidden]) .pf-glowna b { animation: pf-dojdz 480ms var(--luk) 80ms backwards; }
   }
   @keyframes pf-odslon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes pf-dojdz { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+  @keyframes pf-dojdz { from { opacity: 0; translate: 0 0.875rem; filter: blur(6px); } }
 
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     @media (prefers-reduced-motion: no-preference) {
@@ -106,15 +106,27 @@
   }
   @keyframes pf-przesuw { from { translate: 0 0; } to { translate: min(0px, 100cqw - 100%) 0; } }
 
-  @media (max-width: 899.98px) {
-    .pf-scena { --x0: 7%; --x1: 92%; --amp: 190px; }
-    .pf-zakladki { gap: 36px; scroll-padding-inline: var(--margines); margin-inline: calc(-1 * var(--margines)); padding-inline: var(--margines); }
+  @media (max-width: 56.24875em) {
+    .pf-scena { --x0: 7%; --x1: 92%; --amp: 11.875rem; }
+    .pf-zakladki { gap: 2.25rem; scroll-padding-inline: var(--margines); margin-inline: calc(-1 * var(--margines)); padding-inline: var(--margines); }
     .pf-panel { grid-template-columns: minmax(0, 1fr); }
     .pf-gora { display: block; grid-area: 1 / 1; position: relative; z-index: 2; }
     .pf-glowa { min-height: 0; padding-bottom: 0; }
-    .pf-gora { padding-bottom: 92px; }
-    .pf-miary { margin-bottom: 16px; }
-    .pf-okno { margin-top: 24px; margin-right: calc(-1 * var(--margines)); border-radius: 28px 0 0 28px; }
-    .pf-baza { grid-area: 3 / 1; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 28px; }
+    .pf-gora { padding-bottom: 5.75rem; }
+    .pf-miary { margin-bottom: 1rem; }
+    .pf-okno { margin-top: 1.5rem; margin-right: calc(-1 * var(--margines)); border-radius: 1.75rem 0 0 1.75rem; }
+    .pf-baza { grid-area: 3 / 1; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1rem 1.75rem; }
+  }
+
+  /* Szeroki ekran: od 1600 px pojemnik przestaje rosnąć, więc przedmioty kończą się w nim, a do krawędzi okna idzie sam kolor. */
+  @media (min-width: 100em) {
+    .pf-scena, .pf-rzedy { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+    .pf-scena { --x0: var(--zew); --x1: calc(var(--zew) + 0.522 * (100% - 2 * var(--zew))); }
+    .pf-okno { margin-right: 0; border-radius: 1.75rem; }
+    /* Rząd miniatur wypełnia szerokość treści: szerokość miniatury idzie z proporcji zdjęcia, więc wszystkie mają tę samą wysokość i żadna nie jest ucięta. */
+    .pf-rzedy { margin-inline: var(--zew); }
+    .pf-tor { width: 100%; animation: none; }
+    .pf-tor li { flex: var(--proporcja) 1 0; min-width: 0; }
+    .pf-tor img { width: 100%; height: auto; }
   }
 }

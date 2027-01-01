@@ -16,8 +16,8 @@ import { sectionId, hash } from '@/lib/anchors';
 import { celLinku, spelniony } from './segmenty';
 
 const S = {
-  h2: { fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.04em', color: 'var(--w-tusz)', margin: '0.5rem 0 1.15rem', scrollMarginTop: '110px' },
-  h3: { fontSize: 'var(--t-h4)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '110px' },
+  h2: { fontSize: 'var(--w-h2-tekst)', lineHeight: 1.12, fontWeight: 500, letterSpacing: '-0.04em', color: 'var(--w-tusz)', margin: '0.5rem 0 1.15rem', scrollMarginTop: '6.875rem' },
+  h3: { fontSize: 'var(--t-h4)', lineHeight: 1.25, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--w-tusz)', margin: '2.25rem 0 0.75rem', scrollMarginTop: '6.875rem' },
   p: { fontSize: 'var(--t-tekst)', lineHeight: 1.7, color: 'var(--w-tusz-2)', margin: '0 0 1.1rem' },
   lista: { margin: '0 0 1.25rem', paddingLeft: '1.4rem', display: 'grid', gap: '0.5rem', fontSize: 'var(--t-tekst)', lineHeight: 1.65, color: 'var(--w-tusz-2)' },
   link: { color: 'var(--w-pomarancz-tekst)', textDecoration: 'underline', textUnderlineOffset: '3px' },
@@ -121,7 +121,7 @@ const HASLA = {
 function Obraz({ src, alt, width, height, podpis }) {
   return (
     <figure className="spoke-obraz">
-      <div className="spoke-kadr"><Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 700px) 1100px, 1300px" /></div>
+      <div className="spoke-kadr"><Image src={src} alt={alt} width={width} height={height} sizes="(min-width: 1921px) 1950px, (max-width: 700px) 1100px, 1300px" /></div>
       {podpis && <figcaption style={S.podpis}>{podpis}</figcaption>}
     </figure>
   );

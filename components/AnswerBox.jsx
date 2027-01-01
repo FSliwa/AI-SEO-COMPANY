@@ -10,7 +10,7 @@
 const pudelko = {
   background: 'var(--w-papier-2)',
   border: 0,
-  borderRadius: '28px',
+  borderRadius: '1.75rem',
   padding: 'clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem)',
   boxShadow: 'none',
   margin: '0 0 2rem',

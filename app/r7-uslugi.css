@@ -8,7 +8,7 @@
 main:not(.glowna) div:has(> button:is([aria-label="Poprzedni slajd"], [aria-label="Previous slide"])) {
   display: flex;
   align-items: center;
-  gap: 8px !important;
+  gap: 0.5rem !important;
   flex: none;
   margin-bottom: 0 !important;
 }
@@ -18,8 +18,8 @@ main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następ
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 44px !important;
-  height: 44px !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
   padding: 0 !important;
   border: 1px solid #CAC6C3 !important;
   border-radius: 50% !important;
@@ -31,8 +31,8 @@ main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następ
   transition: border-color var(--r-d-std) var(--r-ease), background-color var(--r-d-std) var(--r-ease), opacity var(--r-d-std) var(--r-ease) !important;
 }
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot) svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   stroke: #111111;
 }
 main:not(.glowna) button:is([aria-label="Poprzedni slajd"], [aria-label="Następny slajd"], [aria-label="Previous slide"], [aria-label="Next slide"]):not(.whyus-dot):disabled {
@@ -61,18 +61,18 @@ main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container > .r-ods
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px !important;
+  gap: 1.5rem !important;
   margin: 0 0 var(--g-pod-glowa) !important;
 }
-.naglowek-rozdzialu { flex: 1 1 320px; min-width: 0; max-width: 800px; }
+.naglowek-rozdzialu { flex: 1 1 20rem; min-width: 0; max-width: 50rem; }
 .naglowek-rozdzialu > .section-tag,
-main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container .section-tag { margin: 0 0 16px !important; }
+main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container .section-tag { margin: 0 0 1rem !important; }
 .naglowek-rozdzialu > h2,
 main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container h2 { margin: 0 !important; line-height: 1.08 !important; text-wrap: balance; }
 .naglowek-rozdzialu > p,
 main:not(.glowna) section:has(#subpage-portfolio-carousel) > .container h2 + p {
   max-width: 60ch;
-  margin: 16px 0 0 !important;
+  margin: 1rem 0 0 !important;
   font-size: var(--w-lead) !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
@@ -98,15 +98,15 @@ html[lang="de"] .naglowek-rozdzialu > h2 { overflow-wrap: break-word; }
 #service-carousel-scroll,
 #about-mission-carousel,
 #about-methodology-carousel,
-#about-team-carousel { padding-bottom: 8px !important; }
+#about-team-carousel { padding-bottom: 0.5rem !important; }
 
 /* ==========================================================================
    4. Hero podstron: jedna odległość od okruszków i dwie kolumny
    ========================================================================== */
 /* Okruszki stoją nad <main>, a sekcja ma ujemny margines 76 px: etykieta trafia 24-44 px pod okruszki,
    tak samo jak w .sekcja-po-okruszkach (było 75 px przy 1440). */
-.breadcrumbs + main.subpage-main > section[style*="clamp(136px, 14vw, 166px)"] {
-  padding-top: calc(76px + clamp(24px, 3.5vw, 44px)) !important;
+.breadcrumbs + main.subpage-main > section:is([style*="clamp(136px, 14vw, 166px)"], [style*="clamp(8.5rem, 14vw, 10.375rem)"]) {
+  padding-top: calc(4.75rem + clamp(1.5rem, 3.5vw, 2.75rem)) !important;
 }
 
 .hero-2kol > .hero-wstep { max-width: 60ch !important; }
@@ -117,17 +117,17 @@ html[lang="de"] .naglowek-rozdzialu > h2 { overflow-wrap: break-word; }
 .hero-2kol h1 > br + span { display: block; text-wrap: balance; }
 
 /* Ramka w prawej kolumnie (zmiana agencji): ten sam kształt co „Krótka odpowiedź”. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   /* Telefon: przyciski pod tytułem, potem tekst wprowadzenia i ramka. */
-  .hero-2kol > .hero-cta-row { margin-bottom: 24px !important; }
-  .hero-2kol > .hero-lead + .hero-lead { margin-top: 16px; }
+  .hero-2kol > .hero-cta-row { margin-bottom: 1.5rem !important; }
+  .hero-2kol > .hero-lead + .hero-lead { margin-top: 1rem; }
 }
 
 /* ==========================================================================
    5. Sekcje tekstu po sobie: styk 96 px (64 px na telefonie) z cienką linią pośrodku.
    Wcześniej kolejne bloki tekstu stały 56-80 px od siebie bez granicy, a rozdziały z kartami 112-200 px.
    ========================================================================== */
-:root { --u-pol-styku: clamp(32px, 3.4vw, 48px); }
+:root { --u-pol-styku: clamp(2rem, 3.4vw, 3rem); }
 
 main > section:is(.de-abschnitt, .sekcja-kompakt):has(+ section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol)) {
   padding-bottom: var(--u-pol-styku) !important;
@@ -140,13 +140,13 @@ main > section:is(.de-abschnitt, .sekcja-kompakt):not(:has(.w-karta--konwersja))
   content: '';
   position: absolute;
   top: 0;
-  left: max(24px, calc((100% - var(--container-width)) / 2 + 24px));
-  right: max(24px, calc((100% - var(--container-width)) / 2 + 24px));
+  left: max(1.5rem, calc((100% - var(--container-width)) / 2 + 1.5rem));
+  right: max(1.5rem, calc((100% - var(--container-width)) / 2 + 1.5rem));
   height: 1px;
   background: #E2E2E2;
 }
-@media (max-width: 768px) {
-  main > section:is(.de-abschnitt, .sekcja-kompakt):not(:has(.w-karta--konwersja)) + section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol)::before { left: 20px; right: 20px; }
+@media (max-width: 48em) {
+  main > section:is(.de-abschnitt, .sekcja-kompakt):not(:has(.w-karta--konwersja)) + section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol)::before { left: 1.25rem; right: 1.25rem; }
 }
 
 /* Kilka bloków z własnym nagłówkiem w jednej sekcji: ten sam styk i ta sama linia. */
@@ -175,22 +175,22 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    w pasku przy dolnej krawędzi, dopóki karta wyniku jest poza ekranem (stan .is-widoczny ustawia PricingClient.jsx).
    ========================================================================== */
 .dobor-pasek { display: none; }
-@media (max-width: 759.98px) {
+@media (max-width: 47.49875em) {
 
   /* position: fixed, nie sticky: body ma overflow-x: hidden, więc sticky nie przykleja się do okna. */
   .dobor-pasek {
     position: fixed;
-    left: max(12px, env(safe-area-inset-left));
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
     z-index: 998;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-height: 56px;
-    padding: 6px 6px 6px 16px;
-    border-radius: 12px;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    border-radius: 0.75rem;
     background: #111111;
     color: #FFFFFF !important;
     text-decoration: none !important;
@@ -198,10 +198,10 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    translate: 0 8px;
+    translate: 0 0.5rem;
     transition: opacity var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease), visibility 0s linear 0.2s;
   }
-  body.has-cookie-banner .dobor-pasek { bottom: calc(var(--cookie-banner-h, 0px) + 12px); }
+  body.has-cookie-banner .dobor-pasek { bottom: calc(var(--cookie-banner-h, 0px) + 0.75rem); }
   .dobor-pasek.is-widoczny { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition: opacity var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease), visibility 0s var(--r-ease); }
   .dobor-pasek:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; }
   .dobor-pasek-tekst { display: grid; gap: 2px; min-width: 0; }
@@ -211,12 +211,12 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 0.375rem;
     flex: none;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 12px;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: 0.75rem;
     background: #E1532C;
     color: #111111;
     font-size: var(--t-przypis);
@@ -227,7 +227,7 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
   body:has(.dobor-pasek.is-widoczny) .kota-floating-cta:not(:focus) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 }
 /* Wąskie telefony: cena musi się zmieścić w jednym wierszu, więc przycisk zostaje samą strzałką (tekst czyta czytnik). */
-@media (max-width: 371.98px) {
+@media (max-width: 23.24875em) {
   .dobor-pasek-akcja { padding: 0; }
   .dobor-pasek-akcja-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
@@ -240,8 +240,8 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    ========================================================================== */
 /* Telefon: jedna karuzela, jedno sterowanie. Strzałki nad kartami wyglądały jak trzecia akcja pod przyciskami hero. */
 /* Obietnice pod wprowadzeniem: na komputerze w jednym wierszu z kropkami, na telefonie jedna pod drugą. */
-.hero-proof--lista.hero-proof--lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; white-space: pre-wrap; }
-@media (max-width: 767.98px) {
+.hero-proof--lista.hero-proof--lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0; white-space: pre-wrap; }
+@media (max-width: 47.99875em) {
   .hero-proof--lista.hero-proof--lista { flex-direction: column; align-items: center; }
   .hero-proof-kropka { display: none; }
 }
@@ -256,27 +256,27 @@ main > section:is(.de-abschnitt, .sekcja-kompakt, .sekcja-2kol) h2 { text-wrap: 
    ========================================================================== */
 .hero-2kol.hero-uklad { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .hero-2kol.hero-uklad > * { order: 0 !important; }
-.hero-2kol.hero-uklad > .section-tag { margin: 0 0 16px !important; }
+.hero-2kol.hero-uklad > .section-tag { margin: 0 0 1rem !important; }
 /* Potrójna klasa: reguła artykułowa (article h1) nie może zmniejszać H1 stron usług. */
-main .hero-2kol.hero-uklad.hero-uklad > h1 { margin: 0 0 24px !important; font-size: var(--w-h1) !important; line-height: 1.08 !important; text-wrap: balance; }
-.hero-2kol.hero-uklad > .hero-wstep { max-width: 60ch !important; margin: 0 0 24px !important; font-size: var(--w-lead) !important; font-weight: 400 !important; line-height: 1.6 !important; color: var(--w-tusz-2) !important; text-align: left; }
-.hero-2kol.hero-uklad > .hero-cta-row { align-self: stretch; justify-content: flex-start !important; gap: 8px 16px !important; margin: 0 0 24px !important; }
+main .hero-2kol.hero-uklad.hero-uklad > h1 { margin: 0 0 1.5rem !important; font-size: var(--w-h1) !important; line-height: 1.08 !important; text-wrap: balance; }
+.hero-2kol.hero-uklad > .hero-wstep { max-width: 60ch !important; margin: 0 0 1.5rem !important; font-size: var(--w-lead) !important; font-weight: 400 !important; line-height: 1.6 !important; color: var(--w-tusz-2) !important; text-align: left; }
+.hero-2kol.hero-uklad > .hero-cta-row { align-self: stretch; justify-content: flex-start !important; gap: 0.5rem 1rem !important; margin: 0 0 1.5rem !important; }
 /* Dwa długie napisy (WordPress) mieszczą się w jednym wierszu kolumny. */
-@media (min-width: 1100px) { .hero-2kol.hero-uklad > .hero-cta-row > a { padding-inline: 20px !important; column-gap: 8px; } }
-.hero-2kol.hero-uklad > .hero-beweis { margin: 0 0 24px !important; }
+@media (min-width: 68.75em) { .hero-2kol.hero-uklad > .hero-cta-row > a { padding-inline: 1.25rem !important; column-gap: 0.5rem; } }
+.hero-2kol.hero-uklad > .hero-beweis { margin: 0 0 1.5rem !important; }
 .hero-2kol.hero-uklad > .byline { margin: 0 !important; }
-.hero-2kol.hero-uklad > :is(.hero-bok, .cena-hero) { align-self: stretch; margin: 32px 0 0 !important; }
+.hero-2kol.hero-uklad > :is(.hero-bok, .cena-hero) { align-self: stretch; margin: 2rem 0 0 !important; }
 .hero-2kol.hero-uklad .hero-bok > :is(.answer-box, .hero-ramka) { max-width: none !important; margin: 0 !important; }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   /* Ostatni wiersz 1fr przejmuje nadmiar wysokości prawej kolumny, więc lewa nie rozjeżdża się w pionie. */
-  .hero-2kol.hero-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); grid-template-rows: repeat(7, auto) 1fr; justify-items: start; }
+  .hero-2kol.hero-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); grid-template-rows: repeat(7, auto) 1fr; justify-items: start; }
   .hero-2kol.hero-uklad > .hero-cta-row { justify-self: stretch; }
   .hero-2kol.hero-uklad > :is(.hero-bok, .cena-hero) { grid-column: 2; grid-row: 1 / -1; align-self: start; justify-self: stretch; margin: 0 !important; }
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   main .hero-2kol.hero-uklad.hero-uklad > h1 { line-height: 1.1 !important; }
   .hero-2kol.hero-uklad > .hero-cta-row { order: 1 !important; }
-  .hero-2kol.hero-uklad > .cena-hero { order: 2 !important; margin: 0 0 24px !important; }
+  .hero-2kol.hero-uklad > .cena-hero { order: 2 !important; margin: 0 0 1.5rem !important; }
   .hero-2kol.hero-uklad > .hero-wstep { order: 3 !important; font-size: var(--t-tekst) !important; }
   .hero-2kol.hero-uklad > :is(.hero-beweis, .hero-dowod) { order: 4 !important; }
   .hero-2kol.hero-uklad > .byline { order: 5 !important; }
@@ -286,32 +286,32 @@ main .hero-2kol.hero-uklad.hero-uklad > h1 { margin: 0 0 24px !important; font-s
 /* Etykieta nad H2 sekcji tekstu: 16 px do tytułu, razem z nim w lewej kolumnie. */
 .kolumna-tytul > .section-tag,
 main .section-header > .section-tag + h2 { margin-top: 0 !important; }
-.kolumna-tytul > .section-tag { margin: 0 0 16px !important; }
+.kolumna-tytul > .section-tag { margin: 0 0 1rem !important; }
 .kolumna-tytul > h2 { margin-top: 0 !important; }
-@media (min-width: 1100px) {
-  section.spoke-sekcja:has(> .kolumna-tytul) { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 800px); column-gap: clamp(48px, 5vw, 80px); align-content: start; max-width: none !important; }
+@media (min-width: 68.75em) {
+  section.spoke-sekcja:has(> .kolumna-tytul) { display: grid; grid-template-columns: minmax(18.75rem, 1fr) minmax(0, 50rem); column-gap: clamp(3rem, 5vw, 5rem); align-content: start; max-width: none !important; }
   section.spoke-sekcja:has(> .kolumna-tytul) > * { grid-column: 2; min-width: 0; }
-  section.spoke-sekcja:has(> .kolumna-tytul) > .kolumna-tytul { grid-column: 1; grid-row: 1 / span 80; align-self: start; position: sticky; top: 112px; }
+  section.spoke-sekcja:has(> .kolumna-tytul) > .kolumna-tytul { grid-column: 1; grid-row: 1 / span 80; align-self: start; position: sticky; top: 7rem; }
 }
 
 /* Spoke AI: ta sama lewa krawędź co H1 (artykuły mają 32 px wcięcia, ten układ 24 px). */
-@media (min-width: 769px) {
-  main.spoke-strona.spoke-strona.spoke-strona > :is(article, .faq-apple, div) > .container.container.container { padding-inline: 24px !important; }
-  main.spoke-strona.spoke-strona.spoke-strona > .spis-kontener.spis-kontener { padding-inline: 24px !important; }
+@media (min-width: 48.0625em) {
+  main.spoke-strona.spoke-strona.spoke-strona > :is(article, .faq-apple, div) > .container.container.container { padding-inline: 1.5rem !important; }
+  main.spoke-strona.spoke-strona.spoke-strona > .spis-kontener.spis-kontener { padding-inline: 1.5rem !important; }
 }
-@media (max-width: 1099.98px) {
+@media (max-width: 68.74875em) {
   main.spoke-strona.spoke-strona > :is(article, .faq-apple) > .container.container.container,
   main.spoke-strona.spoke-strona > .spis-kontener { max-width: 100% !important; }
   main.spoke-strona .spis-kontener > *,
-  main.spoke-strona .spis-kontener > .spoke-sekcja > * { max-width: 720px; }
+  main.spoke-strona .spis-kontener > .spoke-sekcja > * { max-width: 45rem; }
 }
 
 /* Strony DE z okruszkami: ta sama odległość od okruszków co PL i EN (main ma ujemny margines 76 px). */
 .breadcrumbs + main.subpage-main:has(> section.hero-lewy) { padding-top: 0 !important; }
-.breadcrumbs + main.subpage-main > section.hero-lewy.sekcja-po-okruszkach { padding-top: calc(76px + clamp(24px, 3.5vw, 44px)) !important; }
+.breadcrumbs + main.subpage-main > section.hero-lewy.sekcja-po-okruszkach { padding-top: calc(4.75rem + clamp(1.5rem, 3.5vw, 2.75rem)) !important; }
 /* /o-nas i /en/about-us: ta sama odległość (sekcja miała 7rem). */
-.breadcrumbs + main.subpage-main { --u-pod-okruszkami: clamp(24px, 3.5vw, 44px); }
-.breadcrumbs + main.subpage-main:has(> #about-mission) { padding-top: 76px !important; }
+.breadcrumbs + main.subpage-main { --u-pod-okruszkami: clamp(1.5rem, 3.5vw, 2.75rem); }
+.breadcrumbs + main.subpage-main:has(> #about-mission) { padding-top: 4.75rem !important; }
 .breadcrumbs + main.subpage-main > section#about-mission.why-us { padding-top: var(--u-pod-okruszkami) !important; }
 
 /* Siatka kart pytań: niepełny ostatni rząd dzieli całą szerokość, bez pustego pola. */

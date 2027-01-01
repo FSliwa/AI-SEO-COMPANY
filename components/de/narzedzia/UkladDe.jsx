@@ -40,7 +40,7 @@ export function ZrodlaDe({ zrodla, id = 'zrodla' }) {
   if (!zrodla || zrodla.length === 0) return null;
   return (
     <section className="zrodla-sekcja" aria-labelledby={id} style={{ margin: '2.5rem 0 0' }}>
-      <h2 id={id} style={{ fontSize: 'var(--t-h4)', fontWeight: 500, letterSpacing: '-0.015em', margin: '0 0 0.9rem', color: 'var(--color-text-dark)', scrollMarginTop: '110px' }}>
+      <h2 id={id} style={{ fontSize: 'var(--t-h4)', fontWeight: 500, letterSpacing: '-0.015em', margin: '0 0 0.9rem', color: 'var(--color-text-dark)', scrollMarginTop: '6.875rem' }}>
         Quellen
       </h2>
       <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.5rem', fontSize: '0.875rem', lineHeight: 1.55, color: 'var(--color-text-main)' }}>

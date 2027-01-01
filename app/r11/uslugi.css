@@ -17,41 +17,41 @@ html.stary-uklad main .cta-zeile + :is(.lb-sek--bialy, .ub-abschnitt:not(.ub-abs
 
 /* ---------- 3. Nagłówek sekcji w dwóch kolumnach: opis równo z H2 ---------- */
 html.stary-uklad main .lb-glowa { margin-bottom: var(--o-glowa); }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   html.stary-uklad main .lb-glowa:has(> .lb-glowa-tekst) { align-items: start; }
-  html.stary-uklad main .lb-glowa:has(> div > .section-tag) > .lb-glowa-tekst { padding-top: 46px; }
+  html.stary-uklad main .lb-glowa:has(> div > .section-tag) > .lb-glowa-tekst { padding-top: 2.875rem; }
 }
 
 /* ---------- 4. Nagłówki w treści: nad tytułem co najmniej 2 razy tyle co pod nim ---------- */
 html.stary-uklad main .lb-duo { gap: var(--o-grupa); }
-html.stary-uklad main .lb-duo > div { padding-top: 32px; }
-html.stary-uklad main .lb-sek .lb-duo h3 { margin-bottom: 12px; }
-html.stary-uklad main .ub-h3:not(:first-child) { margin-top: 52px; }
-html.stary-uklad main .ub-strona .ub-h3 { margin-top: 0; margin-bottom: 20px; }
-html.stary-uklad main :is(.ub-h3, .au-cena h3) { margin-bottom: 12px; }
+html.stary-uklad main .lb-duo > div { padding-top: 2rem; }
+html.stary-uklad main .lb-sek .lb-duo h3 { margin-bottom: 0.75rem; }
+html.stary-uklad main .ub-h3:not(:first-child) { margin-top: 3.25rem; }
+html.stary-uklad main .ub-strona .ub-h3 { margin-top: 0; margin-bottom: 1.25rem; }
+html.stary-uklad main :is(.ub-h3, .au-cena h3) { margin-bottom: 0.75rem; }
 html.stary-uklad main .au-cena h3 { margin-top: var(--o-grupa); }
-html.stary-uklad main:has(.lb-sek, .st-pas, .ub-abschnitt) .karta-tresci h3 { margin: 52px 0 14px !important; }
+html.stary-uklad main:has(.lb-sek, .st-pas, .ub-abschnitt) .karta-tresci h3 { margin: 3.25rem 0 0.875rem !important; }
 html.stary-uklad main .lb-sek h3.lb-podtytul:not(:first-child) { margin-top: var(--o-glowa); }
 
 /* ---------- 5. Wiersze z rysunkiem: wspólna górna linia, węższy rysunek, szerszy tekst ---------- */
-@media (min-width: 900px) {
-  html.stary-uklad main .wiersze--figury .wiersz { grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; padding: 36px 0; }
-  html.stary-uklad main .ub-obok .wiersze--figury .wiersz { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .wiersze--figury .wiersz { grid-template-columns: 9.25rem minmax(0, 1fr) minmax(0, 1.45fr); gap: 3rem; align-items: start; padding: 2.25rem 0; }
+  html.stary-uklad main .ub-obok .wiersze--figury .wiersz { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   html.stary-uklad main .wiersze--figury .wiersz-tytul { max-width: 18em; }
 }
-html.stary-uklad main .wiersz-tresc .lb-lista-dost { margin-top: 16px; }
+html.stary-uklad main .wiersz-tresc .lb-lista-dost { margin-top: 1rem; }
 
 /* ---------- 6. Hero ---------- */
 /* Czarne hero: tytuł w dwóch, trzech wierszach zamiast wąskiego słupka. */
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   html.stary-uklad main .subpage-hero.tlo-gory-hero h1.hu-h1 { max-width: 16.5ch; }
   /* Biały hero z długim tytułem: mniejszy stopień, mniej wierszy. */
   html.stary-uklad main section:not(.tlo-gory-hero) .hero-2kol.hero-uklad.hero-uklad > h1 { font-size: var(--t-h2) !important; }
 }
-html.stary-uklad main .tlo-gory-hero .byline { margin-top: 24px !important; }
+html.stary-uklad main .tlo-gory-hero .byline { margin-top: 1.5rem !important; }
 
 /* ---------- 7. Listy rozwijane i tabele ---------- */
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   html.stary-uklad main .scen-tytul { max-width: 32ch; }
   html.stary-uklad main .au-cena .au-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   /* Długie niemieckie pytanie „Kurzantwort” nie łamie się na pięć wierszy. */
@@ -59,25 +59,25 @@ html.stary-uklad main .tlo-gory-hero .byline { margin-top: 24px !important; }
 }
 
 /* ---------- 8. Budowa strony: bez pustego pasa pod ostatnim krokiem ---------- */
-@media (min-width: 960px) {
-  html.stary-uklad main .ob-krok:first-child { min-height: 280px; justify-content: flex-start; padding-top: 0; }
-  html.stary-uklad main .ob-krok:last-child { min-height: 240px; justify-content: flex-start; padding-bottom: 0; }
+@media (min-width: 60em) {
+  html.stary-uklad main .ob-krok:first-child { min-height: 17.5rem; justify-content: flex-start; padding-top: 0; }
+  html.stary-uklad main .ob-krok:last-child { min-height: 15rem; justify-content: flex-start; padding-bottom: 0; }
 }
 
 /* ---------- 9. Źródła na stronach DE: ten sam układ co w PL i EN ---------- */
 html.stary-uklad main:has(.lb-sek, .ub-abschnitt) > .container > section.zrodla-sekcja { max-width: none !important; margin: 0 !important; padding-inline: 0 !important; }
-@media (min-width: 1100px) {
-  html.stary-uklad main:has(.lb-sek, .ub-abschnitt) > .container > section.zrodla-sekcja { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr); column-gap: 64px; align-items: start; }
+@media (min-width: 68.75em) {
+  html.stary-uklad main:has(.lb-sek, .ub-abschnitt) > .container > section.zrodla-sekcja { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr); column-gap: 4rem; align-items: start; }
   html.stary-uklad main:has(.lb-sek, .ub-abschnitt) > .container > section.zrodla-sekcja > * { margin-top: 0 !important; }
 }
 
 /* ---------- 10. Telefon ---------- */
-@media (max-width: 599.98px) {
-  html.stary-uklad main .lb-duo > div { padding-top: 24px; }
-  html.stary-uklad main .ub-h3:not(:first-child) { margin-top: 36px; }
+@media (max-width: 37.49875em) {
+  html.stary-uklad main .lb-duo > div { padding-top: 1.5rem; }
+  html.stary-uklad main .ub-h3:not(:first-child) { margin-top: 2.25rem; }
   html.stary-uklad main .ub-strona .ub-h3 { margin-top: 0; }
-  html.stary-uklad main:has(.lb-sek, .st-pas, .ub-abschnitt) .karta-tresci h3 { margin-top: 36px !important; }
-  html.stary-uklad main .wiersz { padding-block: 32px; }
+  html.stary-uklad main:has(.lb-sek, .st-pas, .ub-abschnitt) .karta-tresci h3 { margin-top: 2.25rem !important; }
+  html.stary-uklad main .wiersz { padding-block: 2rem; }
 }
 
 /* ---------- 11. Ruch w dalszych sekcjach: linie, kolumny, liczby ---------- */
@@ -86,7 +86,7 @@ html.stary-uklad main .lb-duo > div::before { content: ''; position: absolute; l
 html.stary-uklad main .lb-duo > div { border-top-color: transparent; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html.stary-uklad main .wiersz-tytul { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  html.stary-uklad main .wiersz:hover .wiersz-tytul { translate: 8px 0; }
+  html.stary-uklad main .wiersz:hover .wiersz-tytul { translate: 0.5rem 0; }
 }
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (prefers-reduced-motion: no-preference) {
@@ -105,24 +105,24 @@ html.stary-uklad main .lb-duo > div { border-top-color: transparent; }
   }
 }
 @keyframes u-kolumna { from { clip-path: inset(0 100% 0 0); } }
-@keyframes u-bok { from { translate: -16px 0; } }
-@keyframes u-lewa { from { translate: -24px 0; } }
-@keyframes u-prawa { from { translate: 24px 0; } }
+@keyframes u-bok { from { translate: -1rem 0; } }
+@keyframes u-lewa { from { translate: -1.5rem 0; } }
+@keyframes u-prawa { from { translate: 1.5rem 0; } }
 @keyframes u-osiada { from { rotate: -6deg; scale: 0.9; } }
 
 /* Źródła po białej sekcji: zapas już jest u góry. */
 html.stary-uklad main :is(.lb-sek--bialy, .ub-abschnitt:not(.ub-abschnitt--ton)) + .container:has(> .zrodla-sekcja) { padding-top: 0 !important; }
 
 /* ---------- 12. Po obejrzeniu zrzutów ---------- */
-@media (min-width: 1280px) {
-  html.stary-uklad main .subpage-hero.tlo-gory-hero > .container > div { max-width: 700px; }
+@media (min-width: 80em) {
+  html.stary-uklad main .subpage-hero.tlo-gory-hero > .container > div { max-width: 43.75rem; }
   html.stary-uklad main .subpage-hero.tlo-gory-hero h1.hu-h1 { max-width: none; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   /* Niemieckie tytuły są długie: mniejszy stopień, hero mieści się w oknie. */
   html.stary-uklad[lang="de"] main .subpage-hero.tlo-gory-hero h1.hu-h1 { font-size: var(--t-h2) !important; }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   html.stary-uklad[lang="de"] main .ub-glowa h2 { hyphens: manual; }
 }
 /* Przezroczysty, przyklejony nagłówek tabeli nachodził na wiersze. */
@@ -132,40 +132,40 @@ html.stary-uklad main .au-cena table thead th { position: static !important; }
 html.stary-uklad main .tlo-gory-hero .r-odsl:has(> .cena-hero) { animation: none !important; translate: none !important; }
 
 /* ---------- 13. Mały laptop i tablet poziomo ---------- */
-@media (min-width: 900px) and (max-width: 1099.98px) {
+@media (min-width: 56.25em) and (max-width: 68.74875em) {
   html.stary-uklad main .lb-glowa:has(> .lb-glowa-tekst) { grid-template-columns: minmax(0, 1fr); gap: var(--o-wstep); }
   html.stary-uklad main .lb-glowa:has(> div > .section-tag) > .lb-glowa-tekst { padding-top: 0; }
 }
-@media (min-width: 900px) and (max-width: 1199.98px) {
-  html.stary-uklad main .wiersze--figury .wiersz { grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px; }
-  html.stary-uklad main .ub-obok .wiersze--figury .wiersz { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 56.25em) and (max-width: 74.99875em) {
+  html.stary-uklad main .wiersze--figury .wiersz { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; }
+  html.stary-uklad main .ub-obok .wiersze--figury .wiersz { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 }
 
 /* Telefon: śródtytuły odsunięte od tekstu nad nimi, przyklejone do tekstu pod nimi. */
-@media (max-width: 599.98px) {
-  html.stary-uklad main .lb-sek .lb-warstwa h3 { margin: 40px 0 10px; }
-  html.stary-uklad main .filar h3 { margin-top: 28px; }
-  html.stary-uklad main .ub-h3:not(:first-child), html.stary-uklad main .au-cena h3 { margin-top: 44px; margin-bottom: 10px; }
+@media (max-width: 37.49875em) {
+  html.stary-uklad main .lb-sek .lb-warstwa h3 { margin: 2.5rem 0 0.625rem; }
+  html.stary-uklad main .filar h3 { margin-top: 1.75rem; }
+  html.stary-uklad main .ub-h3:not(:first-child), html.stary-uklad main .au-cena h3 { margin-top: 2.75rem; margin-bottom: 0.625rem; }
   html.stary-uklad main .ub-strona .ub-h3 { margin-top: 0; }
 }
 
 /* ---------- Odbiór (30.12.2026) ---------- */
 /* Cena w czarnym hero trzyma prawy margines strony (wystawała o 48 px), kwota mniejsza o jeden stopień. */
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   html.stary-uklad main .tlo-gory-hero .cena-hero { right: var(--margines); }
   html.stary-uklad main .tlo-gory-hero .cena-hero-kwota { font-size: var(--t-h2); }
 }
 /* Karta filaru: wielki napis i nagłówek nie sklejają się przy dłuższym tekście. */
-@media (min-width: 900px) {
-  html.stary-uklad main .filary-rzad { height: 500px; }
-  html.stary-uklad main .filar-metryka { margin-bottom: 24px; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .filary-rzad { height: 31.25rem; }
+  html.stary-uklad main .filar-metryka { margin-bottom: 1.5rem; }
 }
 html.stary-uklad main :is(.au-cena table tbody td:first-of-type, .ub-tabela--preis td[data-preis]) { font-size: var(--t-wstep); line-height: 1.3; font-weight: 600; }
 /* Notka o danych należy do ramki nad nią, ale jej nie dotyka. */
-html.stary-uklad main .hero-bok .answer-box + .dane-nota { margin-top: 14px !important; }
-html.stary-uklad main .subpage-hero:not(.tlo-gory-hero) .hero-cta-row { gap: 12px !important; }
+html.stary-uklad main .hero-bok .answer-box + .dane-nota { margin-top: 0.875rem !important; }
+html.stary-uklad main .subpage-hero:not(.tlo-gory-hero) .hero-cta-row { gap: 0.75rem !important; }
 /* Telefon: długa nazwa domeny w nagłówku łamie się po „sc-”, a nie w środku nazwy. */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   html.stary-uklad main h2:has(> span[style*='nowrap']) { font-size: var(--t-h4) !important; }
   html.stary-uklad main h2 > span[style*='nowrap'] { white-space: normal !important; }
 }

@@ -157,7 +157,7 @@ export default function GeoSeiteDe() {
             ))}
           </div>
           <div className="ai-ceny-pod"><p lang="de">{ANGEBOT.hinweis}</p></div>
-          <div style={{ marginTop: '24px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             {maWersjeDe('/pozycjonowanie-w-ai/audyt-widocznosci') ? (
               <Link href="/pozycjonowanie-w-ai/audyt-widocznosci" className="btn btn-primary" data-cta="geo_offer_audit">
                 KI-Sichtbarkeit Audit im Detail (235 € netto) →

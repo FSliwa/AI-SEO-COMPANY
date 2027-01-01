@@ -1,50 +1,56 @@
 @layer sekcje {
-  .nc { padding-block: clamp(64px, 7vw, 104px) clamp(48px, 5vw, 72px); }
-  .nc .naglowek-sekcji { margin-bottom: clamp(32px, 4vw, 56px); }
-  .nc-pole { --lewa: clamp(20px, 3.2vw, 48px); --do-krawedzi: var(--lewa); display: grid; align-content: start; padding: 0 var(--lewa) clamp(32px, 3.4vw, 52px); }
+  .nc { padding-block: clamp(4rem, 7vw, 6.5rem) clamp(3rem, 5vw, 4.5rem); }
+  .nc .naglowek-sekcji { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .nc-pole { --lewa: clamp(1.25rem, 3.2vw, 3rem); --do-krawedzi: var(--lewa); display: grid; align-content: start; padding: 0 var(--lewa) clamp(2rem, 3.4vw, 3.25rem); }
   .nc-plakietka { font-size: var(--t-tekst); font-weight: 700; letter-spacing: -0.02em; }
   .nc-pole h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
   .nc-rodzaj { color: var(--drugi); }
-  .nc-kwota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-top: 18px; }
+  .nc-kwota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; margin-top: 1.125rem; }
   .nc-etykieta { flex-basis: 100%; align-self: end; font-size: var(--t-tekst); line-height: 1.4; color: var(--drugi); }
   .nc-cena { font-size: var(--t-h2); font-weight: 700; line-height: 1; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .nc-cena small { font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.02em; }
   .nc-okres { font-weight: 600; }
-  .nc-pasek { align-self: start; max-width: calc(100% + var(--lewa)); margin-top: 18px; font-size: var(--t-tekst); letter-spacing: -0.035em; }
-  .nc-skrot { display: grid; align-content: start; gap: 2px; margin-block: 16px 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.45; }
+  .nc-pasek { align-self: start; max-width: calc(100% + var(--do-krawedzi) + var(--lewa)); margin-top: 1.125rem; font-size: var(--t-tekst); letter-spacing: -0.035em; }
+  .nc-skrot { display: grid; align-content: start; gap: 2px; margin-block: 1rem 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.45; }
   .nc-pole .guzik { justify-self: start; }
-  .nc-opis { margin-top: 20px; color: var(--drugi); }
-  .nc-zakres { margin-top: 12px; }
-  .nc-zakres summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-weight: 700; }
+  .nc-opis { margin-top: 1.25rem; color: var(--drugi); }
+  .nc-zakres { margin-top: 0.75rem; }
+  .nc-zakres summary { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; font-weight: 700; }
   .nc-zakres summary::after { content: '+'; font-size: var(--t-h3); font-weight: 500; line-height: 1; transition: rotate var(--norma) var(--luk); }
   .nc-zakres[open] summary::after { rotate: 45deg; }
-  .nc-zakres li { padding-block: 8px; border-top: 1px solid var(--kreska); line-height: 1.45; }
-  .nc-dol { margin-top: 20px; }
-  .nc-nota { max-width: 40em; margin-top: 24px; }
-  .nc-dolem .obt { margin-top: 32px; }
-  .nc-linki { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 12px; }
+  .nc-zakres li { padding-block: 0.5rem; border-top: 1px solid var(--kreska); line-height: 1.45; }
+  .nc-dol { margin-top: 1.25rem; }
+  .nc-nota { max-width: 40em; margin-top: 1.5rem; }
+  .nc-dolem .obt { margin-top: 2rem; }
+  .nc-linki { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 0.75rem; }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 62.5em) {
     /* Wspólne linie we wszystkich polach; plakietka stoi w pasie, o który Premium wystaje ponad resztę. */
-    .nc-pola { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 64px repeat(9, auto) 1fr; }
+    .nc-pola { --bok: max(var(--margines), calc((100vw - var(--szer)) / 2)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 4rem repeat(9, auto) 1fr; }
     .nc-pole { grid-row: span 11; grid-template-rows: subgrid; }
-    .nc-pole--standard, .nc-pole--booster { background: linear-gradient(var(--bialy) 64px, var(--tlo-pola) 0); }
-    .nc-pole--standard { --tlo-pola: var(--brzoskwinia); padding-left: max(var(--margines), calc((100vw - var(--szer)) / 2)); --do-krawedzi: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
-    .nc-pole--booster { --tlo-pola: var(--czarny); padding-right: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
+    .nc-pole--standard, .nc-pole--booster { background: linear-gradient(var(--bialy) 4rem, var(--tlo-pola) 0); }
+    .nc-pole--standard { --tlo-pola: var(--brzoskwinia); padding-left: var(--bok); --do-krawedzi: var(--bok); }
+    .nc-pole--booster { --tlo-pola: var(--czarny); padding-right: var(--bok); }
     .nc-plakietka { align-self: center; }
     .nc-pole--standard .nc-plakietka, .nc-pole--booster .nc-plakietka { color: var(--czarny); }
-    .nc-pole h3 { padding-top: 28px; }
+    .nc-pole h3 { padding-top: 1.75rem; }
     .nc-etykieta { display: grid; align-content: end; min-height: 2.8em; }
     .nc-zakres summary { pointer-events: none; }
     .nc-zakres summary::after { content: none; }
   }
-  @media (max-width: 999.98px) {
-    .nc-pole { --lewa: var(--margines); padding-block: 24px 24px; }
-    .nc-opis { margin-top: 14px; font-size: var(--t-przypis); }
-    .nc-zakres { margin-top: 4px; }
-    .nc-dol { margin-top: 6px; }
-    .nc-skrot { margin-block: 12px 16px; }
-    .nc-pasek { margin-top: 14px; }
-    .nc-pole h3 { margin-top: 10px; }
+  /* Szerzej niż laptop: skrajne tory niosą tylko kolor, trzy kolumny z ceną mieszczą się w pojemniku. */
+  @media (min-width: 93.75em) {
+    .nc-pola { grid-template-columns: var(--bok) repeat(3, minmax(0, 1fr)) var(--bok); }
+    .nc-pole--standard { grid-column: 1 / 3; }
+    .nc-pole--booster { grid-column: 4 / 6; }
+  }
+  @media (max-width: 62.49875em) {
+    .nc-pole { --lewa: var(--margines); padding-block: 1.5rem 1.5rem; }
+    .nc-opis { margin-top: 0.875rem; font-size: var(--t-przypis); }
+    .nc-zakres { margin-top: 0.25rem; }
+    .nc-dol { margin-top: 0.375rem; }
+    .nc-skrot { margin-block: 0.75rem 1rem; }
+    .nc-pasek { margin-top: 0.875rem; }
+    .nc-pole h3 { margin-top: 0.625rem; }
   }
 }

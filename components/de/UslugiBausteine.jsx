@@ -69,7 +69,7 @@ export function Seite({ krumen, children, mitKontakt = true }) {
     <>
       <Header />
       {krumen && <Breadcrumbs de={krumen} pl={krumen} en={krumen} />}
-      <main className="subpage-main" style={{ paddingTop: '100px', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
+      <main className="subpage-main" style={{ paddingTop: '6.25rem', color: 'var(--color-text-main)', minHeight: '100vh', overflowX: 'hidden' }}>
         {children}
         {mitKontakt && <Contact />}
       </main>
@@ -242,9 +242,9 @@ export function Karten(props) {
 function KartenRaster({ titel, untertitel, einleitung, items, breite = 1240, spalten = 320, id, szklo = false, tag, nachsatz, klappbar = false }) {
   const raster = items.length === 5 ? ' de-karten-grid--5' : items.length === 4 ? ' de-karten-grid--4' : items.length === 3 ? ' siatka-3' : '';
   return (
-    <section id={id} className={szklo ? 'w-szklo-otoczenie' : undefined} style={{ padding: '30px 0 80px 0', scrollMarginTop: '110px' }}>
+    <section id={id} className={szklo ? 'w-szklo-otoczenie' : undefined} style={{ padding: '1.875rem 0 5rem 0', scrollMarginTop: '6.875rem' }}>
       <div className="container" style={{ maxWidth: breite >= 1100 ? 'var(--container-width)' : `${breite}px`, margin: '0 auto' }}>
-        <Reveal className="section-header" style={{ maxWidth: '800px', margin: '0 0 2.5rem' }}>
+        <Reveal className="section-header" style={{ maxWidth: '50rem', margin: '0 0 2.5rem' }}>
           {tag && <div className="section-tag">{tag}</div>}
           <h2 className={klasaH2(titel)} lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, color: 'var(--color-text-main)', letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
           {untertitel && <p lang="de" style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', margin: '0 auto', fontWeight: 500, lineHeight: 1.55 }}>{fest(untertitel)}</p>}
@@ -361,9 +361,9 @@ export function Tabelle({ beschriftung, spalten, zeilen, fussnote, vergleich = f
 export function Referenzen({ titel = 'Referenzen mit Messwerten', untertitel = 'Alle Zahlen stammen aus der Google Search Console, der Messzeitraum steht bei jedem Projekt. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.', ids, id = 'referenzen', tag }) {
   const liste = ids ? REFERENZEN.filter((r) => ids.includes(r.id)) : REFERENZEN;
   return (
-    <section id={id} className="w-szklo-otoczenie" style={{ padding: '30px 0 80px 0', scrollMarginTop: '110px' }}>
+    <section id={id} className="w-szklo-otoczenie" style={{ padding: '1.875rem 0 5rem 0', scrollMarginTop: '6.875rem' }}>
       <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
-        <Reveal className="section-header" style={{ maxWidth: '820px', margin: '0 0 2.5rem' }}>
+        <Reveal className="section-header" style={{ maxWidth: '51.25rem', margin: '0 0 2.5rem' }}>
           {tag && <div className="section-tag">{tag}</div>}
           <h2 className={klasaH2(titel)} lang="de" style={{ fontSize: 'var(--w-h2)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: '1rem', hyphens: 'manual', overflowWrap: 'break-word' }}>{titel}</h2>
           <p lang="de" style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', lineHeight: 1.55, margin: 0 }}>{untertitel}</p>

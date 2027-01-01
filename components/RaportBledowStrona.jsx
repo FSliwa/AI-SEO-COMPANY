@@ -291,7 +291,7 @@ export default async function RaportBledowStrona({ locale = 'pl' }) {
       <article>
         <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', paddingTop: 'clamp(1.5rem, 4vw, 2.5rem)', paddingBottom: '1.5rem' }}>
           {d.podgladTechniczny && (
-            <p role="note" style={{ padding: '0.75rem 1rem', borderRadius: '12px', background: '#FBE6DD', color: '#B63A18', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1rem' }}>
+            <p role="note" style={{ padding: '0.75rem 1rem', borderRadius: '0.75rem', background: '#FBE6DD', color: '#B63A18', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1rem' }}>
               {de
                 ? `Technische Vorschau: Beispieldaten bis zum Erreichen von N >= ${d.prog} eindeutigen Domains in der Datenbank (aktuell: ${d.rzeczywisteDomenyWBazie ?? 0}/${d.prog}).`
                 : en

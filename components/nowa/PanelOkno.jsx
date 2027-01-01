@@ -135,7 +135,10 @@ export default function PanelOkno({ lang, widoki, items, aria }) {
     if (reczne.current) (wraca ? przycisk.current : cofnij.current)?.focus({ preventScroll: true });
     if (!cel || !skad.current || bezRuchu()) return;
     const na = cel.getBoundingClientRect();
-    cel.animate([{ transform: `translate(${skad.current.left - na.left}px, ${skad.current.top - na.top}px)` }, { transform: 'none' }], ruch);
+    // Na telefonie karta stoi pod historią, a nie obok, i przelot szedłby po tekście innych wpisów. Wpis pojawia się wtedy na miejscu, gdy pozostałe już ustąpiły.
+    const pion = Math.abs(skad.current.left - na.left) < na.width / 2;
+    if (pion) cel.animate([{ opacity: 0, transform: 'translateY(-0.5rem)' }, { opacity: 1, transform: 'none' }], { ...RUCH, delay: 240, fill: 'backwards' });
+    else cel.animate([{ transform: `translate(${skad.current.left - na.left}px, ${skad.current.top - na.top}px)` }, { transform: 'none' }], ruch);
     const pozostale = lista.current ? [...lista.current.children].filter((el) => el !== cel) : [];
     const skok = wraca ? skad.current.height : -na.height;
     pozostale.forEach((el) => el.animate([{ transform: `translateY(${skok}px)` }, { transform: 'none' }], { ...ruch, duration: 280 }));

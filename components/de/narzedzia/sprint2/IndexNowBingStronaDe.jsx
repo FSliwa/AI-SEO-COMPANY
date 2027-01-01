@@ -144,7 +144,7 @@ export function IndexNowBingStronaDe() {
                 ]}
                 przypis="Keine Registrierung notwendig: Schlüsseldatei herunterladen, ablegen und in 2 Minuten live schalten."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="indexnow-sitemap-und-llms-txt-im-zusammenspiel" tytul="IndexNow vs. sitemap.xml vs. llms.txt: Welches Protokoll wofür zuständig ist">

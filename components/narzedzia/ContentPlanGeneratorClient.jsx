@@ -10,24 +10,24 @@ import { WALID_DE } from '@/lib/walidacjaDe';
 import { track } from '@/lib/track';
 
 const CSS_CPG = `
-.cpg-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 28px; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(251, 230, 221, 0.65); box-shadow: 2px 4px 12px rgba(17, 17, 17, 0.08); display: grid; gap: 1rem; }
-.cpg-pola { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
+.cpg-karta { margin: 0 0 2rem; padding: clamp(1.15rem, 3vw, 1.65rem); border-radius: 1.75rem; background: var(--w-karta, #ffffff); border: 1.5px solid rgba(251, 230, 221, 0.65); box-shadow: 2px 4px 12px rgba(17, 17, 17, 0.08); display: grid; gap: 1rem; }
+.cpg-pola { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr)); gap: 0.75rem; }
 .cpg-etykieta { display: block; font-size: var(--t-przypis); font-weight: 600; color: var(--color-text-dark); margin: 0 0 0.3rem; }
-.cpg-pole { width: 100%; min-height: 52px; padding: 0.65rem 0.9rem; border-radius: 12px; border: 1px solid #8B8B8B; background: #FDF3EE; color: var(--w-tusz); font: inherit; font-size: var(--t-tekst); }
+.cpg-pole { width: 100%; min-height: 3.25rem; padding: 0.65rem 0.9rem; border-radius: 0.75rem; border: 1px solid #8B8B8B; background: #FDF3EE; color: var(--w-tusz); font: inherit; font-size: var(--t-tekst); }
 .cpg-pole:focus-visible { outline: 3px solid #B63A18; outline-offset: 2px; border-color: #B63A18; }
-.cpg-pasek-wyniku { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
-.cpg-tabela-wrap { overflow-x: auto; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); border-radius: 12px; background: #ffffff; }
+.cpg-pasek-wyniku { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 0.75rem; background: var(--w-papier-2, #FDF3EE); border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); }
+.cpg-tabela-wrap { overflow-x: auto; border: 1px solid var(--w-linia, rgba(17, 17, 17, 0.12)); border-radius: 0.75rem; background: #ffffff; }
 .cpg-tabela { width: 100%; border-collapse: collapse; font-size: var(--t-przypis); line-height: 1.45; }
 .cpg-tabela th, .cpg-tabela td { padding: 0.68rem 0.8rem; border-bottom: 1px solid var(--w-linia, rgba(17, 17, 17, 0.1)); text-align: left; vertical-align: top; }
 .cpg-tabela th { background: var(--w-papier-2, #FDF3EE); font-weight: 600; color: var(--color-text-dark); white-space: nowrap; }
 .cpg-tabela tr:last-child td { border-bottom: 0; }
-.cpg-intencja { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: var(--t-przypis); font-weight: 700; white-space: nowrap; }
+.cpg-intencja { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 62.4375rem; font-size: var(--t-przypis); font-weight: 700; white-space: nowrap; }
 .cpg-intencja--bofu { background: rgba(225, 83, 44, 0.14); color: #B63A18; }
 .cpg-intencja--mofu { background: rgba(180, 83, 9, 0.13); color: #B63A18; }
 .cpg-intencja--vs { background: rgba(225, 83, 44, 0.12); color: #B63A18; }
 .cpg-intencja--geo { background: rgba(4, 120, 87, 0.13); color: #047857; }
 .cpg-meta-pod { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin-top: 0.25rem; font-size: var(--t-przypis); color: var(--w-tusz-2); align-items: center; }
-.cpg-slug { font-family: var(--w-mono, monospace); background: rgba(17, 17, 17, 0.05); padding: 0.08rem 0.4rem; border-radius: 6px; color: var(--color-text-dark); }
+.cpg-slug { font-family: var(--w-mono, monospace); background: rgba(17, 17, 17, 0.05); padding: 0.08rem 0.4rem; border-radius: 0.375rem; color: var(--color-text-dark); }
 `;
 
 const TEKSTY = {

@@ -197,7 +197,7 @@ export function PorownywarkaCwvStrona({ locale = 'pl' } = {}) {
                   ? 'All measurements and financial estimates appear immediately with zero registration.'
                   : 'Całe porównanie i kalkulację TCO widzisz od razu bez zakładania konta i bez bramki e-mail.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

@@ -86,7 +86,7 @@ function trescLlms() {
 - Kontakt: kontakt@ai-seo-company.pl · +48 518 815 055
 - Obszar działania: Warszawa, cała Polska i region DACH; obsługa w języku polskim, angielskim i niemieckim
 - Model rozliczenia: abonament miesięczny, od 1 900 zł netto (SEO Standard: 20 fraz, 2 treści, 2 linki miesięcznie; SEO Premium 2 500 zł: 50 fraz, 4 treści, 4 linki, pomiar widoczności w AI)
-- Umowa: miesięczna, wypowiedzenie e-mailem albo w panelu klienta, bez opłat aktywacyjnych i za wyjście; treści i zdobyte linki zostają u klienta; konta Google są na koncie klienta`,
+- Umowa: miesięczna, po wypowiedzeniu trwa do końca opłaconego okresu, wypowiedzenie e-mailem albo w panelu klienta, bez opłat aktywacyjnych i za wyjście; treści i zdobyte linki zostają u klienta; konta Google są na koncie klienta`,
 
     [
       '## Profile firmy poza stroną',

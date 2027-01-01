@@ -1,61 +1,61 @@
 @layer sekcje {
   /* Drugi ekran strony: niski nagłówek, żeby okno było widać od razu po przewinięciu. */
-  .np { padding-block: clamp(48px, 5vw, 76px) var(--rytm); overflow: clip; }
-  .np-naglowek { margin-bottom: clamp(28px, 3vw, 44px); }
+  .np { padding-block: clamp(3rem, 5vw, 4.75rem) var(--rytm); overflow: clip; }
+  .np-naglowek { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
   .np-naglowek .tytul-h { max-width: 25ch; }
   .np-lead { max-width: 62ch; color: var(--drugi); }
-  .np-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-  @media (min-width: 1000px) {
-    .np-naglowek { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: end; row-gap: 24px; }
+  .np-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+  @media (min-width: 62.5em) {
+    .np-naglowek { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: end; row-gap: 1.5rem; }
     .np-naglowek .np-zaufanie { align-self: center; }
   }
 
   /* ---------- Okno: przedmiot od lewego marginesu, prawą stronę ucina ekran ---------- */
   .np-okno {
     --do: max(var(--margines), calc((100vw - var(--szer)) / 2));
-    --w: clamp(20px, 2.2vw, 34px);
+    --w: clamp(1.25rem, 2.2vw, 2.125rem);
     margin-left: var(--do); overflow: clip; border-radius: var(--promien) 0 0 var(--promien);
     background: var(--bialy); color: var(--czarny); line-height: 1.45;
   }
-  .np-belka { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; min-height: 68px; padding: 10px var(--w); background: var(--czarny); color: var(--bialy); }
-  .np-belka img { width: 148px; height: auto; }
-  .np-firma { padding-left: 24px; border-left: 1.5px solid rgba(255, 255, 255, 0.3); font-weight: 700; letter-spacing: -0.02em; }
-  .np-przyklad { margin-left: 8px; padding: 5px 14px; border-radius: 999px; background: var(--pomarancz); color: var(--czarny); font-size: var(--t-przypis); font-weight: 700; }
+  .np-belka { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1.5rem; min-height: 4.25rem; padding: 0.625rem var(--w); background: var(--czarny); color: var(--bialy); }
+  .np-belka img { width: 9.25rem; height: auto; }
+  .np-firma { padding-left: 1.5rem; border-left: 1.5px solid rgba(255, 255, 255, 0.3); font-weight: 700; letter-spacing: -0.02em; }
+  .np-przyklad { margin-left: 0.5rem; padding: 0.3125rem 0.875rem; border-radius: 62.4375rem; background: var(--pomarancz); color: var(--czarny); font-size: var(--t-przypis); font-weight: 700; }
 
   .np-klikaj { margin-left: auto; font-size: var(--t-przypis); font-weight: 700; color: var(--szary-jasny); }
 
-  .np-strefy { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); padding-right: clamp(0px, calc(var(--do) - var(--w)), 80px); }
+  .np-strefy { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); padding-right: clamp(0px, calc(var(--do) - var(--w)), 5rem); }
   .np-strefa { display: flex; flex-direction: column; min-width: 0; padding: var(--w); }
   .np-strefa + .np-strefa { border-left: 1.5px solid var(--linia); }
 
-  .np-glowa { display: flex; flex-wrap: wrap; align-content: start; align-items: start; justify-content: space-between; gap: 8px 12px; min-height: 76px; }
+  .np-glowa { display: flex; flex-wrap: wrap; align-content: start; align-items: start; justify-content: space-between; gap: 0.5rem 0.75rem; min-height: 4.75rem; }
   .np-glowa p { flex: 1 1 100%; }
   .np-glowa b { display: block; font-size: var(--t-wstep); line-height: 1.25; letter-spacing: -0.035em; }
   .np-glowa p span { display: block; margin-top: 2px; font-size: var(--t-przypis); color: var(--szary); }
-  .np-plakietka { order: 1; padding: 4px 12px; border-radius: 999px; background: var(--brzoskwinia); font-size: var(--t-przypis); font-weight: 700; }
+  .np-plakietka { order: 1; padding: 0.25rem 0.75rem; border-radius: 62.4375rem; background: var(--brzoskwinia); font-size: var(--t-przypis); font-weight: 700; }
 
   /* a) wynik miesiąca */
-  .np-zapytania { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-top: 18px; font-weight: 700; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; }
+  .np-zapytania { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.875rem; margin-top: 1.125rem; font-weight: 700; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; }
   .np-zapytania b { font-size: var(--t-h3); line-height: 0.86; }
   .np-zapytania span { font-size: var(--t-h4); line-height: 1; letter-spacing: -0.05em; }
-  .np-cel { margin-top: 14px; font-weight: 700; letter-spacing: -0.02em; }
+  .np-cel { margin-top: 0.875rem; font-weight: 700; letter-spacing: -0.02em; }
 
   /* Pole krzywej: jak w hero, podstawa to zero, a nad nią narasta pomarańcz. Kreska na górze to cel. */
-  .np-wykres { --baza: 30px; position: relative; height: 210px; margin: 18px calc(-1 * var(--w)) 0; }
-  .np-linia-celu { position: absolute; top: 14px; left: var(--w); right: 0; border-top: 2px dashed var(--czarny); }
-  .np-linia-celu i { position: absolute; right: 8px; bottom: 2px; font-size: var(--t-przypis); font-style: normal; font-weight: 700; }
-  .np-rysunek { position: absolute; top: 14px; bottom: var(--baza); left: 0; right: 52px; }
-  .np-rysunek::after { content: ''; position: absolute; top: calc(100% - 1px); left: 0; right: -52px; height: var(--baza); background: var(--pomarancz); }
+  .np-wykres { --baza: 1.875rem; position: relative; height: 13.125rem; margin: 1.125rem calc(-1 * var(--w)) 0; }
+  .np-linia-celu { position: absolute; top: 0.875rem; left: var(--w); right: 0; border-top: 2px dashed var(--czarny); }
+  .np-linia-celu i { position: absolute; right: 0.5rem; bottom: 2px; font-size: var(--t-przypis); font-style: normal; font-weight: 700; }
+  .np-rysunek { position: absolute; top: 0.875rem; bottom: var(--baza); left: 0; right: 3.25rem; }
+  .np-rysunek::after { content: ''; position: absolute; top: calc(100% - 1px); left: 0; right: -3.25rem; height: var(--baza); background: var(--pomarancz); }
   .np-narasta { position: absolute; inset: 0; }
   .np-narasta svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .np-narasta path { fill: var(--pomarancz); }
-  .np-narasta i { position: absolute; bottom: -1px; left: calc(100% - 1px); width: 53px; height: calc(var(--y) * 100% + 1px); background: var(--pomarancz); }
+  .np-narasta i { position: absolute; bottom: -1px; left: calc(100% - 1px); width: 3.3125rem; height: calc(var(--y) * 100% + 1px); background: var(--pomarancz); }
   .np-rysunek .kropka { position: absolute; z-index: 1; }
-  .np-start { left: var(--w); bottom: -9px; }
-  .np-koniec { right: -9px; bottom: calc(var(--y) * 100% - 9px); }
-  .np-rysunek .np-koniec { right: -12px; width: 24px; height: 24px; margin-bottom: -3px; border-width: 5px; }
+  .np-start { left: var(--w); bottom: -0.5625rem; }
+  .np-koniec { right: -0.5625rem; bottom: calc(var(--y) * 100% - 0.5625rem); }
+  .np-rysunek .np-koniec { right: -0.75rem; width: 1.5rem; height: 1.5rem; margin-bottom: -3px; border-width: 5px; }
 
-  .np-liczby { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 12px; margin-top: 22px; }
+  .np-liczby { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 0.75rem; margin-top: 1.375rem; }
   .np-liczby li { display: flex; flex-direction: column; min-width: 0; }
   .np-liczby b { font-size: var(--t-h3); line-height: 1.05; letter-spacing: -0.055em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .np-liczby span { font-size: var(--t-przypis); color: var(--szary); }
@@ -63,51 +63,51 @@
   .np-liczby .np-odwrotnie { flex-direction: column-reverse; justify-content: flex-end; }
 
   /* b) dziennik: kropki na jednej kresce */
-  .np-dziennik { margin-top: 24px; }
-  .np-dziennik li { position: relative; padding: 0 0 28px 34px; background: var(--bialy); }
-  .np-dziennik li::before { content: ''; position: absolute; top: 4px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--pomarancz); }
-  .np-dziennik li:not(:last-child)::after { content: ''; position: absolute; top: 24px; bottom: 2px; left: 8px; width: 2px; background: var(--linia); }
+  .np-dziennik { margin-top: 1.5rem; }
+  .np-dziennik li { position: relative; padding: 0 0 1.75rem 2.125rem; background: var(--bialy); }
+  .np-dziennik li::before { content: ''; position: absolute; top: 0.25rem; left: 2px; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--pomarancz); }
+  .np-dziennik li:not(:last-child)::after { content: ''; position: absolute; top: 1.5rem; bottom: 2px; left: 0.5rem; width: 2px; background: var(--linia); }
   .np-dziennik b { display: block; font-size: var(--t-tekst); line-height: 1.35; letter-spacing: -0.025em; }
-  .np-dziennik span { display: block; margin-top: 6px; font-size: var(--t-tekst); color: var(--szary); }
+  .np-dziennik span { display: block; margin-top: 0.375rem; font-size: var(--t-tekst); color: var(--szary); }
   .np-dziennik .np-nowy { z-index: 2; }
   .np-dziennik .np-nowy::before { background: var(--czarny); }
-  .np-dziennik .np-nowy span { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--czarny); }
-  .np-nowy svg { width: 18px; height: 18px; color: var(--pomarancz); stroke-width: 3.6; }
+  .np-dziennik .np-nowy span { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--czarny); }
+  .np-nowy svg { width: 1.125rem; height: 1.125rem; color: var(--pomarancz); stroke-width: 3.6; }
 
   /* c) akceptacje */
   .np-licznik { align-self: center; font-weight: 700; letter-spacing: -0.02em; }
-  .np-licznik b { display: inline-grid; place-items: center; min-width: 30px; height: 30px; margin-left: 4px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-variant-numeric: tabular-nums; }
-  .np-sprawy { margin-top: 20px; }
-  .np-sprawy li + li { margin-top: 24px; padding-top: 24px; border-top: 1.5px solid var(--linia); }
+  .np-licznik b { display: inline-grid; place-items: center; min-width: 1.875rem; height: 1.875rem; margin-left: 0.25rem; border-radius: 62.4375rem; background: var(--czarny); color: var(--bialy); font-variant-numeric: tabular-nums; }
+  .np-sprawy { margin-top: 1.25rem; }
+  .np-sprawy li + li { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1.5px solid var(--linia); }
   .np-sprawa { display: flex; flex-direction: column; align-items: flex-start; background: var(--bialy); }
   .np-sprawa > b { font-size: var(--t-wstep); line-height: 1.3; letter-spacing: -0.03em; }
-  .np-sprawa > span { margin-top: 6px; font-size: var(--t-tekst); color: var(--szary); }
-  .np-tak, .np-zobacz { position: relative; display: inline-grid; place-items: center; min-height: 48px; margin-top: 16px; padding-inline: 28px; border-radius: 999px; font-weight: 700; letter-spacing: -0.02em; text-align: center; transition: scale var(--szybko) var(--luk), background-color var(--szybko); }
-  .np-tak { min-width: 170px; background: var(--czarny); color: var(--bialy); }
-  .np-tak:focus-visible, .np-zobacz:focus-visible, .np-cofnij:focus-visible { border-radius: 999px; }
+  .np-sprawa > span { margin-top: 0.375rem; font-size: var(--t-tekst); color: var(--szary); }
+  .np-tak, .np-zobacz { position: relative; display: inline-grid; place-items: center; min-height: 3rem; margin-top: 1rem; padding-inline: 1.75rem; border-radius: 62.4375rem; font-weight: 700; letter-spacing: -0.02em; text-align: center; transition: scale var(--szybko) var(--luk), background-color var(--szybko); }
+  .np-tak { min-width: 10.625rem; background: var(--czarny); color: var(--bialy); }
+  .np-tak:focus-visible, .np-zobacz:focus-visible, .np-cofnij:focus-visible { border-radius: 62.4375rem; }
   .np-tak:active, .np-zobacz:active { scale: 0.96; }
   .np-tak > span:first-child, .np-tak svg:not(.np-kursor) { grid-area: 1 / 1; transition: opacity var(--szybko), scale var(--norma) var(--luk); }
-  .np-tak svg:not(.np-kursor) { width: 26px; height: 26px; stroke-width: 3.6; opacity: 0; scale: 0.4; }
-  .np-kursor.np-kursor { grid-area: auto; position: absolute; left: 58%; top: 52%; width: 34px; height: 34px; overflow: visible; fill: var(--czarny); stroke: var(--bialy); stroke-width: 1.8; opacity: 1; scale: 1; pointer-events: none; animation: np-kursor var(--dlugo) var(--luk) backwards; }
+  .np-tak svg:not(.np-kursor) { width: 1.625rem; height: 1.625rem; stroke-width: 3.6; opacity: 0; scale: 0.4; }
+  .np-kursor.np-kursor { grid-area: auto; position: absolute; left: 58%; top: 52%; width: 2.125rem; height: 2.125rem; overflow: visible; fill: var(--czarny); stroke: var(--bialy); stroke-width: 1.8; opacity: 1; scale: 1; pointer-events: none; animation: np-kursor var(--dlugo) var(--luk) backwards; }
   .np-kursor.np-kursor[data-krok='klika'] { scale: 0.8; transition: scale var(--szybko); }
   .np-tak--jest { background: var(--pomarancz); color: var(--czarny); }
   .np-tak--jest > span:first-child { opacity: 0; }
   .np-tak.np-tak--jest svg:not(.np-kursor) { opacity: 1; scale: 1; }
   .np-zobacz { box-shadow: inset 0 0 0 2px var(--czarny); }
-  .np-zrobione { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 6px 8px 6px 18px; border-radius: 999px; background: var(--brzoskwinia); font-weight: 700; letter-spacing: -0.02em; }
-  .np-zrobione > span { display: inline-flex; align-items: center; gap: 10px; }
-  .np-zrobione svg { width: 20px; height: 20px; stroke-width: 3.6; }
-  .np-cofnij { min-height: 44px; padding-inline: 18px; border-radius: 999px; background: var(--bialy); font-weight: 700; text-align: center; }
-  .np-zdjecia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 14px; }
+  .np-zrobione { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 3.5rem; padding: 0.375rem 0.5rem 0.375rem 1.125rem; border-radius: 62.4375rem; background: var(--brzoskwinia); font-weight: 700; letter-spacing: -0.02em; }
+  .np-zrobione > span { display: inline-flex; align-items: center; gap: 0.625rem; }
+  .np-zrobione svg { width: 1.25rem; height: 1.25rem; stroke-width: 3.6; }
+  .np-cofnij { min-height: 2.75rem; padding-inline: 1.125rem; border-radius: 62.4375rem; background: var(--bialy); font-weight: 700; text-align: center; }
+  .np-zdjecia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: 100%; margin-top: 0.875rem; }
   .np-zdjecia[hidden] { display: none; }
   .np-zdjecia svg { width: 100%; height: auto; }
 
   /* ---------- Trzy wiersze pod oknem ---------- */
-  .np-wiersze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3.4vw, 56px); margin-top: clamp(36px, 4vw, 56px); }
+  .np-wiersze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3.4vw, 3.5rem); margin-top: clamp(2.25rem, 4vw, 3.5rem); }
   .np-wiersze li { transition: opacity var(--norma); }
   .np-wiersze summary { display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
   .np-wiersze h3 { font-size: var(--t-h4); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
-  .np-wiersze p { max-width: 40ch; margin-top: 8px; line-height: 1.55; color: var(--drugi); }
+  .np-wiersze p { max-width: 40ch; margin-top: 0.5rem; line-height: 1.55; color: var(--drugi); }
   @media (hover: hover) and (pointer: fine) {
     .np-strefa { transition: opacity var(--norma); }
     .np-wiersze:hover li:not(:hover) { opacity: 0.5; }
@@ -120,32 +120,41 @@
     .np-licznik b { animation: np-licznik var(--norma) var(--luk); }
   }
   @keyframes np-licznik { from { scale: 1.5; } }
-  @keyframes np-kursor { from { translate: 180px 120px; opacity: 0; } }
+  @keyframes np-kursor { from { translate: 11.25rem 7.5rem; opacity: 0; } }
 
-  @media (max-width: 1099.98px) {
+  @media (max-width: 68.74875em) {
     .np-strefy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-right: 0; }
     .np-wynik { grid-column: 1 / -1; }
     .np-wynik + .np-strefa { border-left: 0; }
     .np-strefa + .np-strefa { border-top: 1.5px solid var(--linia); }
     .np-wynik .np-glowa { min-height: 0; }
   }
-  @media (max-width: 699.98px) {
+  @media (max-width: 43.74875em) {
     .np-okno { margin-left: 0; border-radius: var(--promien); }
     .np-strefy { grid-template-columns: minmax(0, 1fr); }
-    .np-strefa { padding: 24px var(--margines); --w: var(--margines); }
+    .np-strefa { padding: 1.5rem var(--margines); --w: var(--margines); }
     .np-strefa + .np-strefa { border-left: 0; }
     .np-glowa { min-height: 0; }
-    .np-belka { padding-inline: var(--margines); gap: 10px 16px; }
-    .np-belka img { width: 120px; }
-    .np-firma { padding-left: 16px; }
+    .np-belka { padding-inline: var(--margines); gap: 0.625rem 1rem; }
+    .np-belka img { width: 7.5rem; }
+    .np-firma { padding-left: 1rem; }
     .np-przyklad { margin-left: 0; }
     .np-klikaj { flex: 1 1 100%; margin: 0; }
     .np-wiersze { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .np-wiersze summary { gap: 16px; min-height: 52px; pointer-events: auto; }
+    .np-wiersze summary { gap: 1rem; min-height: 3.25rem; pointer-events: auto; }
     .np-wiersze h3 { font-size: var(--t-wstep); letter-spacing: -0.035em; }
-    .np-wiersze summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+    .np-wiersze summary::after { content: ''; flex: none; width: 0.625rem; height: 0.625rem; margin-right: 0.25rem; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
     .np-wiersze [open] summary::after { rotate: 225deg; }
-    .np-wiersze p { margin: 0 0 14px; }
+    .np-wiersze p { margin: 0 0 0.875rem; }
     .np-wiersze li { padding-block: 0; border-top: 1.5px solid var(--kreska); }
   }
+
+  /* Szeroki ekran: od 1600 px pojemnik przestaje rosnąć, więc przedmioty kończą się w nim, a do krawędzi okna idzie sam kolor. */
+  @media (min-width: 100em) {
+    .np-okno { margin-right: var(--do); border-radius: var(--promien); }
+    .np-strefy { padding-right: 0; }
+  }
+
+  /* Najwęższe telefony (320-359 px). */
+  @media (max-width: 22.49875em) { .np-liczby { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 0.5rem; } }
 }

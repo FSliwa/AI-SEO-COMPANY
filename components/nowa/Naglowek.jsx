@@ -143,7 +143,7 @@ function MenuTelefonu({ m, dialog }) {
   const poZamknieciu = odblokuj;
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1180px)');
+    const mq = window.matchMedia('(min-width: 73.75em)');
     const ustaw = () => { if (mq.matches) dialog.current?.close(); };
     mq.addEventListener('change', ustaw);
     return () => { mq.removeEventListener('change', ustaw); odblokuj(); };

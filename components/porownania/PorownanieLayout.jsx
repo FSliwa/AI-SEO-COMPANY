@@ -47,7 +47,7 @@ function Obraz({ obraz: o }) {
   if (!o) return null;
   return (
     <figure style={{ margin: '1.25rem 0 0' }}>
-      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(max-width: 1340px) 92vw, 1296px" style={{ width: '100%', height: 'auto', borderRadius: '12px', }} />
+      <Image src={o.src} alt={o.alt} width={o.w} height={o.h} sizes="(min-width: 1921px) 1944px, (max-width: 1340px) 92vw, 1296px" style={{ width: '100%', height: 'auto', borderRadius: '0.75rem', }} />
       {o.podpis && <figcaption className={styles.uwaga}>{o.podpis}</figcaption>}
     </figure>
   );

@@ -27,7 +27,7 @@ export default function LeistungenLista({ pozycje }) {
   }, [wybor]);
 
   const klik = (i) => {
-    const szeroko = window.matchMedia('(min-width: 1000px)').matches;
+    const szeroko = window.matchMedia('(min-width: 62.5em)').matches;
     if (!szeroko && i === wybor) { setZwiniete(!zwiniete); return; }
     setZwiniete(false);
     setWybor(i);
@@ -49,10 +49,10 @@ export default function LeistungenLista({ pozycje }) {
     <ul ref={ref} className="d-le-lista szer" data-bez-wejscia="">
       {pozycje.map((p, i) => (
         <li key={p.id} data-on={wybor === i ? '' : undefined} data-zwiniete={wybor === i && zwiniete ? '' : undefined}>
-          <div className="d-le-glowka" onPointerEnter={(e) => { if (e.pointerType === 'mouse' && window.innerWidth >= 1000) setWybor(i); }}>
+          <div className="d-le-glowka" onPointerEnter={(e) => { if (e.pointerType === 'mouse' && window.matchMedia('(min-width: 62.5em)').matches) setWybor(i); }}>
             <span className="d-le-nad">{p.nad}</span>
             <h3>
-              <button type="button" aria-expanded={wybor === i && !zwiniete} aria-controls={`d-le-${i}`} onClick={() => klik(i)} onFocus={() => { if (window.innerWidth >= 1000) setWybor(i); }}>
+              <button type="button" aria-expanded={wybor === i && !zwiniete} aria-controls={`d-le-${i}`} onClick={() => klik(i)} onFocus={() => { if (window.matchMedia('(min-width: 62.5em)').matches) setWybor(i); }}>
                 {p.titel}
               </button>
             </h3>

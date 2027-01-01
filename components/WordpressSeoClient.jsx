@@ -152,14 +152,14 @@ const CENNIK_PL = [
     id: 'wp-standard',
     opcja: 'Pakiet SEO Standard (prowadzenie WordPressa)',
     kwota: `od ${fmtPl(CENY.seoStandard.pln)} zł netto / mies.`,
-    umowa: 'Umowa miesięczna, wypowiedzenie 1 mies.',
+    umowa: 'Umowa miesięczna, wypowiedzenie na koniec opłaconego okresu',
     zakres: 'Wdrożenie poprawek SEO na WordPressie, do 20 fraz, 2 treści i 2 linki/mies., wizytówka Google, panel klienta 24/7 (opcja pomiaru AI: +490 zł netto/mies.)',
   },
   {
     id: 'wp-premium',
     opcja: 'Pakiet SEO Premium (WordPress + pełne GEO / AI)',
     kwota: `${fmtPl(CENY.seoPremium.pln)} zł netto / mies.`,
-    umowa: 'Umowa miesięczna, wypowiedzenie 1 mies.',
+    umowa: 'Umowa miesięczna, wypowiedzenie na koniec opłaconego okresu',
     zakres: 'Pełna optymalizacja techniczna i CRO na WordPressie, do 50 fraz, 4 treści i 4 linki/mies. oraz cotygodniowy monitoring 30 pytań w ChatGPT, Gemini, Perplexity i AI Overviews',
   },
   {
@@ -183,14 +183,14 @@ const CENNIK_EN = [
     id: 'wp-standard',
     opcja: 'SEO Standard (ongoing WordPress SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
-    umowa: 'Monthly rolling contract, 1-month notice',
+    umowa: 'Monthly rolling contract, cancellation at the end of the paid period',
     zakres: 'Technical WordPress fixes, up to 20 keywords, 2 content pieces & 2 links/mo, Google Business Profile, 24/7 client portal (optional weekly AI tracking: +€115 net/mo)',
   },
   {
     id: 'wp-premium',
     opcja: 'SEO Premium (WordPress scale + weekly GEO included)',
     kwota: `€${fmtEn(CENY.seoPremium.eur)} net / mo`,
-    umowa: 'Monthly rolling contract, 1-month notice',
+    umowa: 'Monthly rolling contract, cancellation at the end of the paid period',
     zakres: 'Full technical & mobile CRO optimization, up to 50 keywords, 4 content pieces & 4 links/mo, plus weekly 30-prompt tracking in ChatGPT, Gemini, Perplexity & AI Overviews',
   },
   {
@@ -278,7 +278,7 @@ export default function WordpressSeoClient() {
 
   return (
     <main className="subpage-main lb-main r12-cms" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
-      <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
+      <section style={{ paddingTop: 'clamp(8.5rem, 14vw, 10.375rem)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
           {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
           <Reveal className="hero-2kol hero-uklad">

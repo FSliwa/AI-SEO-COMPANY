@@ -46,7 +46,7 @@ export default function BlogArtikelDe({ klucz, dane }) {
         dateModified={dane.aktualisiert}
       />
 
-      <article style={{ paddingTop: 'clamp(24px, 3.5vw, 44px)', paddingBottom: '72px' }}>
+      <article style={{ paddingTop: 'clamp(1.5rem, 3.5vw, 2.75rem)', paddingBottom: '4.5rem' }}>
         <div className="container" style={{ maxWidth: 'var(--w-kolumna)', margin: '0 auto', padding: '0 1.5rem' }}>
           <div>
             <div style={{ marginBottom: '1rem' }}>

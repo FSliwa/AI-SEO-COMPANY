@@ -12,7 +12,7 @@ export function HubNarzedzie({ Naglowek, href, cta, nazwa, opis, obraz, etykieta
       {obraz ? (
         <figure className="rn-w-kadr">
           {/* eslint-disable-next-line @next/next/no-img-element -- pliki WebP w trzech szerokościach (srcSet), bez optymalizatora */}
-          <img src={obraz.src} srcSet={obraz.srcSet} sizes="(max-width: 899px) calc(100vw - 40px), 760px" alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
+          <img src={obraz.src} srcSet={obraz.srcSet} sizes="(min-width: 1921px) 1140px, (max-width: 899px) calc(100vw - 40px), 760px" alt={obraz.alt} width={obraz.width} height={obraz.height} loading="lazy" decoding="async" />
           <figcaption>{obraz.podpis}</figcaption>
         </figure>
       ) : null}

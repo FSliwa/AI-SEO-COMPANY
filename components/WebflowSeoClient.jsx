@@ -140,14 +140,14 @@ const CENNIK_PL = [
     id: 'wf-standard',
     opcja: 'Pakiet SEO Standard (stałe pozycjonowanie Webflow)',
     kwota: `od ${fmtPl(CENY.seoStandard.pln)} zł netto / mies.`,
-    warunki: 'Umowa miesięczna, wypowiedzenie 1 mies.',
+    warunki: 'Umowa miesięczna, wypowiedzenie na koniec opłaconego okresu',
     zakres: 'Optymalizacja techniczna w Webflow, do 20 fraz, 2 rozbudowane treści i 2 linki/mies., wizytówka Google, panel 24/7 (pomiar AI opcjonalnie +490 zł netto/mies.)',
   },
   {
     id: 'wf-premium',
     opcja: 'Pakiet SEO Premium (Webflow + cotygodniowe GEO w cenie)',
     kwota: `${fmtPl(CENY.seoPremium.pln)} zł netto / mies.`,
-    warunki: 'Umowa miesięczna, wypowiedzenie 1 mies.',
+    warunki: 'Umowa miesięczna, wypowiedzenie na koniec opłaconego okresu',
     zakres: 'Rozbudowa stron usługowych i porównawczych w Webflow, CRO mobilne, do 50 fraz, 4 treści i 4 linki/mies. oraz pomiar 30 pytań co tydzień w 4 silnikach AI',
   },
   {
@@ -171,14 +171,14 @@ const CENNIK_EN = [
     id: 'wf-standard',
     opcja: 'SEO Standard (ongoing Webflow SEO retainer)',
     kwota: `from €${fmtEn(CENY.seoStandard.eur)} net / mo`,
-    warunki: 'Monthly rolling contract, 1-month notice',
+    warunki: 'Monthly rolling contract, cancellation at the end of the paid period',
     zakres: 'Direct Webflow implementation, up to 20 keywords, 2 content assets & 2 links/mo, Google Business Profile, 24/7 portal (optional AI tracking: +€115 net/mo)',
   },
   {
     id: 'wf-premium',
     opcja: 'SEO Premium (Webflow growth + weekly GEO included)',
     kwota: `€${fmtEn(CENY.seoPremium.eur)} net / mo`,
-    warunki: 'Monthly rolling contract, 1-month notice',
+    warunki: 'Monthly rolling contract, cancellation at the end of the paid period',
     zakres: 'New Webflow service & comparison pages, mobile CRO, up to 50 keywords, 4 content assets & 4 links/mo, plus weekly 30-prompt AI visibility tracking',
   },
   {
@@ -266,7 +266,7 @@ export default function WebflowSeoClient() {
 
   return (
     <main className="subpage-main lb-main r12-cms" style={{ backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh' }}>
-      <section style={{ paddingTop: 'clamp(136px, 14vw, 166px)', paddingBottom: '2rem' }}>
+      <section style={{ paddingTop: 'clamp(8.5rem, 14vw, 10.375rem)', paddingBottom: '2rem' }}>
         <div className="container" style={kontener}>
           {/* Runda 8: jeden układ hero do lewej (.hero-uklad w app/r7-uslugi.css); kolejność w kodzie = kolejność na telefonie i komputerze. */}
           <Reveal className="hero-2kol hero-uklad">

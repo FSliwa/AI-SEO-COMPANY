@@ -147,7 +147,7 @@ export function CytowalnoscGeoStronaDe() {
                 ]}
                 przypis="Kein E-Mail-Gate und keine KI-Zufallsschätzung: reproduzierbare Analyse Ihres HTML-Quelltextes."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="wie-rag-systeme-quellen-auswaehlen" tytul="Wie RAG-Systeme entscheiden, welche Website zitiert wird">

@@ -74,7 +74,7 @@ export default function Narzedzia({ lang = 'pl' }) {
                     {Z_OBRAZEM.includes(n.id) && n.obraz ? (
                       <NextLink href={n.href} prefetch={false} className="nn-obraz" aria-label={`${n.nazwa}: ${n.ctaGlowne}`} tabIndex={-1}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- gotowe WebP w 3 rozdzielczościach, bez drugiej kompresji */}
-                        <img src={n.obraz.src} srcSet={n.obraz.srcSet} sizes="(max-width: 999px) calc(100vw - 40px), 640px" alt={n.obraz.alt} width={n.obraz.width} height={n.obraz.height} loading="lazy" decoding="async" />
+                        <img src={n.obraz.src} srcSet={n.obraz.srcSet} sizes="(min-width: 1921px) 960px, (max-width: 999px) calc(100vw - 40px), 640px" alt={n.obraz.alt} width={n.obraz.width} height={n.obraz.height} loading="lazy" decoding="async" />
                       </NextLink>
                     ) : <RysunekNarzedzia id={n.id} lang={lang} />}
                   </div>

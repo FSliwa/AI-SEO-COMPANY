@@ -23,7 +23,7 @@ export default function ProjektowanieClient({ faqData, portfolioCases, carouselI
   const lang = useLocale();
 
   return (
-    <main className="subpage-main" style={{ paddingTop: '100px', backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'clip' }}>
+    <main className="subpage-main" style={{ paddingTop: '6.25rem', backgroundColor: 'var(--w-papier)', color: 'var(--w-tusz)', minHeight: '100vh', overflowX: 'clip' }}>
       
       {/* Hero Banner - Apple Style */}
       <section className="subpage-hero tlo-gory-hero" data-petla="" data-wskaznik="" style={{ position: 'relative' }}>

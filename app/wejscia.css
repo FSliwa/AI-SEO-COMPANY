@@ -9,11 +9,11 @@
 
   /* Zapas poza krawędzią (-20%), żeby maska nie ucinała liter z ogonkami ani elementów wystających z ramki. */
   @keyframes wej-tytul {
-    from { translate: 0 44px; clip-path: inset(-10% -20% 100% -20%); }
+    from { translate: 0 2.75rem; clip-path: inset(-10% -20% 100% -20%); }
     to { clip-path: inset(-10% -20% -25% -20%); }
   }
-  @keyframes wej-lead { from { opacity: 0; translate: 0 28px; } }
-  @keyframes wej-karta { from { opacity: 0; translate: 0 32px; } 55% { opacity: 1; } }
+  @keyframes wej-lead { from { opacity: 0; translate: 0 1.75rem; } }
+  @keyframes wej-karta { from { opacity: 0; translate: 0 2rem; } 55% { opacity: 1; } }
   @keyframes wej-obraz {
     from { scale: 1.06; clip-path: inset(-4% 100% -4% -4%); }
     to { clip-path: inset(-4%); }

@@ -1,0 +1,6 @@
+/* Szerokie ekrany: powyżej 1920 px rośnie cały projekt naraz (pismo, odstępy, pojemnik), w tych samych proporcjach.
+   Skala bierze mniejszą z dwóch miar, szerokość i wysokość okna, więc na niskim, szerokim monitorze pierwszy ekran nadal się mieści.
+   Selektor :root, bo scripts/nowa-most.mjs usuwa reguły html, a :root wygrywa z html { font-size: 100% } w globals.css. */
+:root { --szer: 90rem; font-size: clamp(100%, min(0.8333vw, 1.684svh), 150%); }
+/* Monitory 21:9 i szersze: pojemnik dostaje trochę więcej miejsca (98rem to nadal ponad 60% okna 3440 × 1265), bo wysokość trzyma skalę niżej. */
+@media (min-aspect-ratio: 11/5) and (min-width: 137.5em) { :root, .strefa-nowa { --szer: 98rem; } }

@@ -190,7 +190,7 @@ export function IndexNowBingStrona({ locale = 'pl' } = {}) {
                   ? '100% free, zero sign-up: download your verification key file and deploy in 2 minutes.'
                   : 'Zero rejestracji i zero opłat: pobierasz plik klucza i wdrażasz IndexNow w 2 minuty.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

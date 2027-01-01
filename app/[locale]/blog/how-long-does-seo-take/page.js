@@ -264,7 +264,7 @@ export default async function ArticleHowLongDoesSeoTake({ params }) {
               <h2 id="is-seo-worth-it">Is SEO worth it if it takes months?</h2>
               <p>
                 That depends on what a customer is worth to you and on what you would pay for the same traffic in ads. SEO costs you time up front and then does not bill per click; ads start at once and stop when the budget stops.
-                {hrefPorownanieOrEmpty(hrefPorownanie)} Our packages start at €450 net a month on a monthly contract with cancellation at any time, so you can judge the first months on data before committing to a longer plan. Find out <Link href="/cennik-pozycjonowania">how much does SEO cost</Link> with us, package by package, and use the <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI calculator</Link> to put your own numbers on the wait. Before you pick an agency, read the <Link href="/porownania">SEO comparisons</Link>.
+                {hrefPorownanieOrEmpty(hrefPorownanie)} Our packages start at €450 net a month on a monthly contract that you can cancel at the end of any paid period, so you can judge the first months on data before committing to a longer plan. Find out <Link href="/cennik-pozycjonowania">how much does SEO cost</Link> with us, package by package, and use the <Link href="/narzedzia/kalkulator-strat-seo">SEO ROI calculator</Link> to put your own numbers on the wait. Before you pick an agency, read the <Link href="/porownania">SEO comparisons</Link>.
               </p>
 
               <h2 id="faq">Questions about how long SEO takes</h2>

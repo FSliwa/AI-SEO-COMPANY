@@ -13,18 +13,18 @@ html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(1) { ba
 html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(1)::before { color: #CAC6C3 !important; }
 html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(2) { background: #E1532C; color: #111111; }
 html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(2)::before { color: #111111 !important; }
-.r13-pyt { position: relative; display: flex; align-items: center; gap: 16px; min-height: 64px; font-size: var(--t-wstep); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #111111; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.r13-pyt { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 4rem; font-size: var(--t-wstep); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #111111; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .r13-pyt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.r13-pyt:has(:focus-visible) { outline: 3px solid #111111; outline-offset: -3px; border-radius: 28px; }
-html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) .porown-przypis { margin-top: 24px; }
+.r13-pyt:has(:focus-visible) { outline: 3px solid #111111; outline-offset: -3px; border-radius: 1.75rem; }
+html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) .porown-przypis { margin-top: 1.5rem; }
 
-@media (min-width: 900px) {
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--n), 1fr); column-gap: clamp(20px, 2.6vw, 40px); }
+@media (min-width: 56.25em) {
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--n), 1fr); column-gap: clamp(1.25rem, 2.6vw, 2.5rem); }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr { display: contents; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) th { grid-column: 1; }
-  .r13-pyt { position: relative; z-index: 1; height: 100%; min-height: 76px; padding: 14px 24px; }
+  .r13-pyt { position: relative; z-index: 1; height: 100%; min-height: 4.75rem; padding: 0.875rem 1.5rem; }
   /* Znacznik jedzie do wybranego pytania. */
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody::before { content: ''; grid-column: 1; grid-row: 1; align-self: stretch; border-radius: 28px; background: #FBE6DD; translate: 0 calc(var(--w, 0) * 100%); }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody::before { content: ''; grid-column: 1; grid-row: 1; align-self: stretch; border-radius: 1.75rem; background: #FBE6DD; translate: 0 calc(var(--w, 0) * 100%); }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody:has(tr:nth-child(1) :checked) { --w: 0; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody:has(tr:nth-child(2) :checked) { --w: 1; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody:has(tr:nth-child(3) :checked) { --w: 2; }
@@ -60,22 +60,22 @@ html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) .porown-przypis { marg
   /* Czarna odpowiedź u góry, pomarańczowa flaga pod nią, cięcie na skos jak na planszy u góry strony. */
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td { grid-column: 2; grid-row: 1 / -1; position: sticky; align-self: start; display: flex; flex-direction: column; box-sizing: border-box; visibility: hidden; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr:has(:checked) td { visibility: visible; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(1) { z-index: 1; top: 104px; height: 316px; padding: 36px 44px 84px !important; border-radius: 28px 28px 0 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 100%); }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(2) { top: 356px; height: 288px; margin-top: 252px; padding: 92px 44px 36px !important; border-radius: 0 0 28px 28px; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(1) { z-index: 1; top: 6.5rem; height: 19.75rem; padding: 2.25rem 2.75rem 5.25rem !important; border-radius: 1.75rem 1.75rem 0 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4rem), 0 100%); }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td:nth-of-type(2) { top: 22.25rem; height: 18rem; margin-top: 15.75rem; padding: 5.75rem 2.75rem 2.25rem !important; border-radius: 0 0 1.75rem 1.75rem; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td > div { margin-top: auto; font-size: var(--t-h3); line-height: 1.16; }
 }
-@media (max-width: 899.98px) {
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 6px !important; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr { overflow: hidden; border-radius: 28px; background: #FBE6DD; }
-  .r13-pyt { min-height: 60px; padding: 12px 18px; }
-  .r13-pyt::after { content: ''; flex: none; width: 11px; height: 11px; margin-left: auto; border: solid #B63A18; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -3px; }
+@media (max-width: 56.24875em) {
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0.375rem !important; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr { overflow: hidden; border-radius: 1.75rem; background: #FBE6DD; }
+  .r13-pyt { min-height: 3.75rem; padding: 0.75rem 1.125rem; }
+  .r13-pyt::after { content: ''; flex: none; width: 0.6875rem; height: 0.6875rem; margin-left: auto; border: solid #B63A18; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -3px; }
   .r13-pyt:has(:checked)::after { rotate: 225deg; translate: 0 3px; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td { display: none; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr:has(:checked) td { display: block; padding: 20px 18px 24px !important; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td > div { margin-top: 8px; font-size: var(--t-wstep); line-height: 1.24; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr:has(:checked) td { display: block; padding: 1.25rem 1.125rem 1.5rem !important; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) td > div { margin-top: 0.5rem; font-size: var(--t-wstep); line-height: 1.24; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .r13-pyt:not(:has(:checked)):hover span { translate: 8px 0; }
+  .r13-pyt:not(:has(:checked)):hover span { translate: 0.5rem 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .r13-pyt span { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -84,25 +84,25 @@ html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) .porown-przypis { marg
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr:has(:checked) td > div { animation: r13-odp 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr:has(:checked) td:nth-of-type(2) > div { animation: r13-flaga 480ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms backwards; }
 }
-@keyframes r13-odp { from { opacity: 0; translate: 0 26px; } }
+@keyframes r13-odp { from { opacity: 0; translate: 0 1.625rem; } }
 @keyframes r13-flaga { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -4% -10% 0); } }
 
 /* Sekcja z pytaniami bierze całą szerokość: nagłówek i wstęp obok siebie, pod nimi wybór. */
-@media (min-width: 900px) {
-  html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; column-gap: clamp(20px, 2.6vw, 40px) !important; max-width: none !important; margin-inline: 0 !important; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; column-gap: clamp(1.25rem, 2.6vw, 2.5rem) !important; max-width: none !important; margin-inline: 0 !important; }
   html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > * { grid-column: 1 / -1 !important; grid-row: auto !important; max-width: none !important; margin-inline: 0 !important; }
   html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > h2 { grid-column: 1 !important; position: static !important; font-size: var(--t-h2) !important; line-height: 1.02; }
   html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > h2 + * { grid-column: 2 !important; max-width: 62ch !important; align-self: end; }
-  html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > .porown-tabela { margin-top: 44px !important; }
+  html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > .porown-tabela { margin-top: 2.75rem !important; }
 }
-@media (max-width: 899.98px) {
+@media (max-width: 56.24875em) {
   html.stary-uklad main:is(.porown-strona, #_) .karta-tresci:has(> .porown-tabela.r12-pytania) > h2 { font-size: var(--t-h3) !important; line-height: 1.05; }
 }
 
 /* Bez JavaScriptu: pytania i obie odpowiedzi jako zwykła tabela, wszystko widać od razu. */
 @media (scripting: none) {
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tbody::before { content: none; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr { display: block; overflow: hidden; border-radius: 28px; background: #FBE6DD; }
-  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr td:nth-of-type(n) { display: block !important; position: static; visibility: visible !important; height: auto; margin: 0; padding: 18px 24px !important; border-radius: 0; clip-path: none; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr { display: block; overflow: hidden; border-radius: 1.75rem; background: #FBE6DD; }
+  html.stary-uklad main .porown-tabela:is(.r12-pytania, #_) tr td:nth-of-type(n) { display: block !important; position: static; visibility: visible !important; height: auto; margin: 0; padding: 1.125rem 1.5rem !important; border-radius: 0; clip-path: none; }
 }

@@ -135,7 +135,7 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
 
         <Rozmowa lang={locale} />
 
-        <div className={spis ? 'container spis-kontener' : 'container'} style={{ ...kontener, paddingBottom: '24px' }}>
+        <div className={spis ? 'container spis-kontener' : 'container'} style={{ ...kontener, paddingBottom: '1.5rem' }}>
           {spis && <ArticleTOC items={spis} />}
           <SpokeAiTresc sections={wpis.sections} locale={locale} />
         </div>
@@ -157,7 +157,7 @@ export default function SpokeAiLayout({ wpis, locale = 'pl' }) {
       )}
 
       {wpis.sources?.length > 0 && (
-        <div className="container" style={{ ...kontener, paddingBottom: '40px' }}>
+        <div className="container" style={{ ...kontener, paddingBottom: '2.5rem' }}>
           <Zrodla zrodla={wpis.sources} id={en ? ID_ZRODEL_EN : ID_ZRODEL} en={en} />
         </div>
       )}

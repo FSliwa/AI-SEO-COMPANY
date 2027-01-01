@@ -142,7 +142,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = s.split(re);
   if (czesci.length <= 1) return s;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '6px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '0.375rem' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -304,7 +304,7 @@ function PigulkiPozycjiISentymentu({ pozycja, sentyment, en, kompakt = false }) 
   const stylBazowy = {
     display: 'inline-block',
     padding: kompakt ? '0.08rem 0.38rem' : '0.12rem 0.48rem',
-    borderRadius: '999px',
+    borderRadius: '62.4375rem',
     fontSize: kompakt ? '0.68rem' : '0.74rem',
     fontWeight: 700,
     lineHeight: 1.35,
@@ -746,7 +746,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -759,7 +759,7 @@ export default function WidocznoscAiClient() {
                     {resztaZrodel > 0 && (en ? ` And ${resztaZrodel} more ${resztaZrodel === 1 ? 'site' : 'sites'} after you enter your email.` : ` I jeszcze ${resztaZrodel} ${odmiana(resztaZrodel, ['strona', 'strony', 'stron'])} po podaniu e-maila.`)}
                   </p>
                   {lukaPodglad.length > 0 && (
-                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
+                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '0.75rem', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
                       <strong>
                         {en
                           ? `Citation Gap detected (${lukaPodglad.length} ${lukaPodglad.length === 1 ? 'source' : 'sources'}):`
@@ -817,7 +817,7 @@ export default function WidocznoscAiClient() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiZrodla(kat, en)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -832,7 +832,7 @@ export default function WidocznoscAiClient() {
                 <div
                   role="region"
                   aria-labelledby="ai-luka-cytowan"
-                  style={{ padding: '1.1rem 1.2rem', borderRadius: '28px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                  style={{ padding: '1.1rem 1.2rem', borderRadius: '1.75rem', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                 >
                   <div>
                     <h2 id="ai-luka-cytowan" className="narz-h2" style={{ margin: 0 }}>
@@ -854,7 +854,7 @@ export default function WidocznoscAiClient() {
                         <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                           <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                             <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                            <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                            <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                               {etykietaKategoriiZrodla(kat, en)}
                             </span>
                             <span>

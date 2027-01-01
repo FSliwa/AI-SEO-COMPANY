@@ -563,7 +563,7 @@ export default function GeoPageClient() {
           <Reveal className="hero-2kol hero-uklad">
             <div className="section-tag">{t.tag}</div>
             <h1 className={klasaH1(t.h1)} style={{ fontSize: 'var(--w-h1)', lineHeight: 1.08, fontWeight: 500, letterSpacing: '-0.04em', margin: '0 0 1.25rem', color: 'var(--w-tusz)' }}>{t.h1}</h1>
-            {!pl && <p className="hero-wstep" style={{ fontSize: 'var(--t-wstep)', color: 'var(--color-text-muted)', maxWidth: '740px', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>}
+            {!pl && <p className="hero-wstep" style={{ fontSize: 'var(--t-wstep)', color: 'var(--color-text-muted)', maxWidth: '46.25rem', margin: '0 auto 2rem', lineHeight: 1.65 }}>{t.lead}</p>}
             <div className="hero-cta-row" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               {pl ? (
                 <Link href="/sprawdz-widocznosc-w-ai" className="hero-btn-primary" data-cta="geo_hero_checker">{t.ctaCheck}{' '}<span aria-hidden="true">→</span></Link>
@@ -611,7 +611,7 @@ export default function GeoPageClient() {
               ))}
             </ul>
             <div className="ai-kadr" data-wskaznik="">
-              <Image src={pl ? '/images/panel/ai-bez-menu.webp' : '/images/panel/en/ai-bez-menu.webp'} alt={t.shotAlt} width={1269} height={1025} sizes="(max-width: 960px) 100vw, 700px" />
+              <Image src={pl ? '/images/panel/ai-bez-menu.webp' : '/images/panel/en/ai-bez-menu.webp'} alt={t.shotAlt} width={1269} height={1025} sizes="(min-width: 1921px) 1050px, (max-width: 960px) 100vw, 700px" />
               <a href={panelDemoUrl(lang)} data-cta="geo_demo">{t.demo} →</a>
             </div>
           </div>
@@ -659,7 +659,7 @@ export default function GeoPageClient() {
               <p><NextLink href="/en/comparisons/ai-seo-tools">AI SEO tools compared: prices, prompts and engines →</NextLink></p>
             </div>
           )}
-          <p style={{ marginTop: '24px' }}>
+          <p style={{ marginTop: '1.5rem' }}>
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="geo_offer_audit">{t.ctaAudit}</a>
           </p>
         </div>

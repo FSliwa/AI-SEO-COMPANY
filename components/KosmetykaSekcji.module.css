@@ -8,14 +8,14 @@
 .oknoKropki {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.25rem;
   flex: none;
 }
 
 .oknoKropki i {
   display: block;
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   border-radius: 50%;
   background: rgba(17, 17, 17, 0.22);
 }
@@ -30,8 +30,8 @@
 
 .mozaikaKropki i {
   display: block;
-  width: 4.5px;
-  height: 4.5px;
+  width: 0.28125rem;
+  height: 0.28125rem;
   border-radius: 50%;
   background: rgba(17, 17, 17, 0.24);
 }
@@ -41,7 +41,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 0.375rem;
   margin-bottom: 0.2rem;
   font-variant-numeric: tabular-nums;
   font-size: var(--t-przypis);
@@ -68,7 +68,7 @@
   font-weight: 600;
   line-height: 1.2;
   padding-bottom: 3px;
-  margin-bottom: 5px;
+  margin-bottom: 0.3125rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.24);
 }
 
@@ -79,10 +79,10 @@
 .procesSiatka {
   position: relative;
   isolation: isolate;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr)) !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
 }
 
 .krokKarta {
@@ -93,7 +93,7 @@
   backdrop-filter: var(--w-szklo-blur);
   border: 1px solid var(--w-szklo-krawedz);
   box-shadow: var(--w-szklo-cien);
-  border-radius: 28px;
+  border-radius: 1.75rem;
   padding: 1.35rem 1.45rem;
   text-align: left;
   cursor: pointer;
@@ -172,7 +172,7 @@
     'stopka stopka' !important;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .realizacjeKartaZBelka {
     grid-template-areas:
       'okno'
@@ -191,9 +191,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  gap: 0.625rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
   border-bottom: 1px solid var(--w-linia);
   min-width: 0;
 }
@@ -201,7 +201,7 @@
 .oknoLewa {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 0.5625rem;
   min-width: 0;
   overflow: hidden;
 }
@@ -220,10 +220,10 @@
 .oknoStatusPill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   flex: none;
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: 3px 0.625rem;
+  border-radius: 62.4375rem;
   background: rgba(225, 83, 44, 0.08);
   border: 1px solid rgba(225, 83, 44, 0.22);
   font-size: var(--t-przypis);
@@ -234,8 +234,8 @@
 }
 
 .oknoStatusKropka {
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   border-radius: 50%;
   background: var(--w-wzrost);
   box-shadow: var(--w-pierscien);
@@ -248,7 +248,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 12px;
+  gap: 0.75rem;
   margin-bottom: 0.9rem;
 }
 
@@ -257,9 +257,9 @@
 }
 
 .uslugaStrzalkaNarozna {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 62.4375rem;
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -297,10 +297,10 @@
 .uslugaEfektPill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   margin-top: 0.6rem;
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: 3px 0.625rem;
+  border-radius: 62.4375rem;
   max-width: 100%;
   background: var(--w-brzoskwinia-tlo);
   border: 1px solid rgba(225, 83, 44, 0.22);
@@ -312,8 +312,8 @@
 }
 
 .uslugaEfektKropka {
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   border-radius: 50%;
   background: var(--w-pomarancz);
   flex: none;
@@ -344,7 +344,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 0.5rem;
   padding-bottom: 0.55rem;
   margin-bottom: 0.6rem;
   border-bottom: 1px solid var(--w-linia);
@@ -372,7 +372,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   margin-top: 1.35rem;
   max-width: 100%;
 }
@@ -381,16 +381,16 @@
   margin-top: 0;
   margin-bottom: 1.6rem;
 }
-@media (min-width: 900px) { .pasekSkrotowBlog > .pigulkaSkrotu { padding-inline: 13px; } }
+@media (min-width: 56.25em) { .pasekSkrotowBlog > .pigulkaSkrotu { padding-inline: 0.8125rem; } }
 
 .pigulkaSkrotu {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex: none;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 62.4375rem;
   background: var(--w-karta);
   border: 1px solid #CAC6C3;
   color: var(--w-tusz);
@@ -436,7 +436,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 0.5rem;
   padding-bottom: 0.55rem;
   margin-bottom: 0.15rem;
   border-bottom: 1px solid var(--w-linia);
@@ -451,14 +451,14 @@
   font-weight: 600;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .pasekSkrotow {
     flex-wrap: nowrap;
     overflow-x: auto;
     /* Zapas na obrys fokusu, który przewijany rząd inaczej by obciął. */
-    padding: 6px 20px;
+    padding: 0.375rem 1.25rem;
     /* Rząd dochodzi do krawędzi ekranu, więc widać, że jest dalej (tak samo jak zakładki w /narzedzia). */
-    margin-inline: -20px;
+    margin-inline: -1.25rem;
     max-width: none;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -469,7 +469,7 @@
   }
 
   .pasekSkrotowBlog {
-    gap: 6px;
+    gap: 0.375rem;
   }
 }
 
@@ -477,8 +477,8 @@
 .klienciKotwicaWiersz {
   display: flex;
   justify-content: center;
-  margin: clamp(14px, 2vw, 22px) auto 0;
-  padding: 0 16px;
+  margin: clamp(0.875rem, 2vw, 1.375rem) auto 0;
+  padding: 0 1rem;
   position: relative;
   z-index: 6;
 }
@@ -487,10 +487,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 5px 14px;
-  border-radius: 999px;
+  gap: 0.5rem;
+  min-height: 2.125rem;
+  padding: 0.3125rem 0.875rem;
+  border-radius: 62.4375rem;
   background: #FFFFFF;
   border: 1px solid rgba(17, 17, 17, 0.11);
   color: var(--w-tusz) !important;
@@ -512,8 +512,8 @@
 }
 
 .klienciKotwicaKropka {
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   border-radius: 50%;
   background: var(--w-wzrost);
   box-shadow: var(--w-pierscien);
@@ -534,17 +534,17 @@
 
 /* Telefon (23.12.2026): dwa rowne wiersze zamiast sieroty „Console”, font tekstu zamiast mono,
    pole dotyku 48 px i pigulka wezsza od rzedu logotypow. */
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .klienciKotwicaWiersz {
-    margin-top: 20px;
-    padding: 0 20px;
+    margin-top: 1.25rem;
+    padding: 0 1.25rem;
   }
 
   .klienciKotwicaLink {
-    min-height: 48px;
-    max-width: 284px;
-    padding: 7px 16px;
-    gap: 10px;
+    min-height: 3rem;
+    max-width: 17.75rem;
+    padding: 0.4375rem 1rem;
+    gap: 0.625rem;
     background: rgba(255, 255, 255, 0.92);
     box-shadow: var(--w-cien-karta);
     font-family: var(--font-geist), system-ui, sans-serif;
@@ -555,15 +555,15 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .mozaikaKropki {
     display: none;
   }
 }
 
-@media (max-height: 500px) {
+@media (max-height: 31.25em) {
   .klienciKotwicaWiersz {
-    margin-top: 10px;
+    margin-top: 0.625rem;
   }
 }
 
@@ -580,7 +580,7 @@
 }
 
 /* Telefon: napisy od 13 px (24.12.2026, opis w app/wyglad.css). */
-@media (max-width: 599.98px) {
+@media (max-width: 37.49875em) {
   .oknoStatusPill,
   .oknoStatusPill > span,
   .cennikKodNagl > span {

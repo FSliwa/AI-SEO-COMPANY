@@ -312,7 +312,7 @@ export function PrzekierowaniaHreflangClient() {
   const kotwicaKontakt = hash('kontakt', en ? 'en' : 'pl');
 
   return (
-    <div className="narz-app" id="narzedzie" style={{ maxWidth: '1000px' }}>
+    <div className="narz-app" id="narzedzie" style={{ maxWidth: '62.5rem' }}>
       <style>{CSS_SPRINT2}</style>
       <PasekDemo />
 

@@ -113,10 +113,10 @@ export default function AutorytetStronaDe() {
         ]}
         przypis="Die E-Mail schaltet auf der Seite nichts frei: Das ganze Ergebnis sehen Sie auch ohne sie. Zu jedem Wert gehören die Datenquelle und das Release des Graphen."
       >
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             {...ZRZUT}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Domain Authority Checker: Beispielwert 23 von 100 mit der Position im Link-Graphen und einem Vergleich mit drei Konkurrenten in einem Balkendiagramm"
             podpis="Beispielergebnis im Demo-Modus: ihre-firma.example und die Konkurrenz-Domains sind fiktiv, und die Zahlen zeigen typische Werte für solche Ergebnisse, keine Daten echter Websites. Das Ergebnis und den Vergleich sehen Sie ohne E-Mail; per E-Mail senden wir einen Bericht mit Maßnahmenplan. Screenshot vom 18.11.2026."
           />

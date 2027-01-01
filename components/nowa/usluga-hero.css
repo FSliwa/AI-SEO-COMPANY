@@ -3,82 +3,82 @@
   .uh .szer { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
 
   /* ---------- Pomarańczowe pole: okruszki i pasek wyszukiwarki ---------- */
-  .uh-gora { display: flex; flex-direction: column; min-height: calc(55svh - var(--naglowek)); padding-bottom: clamp(28px, 5svh, 56px); }
-  .uh-okruszki .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; padding-top: 6px; font-size: var(--t-przypis); font-weight: 600; }
-  .uh-okruszki .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-  .uh-zapytanie { display: grid; gap: clamp(12px, 2svh, 20px); margin-block: auto; padding-top: 8px; }
+  .uh-gora { display: flex; flex-direction: column; min-height: calc(55svh - var(--naglowek)); padding-bottom: clamp(1.75rem, 5svh, 3.5rem); }
+  .uh-okruszki .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.625rem; padding-top: 0.375rem; font-size: var(--t-przypis); font-weight: 600; }
+  .uh-okruszki .breadcrumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.25rem; text-decoration-thickness: 1.5px; }
+  .uh-zapytanie { display: grid; gap: clamp(0.75rem, 2svh, 1.25rem); margin-block: auto; padding-top: 0.5rem; }
   .uh-nad { font-size: var(--t-h3); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
 
   /* Pasek wychodzi od lewej krawędzi ekranu: to pole wyszukiwarki, a H1 jest tym, czego szuka klient. */
   .uh-pole {
     --zew: max(var(--margines), calc((100vw - var(--szer)) / 2));
-    display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); width: 88%; min-height: 180px;
-    padding: 24px 32px 24px var(--zew); border-radius: 0 999px 999px 0; background: var(--bialy); color: var(--czarny);
+    display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); width: 88%; min-height: 11.25rem;
+    padding: 1.5rem 2rem 1.5rem var(--zew); border-radius: 0 62.4375rem 62.4375rem 0; background: var(--bialy); color: var(--czarny);
   }
-  .uh-lupa { flex: none; width: clamp(36px, 3.2vw, 52px); height: clamp(36px, 3.2vw, 52px); }
+  .uh-lupa { flex: none; width: clamp(2.25rem, 3.2vw, 3.25rem); height: clamp(2.25rem, 3.2vw, 3.25rem); }
   .uh h1 { flex: 1; min-width: 0; font-size: var(--t-h1-pod); font-weight: 700; line-height: 1.06; letter-spacing: -0.05em; text-wrap: balance; }
   .uh h1.uh-dlugi { font-size: var(--t-h2); }
   .uh-ogon { white-space: nowrap; }
   .uh-kursor { display: inline-block; width: 0.07em; height: 0.92em; margin-left: 0.1em; vertical-align: -0.1em; background: var(--pomarancz); }
   .uh-dzwon { display: block; flex: none; border-radius: 50%; transition: scale var(--szybko) var(--luk); }
-  .uh-dzwon .kolo { --kolo: var(--czarny); --ikona: var(--bialy); width: 112px; height: 112px; }
+  .uh-dzwon .kolo { --kolo: var(--czarny); --ikona: var(--bialy); width: 7rem; height: 7rem; }
   .uh-dzwon .kolo svg { width: 40%; height: 40%; }
   .uh-dzwon:active { scale: 0.95; }
   .uh-pole .uh-dzwon:focus-visible { outline-color: var(--czarny); border-radius: 50%; }
 
   /* ---------- Czarne pole: obietnica i akcja ---------- */
-  .uh-dol { display: flex; flex: 1; align-items: center; padding-block: clamp(28px, 4svh, 64px); }
-  .uh-siatka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+  .uh-dol { display: flex; flex: 1; align-items: center; padding-block: clamp(1.75rem, 4svh, 4rem); }
+  .uh-siatka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .uh h2 { max-width: 14ch; font-size: var(--t-h2); font-weight: 700; line-height: 1.02; letter-spacing: -0.05em; }
   .uh-prawo { min-width: 0; --w-tusz-2: var(--drugi); }
   .uh-lead { max-width: 56ch; font-size: var(--t-tekst); line-height: 1.55; color: var(--drugi); }
   .uh-lead--dlugi { max-width: 66ch; font-size: var(--t-tekst); line-height: 1.5; }
   .uh-lead b { color: var(--bialy); }
   .uh-lead .uh-akcent { color: var(--pomarancz); }
-  .uh-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; }
+  .uh-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.25rem; }
   .uh-podpis { font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
-  .uh-podpis--szeroki { margin-top: 8px; color: var(--drugi); }
+  .uh-podpis--szeroki { margin-top: 0.5rem; color: var(--drugi); }
   .uh-podpis--tel, .uh-dzwon-nazwa { display: none; }
-  .uh-korzysci { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-block: 18px 16px; font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.015em; }
-  .uh-korzysci li { display: flex; align-items: center; gap: 7px; }
-  .uh-korzysci svg { flex: none; width: 17px; height: 17px; color: var(--pomarancz); stroke-width: 3.4; }
+  .uh-korzysci { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; margin-block: 1.125rem 1rem; font-size: var(--t-tekst); font-weight: 600; letter-spacing: -0.015em; }
+  .uh-korzysci li { display: flex; align-items: center; gap: 0.4375rem; }
+  .uh-korzysci svg { flex: none; width: 1.0625rem; height: 1.0625rem; color: var(--pomarancz); stroke-width: 3.4; }
   .uh .byline { color: var(--drugi); }
-  .uh .byline-rzad { display: flex; align-items: center; gap: 12px; }
-  .uh .byline-portret { flex: none; width: 36px; height: 36px; border-radius: 50%; }
+  .uh .byline-rzad { display: flex; align-items: center; gap: 0.75rem; }
+  .uh .byline-portret { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 62.5em) {
     .uh-siatka { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   }
-  @media (max-width: 999.98px) {
-    .uh-siatka { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 62.49875em) {
+    .uh-siatka { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .uh h2 { max-width: 18ch; font-size: var(--t-h2); }
     .uh-lupa { display: none; }
     .uh-pole { width: 94%; }
-    .uh-dzwon .kolo { width: 96px; height: 96px; }
+    .uh-dzwon .kolo { width: 6rem; height: 6rem; }
   }
   /* Telefon: pasek na prawie całą szerokość, a przycisk z nazwą i słuchawką siedzi na jego dolnej krawędzi. */
-  @media (max-width: 639.98px) {
+  @media (max-width: 39.99875em) {
     .uh { min-height: 0; }
-    .uh-okruszki .breadcrumbs { flex-wrap: nowrap; column-gap: 8px; font-size: var(--t-przypis); line-height: 1.3; }
+    .uh-okruszki .breadcrumbs { flex-wrap: nowrap; column-gap: 0.5rem; font-size: var(--t-przypis); line-height: 1.3; }
     .uh-okruszki .breadcrumbs a { flex: none; }
     .uh-okruszki .breadcrumbs [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .uh-gora { min-height: 0; padding-bottom: 20px; }
-    .uh-zapytanie { padding-top: 12px; }
-    .uh-pole { position: relative; width: calc(100% - 12px); min-height: 0; padding: 24px 12px 52px var(--margines); border-radius: 0 28px 28px 0; }
+    .uh-gora { min-height: 0; padding-bottom: 1.25rem; }
+    .uh-zapytanie { padding-top: 0.75rem; }
+    .uh-pole { position: relative; width: calc(100% - 0.75rem); min-height: 0; padding: 1.5rem 0.75rem 3.25rem var(--margines); border-radius: 0 1.75rem 1.75rem 0; }
     .uh h1, .uh h1.uh-dlugi { font-size: var(--t-h3); line-height: 1.1; text-wrap: wrap; }
     .uh h1.uh-dlugi { font-size: var(--t-h3); }
-    .uh-dzwon { display: flex; position: absolute; left: var(--margines); bottom: -28px; align-items: center; gap: 16px; min-height: 56px; padding: 6px 6px 6px 24px; border-radius: 999px; background: var(--czarny); color: var(--bialy); font-size: var(--t-tekst); font-weight: 700; white-space: nowrap; }
-    .uh-pole .uh-dzwon:focus-visible { border-radius: 999px; }
+    .uh-dzwon { display: flex; position: absolute; left: var(--margines); bottom: -1.75rem; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0.375rem 0.375rem 0.375rem 1.5rem; border-radius: 62.4375rem; background: var(--czarny); color: var(--bialy); font-size: var(--t-tekst); font-weight: 700; white-space: nowrap; }
+    .uh-pole .uh-dzwon:focus-visible { border-radius: 62.4375rem; }
     .uh-dzwon-nazwa { display: inline; }
-    .uh-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--czarny); width: 44px; height: 44px; }
-    .uh-podpis--tel { display: block; margin-top: 24px; }
+    .uh-dzwon .kolo { --kolo: var(--pomarancz); --ikona: var(--czarny); width: 2.75rem; height: 2.75rem; }
+    .uh-podpis--tel { display: block; margin-top: 1.5rem; }
     .uh-podpis--szeroki, .uh-akcje .guzik { display: none; }
-    .uh-dol { padding-block: 40px 44px; }
+    .uh-dol { padding-block: 2.5rem 2.75rem; }
   }
 
   /* Wersja DE (SeoFuerUnternehmen): podpis pod przyciskiem, a na telefonie przycisk przed długim wstępem. */
-  .d-hero-podpis { flex-basis: 100%; margin-top: 8px; font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
-  @media (max-width: 639.98px) {
+  .d-hero-podpis { flex-basis: 100%; margin-top: 0.5rem; font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; }
+  @media (max-width: 39.99875em) {
     .d-hero .d-hero-uklad > div { order: -1; }
   }
 
@@ -89,4 +89,10 @@
   }
   @keyframes uh-mruga { 50% { opacity: 0; } }
   @keyframes uh-puls { from { box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.4); } to { box-shadow: 0 0 0 26px rgba(17, 17, 17, 0); } }
+
+  /* Szeroki ekran: od 1600 px pojemnik przestaje rosnąć, więc przedmioty kończą się w nim, a do krawędzi okna idzie sam kolor. */
+  @media (min-width: 100em) {
+    .uh { min-height: min(calc(100svh - var(--naglowek)), 60rem); }
+    .uh-pole { width: calc(var(--zew) + 74.75rem); } /* tyle samo co przy 1440 px, więc słuchawka stoi przy tytule */
+  }
 }

@@ -27,7 +27,7 @@ export default function PoleTygodni({ seria, opis, podpis, lang, liczba, okres }
     setWskazany(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * ostatni));
   };
   return (
-    <figure className="dm-pole" ref={ref} data-bez-wejscia="" data-tydzien={wskazany === null ? undefined : ''} style={{ '--x': nr / ostatni, '--y': naKrzywej(w, nr / ostatni) }}>
+    <figure className="dm-pole" ref={ref} data-bez-wejscia="" data-tydzien={wskazany === null ? undefined : ''} style={{ '--x': nr / ostatni, '--y': naKrzywej(w, nr / ostatni), '--y0': w[0], '--yk': w[ostatni] }}>
       <div className="dm-glowa">
         <div className="dm-suma">
           <p className="dm-liczba">{liczba}</p>

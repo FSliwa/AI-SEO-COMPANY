@@ -1,0 +1,89 @@
+/* Szerokie ekrany i nakładanie: tresc. Zasady: DESIGN-NOWA.md, rozdział „Szerokie ekrany”. */
+/* Potrojona klasa .stary-uklad: arkusze podstron ładują się po układzie, więc przy równej sile selektora wygrywałyby z tym plikiem. */
+
+/* Pasy rp-: krawędź z pojemnika, nie ze stałych 81rem (przy 3440 px tytuły i karty stały 250 px w głąb od reszty treści). */
+@media (min-width: 93.75em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-pas { --rp-bok: max(var(--rp-m), calc((100vw - var(--szer)) / 2)); }
+}
+/* 404: rysunek zostaje w pojemniku, do krawędzi okna dochodzi tylko kolor. */
+@media (min-width: 93.75em) {
+  .n404-pole .n404-rysunek.n404-rysunek { padding-right: max(1.5rem, calc((100vw - 85rem) / 2)); }
+}
+
+/* Nagłówek artykułu 900-1199: ilustracja 300 px i długa nazwa kategorii ściskały podpis autora do słupka liter. */
+@media (min-width: 56.25em) and (max-width: 74.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main:has(.article-content) > article > .container.container.container:has(> h1),
+  html.stary-uklad.stary-uklad.stary-uklad main:has(.article-content) > article > .container.container.container > div:has(> h1) { grid-template-columns: fit-content(13rem) minmax(0, 1fr) minmax(0, 8rem); }
+}
+/* Okruszki w jednym wierszu: skraca się tytuł strony, a nie „Home” i „Blog”. */
+html.stary-uklad.stary-uklad.stary-uklad .breadcrumbs > :is(a, span):not(:last-child) { flex: none; }
+/* Przyrząd noindex: w wąskiej kolumnie etykieta stoi pod wynikiem, nie na nim. */
+@media (min-width: 56.25em) and (max-width: 68.74875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-przyrzad .rp-brak { position: static; display: inline-block; margin-top: 0.625rem; }
+}
+/* Karta zamykająca porównań: tekst dostaje miejsce kosztem rysunku i odstępów. */
+@media (min-width: 56.25em) and (max-width: 68.74875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta.r12-karta .cta-wiersz { grid-template-columns: minmax(0, 1fr) 9rem 4.5rem; gap: 1.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta .r12-oferty { width: 9rem; height: 6.3rem; }
+}
+@media (max-width: 29.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta.r12-karta .cta-wiersz { grid-template-columns: minmax(0, 1fr) 3.5rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta .r12-oferty { grid-column: 1; grid-row: 1; }
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta .cta-wiersz .cta-wiersz-strzalka { grid-column: 2; grid-row: 1; align-self: center; }
+  html.stary-uklad.stary-uklad.stary-uklad main .r12-karta.r12-karta .cta-wiersz .cta-wiersz-tekst { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Kod w tekście na telefonie: długi adres lub polecenie przechodzi w całości do nowego wiersza. */
+@media (max-width: 37.49875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content p code { display: inline-block; max-width: 100%; font-size: 0.75rem !important; }
+}
+@media (max-width: 29.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-pas .rp-krok > span code { display: inline-block; max-width: 100%; font-size: 0.75rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-pas .rp-kod code { font-size: 0.75rem !important; }
+}
+
+/* Najwęższe telefony: słowa i daty nie pękają w środku. */
+@media (max-width: 23.74875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content .blog-cta.blog-cta { padding: 1.5rem 1.125rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content .blog-cta p.blog-cta-tytul { font-size: var(--t-h3) !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content .blog-cta a.blog-cta-przycisk.btn { gap: 0.5rem; padding-left: 1rem; font-size: 0.875rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content .tabela-karty.tabela-karty.tabela-karty tbody td { font-size: 0.8125rem !important; letter-spacing: -0.01em; }
+  html.stary-uklad.stary-uklad.stary-uklad main #tabela-botow-ai tbody th { font-size: 0.875rem !important; letter-spacing: -0.02em; }
+}
+@media (max-width: 23.74875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content p code, html.stary-uklad.stary-uklad.stary-uklad main .rp-pas .rp-krok > span code, html.stary-uklad.stary-uklad.stary-uklad main .rp-pas .rp-kod code { font-size: 0.75rem !important; letter-spacing: -0.045em; }
+}
+/* Krótkie wartości „źle i dobrze” na telefonie: cały wiersz, bo w połowie pękają. */
+@media (max-width: 29.99875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .porown-tabela.porown-tabela .tabela-karty.tabela-karty tbody tr > td.r12-krotka { grid-column: 1 / -1; }
+}
+/* Długie niemieckie słowa: łącznik zamiast pęknięcia w dowolnym miejscu. */
+@media (max-width: 74.99875em) {
+  html[lang|='de'].stary-uklad.stary-uklad.stary-uklad main :is(.section-tag, .prawo-h1, .py-pytanie, .naprzeciw-wartosc, [class*='ai-skala'], table :is(th, td)) { -webkit-hyphens: auto !important; hyphens: auto !important; hyphenate-limit-chars: 14 5 5; }
+  html[lang|='de'].stary-uklad.stary-uklad.stary-uklad main #tabelle-cwv-grenzwerte th { padding-inline: 0.625rem !important; letter-spacing: -0.02em; }
+}
+/* Lista skrótów po niemiecku: „Suchmaschinenoptimierung):” nie mieści się w 14rem, więc kolumna haseł jest szersza. Warunek jak w r12/porownania.css. */
+@media (min-width: 68.75em) {
+  html[lang|='de'].stary-uklad.stary-uklad.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci:not(.r12-wybor) [class*='__tresc'] > ul > li:has(> strong:first-child) { padding-left: 18.5rem; }
+  html[lang|='de'].stary-uklad.stary-uklad.stary-uklad main.porown-strona .porown-sekcje > .karta-tresci:not(.r12-wybor) [class*='__tresc'] > ul > li:has(> strong:first-child) > strong:first-child { width: 17rem; margin-left: -18.5rem; }
+}
+/* Telefony do 384 px: słowa od 12 liter dzieli łącznik, zamiast pękać w dowolnym miejscu. Kod i adresy bez łącznika. */
+@media (max-width: 24em) {
+  html.stary-uklad.stary-uklad.stary-uklad main { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+  html.stary-uklad.stary-uklad.stary-uklad main :is(code, pre, kbd, input, textarea, .notranslate) { -webkit-hyphens: none; hyphens: none; }
+}
+/* Telefony do 384 px: siatki nie mogą być szersze od ekranu, bo ucinały tekst przy prawej krawędzi. */
+@media (max-width: 24em) {
+  html.stary-uklad.stary-uklad.stary-uklad main :is(.narz-formularz, .naprzeciw-pola, .sz-pobierz, .sz-pobierz__form > form, .sp2-siatka-pola, .lb-glowa) { grid-template-columns: minmax(0, 1fr); }
+  html.stary-uklad.stary-uklad.stary-uklad main .naprzeciw-nazwa { font-size: 1.4375rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .lb-glowa .h-dlugi { font-size: 1.25rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .narz-formularz button[class*='przyciskTekstowy'] { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-slup b { font-size: 0.75rem; letter-spacing: -0.03em; }
+  html.stary-uklad.stary-uklad.stary-uklad main .cwv-suwak-naglowek { flex-wrap: wrap; }
+  html.stary-uklad.stary-uklad.stary-uklad main #tabela-raportow-ai tbody th { font-size: 1.3125rem !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main #tabela-raportow-ai tbody th a { font-size: inherit !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .rs-pasek--firma { padding-inline: 1.25rem; font-size: 1.25rem; line-height: 1.1; white-space: nowrap; }
+  html.stary-uklad.stary-uklad.stary-uklad main .rp-karty label span { padding-inline: 0.25rem; font-size: 0.875rem; letter-spacing: -0.03em; hyphens: none; overflow-wrap: normal; }
+  html.stary-uklad.stary-uklad.stary-uklad main .ob-metka { padding-inline: 0.5rem; font-size: 0.75rem; }
+  html.stary-uklad.stary-uklad.stary-uklad main .cwv-suwak-wartosc { flex: none; white-space: nowrap; }
+}

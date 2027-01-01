@@ -111,11 +111,11 @@ export function AudytSeoStrona({ locale = 'pl' } = {}) {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Co z tym zrobić:</strong> zacznij od błędów, potem popraw ostrzeżenia. Uwagi naprawiaj przy okazji innych zmian. Po poprawkach uruchom audyt jeszcze raz i porównaj ocenę.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             przyklad="audyt"
             {...ZRZUT.pl}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Darmowy audyt SEO: przykładowy wynik dla przyklad.pl z oceną od 1 do 100, czterema kategoriami i najważniejszymi problemami"
             podpis="Przykładowy wynik na danych demonstracyjnych: domena przyklad.pl, ocena i problemy są przykładowe, to nie wynik prawdziwej strony. Widać to, co dostajesz od razu; pełną listę problemów pokazujemy po podaniu e-maila. Zrzut z 19.11.2026."
           />
@@ -334,11 +334,11 @@ function AudytSeoEn() {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>What to do with it:</strong> start with the errors, then fix the warnings. Deal with the notices alongside other changes. Once you have made the fixes, run the audit again and compare the score.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             przyklad="audyt"
             {...ZRZUT.en}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Free SEO audit: an example result for example.com with the score from 1 to 100, four categories and top issues"
             podpis="An example result using demo data: the example.com domain, the score and the issues are illustrative, not a real website's result. It shows what you get right away; the full list of issues appears after you enter your email. Screenshot from November 19, 2026."
           />

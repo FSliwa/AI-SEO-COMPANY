@@ -185,8 +185,8 @@ export default function PricingClient() {
     {
       question: 'Czy muszę podpisywać umowę na dłuższy okres?',
       questionEn: 'Do I have to sign a long-term contract?',
-      answer: 'Nie w pakietach SEO Standard i SEO Premium: pracujemy w modelu elastycznej subskrypcji miesięcznej z możliwością rezygnacji w każdej chwili. Wyjątkiem jest Booster Pack z nową stroną WWW - tam umowa trwa minimum 3 miesiące. Umowy wieloletnie z karami za wcześniejsze zakończenie uznajemy za sposób na zatrzymanie klienta, którego nie da się zatrzymać wynikami.',
-      answerEn: 'Not for SEO Standard and SEO Premium: we work on a flexible monthly subscription that you can cancel at any time. The exception is the Booster Pack with a new website, which has a minimum 3-month contract. Multi-year contracts with early-termination penalties are, in our view, a way of holding on to a client that results alone cannot hold.'
+      answer: 'Nie w pakietach SEO Standard i SEO Premium: pracujemy w modelu elastycznej subskrypcji miesięcznej, a po wypowiedzeniu umowa trwa do końca opłaconego okresu. Wyjątkiem jest Booster Pack z nową stroną WWW - tam umowa trwa minimum 3 miesiące. Umowy wieloletnie z karami za wcześniejsze zakończenie uznajemy za sposób na zatrzymanie klienta, którego nie da się zatrzymać wynikami.',
+      answerEn: 'Not for SEO Standard and SEO Premium: we work on a flexible monthly subscription, and after you cancel it runs until the end of the paid period. The exception is the Booster Pack with a new website, which has a minimum 3-month contract. Multi-year contracts with early-termination penalties are, in our view, a way of holding on to a client that results alone cannot hold.'
     },
     {
       question: 'Czy audyt SEO jest wliczony w cenę pakietu?',

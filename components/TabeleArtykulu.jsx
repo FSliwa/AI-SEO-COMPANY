@@ -24,7 +24,7 @@ function przygotuj(tabela) {
   if (naglowki.length > 6) { tabela.classList.add('tabela-szeroka'); return; }
   const najdluzsza = Math.max(...wiersze.flatMap((w) => [...w.cells].slice(1).map((k) => tekst(k).length)));
   // Do 420 px trzy kolumny łamią słowa w środku („Pierw-sze”), więc tabela też staje się kartami.
-      const prog = window.matchMedia('(max-width: 420px)').matches ? 24 : 80;
+      const prog = window.matchMedia('(max-width: 26.25em)').matches ? 24 : 80;
       if (naglowki.length === 3 && najdluzsza <= prog) return;
 
   tabela.setAttribute('role', 'table');

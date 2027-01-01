@@ -217,7 +217,7 @@ export default function BlogHubDe() {
         <div>
           <div className="section-tag">SEO Blog ({alleArtikel.length} Praxis-Ratgeber)</div>
           <h1 className={klasaH1(wpis.h1)} lang="de">{wpis.h1}</h1>
-          <BylineDe stand="2026-11-22" style={{ margin: '16px 0 0' }} />
+          <BylineDe stand="2026-11-22" style={{ margin: '1rem 0 0' }} />
         </div>
         <div className="hub-hero-bok">
           <p lang="de" className="hub-lead">
@@ -244,7 +244,7 @@ export default function BlogHubDe() {
 
       <div className="container hub-porownan">
         {gruppenMitArtikeln.map((gruppe) => (
-          <div key={gruppe.id} id={gruppe.id} className="hub-grupa" role="region" aria-labelledby={`${gruppe.id}-h2`} style={{ scrollMarginTop: '110px' }}>
+          <div key={gruppe.id} id={gruppe.id} className="hub-grupa" role="region" aria-labelledby={`${gruppe.id}-h2`} style={{ scrollMarginTop: '6.875rem' }}>
             <div className="hub-grupa-glowa">
               <h2 id={`${gruppe.id}-h2`} lang="de" className={['hub-grupa-nazwa', klasaH2(gruppe.titel)].filter(Boolean).join(' ')}>{gruppe.titel}</h2>
               <p lang="de" className="hub-grupa-opis">{gruppe.beschreibung}</p>

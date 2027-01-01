@@ -1,9 +1,9 @@
 /* Suwak „przed / po” (SuwakPrzedPo.jsx). Proporcja okna jest stała, więc wczytanie obrazu nie przesuwa układu. */
-.suwak { position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: 12px; background: #FDF3EE; }
+.suwak { position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: 0.75rem; background: #FDF3EE; }
 /* komputer: okno przeglądarki 1080 x 738 z pliku 1440 x 1942 */
-.komputer { max-width: 860px; aspect-ratio: 1080 / 738; }
+.komputer { max-width: 53.75rem; aspect-ratio: 1080 / 738; }
 /* telefon: ekran 242 x 530 z pliku 600 x 666 (te same proporcje w 900 i 1200) */
-.telefon { max-width: 320px; aspect-ratio: 242 / 530; border-radius: 32px; }
+.telefon { max-width: 20rem; aspect-ratio: 242 / 530; border-radius: 2rem; }
 
 .warstwa { position: absolute; inset: 0; overflow: hidden; }
 .warstwaPo { clip-path: inset(0 0 0 var(--p)); }
@@ -16,27 +16,27 @@
 .telefon .po { left: -133.471%; }
 
 .podpis {
-  position: absolute; bottom: 12px; padding: 4px 12px; border-radius: 999px;
+  position: absolute; bottom: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 62.4375rem;
   background: #FFFFFF; border: 1px solid #111111; color: #111111;
   font-size: var(--t-przypis); font-weight: 600; line-height: 1.4; pointer-events: none;
 }
-.podpisPrzed { left: 12px; }
-.podpisPo { right: 12px; background: #E1532C; border-color: #E1532C; }
+.podpisPrzed { left: 0.75rem; }
+.podpisPo { right: 0.75rem; background: #E1532C; border-color: #E1532C; }
 
 /* Pole suwaka przykrywa całe okno i wystaje po 22 px, żeby środek kciuka szedł dokładnie po linii podziału.
    pan-y: przewijanie strony palcem w pionie działa także nad obrazem. */
 .zakres {
-  position: absolute; top: 0; left: -22px; width: calc(100% + 44px); height: 100%; margin: 0; padding: 0;
+  position: absolute; top: 0; left: -1.375rem; width: calc(100% + 2.75rem); height: 100%; margin: 0; padding: 0;
   opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; background: transparent; z-index: 2;
 }
 .zakres::-webkit-slider-runnable-track { height: 100%; }
-.zakres::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 44px; height: 2000px; }
-.zakres::-moz-range-thumb { width: 44px; height: 100%; border: 0; }
+.zakres::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2.75rem; height: 125rem; }
+.zakres::-moz-range-thumb { width: 2.75rem; height: 100%; border: 0; }
 
 .kreska { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #FFFFFF; box-shadow: 0 0 0 1px #111111; pointer-events: none; }
 .uchwyt {
-  position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%;
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 2.75rem; height: 2.75rem; border-radius: 50%;
   display: grid; place-items: center; background: #FFFFFF; border: 1px solid #111111; color: #111111;
 }
-.uchwyt svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.uchwyt svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .zakres:focus-visible ~ .kreska .uchwyt { outline: 3px solid #B63A18; outline-offset: 2px; }

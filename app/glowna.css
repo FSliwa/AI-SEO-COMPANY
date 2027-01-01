@@ -5,9 +5,9 @@
    ========================================================================== */
 body {
   --g-odstep: var(--w-odstep);
-  --g-pod-glowa: clamp(32px, 4.2vw, 48px);
+  --g-pod-glowa: clamp(2rem, 4.2vw, 3rem);
   --w-lead: var(--t-wstep);
-  --g-przerwa: clamp(12px, 1.4vw, 20px);
+  --g-przerwa: clamp(0.75rem, 1.4vw, 1.25rem);
 }
 body:has(.glowna) { --w-h2: var(--t-h2); }
 
@@ -21,50 +21,50 @@ body:has(.glowna) { --w-h2: var(--t-h2); }
   margin: 0 0 var(--g-pod-glowa) !important;
   text-align: left;
 }
-:is(.glowna, .pricing) .section-header .section-tag { justify-content: flex-start; margin: 0 0 16px !important; }
+:is(.glowna, .pricing) .section-header .section-tag { justify-content: flex-start; margin: 0 0 1rem !important; }
 :is(.glowna, .pricing) :is(.section-header, .dn-naglowek) > h2 { max-width: 20ch !important; margin: 0 !important; font-size: var(--w-h2) !important; line-height: 1.05 !important; text-align: left; text-wrap: balance; }
-:is(.glowna, .pricing) :is(.section-header, .dn-naglowek) > p { max-width: 54ch !important; margin: 16px 0 0 !important; font-size: var(--w-lead) !important; font-weight: 400 !important; line-height: 1.6 !important; text-align: left; }
-@media (min-width: 1000px) {
-  :is(.glowna :is(.services, .why-us, .blog, #uslugi, #vorgehen), .pricing.pricing) .section-header.section-header { grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; }
+:is(.glowna, .pricing) :is(.section-header, .dn-naglowek) > p { max-width: 54ch !important; margin: 1rem 0 0 !important; font-size: var(--w-lead) !important; font-weight: 400 !important; line-height: 1.6 !important; text-align: left; }
+@media (min-width: 62.5em) {
+  :is(.glowna :is(.services, .why-us, .blog, #uslugi, #vorgehen), .pricing.pricing) .section-header.section-header { grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); column-gap: clamp(2.5rem, 5vw, 5.5rem); align-items: end; }
   :is(.glowna, .pricing) :is(.section-header, .dn-naglowek) > .section-tag { grid-column: 1 / -1; }
   :is(.glowna, .pricing) :is(.section-header, .dn-naglowek) > h2 { grid-column: 1; max-width: 21ch !important; }
-  :is(.glowna, .pricing) :is(.section-header, .dn-naglowek):not(.pk-tekst) > :is(p, .glowa-prawa) { grid-column: 2; margin: 0 0 6px !important; }
+  :is(.glowna, .pricing) :is(.section-header, .dn-naglowek):not(.pk-tekst) > :is(p, .glowa-prawa) { grid-column: 2; margin: 0 0 0.375rem !important; }
 }
 
 /* ---------- Wiersz rozwijany na telefonie (components/Zwijka.jsx) ---------- */
 .zw-przycisk { display: none; }
-@media (max-width: 759.98px) {
+@media (max-width: 47.49875em) {
   .zw { position: relative; }
-  .zw-glowa { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding-top: 0 !important; }
-  .zw-przycisk { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-  .zw-przycisk::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 60px; }
+  .zw-glowa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; padding-top: 0 !important; }
+  .zw-przycisk { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .zw-przycisk::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 3.75rem; }
   .zw-przycisk:focus-visible { outline: none; }
-  .zw:has(.zw-przycisk:focus-visible) .zw-glowa { outline: 3px solid #F06A45; outline-offset: 2px; border-radius: 6px; }
-  .zw-znak { position: relative; width: 18px; height: 18px; }
-  .zw-znak::before, .zw-znak::after { content: ''; position: absolute; top: 8px; left: 0; width: 18px; height: 2px; background: #F06A45; }
+  .zw:has(.zw-przycisk:focus-visible) .zw-glowa { outline: 3px solid #F06A45; outline-offset: 2px; border-radius: 0.375rem; }
+  .zw-znak { position: relative; width: 1.125rem; height: 1.125rem; }
+  .zw-znak::before, .zw-znak::after { content: ''; position: absolute; top: 0.5rem; left: 0; width: 1.125rem; height: 2px; background: #F06A45; }
   .zw-znak::after { transform: rotate(90deg); }
   .zw[data-otwarta] .zw-znak::after { transform: none; }
   .zw:not([data-otwarta]) .zw-tresc { display: none; }
-  .zw[data-otwarta] .zw-tresc { padding-bottom: 20px; }
+  .zw[data-otwarta] .zw-tresc { padding-bottom: 1.25rem; }
 }
 
 /* ---------- Hero: dowody (kafle klientów) zaczynają się na pierwszym ekranie ---------- */
 /* Telefon: pod przyciskami od razu wyniki klientów; makieta panelu wraca w sekcji panelu. */
 
 /* ---------- Kafle wyników: ta sama krawędź co karty niżej ---------- */
-.glowna .kafle-wynikow { width: min(calc(var(--container-width) - 48px), 100% - 40px); }
-@media (min-width: 769px) { .glowna .kafle-wynikow { width: min(calc(var(--container-width) - 48px), 100% - 48px); } }
+.glowna .kafle-wynikow { width: min(calc(var(--container-width) - 3rem), 100% - 2.5rem); }
+@media (min-width: 48.0625em) { .glowna .kafle-wynikow { width: min(calc(var(--container-width) - 3rem), 100% - 3rem); } }
 
 /* Pod kaflami: link do dowodów i cena, ten sam wzór pigułki. */
 
 /* ---------- Usługi ---------- */
 
 /* ---------- Dlaczego my: siatka 3 + 2 ---------- */
-.glowna #why-us.why-us { padding-block: clamp(120px, 15vw, 280px) var(--g-odstep) !important; background-position: center calc(-1 * min(9vw, 190px)) !important; }
+.glowna #why-us.why-us { padding-block: clamp(7.5rem, 15vw, 17.5rem) var(--g-odstep) !important; background-position: center calc(-1 * min(9vw, 11.875rem)) !important; }
 
 /* ---------- Wyniki klientów ---------- */
 .glowna .portfolio.portfolio { padding-block: var(--g-odstep) 0 !important; }
-.glowna .realizacje-pas { padding-block: clamp(48px, 5vw, 72px) 28px !important; }
+.glowna .realizacje-pas { padding-block: clamp(3rem, 5vw, 4.5rem) 1.75rem !important; }
 
 /* ---------- Pasek audytu i tarcza ---------- */
 

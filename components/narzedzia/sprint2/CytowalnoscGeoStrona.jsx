@@ -194,7 +194,7 @@ export function CytowalnoscGeoStrona({ locale = 'pl' } = {}) {
                   ? 'Zero email gate and zero LLM randomness: deterministic DOM & passage analysis.'
                   : 'Zero bramki e-mail i zero losowości modeli: powtarzalna analiza struktury DOM i bloków odpowiedzi.'}
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               {en ? (

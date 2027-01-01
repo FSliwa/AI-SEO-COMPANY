@@ -3,28 +3,28 @@
   .nu-wstep .naglowek-sekcji { margin-bottom: 0; }
   .nu-wstep .tytul .tytul-h { max-width: 26ch; }
   .nu-wstep .naglowek-sekcji:has(.tytul-nad) > .wstep { max-width: 37em; padding-top: 0; }
-  @media (min-width: 1000px) { .nu-wstep .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  @media (min-width: 62.5em) { .nu-wstep .naglowek-sekcji:has(> .wstep) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
 
   /* Kartoteka: zakładki wystają nad stos kart, pierwsza zlewa się z kartą pod spodem. */
-  .nu-kartoteka { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(36px, 3.6vw, 52px); }
-  .nu-zakladka { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: 116px; margin-right: -28px; padding: clamp(20px, 1.9vw, 30px) clamp(44px, 3.6vw, 60px) 24px clamp(20px, 1.9vw, 30px); border-radius: 28px 28px 0 0; color: var(--czarny); font-size: var(--t-h4); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
-  .nu-zakladka::after { content: ''; position: absolute; inset: 100% 0 auto; height: 40px; background: inherit; }
+  .nu-kartoteka { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(2.25rem, 3.6vw, 3.25rem); }
+  .nu-zakladka { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 7.25rem; margin-right: -1.75rem; padding: clamp(1.25rem, 1.9vw, 1.875rem) clamp(2.75rem, 3.6vw, 3.75rem) 1.5rem clamp(1.25rem, 1.9vw, 1.875rem); border-radius: 1.75rem 1.75rem 0 0; color: var(--czarny); font-size: var(--t-h4); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+  .nu-zakladka::after { content: ''; position: absolute; inset: 100% 0 auto; height: 2.5rem; background: inherit; }
   .nu-zakladka:first-child { padding-left: max(var(--margines), calc((100vw - var(--szer)) / 2)); border-top-left-radius: 0; }
   .nu-zakladka:last-child { margin-right: 0; }
-  .nu-zakladka svg { width: 24px; height: 24px; }
+  .nu-zakladka svg { width: 1.5rem; height: 1.5rem; }
   .nu-zakladka--pomarancz { background: var(--pomarancz); }
   .nu-zakladka--czarne { background: #2A2A2A; color: var(--bialy); }
   .nu-zakladka--brzoskwinia { background: var(--brzoskwinia); }
   .nu-zakladka--biale { background: var(--bialy); }
   .nu-zakladka:focus-visible { outline: 3px solid var(--bialy); outline-offset: -8px; }
   .nu-pole { scroll-margin-top: var(--naglowek); }
-  @media (max-width: 799.98px) {
+  @media (max-width: 49.99875em) {
     .nu-kartoteka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .nu-zakladka, .nu-zakladka:first-child { min-height: 84px; margin: 0; padding: 14px 16px; border-radius: 0; font-size: var(--t-tekst); }
+    .nu-zakladka, .nu-zakladka:first-child { min-height: 5.25rem; margin: 0; padding: 0.875rem 1rem; border-radius: 0; font-size: var(--t-tekst); }
     .nu-zakladka:first-child { padding-left: var(--margines); }
     .nu-zakladka::after, .nu-zakladka svg { display: none; }
     /* Trzy usługi (EN): ostatnia zakładka na całą szerokość, bez pustej ćwiartki. */
-    .nu-zakladka:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 64px; padding-left: var(--margines); }
+    .nu-zakladka:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 4rem; padding-left: var(--margines); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .nu-zakladka { transition: translate var(--norma) var(--luk); }
@@ -35,81 +35,81 @@
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .nu-zakladka:hover { translate: 0 -18px; }
-    .nu-zakladka:hover svg { translate: 0 8px; }
+    .nu-zakladka:hover { translate: 0 -1.125rem; }
+    .nu-zakladka:hover svg { translate: 0 0.5rem; }
   }
   @keyframes nu-wysun { from { transform: translateY(100%); } }
 
   /* ---------- Pola usług ---------- */
   .nu-stos { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); }
   .nu-pole { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
-  .nu-tekst { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(48px, 9vw, 88px) var(--margines) 40px; }
+  .nu-tekst { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(3rem, 9vw, 5.5rem) var(--margines) 2.5rem; }
   .nu-tekst h3 { max-width: 22ch; font-size: var(--t-h3); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
   .nu-nw { white-space: nowrap; }
-  .nu-opis { max-width: 54ch; margin-top: 14px; font-size: var(--t-tekst); line-height: 1.5; color: var(--drugi); }
-  .nu-punkty { width: 100%; max-width: 520px; margin-top: 20px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
-  .nu-punkty li { padding-block: 9px; border-top: 1.5px solid var(--kreska); }
-  .nu-link { display: inline-block; margin-top: 16px; padding-block: 10px; font-size: var(--t-tekst); line-height: 1.5; }
+  .nu-opis { max-width: 54ch; margin-top: 0.875rem; font-size: var(--t-tekst); line-height: 1.5; color: var(--drugi); }
+  .nu-punkty { width: 100%; max-width: 32.5rem; margin-top: 1.25rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+  .nu-punkty li { padding-block: 0.5625rem; border-top: 1.5px solid var(--kreska); }
+  .nu-link { display: inline-block; margin-top: 1rem; padding-block: 0.625rem; font-size: var(--t-tekst); line-height: 1.5; }
   .nu-koniec { white-space: nowrap; }
-  .nu-link svg { display: inline; width: 20px; height: 20px; margin-left: 10px; vertical-align: -4px; transition: translate var(--norma) var(--luk); }
+  .nu-link svg { display: inline; width: 1.25rem; height: 1.25rem; margin-left: 0.625rem; vertical-align: -0.25rem; transition: translate var(--norma) var(--luk); }
 
   .nu-rys { position: relative; min-width: 0; }
-  .nu-logo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pomarancz); color: var(--bialy); }
+  .nu-logo { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--pomarancz); color: var(--bialy); }
   .nu-logo svg { width: 46%; height: 46%; }
 
   /* a) wyniki wyszukiwania */
-  .nu-wyniki { --wys: 76px; --odstep: 12px; --krok: calc(var(--wys) + var(--odstep)); height: calc(var(--wys) * 5.6 + var(--odstep) * 4 + 80px); margin-left: var(--margines); overflow: clip; }
-  .nu-szukaj { display: flex; align-items: center; gap: 16px; height: 60px; margin: 0 var(--margines) 24px 0; padding-inline: 24px; border-radius: 999px; background: var(--bialy); color: var(--czarny); }
-  .nu-szukaj svg { width: 24px; height: 24px; }
+  .nu-wyniki { --wys: 4.75rem; --odstep: 0.75rem; --krok: calc(var(--wys) + var(--odstep)); height: calc(var(--wys) * 5.6 + var(--odstep) * 4 + 5rem); margin-left: var(--margines); overflow: clip; }
+  .nu-szukaj { display: flex; align-items: center; gap: 1rem; height: 3.75rem; margin: 0 var(--margines) 1.5rem 0; padding-inline: 1.5rem; border-radius: 62.4375rem; background: var(--bialy); color: var(--czarny); }
+  .nu-szukaj svg { width: 1.5rem; height: 1.5rem; }
   .nu-fraza { font-size: var(--t-wstep); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-  .nu-szukaj i { width: 3px; height: 26px; margin-left: -12px; background: var(--pomarancz); }
+  .nu-szukaj i { width: 3px; height: 1.625rem; margin-left: -0.75rem; background: var(--pomarancz); }
   .nu-lista { display: grid; gap: var(--odstep); }
-  .nu-wynik { display: flex; align-items: center; gap: 18px; height: var(--wys); margin-left: 28px; padding-inline: 20px; border-radius: 28px 0 0 28px; background: var(--bialy); }
-  .nu-my { position: relative; z-index: 1; margin-left: 0; padding-left: 26px; background: var(--czarny); }
+  .nu-wynik { display: flex; align-items: center; gap: 1.125rem; height: var(--wys); margin-left: 1.75rem; padding-inline: 1.25rem; border-radius: 1.75rem 0 0 1.75rem; background: var(--bialy); }
+  .nu-my { position: relative; z-index: 1; margin-left: 0; padding-left: 1.625rem; background: var(--czarny); }
   .nu-linie b { font-size: var(--t-tekst); font-weight: 600; color: var(--szary); }
   .nu-my b { font-size: var(--t-h4); line-height: 1.1; letter-spacing: -0.035em; color: var(--bialy); }
   .nu-my small { font-size: var(--t-tekst); line-height: 1.2; color: var(--szary-jasny); }
-  .nu-my .nu-linie { gap: 4px; }
+  .nu-my .nu-linie { gap: 0.25rem; }
   .nu-przyklad { font-size: var(--t-przypis); line-height: 1.5; }
-  .nu-wyniki .nu-przyklad { margin: 10px var(--margines) 0 28px; }
-  .nu-kulka { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--brzoskwinia); }
-  .nu-linie { display: grid; gap: 12px; flex: 1; min-width: 0; }
+  .nu-wyniki .nu-przyklad { margin: 0.625rem var(--margines) 0 1.75rem; }
+  .nu-kulka { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--brzoskwinia); }
+  .nu-linie { display: grid; gap: 0.75rem; flex: 1; min-width: 0; }
 
   /* b) pytanie i odpowiedź */
-  .nu-rozmowa { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
-  .nu-pytanie { align-self: flex-end; max-width: 82%; padding: 24px 32px; border-radius: 28px 0 6px 28px; background: var(--pomarancz); color: var(--czarny); font-size: var(--t-h4); font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
-  .nu-odpowiedz { display: grid; align-content: start; gap: 22px; flex: 1; width: calc(100% - 2 * var(--margines)); margin-left: var(--margines); padding: 36px clamp(24px, 3vw, 44px) 40px; border-radius: 28px 28px 0 0; background: var(--bialy); }
+  .nu-rozmowa { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 0.5rem; }
+  .nu-pytanie { align-self: flex-end; max-width: 82%; padding: 1.5rem 2rem; border-radius: 1.75rem 0 0.375rem 1.75rem; background: var(--pomarancz); color: var(--czarny); font-size: var(--t-h4); font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+  .nu-odpowiedz { display: grid; align-content: start; gap: 1.375rem; flex: 1; width: calc(100% - 2 * var(--margines)); margin-left: var(--margines); padding: 2.25rem clamp(1.5rem, 3vw, 2.75rem) 2.5rem; border-radius: 1.75rem 1.75rem 0 0; background: var(--bialy); }
   .nu-odpowiedz { color: var(--czarny); }
   .nu-odpowiedz > p:first-child { font-size: var(--t-h4); font-weight: 600; line-height: 1.34; letter-spacing: -0.035em; text-wrap: pretty; }
   .nu-odpowiedz .nu-przyklad { color: var(--szary); }
   .nu-firma { padding: 0.06em 0.32em; margin-inline: -0.06em; border-radius: 0.32em; background: var(--pomarancz); color: var(--czarny); font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; white-space: nowrap; }
 
   /* c) okno i telefon */
-  .nu-strony { height: clamp(440px, 120vw, 620px); overflow: clip; }
-  .nu-okno { position: absolute; top: 0; right: 0; width: 86%; overflow: clip; border-radius: 28px 0 0 28px; background: var(--bialy); }
-  .nu-okno--drugie { top: auto; bottom: 0; width: 74%; height: 42%; border-radius: 28px 0 0 0; background: var(--czarny); color: var(--bialy); }
+  .nu-strony { height: clamp(27.5rem, 120vw, 38.75rem); overflow: clip; }
+  .nu-okno { position: absolute; top: 0; right: 0; width: 86%; overflow: clip; border-radius: 1.75rem 0 0 1.75rem; background: var(--bialy); }
+  .nu-okno--drugie { top: auto; bottom: 0; width: 74%; height: 42%; border-radius: 1.75rem 0 0 0; background: var(--czarny); color: var(--bialy); }
   /* Telefon zakrywa lewą połowę okna, więc adres stoi po prawej. */
   .nu-okno .nu-belka { justify-content: flex-end; }
   .nu-okno--drugie .nu-belka span { background: var(--bialy); }
-  .nu-belka { display: flex; align-items: center; gap: 8px; height: 60px; padding-inline: 22px; color: var(--szary); font-size: var(--t-przypis); }
-  .nu-belka i { width: 12px; height: 12px; border-radius: 50%; background: var(--szary-jasny); }
-  .nu-belka span { margin-left: 14px; padding: 4px 20px; border-radius: 999px; background: var(--brzoskwinia); color: var(--czarny); }
+  .nu-belka { display: flex; align-items: center; gap: 0.5rem; height: 3.75rem; padding-inline: 1.375rem; color: var(--szary); font-size: var(--t-przypis); }
+  .nu-belka i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--szary-jasny); }
+  .nu-belka span { margin-left: 0.875rem; padding: 0.25rem 1.25rem; border-radius: 62.4375rem; background: var(--brzoskwinia); color: var(--czarny); }
   /* Zrzut zaczyna się za telefonem, więc jego nagłówek widać w całości. */
   .nu-okno img { width: 78%; margin-left: 22%; }
-  .nu-telefon { position: absolute; z-index: 1; left: var(--margines); bottom: -28px; width: min(50%, 290px); aspect-ratio: 9 / 18; overflow: clip; border: 10px solid var(--czarny); border-radius: 48px; background: var(--czarny); }
+  .nu-telefon { position: absolute; z-index: 1; left: var(--margines); bottom: -1.75rem; width: min(50%, 18.125rem); aspect-ratio: 9 / 18; overflow: clip; border: 0.625rem solid var(--czarny); border-radius: 3rem; background: var(--czarny); }
   .nu-telefon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-  .nu-wyspa { position: absolute; top: 10px; left: 50%; width: 34%; height: 24px; translate: -50% 0; border-radius: 999px; background: var(--czarny); }
+  .nu-wyspa { position: absolute; top: 0.625rem; left: 50%; width: 34%; height: 1.5rem; translate: -50% 0; border-radius: 62.4375rem; background: var(--czarny); }
   /* Na czarnym polu (EN) przedmioty nie mogą zlewać się z tłem. */
   .pole-czarne .nu-telefon { border-color: var(--pomarancz); background: var(--pomarancz); }
   .pole-czarne .nu-okno--drugie { background: var(--brzoskwinia); color: var(--czarny); }
 
   /* d) znak i próbki */
-  .nu-marka { overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(32px, 6vw, 56px); min-height: 0; padding-top: 24px; }
-  .nu-znak { display: block; align-self: center; width: min(78%, 620px); height: auto; aspect-ratio: 3893 / 2760; }
+  .nu-marka { overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 6vw, 3.5rem); min-height: 0; padding-top: 1.5rem; }
+  .nu-znak { display: block; align-self: center; width: min(78%, 38.75rem); height: auto; aspect-ratio: 3893 / 2760; }
   .nu-znak-pole { fill: var(--brzoskwinia); }
   .pole-brzoskwinia .nu-znak-pole { fill: var(--bialy); }
   .nu-siatka { fill: none; stroke: rgba(17, 17, 17, 0.16); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .nu-probki { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: clamp(72px, 13svh, 128px); margin-left: var(--margines); overflow: clip; border-radius: 28px 0 0 0; }
+  .nu-probki { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: clamp(4.5rem, 13svh, 8rem); margin-left: var(--margines); overflow: clip; border-radius: 1.75rem 0 0 0; }
   .nu-probki span:nth-child(1) { background: var(--czarny); }
   .nu-probki span:nth-child(2) { background: var(--pomarancz); }
   .nu-probki span:nth-child(3) { background: var(--brzoskwinia); }
@@ -118,12 +118,12 @@
   .pole-biale .nu-probki span:nth-child(4) { box-shadow: inset 0 0 0 1.5px var(--szary-jasny); }
 
   /* ---------- Filary ---------- */
-  .nu-filary { padding-block: clamp(48px, 5vw, 76px); }
-  .nu-filar { display: grid; gap: 16px clamp(32px, 5vw, 80px); padding-block: clamp(28px, 3.4vw, 52px); }
+  .nu-filary { padding-block: clamp(3rem, 5vw, 4.75rem); }
+  .nu-filar { display: grid; gap: 1rem clamp(2rem, 5vw, 5rem); padding-block: clamp(1.75rem, 3.4vw, 3.25rem); }
   .nu-nazwa { font-size: var(--t-h4); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
   .nu-filar-tekst { max-width: 58ch; color: var(--drugi); }
   .nu-filar-tekst span { color: var(--czarny); }
-  .nu-haslo { margin-bottom: 4px; font-size: var(--t-tekst); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; color: var(--czarny); }
+  .nu-haslo { margin-bottom: 0.25rem; font-size: var(--t-tekst); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; color: var(--czarny); }
 
   /* Zapala się nazwa, którą akurat czytasz. Przygaszona ma nadal kontrast ponad 4,5. */
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
@@ -133,49 +133,49 @@
   }
   @keyframes nu-zapal { 0%, 100% { opacity: 0.64; } 32%, 68% { opacity: 1; } }
 
-  @media (max-width: 599.98px) {
+  @media (max-width: 37.49875em) {
     .nu-okno img { width: 53%; margin-left: 47%; }
-    .nu-tekst { padding-block: 40px 24px; }
-    .nu-link { margin-top: 12px; }
-    .nu-wyniki { --wys: 52px; --odstep: 8px; height: 296px; }
-    .nu-szukaj { height: 52px; margin-bottom: 16px; }
+    .nu-tekst { padding-block: 2.5rem 1.5rem; }
+    .nu-link { margin-top: 0.75rem; }
+    .nu-wyniki { --wys: 3.25rem; --odstep: 0.5rem; height: 18.5rem; }
+    .nu-szukaj { height: 3.25rem; margin-bottom: 1rem; }
     .nu-lista li:nth-child(n + 4) { display: none; }
-    .nu-odpowiedz { padding-block: 24px; }
+    .nu-odpowiedz { padding-block: 1.5rem; }
     .nu-odpowiedz > p:first-child { font-size: var(--t-wstep); }
-    .nu-pytanie { padding: 16px 22px; font-size: var(--t-wstep); border-radius: 28px 0 6px 28px; }
-    .nu-strony { height: 250px; }
+    .nu-pytanie { padding: 1rem 1.375rem; font-size: var(--t-wstep); border-radius: 1.75rem 0 0.375rem 1.75rem; }
+    .nu-strony { height: 15.625rem; }
     .nu-znak { width: 60%; }
-    .nu-probki { height: 56px; }
+    .nu-probki { height: 3.5rem; }
   }
   @media (hover: hover) and (pointer: fine) {
-    .nu-link:hover svg { translate: 6px 0; }
+    .nu-link:hover svg { translate: 0.375rem 0; }
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
     .nu-filar { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; }
   }
 
   /* Od 1000 px: tekst po lewej, przedmiot po prawej, dociągnięty do krawędzi. */
-  @media (min-width: 1000px) {
-    .nu-pole { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); min-height: 520px; }
-    .nu-tekst { justify-content: center; padding: 40px clamp(24px, 4vw, 64px) 40px var(--zew); }
+  @media (min-width: 62.5em) {
+    .nu-pole { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); min-height: 32.5rem; }
+    .nu-tekst { justify-content: center; padding: 2.5rem clamp(1.5rem, 4vw, 4rem) 2.5rem var(--zew); }
     .nu-rys { margin-left: 0; }
-    .nu-wyniki { --wys: 62px; --odstep: 12px; align-self: end; height: calc(var(--wys) * 5.5 + var(--odstep) * 5 + 90px); }
+    .nu-wyniki { --wys: 3.875rem; --odstep: 0.75rem; align-self: end; height: calc(var(--wys) * 5.5 + var(--odstep) * 5 + 5.625rem); }
     .nu-szukaj { margin-right: var(--zew); }
-    .nu-rozmowa { align-self: stretch; padding-top: 40px; }
+    .nu-rozmowa { align-self: stretch; padding-top: 2.5rem; }
     .nu-pytanie { width: 68%; }
     .nu-odpowiedz { width: auto; margin: 0 var(--zew) 0 0; }
     .nu-strony { height: auto; align-self: stretch; }
-    .nu-okno { top: 40px; width: 88%; }
+    .nu-okno { top: 2.5rem; width: 88%; }
     .nu-okno--drugie { top: auto; height: 40%; }
-    .nu-telefon { left: 0; bottom: -40px; width: auto; height: 78%; }
+    .nu-telefon { left: 0; bottom: -2.5rem; width: auto; height: 78%; }
     .nu-marka { align-self: stretch; }
-    .nu-znak { width: min(100%, 480px); height: auto; }
+    .nu-znak { width: min(100%, 30rem); height: auto; }
     .nu-probki { margin-left: 0; }
   }
 
   /* Stos: pola przyklejają się pod nagłówkiem i przykrywają jak karty. Niższe okna mają zwykły układ. */
-  @media (min-width: 1000px) and (min-height: 700px) {
+  @media (min-width: 62.5em) and (min-height: 43.75em) {
     .nu-pole { position: sticky; top: var(--naglowek); }
     /* Fokus z klawiatury wyciąga przykryte pole na wierzch. */
     .nu-pole:has(:focus-visible) { z-index: 2; }
@@ -198,7 +198,7 @@
       .nu-firma { animation-name: nu-zapala; animation-timeline: --nu-rozmowa; animation-range: entry 80% cover 52%; }
 
       /* W stosie postęp liczy się od całego stosu: przyklejone pole nie ma własnej osi. */
-      @media (min-width: 1000px) and (min-height: 700px) {
+      @media (min-width: 62.5em) and (min-height: 43.75em) {
         .nu-stos { view-timeline: --nu-stos block; timeline-scope: --nu-stos; }
         .nu-wynik { animation-timeline: --nu-stos; animation-range: entry 55% entry 98%; }
         /* Drugie pole: od przyklejenia pierwszego do własnego przyklejenia. */
@@ -215,4 +215,23 @@
   @keyframes nu-ustepuje-4 { 0%, 75% { translate: 0 calc(-1 * var(--krok)); } 100% { translate: 0 0; } }
   @keyframes nu-od-prawej { from { translate: 100% 0; } }
   @keyframes nu-zapala { from { background-color: var(--brzoskwinia); scale: 0.92; } }
+
+  /* Szeroki ekran: od 1600 px pojemnik przestaje rosnąć, więc przedmioty kończą się w nim, a do krawędzi okna idzie sam kolor. */
+  @media (min-width: 100em) {
+    .nu-kartoteka { --zew: max(var(--margines), calc((100vw - var(--szer)) / 2)); padding-inline: var(--zew); }
+    .nu-zakladka:first-child { margin-left: calc(-1 * var(--zew)); }
+    .nu-zakladka:last-child { margin-right: calc(-1 * var(--zew)); }
+    .nu-lista, .nu-pytanie, .nu-strony, .nu-marka { margin-right: var(--zew); }
+    .nu-wynik, .nu-okno { border-radius: 1.75rem; }
+    .nu-pytanie { border-radius: 1.75rem 1.75rem 0.375rem 1.75rem; }
+    .nu-okno--drugie, .nu-probki { border-radius: 1.75rem 1.75rem 0 0; }
+    .nu-probki span:last-child { border-top-right-radius: 1.75rem; }
+    @keyframes nu-od-prawej { from { translate: calc(100% + var(--zew)) 0; } }
+  }
+
+  /* Najwęższe telefony (320-379 px). */
+  @media (max-width: 23.74875em) {
+    .nu-belka { gap: 0.25rem; padding-inline: 0.5rem; }
+    .nu-belka span { margin-left: 0; padding-inline: 0.625rem; }
+  }
 }

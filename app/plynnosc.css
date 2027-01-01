@@ -46,11 +46,11 @@
   .proces-pigulka, .proces-centrum { transition: opacity var(--r-d-std) var(--r-ease), translate var(--r-d-std) var(--r-ease); }
   @starting-style {
     .proces-pigulka { opacity: 0; }
-    .proces-centrum { opacity: 0; translate: 0 6px; }
+    .proces-centrum { opacity: 0; translate: 0 0.375rem; }
   }
 }
 
 /* /o-nas: ta sama odległość od okruszków co na innych podstronach (globals.css daje sekcjom padding z !important). */
-#about-mission { padding-top: clamp(24px, 3.5vw, 44px) !important; }
+#about-mission { padding-top: clamp(1.5rem, 3.5vw, 2.75rem) !important; }
 
 /* /o-nas: karty misji i etapów w siatce, wyrównane do lewej jak karty na stronie głównej. */

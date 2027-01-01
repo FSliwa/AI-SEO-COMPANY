@@ -25,6 +25,7 @@ import './wyglad.css';
 // Rozmiary pisma (--t-h2, --t-wstep…) są w :root tego pliku. Bez niego nagłówki 404 miały wielkość tekstu.
 import './nowa-most.css';
 import '@/components/Strona404.css';
+import './skala.css';
 import Link from 'next/link';
 import Rysunek404 from '@/components/Rysunek404';
 import { Montserrat } from 'next/font/google';

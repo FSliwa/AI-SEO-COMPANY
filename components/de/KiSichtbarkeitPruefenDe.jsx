@@ -130,7 +130,7 @@ function podswietlMarke(tekst, wzorce) {
   const czesci = txt.split(re);
   if (czesci.length <= 1) return txt;
   return czesci.map((czesc, idx) => (idx % 2 === 1
-    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '6px' }}>{czesc}</mark>
+    ? <mark key={idx} style={{ background: 'rgba(225, 83, 44, 0.18)', color: 'inherit', padding: '0.05em 0.2em', borderRadius: '0.375rem' }}>{czesc}</mark>
     : czesc));
 }
 
@@ -244,7 +244,7 @@ function PigulkiPozycjiISentymentuDe({ pozycja, sentyment, kompakt = false }) {
   const stylBazowy = {
     display: 'inline-block',
     padding: kompakt ? '0.08rem 0.38rem' : '0.12rem 0.48rem',
-    borderRadius: '999px',
+    borderRadius: '62.4375rem',
     fontSize: kompakt ? '0.68rem' : '0.74rem',
     fontWeight: 700,
     lineHeight: 1.35,
@@ -731,7 +731,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -744,7 +744,7 @@ function PruefTool() {
                     {resztaZrodel > 0 && ` Dazu ${resztaZrodel} weitere ${resztaZrodel === 1 ? 'Seite' : 'Seiten'} nach Eingabe Ihrer E-Mail.`}
                   </p>
                   {Array.isArray(p.lukaCytowan) && p.lukaCytowan.length > 0 && (
-                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '12px', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
+                    <p className="narz-mikro" style={{ marginTop: '0.45rem', padding: '0.6rem 0.85rem', borderRadius: '0.75rem', background: 'rgba(225, 83, 44, 0.07)', border: '1px solid rgba(225, 83, 44, 0.2)', color: 'var(--w-tusz)', fontVariantNumeric: 'tabular-nums' }}>
                       <strong>{`Citation-Gap erkannt (${p.lukaCytowan.length} ${p.lukaCytowan.length === 1 ? 'Quelle' : 'Quellen'}):`}</strong>{' '}
                       Schalten Sie unten das Citation-Gap-Playbook frei, um zu sehen, auf welchen Branchenseiten Wettbewerber ohne Ihr Unternehmen zitiert werden.
                     </p>
@@ -794,7 +794,7 @@ function PruefTool() {
                       return (
                         <li key={z.domena} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                           <span>{z.domena}</span>
-                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                          <span style={{ fontSize: 'var(--t-przypis)', padding: '0.08rem 0.42rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                             {etykietaKategoriiDe(kat)}
                           </span>
                           <span style={{ fontVariantNumeric: 'tabular-nums' }}>×{z.ile}</span>
@@ -814,7 +814,7 @@ function PruefTool() {
                   <div
                     role="region"
                     aria-labelledby="ai-luka-cytowan-de"
-                    style={{ padding: '1.1rem 1.2rem', borderRadius: '28px', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
+                    style={{ padding: '1.1rem 1.2rem', borderRadius: '1.75rem', background: 'var(--w-papier-2, #FDF3EE)', border: '1px solid rgba(225, 83, 44, 0.22)', display: 'grid', gap: '0.75rem', fontVariantNumeric: 'tabular-nums' }}
                   >
                     <div>
                       <h2 id="ai-luka-cytowan-de" className="narz-h2 h-dlugi" style={{ margin: 0 }}>
@@ -832,7 +832,7 @@ function PruefTool() {
                           <li key={l.domena} className="narz-problem" style={{ background: '#ffffff' }}>
                             <p className="narz-problem-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
                               <strong style={{ color: 'var(--w-tusz)' }}>{l.domena}</strong>
-                              <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '999px', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
+                              <span style={{ fontSize: 'var(--t-przypis)', padding: '0.1rem 0.48rem', borderRadius: '62.4375rem', background: 'rgba(17, 17, 17, 0.07)', color: 'var(--w-tusz-2)', fontWeight: 600 }}>
                                 {etykietaKategoriiDe(kat)}
                               </span>
                               <span>{`zitiert in ${ile} ${ile === 1 ? 'Antwort' : 'Antworten'}`}</span>
@@ -895,7 +895,7 @@ export default function KiSichtbarkeitPruefenDe() {
       <Header />
       <Breadcrumbs pl="KI-Sichtbarkeit prüfen" en="KI-Sichtbarkeit prüfen" de="KI-Sichtbarkeit prüfen" />
 
-      <section className={st.hero} style={{ paddingTop: 'clamp(112px, 12vw, 152px)', paddingBottom: '80px' }}>
+      <section className={st.hero} style={{ paddingTop: 'clamp(7rem, 12vw, 9.5rem)', paddingBottom: '5rem' }}>
         <div className="container" style={s.kontener}>
           <div className="section-header" style={{ margin: '0 0 1.25rem' }}>
             <div className="section-tag">{KOPF.tag}</div>

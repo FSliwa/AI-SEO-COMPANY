@@ -103,11 +103,11 @@ export default function AudytSeoStronaDe() {
         ]}
       >
         <p style={{ ...s.akapit, marginTop: '1rem' }}><strong>Was Sie damit tun:</strong> Beginnen Sie mit den Fehlern und beheben Sie danach die Warnungen. Hinweise erledigen Sie bei Gelegenheit zusammen mit anderen Änderungen. Starten Sie das Audit nach den Korrekturen erneut und vergleichen Sie die Punktzahl.</p>
-        <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+        <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
           <ZrzutWyniku
             przyklad="audyt"
             {...ZRZUT}
-            sizes="(max-width: 700px) 100vw, 640px"
+            sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
             alt="Kostenloser SEO Audit: Beispielergebnis für example.com mit einer Punktzahl von 1 bis 100, vier Kategorien und den wichtigsten Problemen"
             podpis="Beispielergebnis mit Demodaten: Die Domain example.com, die Punktzahl und die Probleme sind beispielhaft und stammen nicht von einer echten Website. Sichtbar ist, was Sie sofort erhalten; die vollständige Problemliste zeigen wir nach Angabe Ihrer E-Mail-Adresse. Screenshot vom 19.11.2026."
           />

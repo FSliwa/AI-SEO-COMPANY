@@ -238,10 +238,10 @@ export default async function GeneratorLlmsTxt({ locale = 'pl' }) {
             tytulOdRazu={en ? 'Right away, no email and no sign-up' : 'Od razu, bez e-maila i rejestracji'}
             przypis={en ? 'There is nothing to unlock with an email: the whole result is on the page. We do not store the address or the result.' : 'Nie ma tu nic do odblokowania e-mailem: cały wynik jest na stronie. Nie zapisujemy adresu ani wyniku.'}
           >
-            <div style={{ maxWidth: '640px', margin: '1.5rem 0 0' }}>
+            <div style={{ maxWidth: '40rem', margin: '1.5rem 0 0' }}>
               <ZrzutWyniku
                 {...ZRZUT}
-                sizes="(max-width: 700px) 100vw, 640px"
+                sizes="(min-width: 1921px) 960px, (max-width: 700px) 100vw, 640px"
                 alt={en ? `llms.txt generator: the result for ai-seo-company.pl with the sitemap summary, the existing file check and the access test for ${GENERATOR.botowAi} AI bots and Bingbot` : `Generator llms.txt: wynik dla ai-seo-company.pl z mapą strony, oceną obecnego pliku i testem dostępu ${GENERATOR.botowAi} botów AI i Bingbot`}
                 podpis={en ? 'The generator’s result for our own website from 12 November 2026: sitemap, existing file and AI bot access test (snapshot taken before adding Applebot-Extended and Bytespider). The ready file and the editor are below the table.' : 'Wynik generatora dla naszej strony z 12 listopada 2026: mapa strony, obecny plik i test dostępu botów (zrzut sprzed dodania Applebot-Extended i Bytespider). Pod tabelą jest gotowy plik i edytor.'}
               />

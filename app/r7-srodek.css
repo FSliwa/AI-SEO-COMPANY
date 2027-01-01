@@ -9,7 +9,7 @@
 
 /* Pas z górami: stała skala grafiki zakotwiczona u dołu. Przy `cover` wąski, wysoki pas pokazywał całą grafikę
    razem z jej czarną górą, stąd szara smuga na telefonie i tablecie. Teraz widać tylko jasną mgłę i grzbiety. */
-.glowna .realizacje-pas::before { background-size: max(100%, 2000px) auto; background-position: center bottom; }
+.glowna .realizacje-pas::before { background-size: max(100%, 125rem) auto; background-position: center bottom; }
 .glowna .realizacje-pas .realizacje { margin-top: 0; }
 /* Najdłuższy podpis zakładki („PRODUKCJA / STRONA WWW I SEO”) wystawał 12 px poza pigułkę. */
 
@@ -27,7 +27,7 @@
    Podnóże gór gaśnie w czerń tuż nad kartą, żeby karta stała na jednolitym tle. */
 
 /* Karta audytu na tej samej lewej krawędzi co reszta strony (kontener sekcji wymuszał 24 px także na telefonie). */
-@media (max-width: 768px) { .glowna .results > .container { padding-inline: 20px !important; } }
+@media (max-width: 48em) { .glowna .results > .container { padding-inline: 1.25rem !important; } }
 
 /* Diagnostyka: nagłówek jak w pozostałych sekcjach (do lewej, rozmiar poniżej H2), opis w rozmiarze wprowadzenia. */
 

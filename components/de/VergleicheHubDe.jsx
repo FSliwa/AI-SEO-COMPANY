@@ -162,7 +162,7 @@ export default function VergleicheHubDe() {
         </div>
       </div>
 
-      <div id="alle-vergleiche" className="container hub-porownan" role="region" aria-labelledby="alle-vergleiche-ueberschrift" style={{ scrollMarginTop: '110px' }}>
+      <div id="alle-vergleiche" className="container hub-porownan" role="region" aria-labelledby="alle-vergleiche-ueberschrift" style={{ scrollMarginTop: '6.875rem' }}>
         <h2 id="alle-vergleiche-ueberschrift" lang="de" className="hub-h2">Alle SEO- &amp; Technik-Vergleiche</h2>
         {lista[0] && (
           <div className="hub-pierwsze">

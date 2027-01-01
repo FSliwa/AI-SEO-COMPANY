@@ -19,7 +19,7 @@ export default function R12Scenariusze({ pozycje }) {
   // Telefon (akordeon): zwinięcie wiersza wyżej nie może wypchnąć wybranego nagłówka poza ekran.
   const wybierz = (i) => {
     setOtwarty(i);
-    if (window.matchMedia('(min-width: 900px)').matches) return;
+    if (window.matchMedia('(min-width: 56.25em)').matches) return;
     setTimeout(() => {
       const g = document.getElementById(`${id}g${i}`)?.closest('.sc-glowa');
       if (g && g.getBoundingClientRect().top < 72) g.scrollIntoView({ block: 'start' });

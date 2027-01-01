@@ -62,11 +62,11 @@
   --shadow-floating: var(--w-cien-okno);
 
   /* Radii & Physics */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 28px;
-  --radius-full: 9999px;
-  --container-width: 1240px;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.75rem;
+  --radius-full: 624.9375rem;
+  --container-width: 77.5rem;
   --transition-fast: var(--r-d-std) var(--r-ease);
   --transition-normal: var(--r-d-std) var(--r-ease);
 }
@@ -186,7 +186,7 @@ button, input, select, textarea {
 
 .section-header {
   margin-bottom: 3.75rem;
-  max-width: 840px;
+  max-width: 52.5rem;
 }
 
 .section-header.center {
@@ -228,7 +228,7 @@ button, input, select, textarea {
 /* Na telefonie napis przycisku moze sie zlamac (05.10.2026). "Zapytaj o
    wycene - odpowiedz w 24 h" ma w jednej linii 366 px: przy 320-375 px
    przycisk wystawal poza ekran i byl uciety przez overflow na <main>. */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .btn {
     white-space: normal;
     text-align: center;
@@ -287,7 +287,7 @@ button, input, select, textarea {
   letter-spacing: -0.02em;
   /* min-height 44 px: prog dotykowy ze skilla viewports. Naglowek ma 102 px,
      wiec logo nie podnosi jego wysokosci - rosnie tylko obszar klikalny. */
-  min-height: 44px;
+  min-height: 2.75rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -318,7 +318,7 @@ button, input, select, textarea {
   background: #111111;
   color: #FFFFFF;
   padding: 1rem 2rem;
-  border-radius: 9999px;
+  border-radius: 624.9375rem;
   font-size: var(--t-tekst);
   font-weight: 600;
   display: inline-flex;
@@ -352,7 +352,7 @@ button, input, select, textarea {
   color: #111111;
   border: 1px solid #E2E2E2;
   padding: 1rem 2rem;
-  border-radius: 9999px;
+  border-radius: 624.9375rem;
   font-size: var(--t-tekst);
   font-weight: 600;
   display: inline-flex;
@@ -414,7 +414,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 }
 
 .section-header p {
-  max-width: 600px !important; /* Tighter line-length */
+  max-width: 37.5rem !important; /* Tighter line-length */
   margin-left: 0;
 }
 
@@ -463,7 +463,7 @@ section, aside.pricing, aside.contact, aside.why-us {
   letter-spacing: 0.05em;
   font-weight: 700;
   position: absolute;
-  top: -14px;
+  top: -0.875rem;
   left: 50%;
   transform: translateX(-50%);
   background: var(--color-primary);
@@ -515,7 +515,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .process-diagram-wrapper {
   position: relative;
-  max-width: 720px;
+  max-width: 45rem;
   width: 100%;
   margin: 3rem auto;
   aspect-ratio: 1;
@@ -546,8 +546,8 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .process-center-text {
   position: absolute;
-  width: 250px;
-  height: 250px;
+  width: 15.625rem;
+  height: 15.625rem;
   border-radius: 50%;
   background: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -564,8 +564,8 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 /* Larger Node Circles (135px x 135px) Directly Centered On Ring Line */
 .process-node-interactive {
-  width: 135px;
-  height: 135px;
+  width: 8.4375rem;
+  height: 8.4375rem;
   border-radius: 50%;
   background: #111111;
   color: #FFFFFF;
@@ -630,7 +630,7 @@ section, aside.pricing, aside.contact, aside.why-us {
 
 .process-grid-fallback {
   display: none;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
   gap: 1.75rem;
 }
 
@@ -660,8 +660,8 @@ section, aside.pricing, aside.contact, aside.why-us {
   z-index: 2;
   pointer-events: none;
   max-width: none;
-  padding-left: 32px;
-  padding-right: 32px;
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 /* --- 09. Testimonials --- */
@@ -678,7 +678,7 @@ section, aside.pricing, aside.contact, aside.why-us {
    "ROZPOZNAWALNOSC" (ok. 148 px) nie miescilo sie w 134 px i bylo ucinane, a
    lamanie w srodku wyrazu (overflow-wrap: anywhere) rozbijalo je na dwie
    czesci. Od 360 px w gore padding bez zmian. */
-@media (max-width: 359.98px) {
+@media (max-width: 22.49875em) {
   #whyus-carousel {
     --whyus-tag-pad: 0.5rem;
   }
@@ -724,13 +724,13 @@ section, aside.pricing, aside.contact, aside.why-us {
    przywraca przycisk, gdy JavaScript nie dziala. Prog 1279 px, nie 900:
    przy 1024x768 przycisk ladowal na literze "O" napisu SEO, a w naglowku
    i w hero sa juz dwa takie same wezwania. Od 1280 px - bez zmian. */
-@media (max-width: 1279px) {
+@media (max-width: 79.9375em) {
   /* :not(:focus) - przycisk z fokusem nie znika (inaczej przegladarka zdejmuje
      fokus z ukrytego elementu, WCAG 2.4.7; przeglad 05.10.2026). */
   .kota-floating-cta:not(.is-visible):not(:focus) {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(8px);
+    transform: translateY(0.5rem);
     pointer-events: none;
   }
 }
@@ -749,7 +749,7 @@ section, aside.pricing, aside.contact, aside.why-us {
    CookiesBanner publikuje swoja wysokosc w --cookie-banner-h, wiec przycisk
    odsuwa sie nad baner tylko na czas, gdy baner jest widoczny. */
 body.has-cookie-banner .kota-floating-cta {
-  bottom: calc(var(--cookie-banner-h, 150px) + 2.5rem);
+  bottom: calc(var(--cookie-banner-h, 9.375rem) + 2.5rem);
 }
 
 /* --- Footer --- */
@@ -768,24 +768,24 @@ body.has-cookie-banner .kota-floating-cta {
      <details> (naglowek 30 px) - te same 44 px na ekranach dotykowych. */
   .article-content nav > button,
   details > summary {
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   .article-content nav ol a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 }
 
 /* --- Modal Overlay --- */
 
-@media (max-width: 992px) {
+@media (max-width: 62em) {
   .process-diagram-wrapper { display: none; }
   .process-grid-fallback { display: grid; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   /* Header Mobile Layout Optimization */
   .header {
     padding: 0.85rem 0 !important;
@@ -806,7 +806,7 @@ body.has-cookie-banner .kota-floating-cta {
   }
   /* Subpage Hero mobile padding */
   .subpage-hero {
-    padding-top: 130px !important;
+    padding-top: 8.125rem !important;
     padding-bottom: 3rem !important;
   }
 
@@ -817,7 +817,7 @@ body.has-cookie-banner .kota-floating-cta {
     right: 1.25rem;
     padding: 0.65rem 1.2rem;
     font-size: var(--t-przypis);
-    min-height: 44px;
+    min-height: 2.75rem;
   }
 
   /* Gwiazdka .asterisk na telefonie: dawniej ukrywana tu; teraz ma tę samą ikonę SVG co desktop (blok „Ikony SVG” na końcu pliku). */
@@ -851,7 +851,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Portfolio Mobile Aware Image */
 
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   .testimonials-arrows {
     position: static !important;
     justify-content: center;
@@ -919,14 +919,14 @@ body.has-cookie-banner .kota-floating-cta {
   background-color: var(--color-bg-alt);
   border-radius: var(--radius-md);
   margin-bottom: 2rem;
-  border-left: 4px solid var(--color-primary);
+  border-left: 0.25rem solid var(--color-primary);
   color: var(--color-text-dark);
 }
 
 .article-content code {
   background: rgba(0,0,0,0.05);
   padding: 0.2rem 0.4rem;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   font-family: monospace;
   font-size: 0.9em;
 }
@@ -940,7 +940,7 @@ body.has-cookie-banner .kota-floating-cta {
   max-width: 100%;
   margin: 0 0 1.75rem;
   padding: 1rem 1.15rem;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   background: var(--w-papier-2, #FDF3EE);
   border: 0;
   line-height: 1.55;
@@ -972,7 +972,7 @@ body.has-cookie-banner .kota-floating-cta {
   padding: 1rem;
   border-bottom: 1px solid var(--color-border);
   color: #5B5B5B;
-  max-width: 450px;
+  max-width: 28.125rem;
 }
 
 .article-content .table-container {
@@ -982,43 +982,43 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Od 641 px kolumny mieszczą się w szerokości tekstu dzięki zawijaniu (30.12.2026: na tablecie tabele miały do 1 700 px
    w ramce 680 px). W bok przewija się tylko tabela od 7 kolumn i tabela na telefonie. */
-@media (min-width: 641px) {
+@media (min-width: 40.0625em) {
   .article-content table { min-width: 0 !important; }
   .article-content th { white-space: normal; }
   .article-content td { max-width: none; }
 }
-@media (min-width: 641px) and (max-width: 899.98px) {
+@media (min-width: 40.0625em) and (max-width: 56.24875em) {
   .article-content table:has(tr > :nth-child(7)) { min-width: max-content !important; }
-  .article-content table:not(:has(tr > :nth-child(7))) :is(th, td) { padding: 12px; font-size: var(--t-przypis); }
+  .article-content table:not(:has(tr > :nth-child(7))) :is(th, td) { padding: 0.75rem; font-size: var(--t-przypis); }
 }
-@media (max-width: 640px) { .article-content table { min-width: max-content !important; } }
+@media (max-width: 40em) { .article-content table { min-width: max-content !important; } }
 /* Jeden styl tabel w artykułach (CompareTable i zwykłe tabele): zawijanie tekstu,
    na telefonie tabela ma 560 px i przewija się w kontenerze. */
 .article-content .tabela-artykulu table { min-width: 0 !important; margin-bottom: 0; font-size: var(--t-tekst); }
 .article-content .tabela-artykulu th,
 .article-content .tabela-artykulu td { white-space: normal; max-width: none; padding: 0.75rem 1rem; }
 .article-content .tabela-artykulu th { font-weight: 700; }
-@media (max-width: 899px) {
-  .article-content .tabela-artykulu table { min-width: 560px !important; }
+@media (max-width: 56.1875em) {
+  .article-content .tabela-artykulu table { min-width: 35rem !important; }
 }
 
 /* Podpis tabeli i wskazówka przewijania (CompareTable) */
 .tabela-przewijana {
   background:
-    linear-gradient(to right, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 0 0 / 40px 100% no-repeat local,
-    linear-gradient(to left, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 100% 0 / 40px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 0 0 / 14px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 100% 0 / 14px 100% no-repeat scroll;
+    linear-gradient(to right, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 0 0 / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--w-papier, #FFFFFF) 30%, rgba(255, 255, 255, 0)) 100% 0 / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 0 0 / 0.875rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)) 100% 0 / 0.875rem 100% no-repeat scroll;
 }
 .tabela-wskazowka { display: none; margin: 0.5rem 0 0; font-size: var(--t-przypis); color: var(--w-tusz-2, #555); }
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .tabela-wskazowka { display: block; }
   .tabela-wskazowka::after { content: 'Przewiń tabelę w bok'; }
   html[lang='en'] .tabela-wskazowka::after { content: 'Scroll the table sideways'; }
   html[lang='de'] .tabela-wskazowka::after { content: 'Tabelle seitlich verschieben'; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .impressum-tabela tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1040,7 +1040,7 @@ body.has-cookie-banner .kota-floating-cta {
 
 /* Scroll margin for anchor links */
 .article-content h2[id], .article-content h3[id] {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 6.25rem;
 }
 
 /* Article Content Formatting */
@@ -1141,14 +1141,14 @@ body.has-cookie-banner .kota-floating-cta {
 
    !important is required because the sizes are inline styles on the components.
    --------------------------------------------------------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .subpage-main .subpage-hero,
   .subpage-hero {
-    padding-top: 48px !important;
+    padding-top: 3rem !important;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .subpage-hero h1 {
     font-size: var(--w-h1) !important;
     line-height: 1.1 !important;
@@ -1347,9 +1347,9 @@ textarea,
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: 108px 24px 0;
+  padding: 6.75rem 1.5rem 0;
   font-size: var(--t-przypis);
   color: #86868B;
   position: relative;
@@ -1359,10 +1359,10 @@ textarea,
 /* Obszar dotyku 44 px bez zmiany ukladu (okruszki maja 20 px wysokosci, a
    ich polozenie jest sprzezone z marginesem <main>). Linki stoja obok siebie
    w poziomie, wiec powiekszone pola nie nachodza na sasiadow. */
-.breadcrumbs a::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+.breadcrumbs a::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2.75rem; transform: translateY(-50%); }
 .breadcrumbs a:hover { text-decoration: underline; }
 .breadcrumbs [aria-current] { color: #111111; }
-.breadcrumbs + main.subpage-main { margin-top: -76px; }
+.breadcrumbs + main.subpage-main { margin-top: -4.75rem; }
 
 /* --- Kursor adaptujacy sie do tla -------------------------------------
    Domyslnie ciemny grot (icons8) - serwis jest w wiekszosci jasny.
@@ -1398,7 +1398,7 @@ footer a, footer a *, footer button, footer button *,
    ida nad dlugi akapit opisowy, wiec stoja nad banerem i blizej kciuka.
    Kolejnosc na telefonie: znacznik, naglowek, przyciski, linia ✓, akapit.
    Desktop bez zmian - tam baner nie zaslania hero. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   div:has(> .hero-cta-row) {
     display: flex;
     flex-direction: column;
@@ -1443,7 +1443,7 @@ footer a, footer a *, footer button, footer button *,
    Zadzwon" w menu zostawal na opacity 0 - niewidoczny, a klikalny i w
    kolejnosci Tab (fokus na niewidocznym elemencie). */
 @keyframes fadeInOverlay {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(0.5rem); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1496,13 +1496,13 @@ body:has(#menu-glowne[aria-hidden="false"]) .cookie-manage-trigger { visibility:
    wlasny gorny odstep, wiec wystarcza roznica do wysokosci naglowka. */
 section[id],
 aside[id] {
-  scroll-margin-top: 48px;
+  scroll-margin-top: 3rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   section[id],
   aside[id] {
-    scroll-margin-top: 16px;
+    scroll-margin-top: 1rem;
   }
 }
 
@@ -1538,7 +1538,7 @@ aside[id][tabindex="-1"]:focus {
    "Wycen projekt"), a na ekranach do 1000 px wysokosci naglowek u gory strony
    ma mniejszy odstep od krawedzi. Pasek partnerow schodzi o 12 px. */
 
-@media (min-width: 901px) and (min-aspect-ratio: 1/1) and (max-height: 1000px) {
+@media (min-width: 56.3125em) and (min-aspect-ratio: 1/1) and (max-height: 62.5em) {
   .header:not(.scrolled) {
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
@@ -1551,7 +1551,7 @@ aside[id][tabindex="-1"]:focus {
    przycisku wysylki formularza. Do 900 px pigulki nie ma; zgode zmienia sie
    linkiem "Ustawienia cookies" w stopce (Footer.jsx -> CookiesBanner.jsx).
    Na desktopie pigulka zostaje - lewy dolny rog to margines kontenera. */
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .cookie-manage-trigger {
     display: none !important;
   }
@@ -1578,7 +1578,7 @@ aside[id][tabindex="-1"]:focus {
   vertical-align: -0.12em;
   overflow: hidden;
   white-space: nowrap;
-  text-indent: -9999px;
+  text-indent: -624.9375rem;
   font-size: inherit;
   background-color: currentColor;
   -webkit-mask: var(--ico-ast) center / 100% 100% no-repeat;

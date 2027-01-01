@@ -23,7 +23,7 @@ export default function Porownanie({ lang, children }) {
     if (!tr) return;
     const baza = el.getBoundingClientRect();
     const r = tr.getBoundingClientRect();
-    if (window.matchMedia('(min-width: 1000px)').matches) {
+    if (window.matchMedia('(min-width: 62.5em)').matches) {
       const komorka = tr.lastElementChild.getBoundingClientRect();
       const w = komorka.width - (window.innerWidth < 1280 ? 124 : 132);
       const h = (w * 2) / 3 + 40;

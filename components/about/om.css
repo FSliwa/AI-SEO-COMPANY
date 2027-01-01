@@ -1,43 +1,43 @@
 /* Strona „O nas” (PL, EN, DE), runda 9: components/about/*. */
-main .om-szer { width: 100%; max-width: var(--container-width); margin: 0 auto; padding-inline: max(20px, min(4vw, 40px)); }
+main .om-szer { width: 100%; max-width: var(--container-width); margin: 0 auto; padding-inline: max(1.25rem, min(4vw, 2.5rem)); }
 main .om-sekcja.om-sekcja { padding: var(--w-odstep) 0; }
-main .om-glowa.om-glowa { max-width: 760px; margin: 0 0 48px; text-align: left; }
-.om-glowa h2 { margin: 0 0 16px; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); }
+main .om-glowa.om-glowa { max-width: 47.5rem; margin: 0 0 3rem; text-align: left; }
+.om-glowa h2 { margin: 0 0 1rem; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); }
 .om-glowa > p { max-width: 58ch; margin: 0; font-size: var(--t-tekst); line-height: 1.6; color: var(--w-tusz-2); }
 
 /* Hero: tekst obok portretu */
-main .om-hero.om-hero { padding: 24px 0 var(--w-odstep); }
-.om-hero-siatka { display: grid; gap: 40px; align-items: center; }
-main .om-hero-tekst h1 { margin: 0 0 24px; font-size: var(--w-h1); line-height: 1.06; font-weight: 500; letter-spacing: -0.045em; color: var(--w-tusz); text-wrap: balance; }
+main .om-hero.om-hero { padding: 1.5rem 0 var(--w-odstep); }
+.om-hero-siatka { display: grid; gap: 2.5rem; align-items: center; }
+main .om-hero-tekst h1 { margin: 0 0 1.5rem; font-size: var(--w-h1); line-height: 1.06; font-weight: 500; letter-spacing: -0.045em; color: var(--w-tusz); text-wrap: balance; }
 .om-hero-tekst .om-lead { max-width: 60ch; margin: 0; font-size: var(--t-tekst); line-height: 1.6; color: var(--w-tusz-2); }
-.om-przyciski { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 28px; }
-.om-portret { --wx: 0; --wy: 0; position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 640px; margin: 0; aspect-ratio: 1 / 1; border-radius: 28px; background: #E1532C; }
-.om-portret-kolo { position: absolute; left: 30%; top: 6%; width: 84%; aspect-ratio: 1; border-radius: 50%; background: #FBE6DD; translate: calc(var(--wx) * -16px) calc(var(--wy) * -16px); }
-.om-portret-kropka { position: absolute; left: 9%; top: 11%; width: 17%; aspect-ratio: 1; border-radius: 50%; background: #111111; translate: calc(var(--wx) * -10px) calc(var(--wy) * -10px); }
+.om-przyciski { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; margin-top: 1.75rem; }
+.om-portret { --wx: 0; --wy: 0; position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 40rem; margin: 0; aspect-ratio: 1 / 1; border-radius: 1.75rem; background: #E1532C; }
+.om-portret-kolo { position: absolute; left: 30%; top: 6%; width: 84%; aspect-ratio: 1; border-radius: 50%; background: #FBE6DD; translate: calc(var(--wx) * -1rem) calc(var(--wy) * -1rem); }
+.om-portret-kropka { position: absolute; left: 9%; top: 11%; width: 17%; aspect-ratio: 1; border-radius: 50%; background: #111111; translate: calc(var(--wx) * -0.625rem) calc(var(--wy) * -0.625rem); }
 @media (prefers-reduced-motion: no-preference) {
   .om-portret-kolo, .om-portret-kropka { transition: scale 700ms var(--r-ease); }
   .om-portret:hover .om-portret-kolo { scale: 1.04; }
 }
-.om-portret .om-portret-osoba { position: absolute; left: 4%; bottom: -18px; width: 96%; height: auto; translate: calc(var(--wx) * 7px) calc(var(--wy) * 5px); }
-.om-portret-podpis { position: absolute; left: 20px; bottom: 20px; display: grid; gap: 2px; padding: 14px 20px; border-radius: 12px; background: #FFFFFF; color: #111111; translate: calc(var(--wx) * 16px) calc(var(--wy) * 12px); }
+.om-portret .om-portret-osoba { position: absolute; left: 4%; bottom: -1.125rem; width: 96%; height: auto; translate: calc(var(--wx) * 0.4375rem) calc(var(--wy) * 0.3125rem); }
+.om-portret-podpis { position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; gap: 2px; padding: 0.875rem 1.25rem; border-radius: 0.75rem; background: #FFFFFF; color: #111111; translate: calc(var(--wx) * 1rem) calc(var(--wy) * 0.75rem); }
 .om-portret-podpis strong { font-size: var(--t-wstep); font-weight: 600; letter-spacing: -0.025em; }
 .om-portret-podpis span { font-size: var(--t-przypis); color: #5B5B5B; }
-@media (min-width: 960px) {
-  .om-hero-siatka { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; }
+@media (min-width: 60em) {
+  .om-hero-siatka { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 3.5rem; }
   .om-portret { justify-self: end; }
 }
-@media (max-width: 959.98px) { .om-portret { justify-self: center; } }
+@media (max-width: 59.99875em) { .om-portret { justify-self: center; } }
 
 /* Zasady: duże hasło, tytuł, opis */
-.om-zasady .om-haslo { display: grid; gap: 6px; align-content: center; }
+.om-zasady .om-haslo { display: grid; gap: 0.375rem; align-content: center; }
 .om-haslo-duze { font-size: var(--t-h2); line-height: 0.9; font-weight: 500; letter-spacing: -0.06em; color: var(--w-tusz); white-space: nowrap; }
 .om-haslo-opis { font-size: var(--t-przypis); color: var(--w-pomarancz-tekst); font-weight: 500; }
 .om-zasady .wiersz-tytul { font-size: var(--t-h3); }
-@media (min-width: 900px) { .om-zasady.wiersze--figury .wiersz { grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.15fr); } }
+@media (min-width: 56.25em) { .om-zasady.wiersze--figury .wiersz { grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 1.15fr); } }
 main .om-sekcja.om-sekcja--zasady { padding-top: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .om-haslo-duze { display: block; transition: translate 640ms var(--r-ease), color var(--r-d-std) var(--r-ease); }
-  [data-w-oknie='czeka'] .om-haslo-duze { translate: 0 24px; }
+  [data-w-oknie='czeka'] .om-haslo-duze { translate: 0 1.5rem; }
 }
 @media (hover: hover) { .om-zasady .wiersz:hover .om-haslo-duze { color: #E1532C; } }
 
@@ -45,62 +45,62 @@ main .om-sekcja.om-sekcja--zasady { padding-top: 0; }
 .om-noc { background: #111111; overflow: hidden; }
 .om-noc .om-glowa h2 { color: #FFFFFF; }
 .om-noc .om-glowa > p { color: var(--w-noc-tekst); }
-.om-figura { max-width: 300px; margin-top: 32px; }
+.om-figura { max-width: 18.75rem; margin-top: 2rem; }
 
 /* Zespół: osoba = zdjęcie albo inicjały, nazwisko, rola i jedno zdanie. Pod nimi czarny pas z drogą tekstu. */
-.om-zespol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-html.stary-uklad main .om-osoba { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; max-width: none; margin: 0; padding: 22px 20px; border-radius: 28px; background: var(--o-tlo); color: var(--o-tekst); }
+.om-zespol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+html.stary-uklad main .om-osoba { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: start; max-width: none; margin: 0; padding: 1.375rem 1.25rem; border-radius: 1.75rem; background: var(--o-tlo); color: var(--o-tekst); }
 .om-osoba--noc { --o-tlo: #111111; --o-tekst: #FFFFFF; --o-kolo: #E1532C; --o-litery: #111111; }
 .om-osoba--brzoskwinia { --o-tlo: #FBE6DD; --o-tekst: #111111; --o-kolo: #111111; --o-litery: #FFFFFF; }
 .om-osoba--pomarancz { --o-tlo: #E1532C; --o-tekst: #111111; --o-kolo: #111111; --o-litery: #FFFFFF; }
 .om-osoba--papier { --o-tlo: #FDF3EE; --o-tekst: #111111; --o-kolo: #E1532C; --o-litery: #111111; }
 .om-osoba-foto { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--o-kolo); color: var(--o-litery); font-size: var(--t-h3); font-weight: 700; letter-spacing: -0.04em; }
-html.stary-uklad main .om-osoba h3 { margin: 0 0 4px; font-size: var(--t-h3); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; color: inherit; }
+html.stary-uklad main .om-osoba h3 { margin: 0 0 0.25rem; font-size: var(--t-h3); line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; color: inherit; }
 html.stary-uklad main .om-osoba p { max-width: 46ch; margin: 0; font-size: var(--t-tekst); line-height: 1.5; color: inherit; }
-html.stary-uklad main .om-osoba .om-osoba-rola { margin-bottom: 12px; font-weight: 600; }
-.om-droga-tekstu { display: grid; gap: 24px; margin-top: 16px; padding: 28px 20px; border-radius: 28px; background: #111111; color: #FFFFFF; }
+html.stary-uklad main .om-osoba .om-osoba-rola { margin-bottom: 0.75rem; font-weight: 600; }
+.om-droga-tekstu { display: grid; gap: 1.5rem; margin-top: 1rem; padding: 1.75rem 1.25rem; border-radius: 1.75rem; background: #111111; color: #FFFFFF; }
 html.stary-uklad main .om-droga-tekstu h3 { margin: 0; font-size: var(--t-h3); line-height: 1.12; font-weight: 700; letter-spacing: -0.04em; color: #FFFFFF; text-wrap: balance; }
-html.stary-uklad main .om-droga-tekstu ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin: 0; padding: 0; list-style: none; }
-html.stary-uklad main .om-droga-tekstu li { display: grid; align-content: start; gap: 10px; max-width: none; margin: 0; padding: 0; font-size: var(--t-tekst); font-weight: 600; line-height: 1.25; color: #FFFFFF; }
-.om-droga-tekstu b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #E1532C; color: #111111; }
-.om-droga-tekstu small { display: block; margin-top: 4px; font-size: var(--t-przypis); font-weight: 500; color: #CAC6C3; }
+html.stary-uklad main .om-droga-tekstu ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; margin: 0; padding: 0; list-style: none; }
+html.stary-uklad main .om-droga-tekstu li { display: grid; align-content: start; gap: 0.625rem; max-width: none; margin: 0; padding: 0; font-size: var(--t-tekst); font-weight: 600; line-height: 1.25; color: #FFFFFF; }
+.om-droga-tekstu b { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #E1532C; color: #111111; }
+.om-droga-tekstu small { display: block; margin-top: 0.25rem; font-size: var(--t-przypis); font-weight: 500; color: #CAC6C3; }
 /* Telefon: jedna wielkość dla wszystkich nazwisk, żeby najdłuższe („Gołębiewski”) nie łamało się w środku słowa. */
-@media (max-width: 599.98px) {
+@media (max-width: 37.49875em) {
   html.stary-uklad main .om-osoba h3 { font-size: var(--t-h4); line-height: 1.2; hyphens: none; }
 }
-@media (max-width: 379.98px) {
-  html.stary-uklad main .om-osoba { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+@media (max-width: 23.74875em) {
+  html.stary-uklad main .om-osoba { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.875rem; }
   .om-osoba-foto { font-size: var(--t-h4); }
 }
-@media (min-width: 960px) {
+@media (min-width: 60em) {
   .om-zespol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.stary-uklad main .om-osoba { grid-template-columns: 160px minmax(0, 1fr); gap: 28px; align-items: center; padding: 32px; }
+  html.stary-uklad main .om-osoba { grid-template-columns: 10rem minmax(0, 1fr); gap: 1.75rem; align-items: center; padding: 2rem; }
   .om-osoba-foto { font-size: var(--t-h2); }
-  .om-droga-tekstu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px; align-items: center; padding: 32px 36px; }
+  .om-droga-tekstu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem; align-items: center; padding: 2rem 2.25rem; }
   html.stary-uklad main .om-droga-tekstu ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Autor: mały portret przy nazwisku, tekst w dwóch kolumnach */
-.om-autor-glowa { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-bottom: 40px; }
-.om-autor-glowa .om-autor-portret { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; }
-.om-autor-glowa > div { flex: 1 1 280px; min-width: 0; }
-.om-autor .section-tag { margin: 0 0 8px; }
-.om-autor h2 { margin: 0 0 8px; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); text-wrap: balance; }
+.om-autor-glowa { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; }
+.om-autor-glowa .om-autor-portret { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
+.om-autor-glowa > div { flex: 1 1 17.5rem; min-width: 0; }
+.om-autor .section-tag { margin: 0 0 0.5rem; }
+.om-autor h2 { margin: 0 0 0.5rem; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); text-wrap: balance; }
 .om-autor-glowa .om-autor-rola { margin: 0; font-size: var(--t-tekst); color: var(--w-tusz-2); }
-.om-autor-tekst { border-top: 2px solid var(--w-tusz); padding-top: 32px; }
-.om-autor-tekst p { margin: 0 0 16px; font-size: var(--t-tekst); line-height: 1.65; color: var(--w-tusz); break-inside: avoid; }
+.om-autor-tekst { border-top: 2px solid var(--w-tusz); padding-top: 2rem; }
+.om-autor-tekst p { margin: 0 0 1rem; font-size: var(--t-tekst); line-height: 1.65; color: var(--w-tusz); break-inside: avoid; }
 .om-autor-tekst a, .om-standardy-lista a { color: var(--w-pomarancz-tekst); text-decoration: underline; overflow-wrap: anywhere; }
-@media (min-width: 900px) { .om-autor-tekst { columns: 2; column-gap: 64px; } }
+@media (min-width: 56.25em) { .om-autor-tekst { columns: 2; column-gap: 4rem; } }
 
 /* Standardy: nazwa zasady po lewej, zdania po prawej */
 main .om-standardy.om-standardy { background: #FDF3EE; }
-.om-standardy-glowa h2 { margin: 0 0 32px; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); scroll-margin-top: 110px; }
+.om-standardy-glowa h2 { margin: 0 0 2rem; font-size: var(--w-h2); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--w-tusz); scroll-margin-top: 6.875rem; }
 .om-standardy-lista { border-bottom: 1px solid var(--w-tusz); }
-.om-standardy-lista p { margin: 0; padding: 24px 0; border-top: 1px solid var(--w-tusz); font-size: var(--t-tekst); line-height: 1.65; color: var(--w-tusz); }
-.om-standardy-lista p > strong:first-child { display: block; margin-bottom: 8px; font-size: var(--t-h4); line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; }
-@media (min-width: 900px) {
-  .om-standardy-siatka { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
-  .om-standardy-glowa { position: sticky; top: 112px; }
+.om-standardy-lista p { margin: 0; padding: 1.5rem 0; border-top: 1px solid var(--w-tusz); font-size: var(--t-tekst); line-height: 1.65; color: var(--w-tusz); }
+.om-standardy-lista p > strong:first-child { display: block; margin-bottom: 0.5rem; font-size: var(--t-h4); line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; }
+@media (min-width: 56.25em) {
+  .om-standardy-siatka { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
+  .om-standardy-glowa { position: sticky; top: 7rem; }
 }
 
 /* Wartości na pomarańczu */
@@ -109,16 +109,16 @@ main .om-standardy.om-standardy { background: #FDF3EE; }
 .om-wartosci-pole .om-glowa.om-glowa h2 { color: #FFFFFF !important; }
 .om-wartosci-pole .om-glowa.om-glowa > p, .om-wartosci-pole .section-tag.section-tag { color: #CAC6C3 !important; }
 .om-wartosci { display: grid; }
-.om-wartosc { border-top: 2px solid #E1532C; padding: 28px 0; }
-.om-wartosc h3 { margin: 0 0 12px; font-size: var(--t-h2); line-height: 1.02; font-weight: 500; letter-spacing: -0.05em; color: #FFFFFF; text-wrap: balance; }
+.om-wartosc { border-top: 2px solid #E1532C; padding: 1.75rem 0; }
+.om-wartosc h3 { margin: 0 0 0.75rem; font-size: var(--t-h2); line-height: 1.02; font-weight: 500; letter-spacing: -0.05em; color: #FFFFFF; text-wrap: balance; }
 .om-wartosc p { max-width: 62ch; margin: 0; font-size: var(--t-tekst); line-height: 1.6; color: #CAC6C3; }
-@media (min-width: 900px) {
-  .om-wartosc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 40px 0; }
+@media (min-width: 56.25em) {
+  .om-wartosc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; align-items: center; padding: 2.5rem 0; }
   .om-wartosc h3 { margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .om-wartosc h3 { transition: translate 640ms var(--r-ease); }
-  .om-wartosc[data-w-oknie='czeka'] h3 { translate: -16px 0; }
+  .om-wartosc[data-w-oknie='czeka'] h3 { translate: -1rem 0; }
 }
 
 /* DE: hero z Bausteine (components/de/UslugiBausteine.jsx), portret w prawej kolumnie */
@@ -126,52 +126,52 @@ main .om-de-hero .hero-2kol .hero-bok { width: 100%; }
 .om-de-hero .om-portret { justify-self: center; margin-inline: auto; }
 
 /* ---------- Runda 12: kafle zasad ---------- */
-html.stary-uklad main ul.r12-zasady { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.r12s-kafel { display: grid; gap: 32px; align-content: space-between; max-width: none; margin: 0; padding: 32px; border-radius: 28px; background: var(--k-tlo); color: var(--k-tekst); }
+html.stary-uklad main ul.r12-zasady { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.r12s-kafel { display: grid; gap: 2rem; align-content: space-between; max-width: none; margin: 0; padding: 2rem; border-radius: 1.75rem; background: var(--k-tlo); color: var(--k-tekst); }
 .r12s-kafel[data-motyw='noc'] { --k-tlo: #111111; --k-tekst: #FFFFFF; --k-akcent: #E1532C; }
 .r12s-kafel[data-motyw='pomarancz'] { --k-tlo: #E1532C; --k-tekst: #111111; }
 .r12s-kafel[data-motyw='brzoskwinia'] { --k-tlo: #FBE6DD; --k-tekst: #111111; }
 .r12s-kafel[data-motyw='papier'] { --k-tlo: #FDF3EE; --k-tekst: #111111; }
-html.stary-uklad main .r12s-haslo { display: grid; gap: 8px; margin: 0; }
+html.stary-uklad main .r12s-haslo { display: grid; gap: 0.5rem; margin: 0; }
 .r12-haslo-duze { display: block; font-size: var(--t-h2); line-height: 0.9; font-weight: 700; letter-spacing: -0.065em; color: var(--k-akcent, var(--k-tekst)); }
 html.stary-uklad main .r12-haslo-opis { font-size: var(--t-tekst); font-weight: 600; color: var(--k-tekst); }
-html.stary-uklad main .r12s-kafel .r12-kafel-tytul { margin: 0 0 12px; font-size: var(--t-h4); line-height: 1.18; font-weight: 700; letter-spacing: -0.03em; color: var(--k-tekst); text-align: left; text-wrap: balance; }
+html.stary-uklad main .r12s-kafel .r12-kafel-tytul { margin: 0 0 0.75rem; font-size: var(--t-h4); line-height: 1.18; font-weight: 700; letter-spacing: -0.03em; color: var(--k-tekst); text-align: left; text-wrap: balance; }
 html.stary-uklad main .r12s-kafel .r12-kafel-tresc { max-width: 56ch; margin: 0; font-size: var(--t-tekst); line-height: 1.6; color: var(--k-tekst); }
-@media (min-width: 700px) { html.stary-uklad main ul.r12-zasady { grid-template-columns: repeat(2, minmax(0, 1fr)); } .r12s-kafel:first-child { grid-column: 1 / -1; } }
-@media (min-width: 1000px) {
+@media (min-width: 43.75em) { html.stary-uklad main ul.r12-zasady { grid-template-columns: repeat(2, minmax(0, 1fr)); } .r12s-kafel:first-child { grid-column: 1 / -1; } }
+@media (min-width: 62.5em) {
   html.stary-uklad main ul.r12-zasady { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .r12s-kafel { grid-column: span 4; }
   .r12s-kafel:first-child { grid-column: span 7; }
   .r12s-kafel:nth-child(2) { grid-column: span 5; }
-  .r12s-kafel:nth-child(-n + 2) { min-height: 360px; padding: 48px; }
+  .r12s-kafel:nth-child(-n + 2) { min-height: 22.5rem; padding: 3rem; }
   .r12s-kafel:nth-child(-n + 2) .r12-haslo-duze { font-size: var(--t-h2); }
   html.stary-uklad main .r12s-kafel:nth-child(-n + 2) .r12-kafel-tytul { font-size: var(--t-h3); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .r12-haslo-duze { transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  @media (hover: hover) and (pointer: fine) { .r12s-kafel:hover .r12-haslo-duze { translate: 0 -8px; } }
+  @media (hover: hover) and (pointer: fine) { .r12s-kafel:hover .r12-haslo-duze { translate: 0 -0.5rem; } }
 }
 
 /* ---------- Runda 12: harmonijka wartości (czarne pole) ---------- */
-@media (min-width: 960px) {
-  html.stary-uklad main .r12-wartosci-uklad { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 80px; align-items: start; }
+@media (min-width: 60em) {
+  html.stary-uklad main .r12-wartosci-uklad { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 5rem; align-items: start; }
   html.stary-uklad main .r12-wartosci-uklad .om-glowa { margin: 0; }
 }
-.r12-wartosci { display: grid; gap: 8px; }
-.r12-wartosci details { border-radius: 28px; background: rgba(255, 255, 255, 0.08); }
+.r12-wartosci { display: grid; gap: 0.5rem; }
+.r12-wartosci details { border-radius: 1.75rem; background: rgba(255, 255, 255, 0.08); }
 .r12-wartosci details[open] { background: #E1532C; }
-.r12-wartosci summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 24px 32px; list-style: none; cursor: pointer; }
+.r12-wartosci summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: 1.5rem 2rem; list-style: none; cursor: pointer; }
 .r12-wartosci summary::-webkit-details-marker { display: none; }
-.r12-wartosci summary:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 28px; }
+.r12-wartosci summary:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 1.75rem; }
 html.stary-uklad main .r12-wartosci h3 { margin: 0; font-size: var(--t-h3); line-height: 1.08; font-weight: 700; letter-spacing: -0.045em; color: #FFFFFF; text-wrap: balance; }
 html.stary-uklad main .r12-wartosci details[open] h3 { color: #111111; }
-.r12-wartosci summary span { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; }
-.r12-wartosci summary span::before, .r12-wartosci summary span::after { content: ''; position: absolute; left: 13px; top: 20.5px; width: 18px; height: 3px; border-radius: 2px; background: #111111; }
+.r12-wartosci summary span { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #FFFFFF; }
+.r12-wartosci summary span::before, .r12-wartosci summary span::after { content: ''; position: absolute; left: 0.8125rem; top: 1.28125rem; width: 1.125rem; height: 3px; border-radius: 2px; background: #111111; }
 .r12-wartosci summary span::after { rotate: 90deg; }
 .r12-wartosci details[open] summary span { rotate: 45deg; }
-html.stary-uklad main .r12-wartosci details > p { max-width: 56ch; margin: 0; padding: 0 32px 32px; font-size: var(--t-tekst); line-height: 1.6; color: #111111; }
+html.stary-uklad main .r12-wartosci details > p { max-width: 56ch; margin: 0; padding: 0 2rem 2rem; font-size: var(--t-tekst); line-height: 1.6; color: #111111; }
 @media (hover: hover) and (pointer: fine) { .r12-wartosci details:not([open]):hover { background: rgba(255, 255, 255, 0.16); } }
-@media (max-width: 599.98px) { .r12-wartosci summary { padding: 16px 20px; } html.stary-uklad main .r12-wartosci details > p { padding: 0 20px 24px; } }
+@media (max-width: 37.49875em) { .r12-wartosci summary { padding: 1rem 1.25rem; } html.stary-uklad main .r12-wartosci details > p { padding: 0 1.25rem 1.5rem; } }
 @media (prefers-reduced-motion: no-preference) {
   .r12-wartosci summary span { transition: rotate 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .r12-wartosci details { interpolate-size: allow-keywords; }
@@ -180,28 +180,28 @@ html.stary-uklad main .r12-wartosci details > p { max-width: 56ch; margin: 0; pa
 }
 
 /* ---------- Runda 12: droga w trzech krokach ---------- */
-html.stary-uklad main ol.r12-droga { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
-.r12-droga li { position: relative; display: grid; align-content: start; max-width: none; margin: 0; padding-left: 80px; }
+html.stary-uklad main ol.r12-droga { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.r12-droga li { position: relative; display: grid; align-content: start; max-width: none; margin: 0; padding-left: 5rem; }
 .r12-droga li::marker { content: none; }
-.r12-droga-rys { max-width: 240px; margin-bottom: 24px; }
+.r12-droga-rys { max-width: 15rem; margin-bottom: 1.5rem; }
 .r12-droga-rys .figura { display: block; width: 100%; height: auto; margin: 0; }
-.r12-droga-nr { position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #E1532C; font-size: var(--t-h3); font-weight: 700; color: #111111; }
-.r12-droga li:not(:last-child)::before { content: ''; position: absolute; left: 26px; top: 56px; bottom: -40px; width: 4px; background: #E1532C; transform-origin: 50% 0; }
-html.stary-uklad main .r12-droga .r12-droga-tytul { margin: 0 0 12px; font-size: var(--t-h3); line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; color: #FFFFFF; }
+.r12-droga-nr { position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #E1532C; font-size: var(--t-h3); font-weight: 700; color: #111111; }
+.r12-droga li:not(:last-child)::before { content: ''; position: absolute; left: 1.625rem; top: 3.5rem; bottom: -2.5rem; width: 0.25rem; background: #E1532C; transform-origin: 50% 0; }
+html.stary-uklad main .r12-droga .r12-droga-tytul { margin: 0 0 0.75rem; font-size: var(--t-h3); line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; color: #FFFFFF; }
 html.stary-uklad main .r12-droga p { max-width: 40ch; margin: 0; font-size: var(--t-tekst); line-height: 1.6; color: #CAC6C3; }
-@media (min-width: 900px) {
-  html.stary-uklad main ol.r12-droga { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+@media (min-width: 56.25em) {
+  html.stary-uklad main ol.r12-droga { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .r12-droga li { padding: 0; }
-  .r12-droga-rys { height: 200px; max-width: 280px; }
+  .r12-droga-rys { height: 12.5rem; max-width: 17.5rem; }
   .r12-droga-rys .figura { height: 100%; }
-  .r12-droga-nr { position: relative; margin-bottom: 32px; }
-  .r12-droga li:not(:last-child)::before { left: 56px; right: -40px; top: 250px; bottom: auto; width: auto; height: 4px; transform-origin: 0 50%; }
+  .r12-droga-nr { position: relative; margin-bottom: 2rem; }
+  .r12-droga li:not(:last-child)::before { left: 3.5rem; right: -2.5rem; top: 15.625rem; bottom: auto; width: auto; height: 0.25rem; transform-origin: 0 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .r12-droga li::before { transition: scale 350ms linear calc(var(--nr) * 350ms + 100ms); }
   .r12-droga-nr { transition: scale 280ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--nr) * 350ms), background-color 280ms calc(var(--nr) * 350ms); }
   .r12-droga[data-w-oknie='czeka'] li::before { scale: 0 1; }
   .r12-droga[data-w-oknie='czeka'] .r12-droga-nr { scale: 0.6; background: #5B5B5B; }
-  @media (max-width: 899.98px) { .r12-droga[data-w-oknie='czeka'] li::before { scale: 1 0; } }
+  @media (max-width: 56.24875em) { .r12-droga[data-w-oknie='czeka'] li::before { scale: 1 0; } }
   @media (hover: hover) and (pointer: fine) { .r12-droga li:hover .r12-droga-nr { scale: 1.15; background: #FFFFFF; transition-delay: 0ms; } }
 }

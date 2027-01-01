@@ -9,7 +9,7 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
   const lang = useLocale();
 
   return (
-    <section className="w-szklo-otoczenie" style={{ padding: '90px 0', backgroundColor: 'var(--w-papier-2)' }}>
+    <section className="w-szklo-otoczenie" style={{ padding: '5.625rem 0', backgroundColor: 'var(--w-papier-2)' }}>
       <div className="container" style={{ maxWidth: 'var(--container-width)', margin: '0 auto' }}>
         <Reveal>
           <div className="section-tag" style={{ color: 'var(--color-primary)', marginBottom: '1rem', display: 'inline-flex' }}>
@@ -26,7 +26,7 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
             {title}
           </h2>
           {subtitle && (
-            <p style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', marginBottom: '2.5rem', fontWeight: 500, maxWidth: '650px' }}>
+            <p style={{ fontSize: 'var(--t-tekst)', color: 'var(--w-tusz-2)', marginBottom: '2.5rem', fontWeight: 500, maxWidth: '40.625rem' }}>
               {subtitle}
             </p>
           )}
@@ -37,12 +37,12 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
           <Reveal delay={0.1}>
             <div className="w-tafla-szklo" style={{ 
               display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', 
-              borderRadius: '28px', 
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(20rem, 100%), 1fr))', 
+              borderRadius: '1.75rem', 
               overflow: 'hidden',
               marginBottom: '2rem',
             }}>
-              <div style={{ height: '340px', width: '100%', position: 'relative' }}>
+              <div style={{ height: '21.25rem', width: '100%', position: 'relative' }}>
                 <Image 
                   src={heroItem.image} 
                   alt={heroItem.title} 
@@ -69,17 +69,17 @@ export default function ServiceBlogGrid({ tag, title, subtitle, heroItem, items 
         )}
 
         {/* 3 Bento Cards Grid (Same as Blog page) */}
-        <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
+        <RevealStagger style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr))', gap: '1.5rem' }}>
           {items.map((item, idx) => (
             <RevealItem key={idx}>
               <div className="w-tafla-szklo" style={{ 
-                borderRadius: '28px', 
+                borderRadius: '1.75rem', 
                 overflow: 'hidden', 
                 height: '100%',
                 display: 'flex', 
                 flexDirection: 'column',
               }}>
-                <div style={{ height: '210px', width: '100%', position: 'relative' }}>
+                <div style={{ height: '13.125rem', width: '100%', position: 'relative' }}>
                   <Image 
                     src={item.image} 
                     alt={item.title} 

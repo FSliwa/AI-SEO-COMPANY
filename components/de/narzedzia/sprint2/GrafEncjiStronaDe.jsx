@@ -144,7 +144,7 @@ export function GrafEncjiStronaDe() {
                 ]}
                 przypis="Ohne Anmeldung: Alle Prüfergebnisse und das generierte JSON-LD stehen sofort bereit."
               >
-                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(max-width: 900px) 100vw, 860px" /> : null}
+                {ilustracja ? <ZrzutWyniku {...ilustracja} sizes="(min-width: 1921px) 1290px, (max-width: 900px) 100vw, 860px" /> : null}
               </CoDostajesz>
 
               <Sekcja id="isolierte-plugins-vs-verbundener-graph" tytul="Isolierte Plugin-Snippets vs. verbundene @graph-Architektur">
