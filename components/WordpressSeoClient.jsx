@@ -295,7 +295,7 @@ export default function WordpressSeoClient() {
               <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wp_seo_cennik">
                 {en ? 'See transparent WordPress SEO pricing' : 'Zobacz cennik i warianty współpracy'}
               </a>
-              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a WordPress SEO quote within 24 h on business days' : 'Zamów wycenę pozycjonowania WordPress w 24 h w dni robocze'}</p>
+              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a WordPress SEO quote within 24 h, 7 days a week' : 'Zamów wycenę pozycjonowania WordPress w 24 h, 7 dni w tygodniu'}</p>
             </div>
             <Byline sciezka={SCIEZKA} takzeEn />
             <div className="hero-bok">

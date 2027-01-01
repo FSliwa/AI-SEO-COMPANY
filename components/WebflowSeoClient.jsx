@@ -283,7 +283,7 @@ export default function WebflowSeoClient() {
               <a href={en ? '#pricing' : '#cennik'} className="hero-btn-secondary" data-cta="wf_seo_cennik">
                 {en ? 'See Webflow SEO plans & rates' : 'Sprawdź stawki i warunki współpracy'}
               </a>
-              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a Webflow SEO quote within 24 h on business days' : 'Zamów wycenę pozycjonowania Webflow w 24 h w dni robocze'}</p>
+              <p style={{ flexBasis: '100%', margin: 0, fontSize: 'var(--t-przypis)' }}>{en ? 'Request a Webflow SEO quote within 24 h, 7 days a week' : 'Zamów wycenę pozycjonowania Webflow w 24 h, 7 dni w tygodniu'}</p>
             </div>
             <Byline sciezka={SCIEZKA} takzeEn />
             <div className="hero-bok">

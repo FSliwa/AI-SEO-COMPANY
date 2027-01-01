@@ -97,9 +97,9 @@ async function logRejected(body, reason, ip) {
 }
 
 const POTWIERDZENIE = {
-  pl: { temat: 'Dostaliśmy Twoje zapytanie', tresc: 'Dzień dobry,\n\ndziękujemy za wiadomość. Zapytanie jest u nas i odpowiemy w ciągu 24 godzin w dni robocze. Odpisze osoba, która robi SEO, a nie handlowiec.\n\nJeśli sprawa jest pilna, zadzwoń: 518 815 055. Możesz też odpowiedzieć na tę wiadomość.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warszawa\n\nTa wiadomość potwierdza wysłanie formularza na ai-seo-company.pl. Jeśli to nie Ty, zignoruj ją.' },
-  en: { temat: 'We have received your enquiry', tresc: 'Hello,\n\nthank you for your message. We have your enquiry and will reply within 24 hours on business days. You will hear from the person who does the SEO work, not from a salesperson.\n\nIf it is urgent, call +48 518 815 055 or simply reply to this email.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warsaw, Poland\n\nThis email confirms a form sent on ai-seo-company.pl. If it was not you, please ignore it.' },
-  de: { temat: 'Ihre Anfrage ist bei uns eingegangen', tresc: 'Guten Tag,\n\nvielen Dank für Ihre Nachricht. Ihre Anfrage ist bei uns eingegangen, und wir antworten innerhalb von 24 Stunden an Werktagen. Es antwortet die Person, die das SEO umsetzt, kein Vertrieb.\n\nWenn es eilt, rufen Sie uns an: +48 518 815 055. Sie können auch direkt auf diese E-Mail antworten.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warschau, Polen\n\nDiese E-Mail bestätigt ein Formular auf ai-seo-company.pl. Falls Sie es nicht gesendet haben, ignorieren Sie sie bitte.' },
+  pl: { temat: 'Dostaliśmy Twoje zapytanie', tresc: 'Dzień dobry,\n\ndziękujemy za wiadomość. Zapytanie jest u nas i odpowiemy w ciągu 24 godzin, 7 dni w tygodniu. Odpisze osoba, która robi SEO, a nie handlowiec.\n\nJeśli sprawa jest pilna, zadzwoń: 518 815 055. Możesz też odpowiedzieć na tę wiadomość.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warszawa\n\nTa wiadomość potwierdza wysłanie formularza na ai-seo-company.pl. Jeśli to nie Ty, zignoruj ją.' },
+  en: { temat: 'We have received your enquiry', tresc: 'Hello,\n\nthank you for your message. We have your enquiry and will reply within 24 hours, 7 days a week. You will hear from the person who does the SEO work, not from a salesperson.\n\nIf it is urgent, call +48 518 815 055 or simply reply to this email.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warsaw, Poland\n\nThis email confirms a form sent on ai-seo-company.pl. If it was not you, please ignore it.' },
+  de: { temat: 'Ihre Anfrage ist bei uns eingegangen', tresc: 'Guten Tag,\n\nvielen Dank für Ihre Nachricht. Ihre Anfrage ist bei uns eingegangen, und wir antworten innerhalb von 24 Stunden an 7 Tagen die Woche. Es antwortet die Person, die das SEO umsetzt, kein Vertrieb.\n\nWenn es eilt, rufen Sie uns an: +48 518 815 055. Sie können auch direkt auf diese E-Mail antworten.\n\nAI SEO COMPANY\nul. Grzybowska 5A, 00-132 Warschau, Polen\n\nDiese E-Mail bestätigt ein Formular auf ai-seo-company.pl. Falls Sie es nicht gesendet haben, ignorieren Sie sie bitte.' },
 };
 
 export async function POST(request) {
@@ -173,7 +173,7 @@ export async function POST(request) {
     const source = attr.kanal === KANAL.ads ? 'Google Ads (klik z reklamy)' : attr.kanal;
     const skadEtykieta = SKAD_KODY.get(attr.skad_o_nas_wiesz) || '';
     // A3b (PLAN-v2 6.17): zgłoszenie z trybu zapasowego sprawdzarki AI trzeba obsłużyć
-    // ręcznie w 24 h robocze (obietnica na stronie), więc odróżnia się już w temacie.
+    // ręcznie w 24 h, 7 dni w tygodniu (obietnica na stronie), więc odróżnia się już w temacie.
     const tematPrefix = (service === 'ai_check' ? '[Sprawdzarka AI - tryb zapasowy]' : '[Formularz Wyceny]') + (jezykDe ? ' [DE]' : '');
 
     // Trwały ślad leada MUSI powstać niezależnie od poczty. Wcześniej cała

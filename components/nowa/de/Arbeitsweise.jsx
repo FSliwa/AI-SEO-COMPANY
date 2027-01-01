@@ -25,7 +25,7 @@ const POLA = [
     ),
   },
   { klucz: 'umowa', pole: 'czarne', obiekt: <p className="d-ar-wielkie">0 €<span>Aktivierung und Ausstieg</span></p> },
-  { klucz: 'odpowiedz', pole: 'pomarancz', obiekt: <p className="d-ar-wielkie">24 Std.<span>an Werktagen</span></p> },
+  { klucz: 'odpowiedz', pole: 'pomarancz', obiekt: <p className="d-ar-wielkie">24 Std.<span>an 7 Tagen die Woche</span></p> },
   {
     klucz: 'konta',
     pole: 'czarne',

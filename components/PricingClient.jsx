@@ -230,8 +230,8 @@ export default function PricingClient() {
     {
       question: 'Ile kosztuje samodzielny audyt SEO albo nowa strona internetowa?',
       questionEn: 'How much is a standalone SEO audit or a new website?',
-      answer: '<a href="/audyt-seo" style="text-decoration:underline">Audyt SEO jako samodzielna usługa</a> kosztuje od 1 490 zł netto, a strona internetowa w Next.js od 5 900 zł netto. W pakietach pozycjonowania audyt jest w cenie, a w Booster Pack nowa strona jest w abonamencie od 2 500 zł netto miesięcznie (umowa min. 3 miesiące). Dokładną wycenę większych serwisów dostajesz w 24 h w dni robocze.',
-      answerEn: 'A standalone SEO audit starts at €350 net, and a Next.js website at €1,400 net. In the SEO packages the audit is included, and in the Booster Pack the new website is part of the monthly fee from €590 net (minimum 3-month contract). You get an exact quote for larger sites within 24 h on business days.'
+      answer: '<a href="/audyt-seo" style="text-decoration:underline">Audyt SEO jako samodzielna usługa</a> kosztuje od 1 490 zł netto, a strona internetowa w Next.js od 5 900 zł netto. W pakietach pozycjonowania audyt jest w cenie, a w Booster Pack nowa strona jest w abonamencie od 2 500 zł netto miesięcznie (umowa min. 3 miesiące). Dokładną wycenę większych serwisów dostajesz w 24 h, 7 dni w tygodniu.',
+      answerEn: 'A standalone SEO audit starts at €350 net, and a Next.js website at €1,400 net. In the SEO packages the audit is included, and in the Booster Pack the new website is part of the monthly fee from €590 net (minimum 3-month contract). You get an exact quote for larger sites within 24 h, 7 days a week.'
     },
     {
       question: 'Ile kosztuje pozycjonowanie w AI (ChatGPT, Google)?',
@@ -372,7 +372,7 @@ export default function PricingClient() {
                 a pierwszy przycisk był wcześniej na 4. ekranie telefonu (pomiar 24.09.2026). */}
             <div className="hero-cta-row">
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_cennik">
-                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h on business days')}{' '}<span aria-hidden="true">→</span>
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h, 7\u00a0dni w\u00a0tygodniu') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h, 7\u00a0days a\u00a0week')}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_cennik_tel">
                 {lang === 'pl' ? 'Zadzwoń: 518 815 055' : 'Call: +48 518 815 055'}
@@ -623,7 +623,7 @@ export default function PricingClient() {
             </div>
             {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_cennik_1">
-              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h on business days')}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h, 7\u00a0dni w\u00a0tygodniu') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h, 7\u00a0days a\u00a0week')}
             </a>
           </div>
         </div>

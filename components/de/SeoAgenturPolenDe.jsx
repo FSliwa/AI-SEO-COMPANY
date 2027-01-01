@@ -84,13 +84,13 @@ export default function SeoAgenturPolenDe() {
               <h2 lang="de">Ihr Ansprechpartner in Warschau</h2>
             </div>
             <div>
-        <Absatz>AI SEO COMPANY ist eine Marke der AI SIGNALS COMPANY Prosta Spółka Akcyjna mit Sitz in Warschau. Auf Anfragen antworten wir innerhalb von 24 Stunden an Werktagen, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut. {maWersjeDe('/o-nas') ? <>Mehr über das Team lesen Sie unter <Link href="/o-nas" style={LINK}>Über uns</Link>.</> : null}</Absatz>
+        <Absatz>AI SEO COMPANY ist eine Marke der AI SIGNALS COMPANY Prosta Spółka Akcyjna mit Sitz in Warschau. Auf Anfragen antworten wir innerhalb von 24 Stunden an 7 Tagen die Woche, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut. {maWersjeDe('/o-nas') ? <>Mehr über das Team lesen Sie unter <Link href="/o-nas" style={LINK}>Über uns</Link>.</> : null}</Absatz>
         <Unterueberschrift>Preise in Euro</Unterueberschrift>
         <Absatz style={{ marginBottom: 0 }}>Für Polen gelten dieselben Pakete wie für alle Kunden, alle Preise netto in Euro. Die Pakete im Überblick finden Sie direkt unten.</Absatz>
             </div>
           </div>
         </Pas>
-      <CtaZeile text={'Unverbindlich anfragen\u00a0- Antwort in 24\u00a0Stunden an Werktagen'} />
+      <CtaZeile text={'Unverbindlich anfragen\u00a0- Antwort in 24\u00a0Stunden an 7 Tagen die Woche'} />
 
       <Preise />
       <Faq eintraege={POLEN_FAQ} titel="Häufige Fragen zu SEO in Polen" />

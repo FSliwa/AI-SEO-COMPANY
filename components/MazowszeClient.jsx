@@ -263,7 +263,7 @@ export default function MazowszeClient() {
         przyciski={(
           <>
             <a href={kontakt} className="hero-btn-primary" data-cta="mazowsze_hero" data-plan="standard">
-              {en ? zPodpisem('Get Proposal', 'Free regional SEO quote within 24 h on business days') : zPodpisem('Wyceń projekt', 'Zamów bezpłatną wycenę dla firmy z Mazowsza')}{' '}<span aria-hidden="true">→</span>
+              {en ? zPodpisem('Get Proposal', 'Free regional SEO quote within 24 h, 7\u00a0days a\u00a0week') : zPodpisem('Wyceń projekt', 'Zamów bezpłatną wycenę dla firmy z Mazowsza')}{' '}<span aria-hidden="true">→</span>
             </a>
             <a href={en ? '#verified-results' : '#wyniki-gsc'} className="hero-btn-secondary" data-cta="mazowsze_wyniki">
               {en ? 'See verified Search Console results' : 'Zobacz zweryfikowane wyniki z Search Console'}

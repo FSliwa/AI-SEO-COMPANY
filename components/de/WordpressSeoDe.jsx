@@ -117,7 +117,7 @@ export default function WordpressSeoDe() {
           </div>
         </Pas>
 
-        <CtaZeile text="WordPress-Audit & Angebot in 24 Std. an Werktagen" />
+        <CtaZeile text="WordPress-Audit & Angebot in 24 Std. an 7 Tagen die Woche" />
 
         <Pas ton="brzoskwinia" id="wordpress-oder-nextjs">
           <Glowa lang="de" tag="Plattformwahl" tytul="Ehrliche Abwägung: WordPress optimieren oder im Booster Pack auf Next.js wechseln?" />

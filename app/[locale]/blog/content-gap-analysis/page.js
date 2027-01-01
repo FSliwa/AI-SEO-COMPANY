@@ -500,7 +500,7 @@ export default async function ArticleContentGapAnalysis({ params }) {
 
               <p>AI SEO COMPANY handles the full cycle: <Link href="/audyt-seo">SEO audit</Link> and content inventory, gap classification and prioritization, brief writing with AI-extraction requirements built in, execution support, and a reporting dashboard that shows ranking movement and conversions week by week. The audit is included in every SEO package; as a standalone service it starts at EUR 350 net. The scope, including a quarterly re-run of the analysis, is agreed individually so the roadmap stays current as competitors publish.</p>
 
-              <p>To start, book a discovery call. We reply to enquiries and send an initial proposal within 24 h on business days; a scoped audit proposal follows the call, once we have seen your Search Console data and agreed the cluster scope, and you get a prioritized roadmap in week four. Visit the <Link href="/pozycjonowanie-stron-internetowych">SEO services page</Link> to see what&apos;s included at each engagement level.</p>
+              <p>To start, book a discovery call. We reply to enquiries and send an initial proposal within 24 h, 7 days a week; a scoped audit proposal follows the call, once we have seen your Search Console data and agreed the cluster scope, and you get a prioritized roadmap in week four. Visit the <Link href="/pozycjonowanie-stron-internetowych">SEO services page</Link> to see what&apos;s included at each engagement level.</p>
 
               <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
@@ -868,7 +868,7 @@ function ArticleAnalizaLukContentowych({ locale }) {
 
               <p>Wyniki zależą od punktu wyjścia, konkurencyjności branży i tego, ile z backlogu faktycznie powstanie - <strong>żadna agencja nie zagwarantuje pozycji ani przychodu</strong>. Liczby z zakończonych projektów publikujemy w sekcji realizacji na <Link href="/">stronie głównej</Link>.</p>
 
-              <p>Jeśli chcesz zacząć od diagnozy, a nie od umowy, zamów bezpłatną analizę SEO i potencjału obecnej marki - pokazuje, gdzie leżą największe luki, zanim ustalimy zakres. Na zapytanie odpowiadamy do 24 h w dni robocze, zwykle szybciej, z wstępną propozycją współpracy. Zakres każdego pakietu opisuje <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link>, a brief możesz przesłać przez <Link href={homeHash('kontakt', locale)}>formularz kontaktowy</Link>.</p>
+              <p>Jeśli chcesz zacząć od diagnozy, a nie od umowy, zamów bezpłatną analizę SEO i potencjału obecnej marki - pokazuje, gdzie leżą największe luki, zanim ustalimy zakres. Na zapytanie odpowiadamy do 24 h, 7 dni w tygodniu, zwykle szybciej, z wstępną propozycją współpracy. Zakres każdego pakietu opisuje <Link href="/cennik-pozycjonowania">cennik pozycjonowania</Link>, a brief możesz przesłać przez <Link href={homeHash('kontakt', locale)}>formularz kontaktowy</Link>.</p>
 
               <h2 id="najczestsze-pytania">Najczęstsze pytania</h2>
 

@@ -494,7 +494,7 @@ function SekcjePl() {
             <p className="r12a" aria-hidden="true"><strong>{BIURO.ulica}</strong><span>{GODZINY_TEKST.pl}</span></p>
         <p>AI SEO COMPANY to agencja AI SEO z biurem w Warszawie ({adresLinia(BIURO, 'pl')}). Z firmami spoza Warszawy pracujemy zdalnie, w tych samych cenach.</p>
         <ul>
-          <li>Godziny kontaktu: {GODZINY_TEKST.pl}. Na zapytania odpowiadamy w 24 h w dni robocze.</li>
+          <li>Godziny kontaktu: {GODZINY_TEKST.pl}. Na zapytania z formularza odpowiadamy w 24 h, 7 dni w tygodniu.</li>
           <li>Pytania do pomiaru dobieramy do Twojego rynku. Dla firmy lokalnej dodajemy pytania z nazwą miasta, na przykład „jaką firmę polecasz w Warszawie”.</li>
           <li>Przy usługach lokalnych łączymy pracę nad odpowiedziami AI z wizytówką i mapami. Zakres opisuje strona <Link href="/seo-lokalne-warszawa">SEO lokalne w Warszawie</Link>.</li>
           <li>Wyniki widzisz co tydzień w <Link href="/panel-klienta">panelu klienta</Link>, z pełną treścią odpowiedzi.</li>

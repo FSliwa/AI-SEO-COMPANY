@@ -356,7 +356,7 @@ export default async function ArtykulGoogleAiMode({ params }) {
               ))}
 
               <p>
-                Chcesz wiedzieć, czy Twoja strona spełnia warunki cytowania w AI Mode? W ramach usługi <Link href="/audyt-seo">audyt SEO strony internetowej</Link> sprawdzimy indeksowanie, ustawienia fragmentów i strukturę treści. <a href="#kontakt">Skontaktuj się z nami</a>, odpowiadamy w 24 h w dni robocze.
+                Chcesz wiedzieć, czy Twoja strona spełnia warunki cytowania w AI Mode? W ramach usługi <Link href="/audyt-seo">audyt SEO strony internetowej</Link> sprawdzimy indeksowanie, ustawienia fragmentów i strukturę treści. <a href="#kontakt">Skontaktuj się z nami</a>, odpowiadamy w 24 h, 7 dni w tygodniu.
               </p>
 
               <Zrodla zrodla={ZRODLA} />

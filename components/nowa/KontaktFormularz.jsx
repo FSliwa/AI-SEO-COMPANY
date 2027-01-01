@@ -330,9 +330,9 @@ export default function KontaktFormularz() {
             {!formSubmitted && (
               <p className="nk-obietnica">
                 {t3(
-                  'Bez handlowca - odpowiada specjalista SEO w\u00A024\u00A0h w dni robocze\u00A0· bezpłatna wycena',
-                  'No sales rep - an SEO specialist replies within 24\u00A0h on business days\u00A0· free quote',
-                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in 24\u00A0Std. an Werktagen\u00A0· kostenloses Angebot'
+                  'Bez handlowca - odpowiada specjalista SEO w\u00A024\u00A0h, 7 dni w tygodniu\u00A0· bezpłatna wycena',
+                  'No sales rep - an SEO specialist replies within 24\u00A0h, 7 days a week\u00A0· free quote',
+                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in 24\u00A0Std. an 7 Tagen die Woche\u00A0· kostenloses Angebot'
                 )}
               </p>
             )}
@@ -342,7 +342,7 @@ export default function KontaktFormularz() {
                 {formSubmitted && (
                   <div ref={sukcesRef} tabIndex={-1} className="nk-sukces">
                     <span className="nk-sukces-znak" aria-hidden="true"><Ikona nazwa="ptaszek" /></span>
-                    <p>{tr(lang, 'Dziękujemy! Twoje zapytanie zostało wysłane. Odpowiemy w ciągu 24 h w dni robocze, zwykle szybciej.', 'Thank you! Your request has been received. We reply within 24 h on business days, usually sooner.')}</p>
+                    <p>{tr(lang, 'Dziękujemy! Twoje zapytanie zostało wysłane. Odpowiemy w ciągu 24 h, 7 dni w tygodniu, zwykle szybciej.', 'Thank you! Your request has been received. We reply within 24 h, 7 days a week, usually sooner.')}</p>
                   </div>
                 )}
               </div>
@@ -548,7 +548,7 @@ export default function KontaktFormularz() {
             {/* „Co dalej” pod przyciskiem - to samo zdanie, które obiecują
                 nagłówki reklam („Bezpłatna wycena w 24 h”, „bez handlowca”). */}
             <p className="nk-potem">
-              {tr(lang, 'Odpowiadamy w 24 h w dni robocze. Bez handlowca - odpisuje osoba, która robi SEO.', 'We reply within 24 h on business days. No sales rep - you hear from the person doing the SEO.')}
+              {tr(lang, 'Odpowiadamy w 24 h, 7 dni w tygodniu. Bez handlowca - odpisuje osoba, która robi SEO.', 'We reply within 24 h, 7 days a week. No sales rep - you hear from the person doing the SEO.')}
             </p>
             </div>
             </form>

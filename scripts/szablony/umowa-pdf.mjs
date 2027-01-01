@@ -167,7 +167,7 @@ const DOKUMENTY = [
         ['Panel CMS / Hosting / Cloudflare / 2FA', 'Osobne konto imienne dla agencji, kopia zapasowa i umowa RODO art. 28'],
       ],
       stopkaLinie: [
-        'Opracowanie: AI SEO COMPANY (www.ai-seo-company.pl) · Bezpłatny przegląd projektu umowy innej agencji w 24 h robocze: kontakt@ai-seo-company.pl · tel. +48 518 815 055',
+        'Opracowanie: AI SEO COMPANY (www.ai-seo-company.pl) · Bezpłatny przegląd projektu umowy innej agencji w 24 h, 7 dni w tygodniu: kontakt@ai-seo-company.pl · tel. +48 518 815 055',
         'AI SIGNALS COMPANY Prosta Spółka Akcyjna, ul. Grzybowska 12/14 lok. B-3, 00-132 Warszawa · Biuro: ul. Grzybowska 5A, 00-132 Warszawa · KRS 0001239983 (Sąd Rejonowy dla m.st. Warszawy w Warszawie, XII Wydział Gospodarczy Krajowego Rejestru Sądowego) · NIP 5253090237 · REGON 544761611 · Kapitał akcyjny: 100 000,00 zł.',
       ],
     },
@@ -243,7 +243,7 @@ const DOKUMENTY = [
         ['CMS / Shop / Hosting & AVV (Art. 28 DSGVO)', 'Eigener Agentur-Account mit 2FA + abgeschlossener AV-Vertrag'],
       ],
       stopkaLinie: [
-        'Herausgeber: AI SEO COMPANY (www.ai-seo-company.pl/de) · Kostenlose Zweitmeinung zu vorliegenden SEO-Angeboten innerhalb von 24 Werktagsstunden: kontakt@ai-seo-company.pl · Tel. +48 518 815 055',
+        'Herausgeber: AI SEO COMPANY (www.ai-seo-company.pl/de) · Kostenlose Zweitmeinung zu vorliegenden SEO-Angeboten innerhalb von 24 Stunden an 7 Tagen die Woche: kontakt@ai-seo-company.pl · Tel. +48 518 815 055',
         'AI SIGNALS COMPANY Prosta Spółka Akcyjna, Sitz: ul. Grzybowska 12/14 lok. B-3, 00-132 Warschau, Polen · Büro: ul. Grzybowska 5A, 00-132 Warschau · KRS 0001239983 (Sąd Rejonowy dla m.st. Warszawy w Warszawie, XII Wydział Gospodarczy Krajowego Rejestru Sądowego) · Steuernummer (NIP) 5253090237 · REGON 544761611 · Aktienkapital: 100.000,00 PLN.',
       ],
     },

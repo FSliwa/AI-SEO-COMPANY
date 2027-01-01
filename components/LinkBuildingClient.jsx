@@ -201,7 +201,7 @@ export default function LinkBuildingClient({ faqData }) {
 <div>
 <div className="um-przycisk">
               <a href={kontakt} className="btn btn-primary" data-cta="service_cena_link_building" data-plan="standard">
-                {en ? zPodpisem('Get Proposal', 'Ask about the package - reply within 24 h on business days') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h w dni robocze</>)}
+                {en ? zPodpisem('Get Proposal', 'Ask about the package - reply within 24 h, 7\u00a0days a\u00a0week') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h, 7{'\u00a0'}dni w{'\u00a0'}tygodniu</>)}
               </a>
             </div>
 </div>
@@ -308,8 +308,8 @@ export default function LinkBuildingClient({ faqData }) {
 
       <R12Koniec href={kontakt} cta="service_bottom_link_building" przycisk={en ? zPodpisem('Get Proposal', 'Ask about link building') : zPodpisem('Wyceń projekt', 'Zapytaj o link building')}>
         {en
-          ? 'Want to know which links your site is missing? Send us the address and we will reply within 24 hours on business days.'
-          : 'Chcesz wiedzieć, jakich linków brakuje Twojej stronie? Wyślij adres, a odpowiemy w ciągu 24 godzin w dni robocze.'}
+          ? 'Want to know which links your site is missing? Send us the address and we will reply within 24 hours, 7 days a week.'
+          : 'Chcesz wiedzieć, jakich linków brakuje Twojej stronie? Wyślij adres, a odpowiemy w ciągu 24 godzin, 7 dni w tygodniu.'}
       </R12Koniec>
 
       <Contact />

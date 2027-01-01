@@ -36,7 +36,7 @@ export default function Kontakt({ lang, isMainContent = false, dane = true }) {
         <div className="nk-lista">
           <p className="nk-lista-tytul">{t3('Co dostajesz po wysłaniu', 'What you get after sending', 'Was Sie nach dem Absenden erhalten')}</p>
           <ul>
-            <li>{t3('Konkretną wycenę i plan priorytetów w ≤\u00A024\u00A0h w dni robocze', 'Clear quote and priority roadmap within ≤\u00A024\u00A0h on business days', 'Konkretes Angebot und Prioritätenplan in ≤\u00A024\u00A0Std. an Werktagen')}</li>
+            <li>{t3('Konkretną wycenę i plan priorytetów w ≤\u00A024\u00A0h, 7 dni w tygodniu', 'Clear quote and priority roadmap within ≤\u00A024\u00A0h, 7 days a week', 'Konkretes Angebot und Prioritätenplan in ≤\u00A024\u00A0Std. an 7 Tagen die Woche')}</li>
             <li>{t3('Szybki przegląd błędów indeksacji, fraz i widoczności w AI Twojej domeny', 'Quick review of indexation issues, keywords and AI visibility for your domain', 'Schnellprüfung von Indexierungsfehlern, Keywords und KI-Sichtbarkeit Ihrer Domain')}</li>
             <li>{t3('Odpowiedź bezpośrednio od specjalisty SEO prowadzącego projekt - bez handlowca', 'Direct reply from the SEO specialist running the work - no sales rep', 'Antwort direkt vom betreuenden SEO-Spezialisten - ohne Vertrieb')}</li>
           </ul>
@@ -62,7 +62,7 @@ export default function Kontakt({ lang, isMainContent = false, dane = true }) {
           <div><dt>E-mail</dt><dd><a href="mailto:kontakt@ai-seo-company.pl" data-cta="contact">kontakt@ai-seo-company.pl</a></dd></div>
           <div><dt>{tr(lang, 'Godziny otwarcia:', 'Opening hours:').replace(/:$/, '')}</dt><dd>{bezLamania(GODZINY_TEKST[lang])}</dd></div>
           <div><dt>NIP</dt><dd>5253090237</dd></div>
-          <div><dt>{tr(lang, 'Czas odpowiedzi:', 'Response Time:').replace(/:$/, '')}</dt><dd>{tr(lang, 'Do 24 h w dni robocze, zwykle szybciej', 'Within 24 h on business days, usually sooner')}</dd></div>
+          <div><dt>{tr(lang, 'Czas odpowiedzi:', 'Response Time:').replace(/:$/, '')}</dt><dd>{tr(lang, 'Do 24 h, 7 dni w tygodniu, zwykle szybciej', 'Within 24 h, 7 days a week, usually sooner')}</dd></div>
         </dl>}
       </div>
     </Tag>

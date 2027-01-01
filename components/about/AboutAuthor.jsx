@@ -80,7 +80,7 @@ export default function AboutAuthor() {
                   <span className="rs-zdanie">Filip Śliwa is the CEO and an SEO specialist at AI SEO COMPANY and the author of the guides on our blog.</span> He works on technical SEO, local visibility and analytics for B2B companies: audits, indexing, Core Web Vitals, Google Business Profile and enquiry tracking.
                 </p>
                 <p>
-                  <span className="rs-zdanie">We work without salespeople: we reply to messages within 24 hours on working days, and the reply comes from the person who does the SEO on your site.</span> What we did is visible in the <Link href="/panel-klienta" className="rs-link">client portal</Link>: a dated work log, plain-language site changes and the list of links we earned.
+                  <span className="rs-zdanie">We work without salespeople: we reply to messages within 24 hours, 7 days a week, and the reply comes from the person who does the SEO on your site.</span> What we did is visible in the <Link href="/panel-klienta" className="rs-link">client portal</Link>: a dated work log, plain-language site changes and the list of links we earned.
                 </p>
                 <p>
                   <span className="rs-zdanie">We test every method on ai-seo-company.pl first: page architecture built around keyword groups, Polish and English versions linked with hreflang, and structured data.</span> We show results as data, not claims: the <Link href="/#portfolio" className="rs-link">portfolio on our home page</Link> has Google Search Console screenshots with the measurement window for each project.
@@ -92,7 +92,7 @@ export default function AboutAuthor() {
                   <span className="rs-zdanie">Filip Śliwa jest prezesem i specjalistą SEO w AI SEO COMPANY oraz autorem poradników publikowanych na naszym blogu.</span> Zajmuje się technicznym SEO, widocznością lokalną i analityką dla firm B2B: audytami, indeksacją, Core Web Vitals, Profilem Firmy w Google i konfiguracją pomiaru zapytań.
                 </p>
                 <p>
-                  <span className="rs-zdanie">Pracujemy bez handlowców: na wiadomości odpowiadamy w ciągu 24 godzin w dni robocze, a odpisuje osoba, która robi SEO na Twojej stronie.</span> To, co zrobiliśmy, widzisz w <Link href="/panel-klienta" className="rs-link">panelu klienta</Link>: dziennik prac z datami, opisy zmian na stronie i listę zdobytych linków.
+                  <span className="rs-zdanie">Pracujemy bez handlowców: na wiadomości odpowiadamy w ciągu 24 godzin, 7 dni w tygodniu, a odpisuje osoba, która robi SEO na Twojej stronie.</span> To, co zrobiliśmy, widzisz w <Link href="/panel-klienta" className="rs-link">panelu klienta</Link>: dziennik prac z datami, opisy zmian na stronie i listę zdobytych linków.
                 </p>
                 <p>
                   <span className="rs-zdanie">Każdą metodę najpierw sprawdzamy na ai-seo-company.pl: architekturę stron pod grupy fraz, wersję polską i angielską połączone tagami hreflang oraz dane strukturalne.</span> Wyniki pokazujemy na danych, nie na deklaracjach. Zestawienie sześciu domen z 2026 roku, czterech klientów i dwóch naszych projektów, z kliknięciami i wyświetleniami z Google Search Console oraz oknem pomiaru przy każdej liczbie, znajdziesz we wpisie o <Link href="/blog/wyniki-wdrozen-seo-2026" className="rs-link">wynikach wdrożeń SEO w 2026 roku</Link>. Nie publikujemy danych sprzedażowych klientów, tylko widoczność, którą sprawdzisz sam.

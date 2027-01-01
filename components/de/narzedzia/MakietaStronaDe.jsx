@@ -129,7 +129,7 @@ const FAQ_DE = [
   {
     id: 'was-kostet-die-umsetzung',
     question: 'Was kostet eine neue Unternehmenswebsite auf Basis des Mockups?',
-    answer: `Das Mockup selbst ist kostenlos. Eine individuell programmierte Next.js-Unternehmenswebsite inklusive technischem SEO und 301-Migration realisieren wir ab ${eur(CENY.strona.eur)} netto zum Festpreis oder für 0 € Einmalkosten im Paket Booster Pack (${eur(CENY.boosterPack.eur)} netto/Monat, Mindestlaufzeit ${CENY.boosterPack.umowaMiesiecy} Monate). Ein verbindliches Angebot erhalten Sie werktags innerhalb von 24 Stunden.`,
+    answer: `Das Mockup selbst ist kostenlos. Eine individuell programmierte Next.js-Unternehmenswebsite inklusive technischem SEO und 301-Migration realisieren wir ab ${eur(CENY.strona.eur)} netto zum Festpreis oder für 0 € Einmalkosten im Paket Booster Pack (${eur(CENY.boosterPack.eur)} netto/Monat, Mindestlaufzeit ${CENY.boosterPack.umowaMiesiecy} Monate). Ein verbindliches Angebot erhalten Sie an 7 Tagen die Woche innerhalb von 24 Stunden.`,
   },
 ];
 

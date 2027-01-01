@@ -650,7 +650,7 @@ export default function WizytowkaClient({ faqData }) {
             )}
             <div className="um-przycisk">
               <a href={kontakt} className="btn btn-primary" data-cta="service_cena_wizytowka" data-plan="standard">
-                {en ? zPodpisem('Get Proposal', 'Ask about the package with profile management - reply within 24 h on business days') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet z wizytówką - odpowiedź w{' '}24{' '}h w dni robocze</>)}
+                {en ? zPodpisem('Get Proposal', 'Ask about the package with profile management - reply within 24 h, 7\u00a0days a\u00a0week') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet z wizytówką - odpowiedź w{' '}24{' '}h, 7{'\u00a0'}dni w{'\u00a0'}tygodniu</>)}
               </a>
             </div>
 </div>
@@ -786,8 +786,8 @@ export default function WizytowkaClient({ faqData }) {
       {/* CTA przed formularzem: pakiet SEO Standard wybrany w formularzu (data-plan). */}
       <R12Koniec href={kontakt} cta="service_bottom_wizytowka" przycisk={en ? zPodpisem('Get Proposal', 'Ask about the package with profile management') : zPodpisem('Wyceń projekt', 'Zapytaj o pakiet z wizytówką')}>
         {en
-          ? 'Want more customers nearby to find you in Maps? Tell us what you do and where, and we will reply within 24 hours on business days.'
-          : 'Chcesz, żeby klienci z okolicy częściej znajdowali Cię w Mapach? Napisz, czym się zajmujesz i gdzie, a odpowiemy w ciągu 24 godzin w dni robocze.'}
+          ? 'Want more customers nearby to find you in Maps? Tell us what you do and where, and we will reply within 24 hours, 7 days a week.'
+          : 'Chcesz, żeby klienci z okolicy częściej znajdowali Cię w Mapach? Napisz, czym się zajmujesz i gdzie, a odpowiemy w ciągu 24 godzin, 7 dni w tygodniu.'}
       </R12Koniec>
 
       <Contact />

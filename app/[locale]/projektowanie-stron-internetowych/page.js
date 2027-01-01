@@ -35,8 +35,8 @@ const faqWebDesign = [
   {
     question: 'Ile kosztuje projektowanie strony internetowej?',
     questionEn: 'How much does a website cost?',
-    answer: 'Strona firmowa w Next.js kosztuje od 5 900 zł netto. Cena zależy od liczby podstron, integracji (CRM, płatności) i treści do przygotowania. Stronę możesz też dostać w Booster Pack: nowa strona i pozycjonowanie w abonamencie od 2 500 zł netto miesięcznie przy umowie na minimum 3 miesiące. Wycenę dostajesz w 24 h w dni robocze.',
-    answerEn: 'A Next.js company website starts at €1,400 net. The price depends on the number of pages, integrations (CRM, payments) and the content to prepare. You can also get the website in the Booster Pack: a new website and SEO for a monthly fee from €590 net with a minimum 3-month contract. You get a quote within 24 h on business days.'
+    answer: 'Strona firmowa w Next.js kosztuje od 5 900 zł netto. Cena zależy od liczby podstron, integracji (CRM, płatności) i treści do przygotowania. Stronę możesz też dostać w Booster Pack: nowa strona i pozycjonowanie w abonamencie od 2 500 zł netto miesięcznie przy umowie na minimum 3 miesiące. Wycenę dostajesz w 24 h, 7 dni w tygodniu.',
+    answerEn: 'A Next.js company website starts at €1,400 net. The price depends on the number of pages, integrations (CRM, payments) and the content to prepare. You can also get the website in the Booster Pack: a new website and SEO for a monthly fee from €590 net with a minimum 3-month contract. You get a quote within 24 h, 7 days a week.'
   },
   {
     question: 'Dlaczego strony w Next.js ładują się szybciej niż WordPress?',

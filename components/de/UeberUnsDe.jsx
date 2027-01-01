@@ -89,7 +89,7 @@ export default function UeberUnsDe() {
           </div>
           <div className="om-autor-tekst">
         <p lang="de"><span className="rs-zdanie">Filip Śliwa ist CEO und SEO-Spezialist bei AI SEO COMPANY sowie Autor der Ratgeber auf unserem Blog (polnisch und englisch).</span> Er arbeitet an technischem SEO, lokaler Sichtbarkeit und Analytik für B2B-Unternehmen: Audits, Indexierung, Core Web Vitals, Google Unternehmensprofil und die Einrichtung der Anfragemessung.</p>
-        <p lang="de"><span className="rs-zdanie">Wir arbeiten ohne Vertriebsmitarbeiter: Auf Nachrichten antworten wir innerhalb von 24 Stunden an Werktagen, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut.</span> Was wir getan haben, sehen Sie im Kundenportal: ein Arbeitsprotokoll mit Datum, verständliche Beschreibungen der Änderungen an der Website und die Liste der gewonnenen Links.</p>
+        <p lang="de"><span className="rs-zdanie">Wir arbeiten ohne Vertriebsmitarbeiter: Auf Nachrichten antworten wir innerhalb von 24 Stunden an 7 Tagen die Woche, und die Antwort kommt von der Person, die das SEO Ihrer Website betreut.</span> Was wir getan haben, sehen Sie im Kundenportal: ein Arbeitsprotokoll mit Datum, verständliche Beschreibungen der Änderungen an der Website und die Liste der gewonnenen Links.</p>
         <p lang="de"><span className="rs-zdanie">Jede Methode erproben wir zuerst auf ai-seo-company.pl: eine Seitenarchitektur nach Keyword-Gruppen, polnische, englische und deutsche Version, verknüpft über hreflang, und strukturierte Daten.</span> Ergebnisse zeigen wir als Daten, nicht als Behauptungen: Die Referenzen auf unserer Startseite enthalten Screenshots aus der Google Search Console mit dem Messzeitraum jedes Projekts. Verkaufsdaten unserer Kunden veröffentlichen wir nicht, nur die Sichtbarkeit, die Sie selbst nachprüfen können.</p>
             <p lang="de" className="rs-kontakt">
               <span className="rs-etykieta">Kontakt: </span>
@@ -130,7 +130,7 @@ export default function UeberUnsDe() {
             ['REGON', FIRMA.regon],
             ['Telefon', <a key="t" href={KONTAKT.telHref} style={{ textDecoration: 'underline' }}>{KONTAKT.tel}</a>],
             ['E-Mail', <a key="m" href={`mailto:${KONTAKT.mail}`} style={{ textDecoration: 'underline' }}>{KONTAKT.mail}</a>],
-            ['Erreichbarkeit', 'Montag bis Samstag, 7 bis 23 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an Werktagen, meist schneller'],
+            ['Erreichbarkeit', 'Montag bis Samstag, 7 bis 23 Uhr (MEZ); Antwort auf Anfragen innerhalb von 24 Stunden an 7 Tagen die Woche, meist schneller'],
           ]}
         />
       </Abschnitt>

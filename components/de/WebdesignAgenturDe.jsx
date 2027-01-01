@@ -83,7 +83,7 @@ export default function WebdesignAgenturDe() {
           items={WD_LEISTUNGEN}
         />
 
-        <CtaZeile text="Unverbindliches Angebot innerhalb von 24 Stunden an Werktagen" />
+        <CtaZeile text="Unverbindliches Angebot innerhalb von 24 Stunden an 7 Tagen die Woche" />
 
         <Abschnitt voll tag="Umzug" titel="Website Relaunch ohne vermeidbare Ranking-Verluste" id="relaunch">
           <Absatz>

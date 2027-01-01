@@ -176,7 +176,7 @@ export default function KundenportalDe() {
           </div>
         </section>
 
-        <CtaZeile text="Angebot inkl. 24/7-Kundenportal in 24 Std. an Werktagen" />
+        <CtaZeile text="Angebot inkl. 24/7-Kundenportal in 24 Std. an 7 Tagen die Woche" />
 
         <section id="vergleich" className="panel-de-sekcja" style={{ scrollMarginTop: '6.875rem' }}>
           <div className="container">

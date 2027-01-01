@@ -294,7 +294,7 @@ export default async function ArticleRodoNaStronieInternetowej({ params }) {
 
               <p>Sens tego podziału jest praktyczny: prawnik pracuje na liście faktycznie działających narzędzi zamiast na opisie z pamięci, a Ty nie płacisz za politykę, która i tak rozjedzie się z kodem.</p>
 
-              <p>Jeśli chcesz zacząć od diagnozy, zamów bezpłatną analizę SEO i potencjału obecnej marki - na zapytanie odpowiadamy do 24 h w dni robocze, zwykle szybciej, z wstępną propozycją współpracy. Formularz znajdziesz na <Link href={homeHash('kontakt', locale)}>stronie głównej</Link>.</p>
+              <p>Jeśli chcesz zacząć od diagnozy, zamów bezpłatną analizę SEO i potencjału obecnej marki - na zapytanie odpowiadamy do 24 h, 7 dni w tygodniu, zwykle szybciej, z wstępną propozycją współpracy. Formularz znajdziesz na <Link href={homeHash('kontakt', locale)}>stronie głównej</Link>.</p>
 
               <h2 id="najczesciej-zadawane-pytania">Najczęściej zadawane pytania</h2>
 

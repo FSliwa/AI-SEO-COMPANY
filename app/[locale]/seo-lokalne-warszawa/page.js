@@ -286,8 +286,8 @@ export default async function SeoLokalneWarszawaPage({ params }) {
               {/* Obietnice z nagłówków RSA w pierwszym ekranie. */}
               <ul className="r12-obietnice">
                 {(lang === 'pl'
-                  ? ['Wizytówka Google w cenie', 'Raport co miesiąc', 'Odpowiedź w 24 h w dni robocze']
-                  : ['Google Business Profile included', 'Monthly report', 'Reply within 24 h on business days']
+                  ? ['Wizytówka Google w cenie', 'Raport co miesiąc', 'Odpowiedź w 24 h, 7 dni w tygodniu']
+                  : ['Google Business Profile included', 'Monthly report', 'Reply within 24 h, 7 days a week']
                 ).map((o, i) => (
                   <li key={o} style={{ '--i': i }}>
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -370,7 +370,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
           />
           <div className="lb-cta">
             <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_1">
-              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24 h on business days')}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h, 7\u00a0dni w\u00a0tygodniu') : zPodpisem('Get Proposal', 'Reply within 24 h, 7\u00a0days a\u00a0week')}
             </a>
           </div>
         </Pas>
@@ -404,7 +404,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
             </p>
             <div className="lb-cta">
               <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_2">
-                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24 h on business days')}
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h, 7\u00a0dni w\u00a0tygodniu') : zPodpisem('Get Proposal', 'Reply within 24 h, 7\u00a0days a\u00a0week')}
               </a>
             </div>
           </div>

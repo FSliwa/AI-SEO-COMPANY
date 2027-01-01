@@ -69,7 +69,7 @@ export default function GoogleUnternehmensprofilDe() {
           kicker="Lokales SEO & Google Maps"
           h1={w?.h1 ?? 'Google Unternehmensprofil optimieren: Sichtbarkeit auf Google Maps'}
           lead="Wer eine Dienstleistung mit Ortsbezug sucht, entscheidet oft schon im dreiteiligen Kartenausschnitt (Local Pack) - noch vor dem ersten Klick auf eine organische Website. Wir optimieren Ihr Google Unternehmensprofil nachprüfbar über ein 49-Punkte-Kartenraster im 14-Tage-Takt."
-          cta={zPodpisem('Angebot anfragen', 'Antwort in 24\u00a0Std. an\u00a0Werktagen')}
+          cta={zPodpisem('Angebot anfragen', 'Antwort in 24\u00a0Std. an\u00a07\u00a0Tagen die\u00a0Woche')}
         />
 
         <Pas id="kurzantwort">
@@ -112,7 +112,7 @@ export default function GoogleUnternehmensprofilDe() {
           </ol>
         </Pas>
 
-        <CtaZeile text="Google Unternehmensprofil prüfen lassen - Angebot in 24 Std. an Werktagen" />
+        <CtaZeile text="Google Unternehmensprofil prüfen lassen - Angebot in 24 Std. an 7 Tagen die Woche" />
 
         <Pas ton="brzoskwinia" id="chatgpt-maps">
           <Glowa lang="de" tag="KI-Suche" tytul="Warum das Google Unternehmensprofil auch über ChatGPT-Empfehlungen entscheidet" />

@@ -161,7 +161,7 @@ const FAQ_MAKIETY = [
   { id: 'czy-ai-zmienia-tresc', question: 'Czy AI zmienia treść mojej strony?', answer: 'Model skraca i porządkuje teksty z Twojej strony i ma polecenie, żeby nie dopisywać liczb, opinii, nagród, cen ani nazw klientów, ale nie ma gwarancji, że zawsze się do niego zastosuje. Teksty do wdrożenia i tak warto przejrzeć, bo makieta pokazuje kierunek, a nie gotową treść.' },
   { id: 'czy-potrzebne-konto', question: 'Czy muszę zakładać konto albo podawać kartę?', answer: `Nie. Pierwszy ekran makiety widzisz bez rejestracji. Do całej makiety potrzebny jest tylko adres e-mail, na który wysyłamy link. Limit to ${MAKIETA.limitIp} makiety dziennie z jednego adresu IP.` },
   { id: 'co-ma-sie-poprawic', question: 'Co wpisać w polu „Co ma się poprawić?”', answer: 'Cel, który ma spełniać nowa strona, np. więcej telefonów od klientów, nowocześniejszy wygląd albo czytelniejsza oferta. Model bierze go pod uwagę przy układzie sekcji i wezwaniach do kontaktu. Pole jest opcjonalne.' },
-  { id: 'ile-kosztuje-nowa-strona', question: 'Ile kosztuje nowa strona według makiety?', answer: `Zależy od liczby podstron, integracji i treści. Stronę firmową w Next.js budujemy od ${cena('strona')} netto, a wycenę przygotujemy w 24 godziny w dni robocze. Zakres opisujemy na stronie <a href="/projektowanie-stron-internetowych">projektowania stron internetowych</a>.` },
+  { id: 'ile-kosztuje-nowa-strona', question: 'Ile kosztuje nowa strona według makiety?', answer: `Zależy od liczby podstron, integracji i treści. Stronę firmową w Next.js budujemy od ${cena('strona')} netto, a wycenę przygotujemy w 24 godziny, 7 dni w tygodniu. Zakres opisujemy na stronie <a href="/projektowanie-stron-internetowych">projektowania stron internetowych</a>.` },
 ];
 
 export function MakietaStrona({ locale = 'pl' } = {}) {
@@ -298,7 +298,7 @@ export function MakietaStrona({ locale = 'pl' } = {}) {
 
       <Sekcja id="co-dalej" tytul="Co dalej z makietą">
         <ul style={s.lista}>
-          <li><strong>Wdrożenie u nas:</strong> stronę firmową w Next.js budujemy od {cena('strona')} netto, z SEO, szybkością i przekierowaniami ze starych adresów. Wycenę dostajesz w 24 godziny w dni robocze. <Link href={projektowanie()} style={s.podkreslenie}>Zobacz, jak pracujemy przy projektowaniu stron internetowych</Link>.</li>
+          <li><strong>Wdrożenie u nas:</strong> stronę firmową w Next.js budujemy od {cena('strona')} netto, z SEO, szybkością i przekierowaniami ze starych adresów. Wycenę dostajesz w 24 godziny, 7 dni w tygodniu. <Link href={projektowanie()} style={s.podkreslenie}>Zobacz, jak pracujemy przy projektowaniu stron internetowych</Link>.</li>
           <li><strong>Wdrożenie z innym wykonawcą:</strong> link z maila działa 60 dni, więc możesz pokazać makietę programiście albo agencji.</li>
           <li><strong>Sam kierunek:</strong> użyj makiety jako punktu wyjścia do {BRIEF ? <Link href={BRIEF} style={s.podkreslenie}>briefu strony</Link> : 'briefu'}: zapisz, które sekcje zostają, czego brakuje i jakie zdjęcia trzeba przygotować.</li>
         </ul>
@@ -323,7 +323,7 @@ const FAQ_MAKIETY_EN = [
   { id: 'does-ai-change-my-content', question: 'Does the AI change my content?', answer: 'The model shortens and reorganises the copy from your website and is instructed not to add numbers, reviews, awards, prices or client names, but there is no guarantee it always follows that instruction. It is still worth reviewing the copy before launch, because the mockup shows a direction, not finished content.' },
   { id: 'do-i-need-an-account', question: 'Do I need an account or a credit card?', answer: `No. You see the first screen of the mockup without signing up. For the whole mockup you only need an email address, to which we send the link. The limit is ${MAKIETA.limitIp} mockups per day from one IP address.` },
   { id: 'what-language', question: 'What language is the mockup in?', answer: 'The same language as your website: a Polish website gets a Polish mockup and an English website an English one.' },
-  { id: 'how-much-does-a-new-website-cost', question: 'How much does a website redesign cost?', answer: `The mockup is free. The website redesign cost depends on the number of pages, integrations and content. We build a Next.js company website from ${cena('strona', 'en')} net and prepare a quote within 24 hours on business days. The scope is described on our <a href="/en/web-design">web design</a> page.` },
+  { id: 'how-much-does-a-new-website-cost', question: 'How much does a website redesign cost?', answer: `The mockup is free. The website redesign cost depends on the number of pages, integrations and content. We build a Next.js company website from ${cena('strona', 'en')} net and prepare a quote within 24 hours, 7 days a week. The scope is described on our <a href="/en/web-design">web design</a> page.` },
 ];
 
 function MakietaEn() {
@@ -461,7 +461,7 @@ function MakietaEn() {
 
       <Sekcja id="next-steps" tytul="What to do with the mockup next">
         <ul style={s.lista}>
-          <li><strong>Build it with us:</strong> we build a Next.js company website from {cena('strona', 'en')} net, with SEO, speed and redirects from your old URLs. You get a quote within 24 hours on business days. <Link href={projektowanie()} style={s.podkreslenie}>See how we approach web design</Link>.</li>
+          <li><strong>Build it with us:</strong> we build a Next.js company website from {cena('strona', 'en')} net, with SEO, speed and redirects from your old URLs. You get a quote within 24 hours, 7 days a week. <Link href={projektowanie()} style={s.podkreslenie}>See how we approach web design</Link>.</li>
           <li><strong>Build it with someone else:</strong> the link in the email works for 60 days, so you can show the mockup to a developer or an agency.</li>
           <li><strong>Use it as a direction:</strong> treat the mockup as the starting point of a {BRIEF ? <Link href={BRIEF} style={s.podkreslenie}>website brief</Link> : 'brief'}: note which sections stay, what is missing and which photos you need.</li>
         </ul>

@@ -376,7 +376,7 @@ export default function KalkulatorStronaDe() {
       <section aria-labelledby="seo-rechner-kontakt" className={`${st.sekcja} ${st.sekcjaKarta}`} style={{ ...s.sekcja, ...s.karta, display: 'grid', gap: '1rem' }}>
         <h2 id="seo-rechner-kontakt" style={{ ...s.h2, marginBottom: 0 }}>Wollen Sie prüfen, wie realistisch die Top 3 für Ihre Haupt-Keywords sind?</h2>
         <p style={{ ...s.akapit, margin: 0 }}>
-          Schicken Sie uns Ihre Domain und 3 bis 5 Leistungen oder Produktkategorien. Wir gleichen Suchvolumen, Wettbewerb und technische Hürden ab und melden uns werktags innerhalb von 24 Stunden mit einer ehrlichen Einschätzung, ob und mit welchem Paket sich SEO für Sie rechnet.
+          Schicken Sie uns Ihre Domain und 3 bis 5 Leistungen oder Produktkategorien. Wir gleichen Suchvolumen, Wettbewerb und technische Hürden ab und melden uns an 7 Tagen die Woche innerhalb von 24 Stunden mit einer ehrlichen Einschätzung, ob und mit welchem Paket sich SEO für Sie rechnet.
         </p>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <Link href={kontaktHref} className="btn btn-primary" data-cta="kalkulator_de_kontakt">Kostenlose Einschätzung anfragen</Link>
