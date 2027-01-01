@@ -201,7 +201,7 @@ export default function LinkBuildingClient({ faqData }) {
 <div>
 <div className="um-przycisk">
               <a href={kontakt} className="btn btn-primary" data-cta="service_cena_link_building" data-plan="standard">
-                {en ? zPodpisem('Get Proposal', 'Ask about the package - reply within 24 h') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h</>)}
+                {en ? zPodpisem('Get Proposal', 'Ask about the package - reply within 24 h on business days') : zPodpisem('Wyceń projekt', <>Zapytaj o pakiet - odpowiedź w{' '}24{' '}h w dni robocze</>)}
               </a>
             </div>
 </div>

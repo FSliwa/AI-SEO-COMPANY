@@ -6,7 +6,8 @@
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  /* data-plynnie nadaje lib/skok.js, gdy strona już stoi: wejście z adresem #sekcja ma być zwykłym skokiem. */
+  @media (prefers-reduced-motion: no-preference) { html[data-plynnie] { scroll-behavior: smooth; } }
   body { min-height: 100svh; }
   img, svg, video { display: block; max-width: 100%; }
   img { height: auto; }

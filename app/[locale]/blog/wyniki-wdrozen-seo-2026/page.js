@@ -53,10 +53,10 @@ export default async function ArtykulWynikiWdrozen({ params }) {
   const tocItems = [
     { id: 'metodologia', title: 'Metodologia: skąd pochodzą liczby i jak je czytać' },
     { id: 'zbiorczo', title: 'Wyniki zbiorczo: sześć domen w jednej tabeli' },
-    { id: 'staniax', title: 'Staniax: z zerowej widoczności do 152 kliknięć' },
+    { id: 'staniax', title: 'Staniax: ze 152 do 510 kliknięć na kwartał' },
     { id: 'madame-thai', title: 'Madame Thai: 187 kliknięć dla lokalnej restauracji' },
     { id: 'ase-bot', title: 'ASE-BOT: 7,71 tys. wyświetleń w konkurencyjnej niszy' },
-    { id: 'tql', title: 'TQL: pierwsze pozycje w 18 dni od startu' },
+    { id: 'tql', title: 'TQL: pierwsze wyświetlenia w 18 dni od startu' },
     { id: 'stefbud', title: 'STEF-BUD: 219 kliknięć i wysoka widoczność B2B' },
     { id: 'ai-seo-company', title: 'Nasza własna domena: laboratorium metod' },
     { id: 'wnioski', title: 'Co z tych danych wynika dla Twojej strony' },
@@ -119,7 +119,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
                     <tr>
                       <td>staniax.pl</td>
                       <td>metalizacja próżniowa (B2B, produkcja)</td>
-                      <td>3 miesiące</td>
+                      <td>3 miesiące (22.05-21.08.2026)</td>
                       <td>152 kliknięcia, 6,34 tys. wyświetleń</td>
                     </tr>
                     <tr>
@@ -156,30 +156,58 @@ export default async function ArtykulWynikiWdrozen({ params }) {
                 </table>
               </div>
 
-              <p>Nowsze dane z Google Search Console dla domen klientów i ase-bot.live pokazujemy w sekcji realizacji na <Link href="/">stronie głównej</Link>. Okno pomiaru jest tam inne niż w tabeli, dlatego liczby się różnią.</p>
+              <p>Nowsze dane z Google Search Console dla domen klientów i ase-bot.live pokazujemy w sekcji realizacji na <Link href="/">stronie głównej</Link>. Okno pomiaru jest tam inne niż w tabeli, dlatego liczby się różnią. Wyniki z ostatnich trzech miesięcy 2026 roku podajemy też niżej, przy każdej z tych domen.</p>
 
               <ArticleTOC items={tocItems} />
 
-              <h2 id="staniax">Staniax: z zerowej widoczności do 152 kliknięć</h2>
+              <h2 id="staniax">Staniax: ze 152 do 510 kliknięć na kwartał</h2>
               <p>Punkt startowy: producent z 25-letnim doświadczeniem w metalizacji próżniowej i zerową widocznością organiczną - domena nie zbierała ruchu z wyszukiwarki. Zakres pracy: nowa strona z architekturą pod frazy usługowe, baza wiedzy z artykułami technicznymi i uporządkowanie podstaw technicznych.</p>
-              <p>Wynik w GSC: <strong>152 kliknięcia i 6,34 tys. wyświetleń w trzy miesiące</strong>, przy czym ok. 1,1 tys. wyświetleń przyszło w pierwszym miesiącu od startu, a ok. 2,5 tys. po siedmiu tygodniach (do 10.07.2026). W niszy B2B o niskim wolumenie zapytań to różnica między nieistnieniem a stałym strumieniem zapytań ofertowych.</p>
+              <p>Wynik w GSC: <strong>510 kliknięć i 24,2 tys. wyświetleń w ostatnich trzech miesiącach 2026 roku</strong>. To ponad trzy razy więcej kliknięć niż w pierwszym okresie pomiaru. Oba okresy mają po 92 dni:</p>
+              <div className="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Okres w 2026</th>
+                      <th>Kliknięcia</th>
+                      <th>Wyświetlenia</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>22.05-21.08</td>
+                      <td>152</td>
+                      <td>6,34 tys.</td>
+                    </tr>
+                    <tr>
+                      <td>01.10-31.12</td>
+                      <td>510</td>
+                      <td>24,2 tys.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>W pierwszym miesiącu od startu strona zebrała ok. 1,1 tys. wyświetleń, a po siedmiu tygodniach ok. 2,5 tys. (do 10.07.2026).</p>
               <p>Co zadecydowało: treści pisane pod realne pytania klientów przemysłowych (regeneracja odbłyśników, powłoki aluminiowe), nie pod ogólne frazy o wysokim wolumenie, na które młoda domena nie miała szans.</p>
 
               <h2 id="madame-thai">Madame Thai: 187 kliknięć dla lokalnej restauracji</h2>
               <p>Punkt startowy: lokalna restauracja tajska z nową stroną. W gastronomii o widoczności decyduje intencja lokalna - zapytania „kuchnia tajska + miasto” w wyszukiwarce Google.</p>
               <p>Wynik w GSC: <strong>187 kliknięć i 10,1 tys. wyświetleń w 26 dni (27.07-21.08.2026)</strong> - najwyższy wolumen wyświetleń w zestawieniu, typowy dla zapytań lokalnych o dużej częstotliwości. Dla lokalu liczy się końcówka tego lejka: kliknięcie w menu albo w trasę dojazdu.</p>
+              <p>Nowszy wynik: <strong>1 726 kliknięć i 50,8 tys. wyświetleń w 92 dni (01.10-31.12.2026)</strong>.</p>
 
               <h2 id="ase-bot">ASE-BOT: 7,71 tys. wyświetleń w konkurencyjnej niszy</h2>
               <p>Punkt startowy: nasz własny projekt, platforma AI do tradingu - nisza konkurencyjna, anglojęzyczna i wrażliwa na zaufanie. Domena .live bez historii.</p>
-              <p>Wynik w GSC: <strong>7,71 tys. wyświetleń i 28 kliknięć w 92 dni (22.05-21.08.2026)</strong> - drugi wynik wyświetleń w zestawieniu, ale nierówny: po lipcowym szczycie (1 446 wyświetleń w tygodniu 4-10.07) nastąpił spadek w sierpniu do 314 wyświetleń w ostatnim tygodniu pomiaru. Publikujemy tę domenę świadomie jako przykład wahań nowej domeny w konkurencyjnej niszy, a nie ukończonego sukcesu.</p>
+              <p>Wynik w GSC: <strong>7,71 tys. wyświetleń i 28 kliknięć w 92 dni (22.05-21.08.2026)</strong> - trzeci wynik wyświetleń w zestawieniu, ale nierówny: po lipcowym szczycie (1 446 wyświetleń w tygodniu 4-10.07) nastąpił spadek w sierpniu do 314 wyświetleń w ostatnim tygodniu pomiaru. Publikujemy tę domenę świadomie jako przykład wahań nowej domeny w konkurencyjnej niszy, a nie ukończonego sukcesu.</p>
+              <p>Nowszy wynik: <strong>33 kliknięcia i 19,5 tys. wyświetleń w 92 dni (01.10-31.12.2026)</strong>.</p>
 
-              <h2 id="tql">TQL: pierwsze pozycje w 18 dni od startu</h2>
+              <h2 id="tql">TQL: pierwsze wyświetlenia w 18 dni od startu</h2>
               <p>Punkt startowy: <Link href="/seo-dla-firm-szkoleniowych-i-iso">firma wdrażająca normy ISO</Link>, strona świeżo uruchomiona. Okno pomiaru celowo krótkie - 18 dni od startu (5-22.08.2026) - bo pokazuje najciekawszy moment: jak szybko Google zaczyna wystawiać nową domenę.</p>
               <p>Wynik w GSC: <strong>296 wyświetleń, 2 kliknięcia i średnia pozycja 34,6</strong> w pierwszych 18 dniach (5-22.08.2026). Pozycja w czwartej dziesiątce niecałe trzy tygodnie po starcie to punkt wyjścia do pracy o pozycje w pierwszej dziesiątce - nie jej koniec; wartością tego pomiaru jest tempo wejścia do indeksu i pierwszych rankingów.</p>
+              <p>Nowszy wynik: <strong>395 kliknięć i 22,2 tys. wyświetleń w 92 dni (01.10-31.12.2026)</strong>.</p>
 
               <h2 id="stefbud">STEF-BUD: 219 kliknięć i wysoka widoczność B2B</h2>
               <p>Punkt startowy: producent świetlików dachowych i pasm świetlnych (branża budowlana B2B). Nowa architektura informacji i techniczne wdrożenie SEO nakierowane na intencję inwestorów i generalnych wykonawców.</p>
-              <p>Wynik w GSC: <strong>219 kliknięć i 9,07 tys. wyświetleń w 75 dni (06.09-19.11.2026)</strong> z rosnącym udziałem zapytań o świetliki przemysłowe i pasma świetlne na dach. Konsekwentna optymalizacja parametrów technicznych i dopasowanie treści do zapytań o intencji zakupowej dały stabilny napływ zapytań ofertowych.</p>
+              <p>Wynik w GSC: <strong>219 kliknięć i 9,07 tys. wyświetleń w 75 dni (06.09-19.11.2026)</strong> z rosnącym udziałem zapytań o świetliki przemysłowe i pasma świetlne na dach.</p>
+              <p>Nowszy wynik: <strong>552 kliknięcia i 31,9 tys. wyświetleń w 92 dni (01.10-31.12.2026)</strong>.</p>
 
               <h2 id="ai-seo-company">Nasza własna domena: laboratorium metod</h2>
               <p>Każdą metodę, którą stosujemy u klientów, najpierw testujemy na sobie - ai-seo-company.pl to młoda domena prowadzona dokładnie tym samym procesem: architektura pod klastry fraz, wielojęzyczność z hreflang (PL, EN i DE), dane strukturalne, kadencja publikacji.</p>
@@ -189,7 +217,7 @@ export default async function ArtykulWynikiWdrozen({ params }) {
               <h2 id="wnioski">Co z tych danych wynika dla Twojej strony</h2>
               <ul>
                 <li><strong>Nowa domena zwykle potrzebuje 4-8 tygodni na pierwsze rankingi</strong> (nasze obserwacje, bez gwarancji) - TQL pokazuje wejście w 18 dni, Staniax skok ruchu w pierwszym miesiącu. Obietnica „TOP 10 w dwa tygodnie” na świeżej domenie jest nierealna niezależnie od wykonawcy.</li>
-                <li><strong>Nisza wyznacza kształt krzywej.</strong> Restauracja zbiera dziesiątki tysięcy wyświetleń lokalnych; producent B2B setki - ale każde z tych zapytań jest warte wielokrotnie więcej. Porównuj wyniki w obrębie branży, nie między branżami.</li>
+                <li><strong>Nisza wyznacza kształt krzywej.</strong> Restauracja zebrała 10,1 tys. wyświetleń w 26 dni, a producenci B2B 6,34 tys. w trzy miesiące i 9,07 tys. w 75 dni. Porównuj wyniki w obrębie branży, nie między branżami.</li>
                 <li><strong>Wyświetlenia poprzedzają kliknięcia.</strong> Krzywa widoczności zawsze idzie w kolejności: indeksacja → wyświetlenia na dalekich pozycjach → pozycje → kliknięcia. Domena w fazie wyświetleń (jak ASE-BOT) nie jest porażką - jest w połowie procesu.</li>
                 <li><strong>Dane wygrywają z deklaracjami.</strong> Wybierając wykonawcę, proś o zrzuty z GSC z podanym oknem pomiaru i punktem startowym - dokładnie w tym formacie, w którym my publikujemy swoje. Jeśli zmieniasz wykonawcę, przeczytaj, jak przebiega <Link href="/zmiana-agencji-seo">zmiana agencji SEO bez utraty pozycji</Link>.</li>
               </ul>
@@ -197,11 +225,11 @@ export default async function ArtykulWynikiWdrozen({ params }) {
 
               <h2 id="zrodla">Źródła</h2>
               <ul>
-                <li>Google Search Console, raport Skuteczność - panele domen staniax.pl, madamethai.pl, ase-bot.live, tql.pl i ai-seo-company.pl; zrzuty opublikowane w sekcji realizacji na <Link href="/">stronie głównej</Link></li>
-                <li>Okna pomiaru: 3 miesiące (staniax, ase-bot), 26 dni (madamethai, 27.07-21.08.2026), ok. 4 tygodnie (ai-seo-company, 26.07-21.08.2026) oraz 18 dni od startu (tql, 5-22.08.2026); dane z 21-22.08.2026</li>
+                <li>Google Search Console, raport Skuteczność - panele domen staniax.pl, madamethai.pl, ase-bot.live, tql.pl, stefbud.com i ai-seo-company.pl; zrzuty opublikowane w sekcji realizacji na <Link href="/">stronie głównej</Link></li>
+                <li>Okna pomiaru: 3 miesiące (staniax, ase-bot), 26 dni (madamethai, 27.07-21.08.2026), ok. 4 tygodnie (ai-seo-company, 26.07-21.08.2026), 18 dni od startu (tql, 5-22.08.2026) oraz 75 dni (stefbud, 06.09-19.11.2026); dane z 21-22.08.2026, a dla stefbud z 19.11.2026. Nowsze wyniki: 92 dni (01.10-31.12.2026), odczyt z 1.01.2027</li>
               </ul>
 
-              <p><em>Ostatnia weryfikacja: 18 listopada 2026 (okna pomiaru sprawdzone ze zrzutami GSC). Liczby pochodzą z danych z 21-22.08.2026; kolejna aktualizacja raportu: grudzień 2026.</em></p>
+              <p><em>Ostatnia weryfikacja: 1 stycznia 2027. Liczby w tabeli zbiorczej pochodzą z danych z 21-22.08.2026 (stefbud.com: z 19.11.2026), a nowsze wyniki z okresu 01.10-31.12.2026.</em></p>
 
               <h2 id="polecane">Polecane</h2>
               <ul>

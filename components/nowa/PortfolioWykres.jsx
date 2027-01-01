@@ -9,12 +9,22 @@ import { useRealizacjeGsc } from '@/lib/useRealizacjeGsc';
 import { hash } from '@/lib/anchors';
 import { dokladnie } from '@/lib/formatGsc';
 import { teksty, KLIENCI, ZRZUTY, dane, dzien, jednostka } from '@/lib/nowa/portfolio';
+import { OD_ZERA, OD_ZERA_KONIEC } from '@/lib/nowa/odZera';
 import { probkuj, sciezka, naKrzywej } from './krzywa';
 import useZnacznik from './useZnacznik';
 import Ikona from './Ikony';
 
 const TYGODNI = 13;
 const SZCZYT = 0.8; // najwyższy tydzień; wyżej zostaje miejsce na dymek przy kropce
+
+/** Kliknięcia z 28 dni: ta sama liczba i data co w hero (lib/nowa/odZera.js). Bez danych klienta: null. */
+function naMiesiac(seria, lang) {
+  const suma = OD_ZERA.find((o) => o.id === seria)?.suma28.at(-1);
+  if (!suma) return null;
+  const pl = lang === 'pl';
+  const do_ = dzien(OD_ZERA_KONIEC, lang, true);
+  return pl ? `Na miesiąc: ${dokladnie(suma, 'pl')} (28\u00A0dni do\u00A0${do_})` : `Per month: ${dokladnie(suma, 'en')} (28\u00A0days to\u00A0${do_})`;
+}
 
 // „18,5 tys.” / „22.8K”: cyfry wielkie, jednostka mniejsza.
 const Wielka = ({ w }) => {
@@ -171,7 +181,7 @@ export default function PortfolioWykres({ lang }) {
                 <div className="pf-glowa">
                   <p className="pf-kat"><span>{tk.kat} · {k.nazwa}</span> <span>{tk.tag}</span></p>
                   <h3><span className="ukryte">{k.nazwa}: </span>{t.widocznosc}</h3>
-                  <p className="pf-opis">{tk.opis(d.kl, d.wy, d.dni)}</p>
+                  <p className="pf-opis">{tk.opis(d.kl, d.wy, d.dni, d.slowoKl)}</p>
                 </div>
                 <figure className="pf-okno">
                   <div className="pf-okno-pasek" aria-hidden="true"><i /><i /><i /><span>{k.domena}</span></div>
@@ -182,6 +192,7 @@ export default function PortfolioWykres({ lang }) {
                 {/* Jedna główna liczba na polu krzywej, pozostałe miary po rozwinięciu. */}
                 <div className="pf-liczby">
                   <p className="pf-glowna"><b><Wielka w={d.kl} /></b> <span>{d.podpisKl}</span></p>
+                  {naMiesiac(k.seria, lang) && <p className="pf-miesiac">{naMiesiac(k.seria, lang)}</p>}
                   <details className="reszta pf-inne">
                     <summary>{t.inne}</summary>
                     <p><b><Wielka w={d.wy} /></b> {d.podpisWy}</p>

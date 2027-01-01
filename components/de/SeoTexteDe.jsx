@@ -120,7 +120,7 @@ export default function SeoTexteDe() {
           items={TEXTE_BAUSTEINE}
         />
 
-        <CtaZeile text="Redaktions- & SEO-Paket anfragen (Antwort in 24 Std.)" />
+        <CtaZeile text="Redaktions- & SEO-Paket anfragen (Antwort in 24 Std. an Werktagen)" />
 
         <DeSek id="unterschied-copywriting" klasa="um-sek--ciasno">
 <UmGlowa tag="Vergleich" h2="SEO Copywriting vs. klassischer Werbetext oder Textbörse">

@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { hash, sectionId } from '@/lib/anchors';
 import { Link } from './Lacze';
 import { panelDemoUrl } from '@/lib/panel';
-import { PAKIETY, W_CENIE, ZAKRES, TEKSTY_DE } from '@/lib/nowa/cennik';
+import { PAKIETY, SLOWNICZEK, W_CENIE, ZAKRES, TEKSTY_DE } from '@/lib/nowa/cennik';
 import Tytul from './Tytul';
 import Guzik from './Guzik';
 import Zwin from './Zwin';
@@ -38,7 +38,10 @@ export default function Cennik({ lang, naPodstronie = false }) {
               <span className="nc-okres">{p.okres ?? t(`${p.id}Period`)}</span>
             </p>
             <p className="pasek nc-pasek">{p.pasek ?? t(p.paskiZ)}</p>
-            <ul className="nc-skrot">{p.skrot.map((x) => <li key={x}>{x}</li>)}</ul>
+            <ul className="nc-skrot">
+              {p.skrot.map((x) => <li key={x}>{x}</li>)}
+              {p.id !== 'booster' && <li className="nc-slownik">{SLOWNICZEK[lang]}</li>}
+            </ul>
             <Guzik href={hash('kontakt', lang)} jasny={p.pole === 'czarne'} data-cta={de ? 'de_pricing' : 'pricing'} data-plan={p.id}>
               {t('btnChoose')}<span className="ukryte"> {nazwa}</span>
             </Guzik>

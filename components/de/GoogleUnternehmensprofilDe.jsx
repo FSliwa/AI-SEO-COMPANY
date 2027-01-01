@@ -5,6 +5,7 @@ import R12Czynniki, { podziel } from '@/components/uslugi-male/R12Czynniki';
 import AnswerBox from '@/components/AnswerBox';
 import { ZrodlaDe } from '@/components/de/narzedzia/UkladDe';
 import { Link } from '@/i18n/routing';
+import { zPodpisem } from '@/lib/nowa/uslugaPozycjonowanie';
 import { wpisDe, urlDe, maWersjeDe } from '@/lib/stronyDe';
 import { PREISE, PREIS_HINWEIS } from '@/lib/de/uslugiGemeinsam';
 import {
@@ -68,7 +69,7 @@ export default function GoogleUnternehmensprofilDe() {
           kicker="Lokales SEO & Google Maps"
           h1={w?.h1 ?? 'Google Unternehmensprofil optimieren: Sichtbarkeit auf Google Maps'}
           lead="Wer eine Dienstleistung mit Ortsbezug sucht, entscheidet oft schon im dreiteiligen Kartenausschnitt (Local Pack) - noch vor dem ersten Klick auf eine organische Website. Wir optimieren Ihr Google Unternehmensprofil nachprüfbar über ein 49-Punkte-Kartenraster im 14-Tage-Takt."
-          cta="Angebot in 24 Std. anfragen"
+          cta={zPodpisem('Angebot anfragen', 'Antwort in 24\u00a0Std. an\u00a0Werktagen')}
         />
 
         <Pas id="kurzantwort">
@@ -111,7 +112,7 @@ export default function GoogleUnternehmensprofilDe() {
           </ol>
         </Pas>
 
-        <CtaZeile text="Google Unternehmensprofil prüfen lassen - Angebot in 24 Std." />
+        <CtaZeile text="Google Unternehmensprofil prüfen lassen - Angebot in 24 Std. an Werktagen" />
 
         <Pas ton="brzoskwinia" id="chatgpt-maps">
           <Glowa lang="de" tag="KI-Suche" tytul="Warum das Google Unternehmensprofil auch über ChatGPT-Empfehlungen entscheidet" />

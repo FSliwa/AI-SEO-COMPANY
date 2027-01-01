@@ -68,6 +68,13 @@ function atrybucja(body) {
   return attr;
 }
 
+// Adres strony z formularza (1.01.2027). Arkusz ma stałe kolumny, więc adres idzie na początek wiadomości.
+function zAdresem(body) {
+  const adres = safe(body.adres_strony, 200).trim();
+  const tekst = String(body.message ?? '');
+  return { adres, wiadomosc: adres ? `Adres strony: ${adres}${tekst ? `\n\n${tekst}` : ''}` : tekst };
+}
+
 // Ślad odrzuconego zgłoszenia: log runtime'u (Vercel → Logs) i, jeśli jest
 // arkusz, wiersz ze statusem `rejected:<powód>`. Awaria zapisu nie może
 // zmienić odpowiedzi dla bota, stąd pusty catch.
@@ -79,7 +86,7 @@ async function logRejected(body, reason, ip) {
     const r = await fetch(process.env.LEADS_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...attr, name: safe(body.name, 120), email: safe(body.email, 200), service: safe(body.service, 40), message: safe(body.message, 2000), elapsed_ms: safe(body.elapsed_ms, 12), status: `rejected:${reason}` }),
+      body: JSON.stringify({ ...attr, name: safe(body.name, 120), email: safe(body.email, 200), service: safe(body.service, 40), message: safe(zAdresem(body).wiadomosc, 2000), elapsed_ms: safe(body.elapsed_ms, 12), status: `rejected:${reason}` }),
       signal: AbortSignal.timeout(5000),
     });
     const j = await r.json().catch(() => null);
@@ -104,6 +111,7 @@ export async function POST(request) {
     const body = await request.json();
     jezykDe = body.lang === 'de' || /^\/de(\/|$)/.test(String(body.page_path || ''));
     const { name, email, service, message } = body;
+    const { adres, wiadomosc } = zAdresem(body);
 
     if (!name || !email) {
       return NextResponse.json(
@@ -181,7 +189,7 @@ export async function POST(request) {
         const r = await fetch(process.env.LEADS_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...attr, lead_id: leadId, name: safe(name, 120), email: emailNorm, service: safe(service, 40), message: safe(message, 2000), status: 'new', ...(jezykDe ? { lang: 'de' } : {}) }),
+          body: JSON.stringify({ ...attr, lead_id: leadId, name: safe(name, 120), email: emailNorm, service: safe(service, 40), message: safe(wiadomosc, 2000), status: 'new', ...(jezykDe ? { lang: 'de' } : {}) }),
           signal: AbortSignal.timeout(8000),
         });
         // Apps Script zwraca 200 także przy odmowie (zły klucz, strona
@@ -203,7 +211,8 @@ export async function POST(request) {
         <h2>Nowe zapytanie ze strony AI SEO COMPANY</h2>
         <p><strong>Imię i Nazwisko:</strong> ${esc(name)}</p>
         <p><strong>E-mail:</strong> <a href="mailto:${esc(emailNorm)}">${esc(emailNorm)}</a></p>
-        <p><strong>Pakiet:</strong> ${esc(service || 'Brak (Indywidualny)')}</p>
+        <p><strong>Pakiet:</strong> ${esc(service || 'Brak (Indywidualny)')}</p>${adres ? `
+        <p><strong>Adres strony:</strong> ${esc(adres)}</p>` : ''}
         <p><strong>Źródło:</strong> ${esc(source)}${attr.landing_path ? ` · wejście: ${esc(attr.landing_path)}` : ''}${attr.first_referrer_host ? ` · odsyłacz: ${esc(attr.first_referrer_host)}` : ''}</p>${skadEtykieta ? `
         <p><strong>Skąd o nas wie (deklaracja):</strong> ${esc(skadEtykieta)}</p>` : ''}
         <br />
@@ -219,7 +228,7 @@ export async function POST(request) {
       // Functions → Logs). Brzydkie, ale odzyskiwalne - lepsze niż cisza.
       // `leadData` niesie już gclid, więc da się z tego zrobić import offline.
       console.error('Błąd z API Resend:', error);
-      console.error(`LEAD_ODZYSK ${leadData}; name=${safe(name, 120)}; service=${safe(service, 40)}; message=${safe(message, 2000)}`);
+      console.error(`LEAD_ODZYSK ${leadData}; name=${safe(name, 120)}; service=${safe(service, 40)}; message=${safe(wiadomosc, 2000)}`);
 
       if (!zapisany) {
         // Oba kanały padły - dopiero teraz uczciwie mówimy o awarii.

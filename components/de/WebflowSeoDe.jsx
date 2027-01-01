@@ -117,7 +117,7 @@ export default function WebflowSeoDe() {
           </div>
         </Pas>
 
-        <CtaZeile text="Webflow-Audit & Angebot in 24 Std." />
+        <CtaZeile text="Webflow-Audit & Angebot in 24 Std. an Werktagen" />
 
         <Pas ton="brzoskwinia" id="webflow-oder-nextjs">
           <Glowa lang="de" tag="Plattformwahl" tytul="Wann Webflow ideal bleibt - und wann sich der Wechsel auf Next.js rechnet" />

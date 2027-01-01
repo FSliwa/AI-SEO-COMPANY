@@ -63,6 +63,7 @@
   .pf-glowna b { font-size: var(--t-h2); line-height: 1; letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: proportional-nums; }
   .pf-glowna span { max-width: 18ch; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
   .pf-glowna small, .pf-inne small { font-size: 1em; }
+  .pf-miesiac { margin-top: 0.5rem; font-weight: 600; }
   .pf-inne { margin-top: 0.5rem; }
   .pf-inne > p { max-width: 52ch; margin-top: 0.25rem; }
   .pf-opinia { grid-column: 1 / -1; }

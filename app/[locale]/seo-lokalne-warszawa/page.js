@@ -370,7 +370,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
           />
           <div className="lb-cta">
             <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_1">
-              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h') : zPodpisem('Get Proposal', 'Reply within 24 h')}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24 h on business days')}
             </a>
           </div>
         </Pas>
@@ -404,7 +404,7 @@ export default async function SeoLokalneWarszawaPage({ params }) {
             </p>
             <div className="lb-cta">
               <a href={hash('kontakt', locale)} className="btn btn-primary" data-cta="service_mid_warszawa_2">
-                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h') : zPodpisem('Get Proposal', 'Reply within 24 h')}
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w 24 h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24 h on business days')}
               </a>
             </div>
           </div>

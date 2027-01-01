@@ -7,7 +7,8 @@ import PortretPole from './PortretPole';
 import Zasady from './Zasady';
 import './om.css';
 
-export default function AboutMission() {
+// children: zespół, zaraz po pierwszym ekranie (1.01.2027). Przychodzi z serwera, żeby dane osób nie trafiły do plików JS.
+export default function AboutMission({ children }) {
   const lang = useLocale();
   const pl = lang === 'pl';
 
@@ -72,6 +73,7 @@ export default function AboutMission() {
           <PortretPole imie="Filip Śliwa" rola={pl ? 'Prezes AI SEO COMPANY' : 'CEO, AI SEO COMPANY'} />
         </div>
       </section>
+      {children}
       <section className="om-sekcja om-sekcja--zasady">
         <div className="om-szer">
           {/* 5.11.2026 (PLAN-v2 6.24, SA-07): h2, bo zasady stoją bezpośrednio pod H1. */}

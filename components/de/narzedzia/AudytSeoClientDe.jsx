@@ -121,6 +121,8 @@ function zbudujFallbackFixPackDe(domena, urlDocelowy) {
   };
 }
 
+const wczytajDemo = () => import('@/lib/narzedziaDemo');
+
 function wzbogacDemoAudytuDe(obiekt, zakres, urzadzenie) {
   if (!obiekt) return obiekt;
   const domena = obiekt.domena || 'beispiel.de';
@@ -429,13 +431,14 @@ export default function AudytSeoClientDe() {
               className="narz-link narz-link-demo"
               disabled={stan.status === 'loading'}
               data-cta="narzedzie_audyt_de_demo"
+              onPointerEnter={wczytajDemo}
+              onFocus={wczytajDemo}
               onClick={async () => {
-                const mod = await import('@/lib/narzedziaDemo');
-                const r = await mod.demoNarzedzia('audyt_seo', { url: adres.trim() || 'beispiel.de', zakres, urzadzenie, lang: 'de' });
-                if (!r?.podglad) return;
-                const demoPodglad = wzbogacDemoAudytuDe({ ...r.podglad, domena: adres.trim() || 'beispiel.de', zablokowane: [] }, zakres, urzadzenie);
+                const { demoAudytu } = await wczytajDemo();
+                const demoPodglad = wzbogacDemoAudytuDe({ ...demoAudytu('de'), domena: adres.trim() || 'beispiel.de' }, zakres, urzadzenie);
                 track('narzedzie_demo', { narzedzie: 'audyt_seo', lang: 'de' });
                 setStan({ status: 'done', blad: null, id: null, podglad: demoPodglad, pelny: demoPodglad, historia: null, trybDemo: true });
+                requestAnimationFrame(przewinDoNarzedzia);
               }}
             >
               DEMO-Audit sofort laden

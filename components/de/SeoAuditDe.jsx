@@ -16,7 +16,7 @@ export default function SeoAuditDe() {
         <Hero
           kicker="SEO Audit"
           h1={w.h1}
-          lead={`Ein SEO Audit zeigt, warum Ihre Website in Google nicht sichtbar genug ist: technisches Audit Ihrer Website oder Ihres Shops in 3 bis 5 Werktagen, mehr als 50 Prüfpunkte, jeder Fehler mit Priorität und Anleitung zur Behebung für Ihren Entwickler. Kein PDF mit 90 Seiten, sondern eine Maßnahmenliste, die jemand liest. Angebot innerhalb von 24 Stunden, ohne Vertriebsgespräch.`}
+          lead={`Ein SEO Audit zeigt, warum Ihre Website in Google nicht sichtbar genug ist: technisches Audit Ihrer Website oder Ihres Shops in 3 bis 5 Werktagen, mehr als 50 Prüfpunkte, jeder Fehler mit Priorität und Anleitung zur Behebung für Ihren Entwickler. Kein PDF mit 90 Seiten, sondern eine Maßnahmenliste, die jemand liest. Angebot innerhalb von 24 Stunden an Werktagen, ohne Vertriebsgespräch.`}
           cta="SEO Audit anfragen"
         />
         <Karten uklad="filary" figury={['predkosc', 'lupa', 'tekst', 'okno']} tag="Kennzahlen" titel="Was wir im SEO Audit im Einzelnen prüfen" untertitel="Die wichtigsten Kennzahlen und Fehlerbilder, die wir bei jedem Audit untersuchen." items={AUDIT_PRUEFFELDER} />

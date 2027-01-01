@@ -68,7 +68,7 @@ const compare = {
     { pl: 'Pozycje fraz tydzień po tygodniu z naszymi działaniami na osi', en: 'Weekly keyword positions with our work on the timeline', pdf: ['raz w miesiącu', 'monthly'], typ: ['pozycje bez działań', 'positions only'] },
     { pl: 'Dziennik prac z godzinami i opis zmian na stronie z historii kodu', en: 'Work log with hours and site changes from the code history', pdf: ['skrót', 'summary'], typ: ['rzadko', 'rarely'] },
     { pl: 'Akceptacje treści jednym kliknięciem', en: 'One-click content approvals', pdf: ['nie', 'no'], typ: ['rzadko', 'rarely'] },
-    { pl: 'Widoczność w ChatGPT, Gemini i przeglądach AI co tydzień', en: 'Weekly visibility in ChatGPT, Gemini and AI overviews', pdf: ['nie', 'no'], typ: ['nie', 'no'] },
+    { pl: 'Widoczność w ChatGPT, Gemini i przeglądach AI co tydzień', en: 'Weekly visibility in ChatGPT, Gemini and AI overviews', pdf: ['nie', 'no'], typ: ['nie', 'no'], dopisek: ['U nas w cenie SEO Premium, w SEO Standard +490 zł netto/mies.', 'With us: included in SEO Premium, +€115 net/mo in SEO Standard'] },
     { pl: 'Pozycje w Mapach Google z 49 punktów', en: 'Google Maps positions from 49 points', pdf: ['nie', 'no'], typ: ['nie', 'no'] },
     { pl: 'Lista linków sprawdzana co tydzień', en: 'Link list checked every week', pdf: ['lista bez sprawdzania', 'list, unchecked'], typ: ['rzadko', 'rarely'] },
     { pl: 'Alerty o spadkach i przerwach w pracy', en: 'Alerts on drops and work gaps', pdf: ['nie', 'no'], typ: ['rzadko', 'rarely'] },
@@ -87,7 +87,7 @@ const faq = [
     question: 'Czy panel klienta jest w cenie?',
     questionEn: 'Is the client portal included in the price?',
     answer: 'Tak. Panel dostaje każdy klient pakietów SEO Standard, SEO Premium i Booster Pack, bez dopłat i od pierwszego dnia współpracy. Zakładka Widoczność w AI jest w cenie SEO Premium, a do SEO Standard można ją dodać za 490 zł netto miesięcznie. Zakres pakietów i zasady umowy opisujemy w <a href="/cennik-pozycjonowania" style="text-decoration:underline">cenniku pakietów SEO</a>.',
-    answerEn: 'Yes. Every SEO Standard, SEO Premium and Booster Pack client gets the portal from day one, at no extra cost.'
+    answerEn: 'Yes. Every SEO Standard, SEO Premium and Booster Pack client gets the portal from day one, at no extra cost. The AI visibility tab is included in SEO Premium and can be added to SEO Standard for €115 net a month.'
   },
   {
     tylkoPl: true,
@@ -241,7 +241,7 @@ export default function PanelPageClient() {
               <tbody role="rowgroup">
                 {compare.rows.map((r) => (
                   <tr key={r.pl} role="row" tabIndex={0}>
-                    <th role="rowheader" scope="row">{r[lang]}</th>
+                    <th role="rowheader" scope="row">{r[lang]}{r.dopisek && <small className="panel-doplata">{r.dopisek[lang === 'pl' ? 0 : 1]}</small>}</th>
                     <td role="cell" className={r.pdf[0] === 'nie' ? 'rn-nie' : undefined}>{r.pdf[lang === 'pl' ? 0 : 1]}</td>
                     <td role="cell" className={r.typ[0] === 'nie' ? 'rn-nie' : undefined}>{r.typ[lang === 'pl' ? 0 : 1]}</td>
                     <td role="cell">{lang === 'pl' ? 'tak' : 'yes'}</td>

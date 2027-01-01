@@ -84,7 +84,7 @@ export default function SeoFuerUnternehmen() {
         dol={(
           <>
             <Guzik href="#kontakt" jasny data-cta="de_mid">Angebot anfragen</Guzik>
-            <p className="d-hero-podpis">{'Antwort innerhalb von 24\u00a0Stunden'}</p>
+            <p className="d-hero-podpis">{'Antwort innerhalb von 24\u00a0Stunden an Werktagen'}</p>
           </>
         )}
       />

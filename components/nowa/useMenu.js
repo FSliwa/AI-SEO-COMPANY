@@ -83,8 +83,8 @@ export default function useMenu() {
       { id: 'wycena', href: 'wycena', zewn: formularz, tekst: wycena, cta: 'footer_menu_quote' },
       { id: 'uslugi', href: homeHash('uslugi', lang), tekst: t('services') },
       { id: 'cennik', href: '/cennik-pozycjonowania', tekst: t('pricing') },
-      { id: 'wyniki', href: '/#why-us', tekst: t('results') },
-      { id: 'przyklady', href: '/#portfolio', tekst: t('process') },
+      // Ten sam cel co „Wyniki” w menu na komputerze: wyniki klientów, a nie „Dlaczego my” (1.01.2027).
+      { id: 'wyniki', href: '/#portfolio', tekst: t('results') },
     ] },
     { id: 'uslugi', etykieta: x('Usługi', 'Services', 'Leistungen'), linki: [
       { id: 'pozycjonowanie', href: '/pozycjonowanie-stron-internetowych', tekst: tr(lang, 'Pozycjonowanie', 'SEO Services') },

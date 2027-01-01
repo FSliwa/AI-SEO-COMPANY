@@ -16,6 +16,15 @@
   .nk-komunikaty { scroll-margin-top: 6.875rem; }
   .nk-pola:not([hidden]) { display: flex; flex: 1; flex-direction: column; gap: 1.75rem; }
 
+  /* Pakiet wybrany w cenniku: pierwsza rzecz nad polami. */
+  .nk-pakiet:not(:empty) { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.875rem 1.25rem; border-radius: 1.25rem; background: var(--brzoskwinia); line-height: 1.4; }
+  /* Pusty region zostaje w drzewie dostępności (bez display: none), żeby czytnik ogłosił wybór. */
+  .nk-pakiet:empty { position: absolute; }
+  .nk-pakiet p { min-width: 0; }
+  .nk-pakiet span { display: block; font-size: var(--t-przypis); }
+  .nk-pakiet b { font-weight: 700; letter-spacing: -0.02em; }
+  .nk-pakiet button { flex: none; min-height: 2.75rem; }
+
   .nk-pole { display: flex; flex-direction: column; }
   .nk-pole:has(textarea) { flex: 1; }
   .nk-etykieta { font-size: var(--t-tekst); font-weight: 600; line-height: 1.4; color: var(--szary); }
@@ -40,6 +49,9 @@
   .nk-pulapka { position: absolute; left: -625rem; width: 1px; height: 1px; overflow: hidden; }
 
   .nk-rodo { max-width: 37em; font-size: var(--t-przypis); line-height: 1.6; color: var(--szary); }
+  .nk-rodo summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--czarny); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+  .nk-rodo summary::-webkit-details-marker { display: none; }
+  .nk-rodo details[open] > p { padding-bottom: 0.25rem; }
   .nk-rodo a { font-weight: 600; color: var(--czarny); text-decoration: underline; text-underline-offset: 3px; }
   .nk .nk-wyslij { --kolo: var(--pomarancz); --ikona: var(--bialy); width: 100%; min-height: 4.75rem; padding-left: 2rem; font-size: var(--t-h4); }
   .nk-wyslij .kolo { width: 3.75rem; height: 3.75rem; }

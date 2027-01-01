@@ -30,6 +30,8 @@ const LEAD_VALUE_PLN = {
   audyt: ENTRY_OFFER_PRICE_PLN,
   // Audyt widocznosci w AI (decyzja D6, 29.10.2026).
   'audyt-ai': 990,
+  // Audyt SEO jako osobna usługa, cena od (lib/narzedziaLiczby.js).
+  'audyt-seo': 1490,
 };
 const DEFAULT_LEAD_VALUE_PLN = 1900;
 
@@ -38,6 +40,9 @@ const DEFAULT_LEAD_VALUE_PLN = 1900;
 
 // false w SSR i podczas hydratacji, true po niej - bez setState w efekcie.
 const noopSubscribe = () => () => {};
+
+// Narzędzia podają pakiet nazwą, a lista niżej ma identyfikatory (z nazwą lista zostawała pusta).
+const PAKIET_Z_NAZWY = { 'Booster Pack': 'booster', Standard: 'standard', 'Audyt widocznosci w AI': 'audyt-ai', 'Audyt SEO': 'audyt-seo' };
 
 // Dopisek przy etykiecie pola nieobowiązkowego: placeholder znika po wpisaniu pierwszego znaku, etykieta zostaje.
 const OPCJONALNIE = { pl: '(opcjonalnie)', en: '(optional)', de: '(optional)' };
@@ -49,9 +54,11 @@ export default function KontaktFormularz() {
   // „Wysłane ✓” na przycisku znika, gdy ktoś zaczyna pisać od nowa; komunikat nad polami zostaje do następnej wysyłki.
   const [przyciskWyslane, setPrzyciskWyslane] = useState(false);
   const [service, setService] = useState('');
+  // Pakiet przyszedł z przycisku (cennik, strona usługi): pokazujemy go nad polami, zamiast otwierać listę niżej.
+  const [zPrzycisku, setZPrzycisku] = useState(false);
   // 19.11.2026 (analiza konwersji: 19 wejść do kontaktu -> 2 starty formularza): pola opcjonalne
-  // (pakiet, „Skąd o nas wiesz?”) zwinięte w <details>. Zostają w DOM i w wysyłce; otwierają się same,
-  // gdy pakiet przyszedł z cennika, żeby wybór był widoczny.
+  // (pakiet, „Skąd o nas wiesz?”) zwinięte w <details>. Zostają w DOM i w wysyłce; pakiet z cennika
+  // widać nad polami (1.01.2027), a „Zmień” otwiera tę listę.
   const [dodatkoweOtwarte, setDodatkoweOtwarte] = useState(false);
   // Bledy walidacji per pole (klucz = id pola). 05.10.2026: jedyna informacja
   // o bledzie byl natywny dymek przegladarki - po zniknieciu dymka pola nie
@@ -86,7 +93,7 @@ export default function KontaktFormularz() {
   // wybrany pakiet ginął po drodze i użytkownik musiał wskazać go drugi raz.
   // Zdarzenie pricing_plan_click wysyła AnalyticsEvents, tu tylko odbiór.
   useEffect(() => {
-    const onPreselect = (e) => { if (e && e.detail) { setService(e.detail); setDodatkoweOtwarte(true); } };
+    const onPreselect = (e) => { if (e && e.detail) { setService(PAKIET_Z_NAZWY[e.detail] ?? e.detail); setZPrzycisku(true); } };
     window.addEventListener(PRESELECT_PLAN_EVENT, onPreselect);
     return () => window.removeEventListener(PRESELECT_PLAN_EVENT, onPreselect);
   }, []);
@@ -175,6 +182,7 @@ export default function KontaktFormularz() {
         email: formData.get('email'),
         service: formData.get('service'),
         message: formData.get('message'),
+        adres_strony: formData.get('adres_strony') || '',
         // Honeypot: pole niewidoczne dla ludzi; boty wypełniają wszystko.
         website: formData.get('website'),
         lead_id: leadId,
@@ -293,6 +301,22 @@ export default function KontaktFormularz() {
     }
   };
 
+  const PAKIETY = [
+    ['standard', tr(lang, 'SEO Standard (1 900 zł netto/mies.)', 'SEO Standard (€450 net/mo)')],
+    ['premium', tr(lang, 'SEO Premium (2 500 zł netto/mies.)', 'SEO Premium (€590 net/mo)')],
+    ['booster', tr(lang, 'Booster Pack (2 500 zł netto - Strona za 0 zł)', 'Booster Pack (€590 net - Free Website)')],
+    ['custom', tr(lang, 'Indywidualny zakres działania', 'Custom Project')],
+    ['audyt-seo', t3('Audyt SEO (od 1 490 zł netto)', 'SEO audit (from €350 net)', 'SEO Audit (ab 350 € netto)')],
+    ['audyt-ai', tr(lang, 'Audyt widoczności w AI (990 zł netto)', 'AI visibility audit (€235 net)')],
+    ['przeglad-agencji', tr(lang, 'Bezpłatny przegląd po poprzedniej agencji (30 min)', 'Free review after your previous agency (30 min)')],
+    ...(ENTRY_OFFER === 'audyt' && lang !== 'de' ? [['audyt', lang === 'pl' ? `Audyt SEO (${ENTRY_OFFER_PRICE_PLN.toLocaleString('pl-PL')} zł netto, odliczany od abonamentu)` : `SEO audit (PLN ${ENTRY_OFFER_PRICE_PLN.toLocaleString('pl-PL')} net, deducted from subscription)`]] : []),
+  ];
+  const wybranyPakiet = zPrzycisku ? PAKIETY.find(([id]) => id === service)?.[1] : undefined;
+  const zmienPakiet = () => {
+    flushSync(() => setDodatkoweOtwarte(true));
+    document.getElementById('service')?.focus();
+  };
+
   // Po potwierdzeniu można napisać jeszcze raz (w starej sekcji pola były cały czas pod komunikatem).
   const formularzRef = useRef(null);
   const jeszczeRaz = () => {
@@ -306,9 +330,9 @@ export default function KontaktFormularz() {
             {!formSubmitted && (
               <p className="nk-obietnica">
                 {t3(
-                  'Bez handlowca - odpowiada specjalista SEO w ≤\u00A024\u00A0h\u00A0· bezpłatna wycena',
-                  'No sales rep - an SEO specialist replies in ≤\u00A024\u00A0h\u00A0· free quote',
-                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in ≤\u00A024\u00A0Std.\u00A0· kostenloses Angebot'
+                  'Bez handlowca - odpowiada specjalista SEO w\u00A024\u00A0h w dni robocze\u00A0· bezpłatna wycena',
+                  'No sales rep - an SEO specialist replies within 24\u00A0h on business days\u00A0· free quote',
+                  'Ohne Vertrieb - ein SEO-Spezialist antwortet in 24\u00A0Std. an Werktagen\u00A0· kostenloses Angebot'
                 )}
               </p>
             )}
@@ -334,6 +358,15 @@ export default function KontaktFormularz() {
 
             {/* Pola zostają w DOM także po wysłaniu (tylko ukryte). */}
             <div className="nk-pola" hidden={formSubmitted}>
+            {/* Region live stoi w DOM stale, żeby czytnik ogłosił pakiet wybrany w cenniku. */}
+            <div className="nk-pakiet" role="status" aria-live="polite">
+              {wybranyPakiet && (
+                <>
+                  <p><span>{t3('W zapytaniu', 'In your enquiry', 'In Ihrer Anfrage')}</span> <b>{wybranyPakiet}</b></p>
+                  <button type="button" className="odnosnik" onClick={zmienPakiet}>{t3('Zmień', 'Change', 'Ändern')}</button>
+                </>
+              )}
+            </div>
             {/* Pola wymagane (05.10.2026): autoComplete name/email, bo brakowalo go
                 na 51 z 51 stron z formularzem (WCAG 1.3.5). Tekst bledu pod polem
                 istnieje tylko po nieudanej probie wyslania i jest powiazany
@@ -376,7 +409,7 @@ export default function KontaktFormularz() {
                 autoCorrect="off"
                 spellCheck={false}
                 enterKeyHint="next"
-                onKeyDown={(e) => enterDalej(e, 'message')}
+                onKeyDown={(e) => enterDalej(e, 'adres_strony')}
                 className="nk-wpis"
                 placeholder={tr(lang, 'jan@firma.pl', 'john@company.com')}
                 required
@@ -390,6 +423,26 @@ export default function KontaktFormularz() {
               )}
             </div>
 
+            {/* Bez adresu nie da się przygotować wyceny, którą obiecuje formularz. Pole nieobowiązkowe i bez sprawdzania zapisu. */}
+            <div className="nk-pole">
+              <label className="nk-etykieta" htmlFor="adres_strony">{t3('Adres Twojej strony', 'Your website address', 'Adresse Ihrer Website')} <span className="nk-opcja">{OPCJONALNIE[lang] || OPCJONALNIE.en}</span></label>
+              <input
+                type="text"
+                id="adres_strony"
+                name="adres_strony"
+                autoComplete="url"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={200}
+                enterKeyHint="next"
+                onKeyDown={(e) => enterDalej(e, 'message')}
+                className="nk-wpis"
+                placeholder={t3('np. twojafirma.pl', 'e.g. yourcompany.com', 'z. B. ihrefirma.de')}
+              />
+            </div>
+
             <div className="nk-pole">
               <label className="nk-etykieta" htmlFor="message">{t('msgLabel')} <span className="nk-opcja">{OPCJONALNIE[lang] || OPCJONALNIE.en}</span></label>
               <textarea 
@@ -397,7 +450,7 @@ export default function KontaktFormularz() {
                 name="message" 
                 className="nk-wpis" 
                 rows="3" 
-                placeholder={tr(lang, 'Opcjonalnie: adres strony, cele i termin...', 'Optional: your website URL, goals and timeline...')}
+                placeholder={t3('Np. cele, miasto i termin...', 'E.g. goals, city and timeline...', 'Z. B. Ziele, Stadt und Zeitrahmen...')}
                 onInvalid={handleInvalid}
                 onInput={handleInput}
               ></textarea>
@@ -417,15 +470,7 @@ export default function KontaktFormularz() {
                   <label className="nk-etykieta" htmlFor="service">{t('serviceLabel')}</label>
                   <select id="service" name="service" className="nk-wpis nk-wybor" value={service} onInvalid={handleInvalid} onInput={handleInput} onChange={(e) => { setService(e.target.value); if (e.target.value) track('select_plan', { plan: e.target.value }); }}>
                     <option value="">{tr(lang, 'Wybierz pakiet (opcjonalnie)', 'Select plan (optional)')}</option>
-                    <option value="standard">{tr(lang, 'SEO Standard (1 900 zł netto/mies.)', 'SEO Standard (€450 net/mo)')}</option>
-                    <option value="premium">{tr(lang, 'SEO Premium (2 500 zł netto/mies.)', 'SEO Premium (€590 net/mo)')}</option>
-                    <option value="booster">{tr(lang, 'Booster Pack (2 500 zł netto - Strona za 0 zł)', 'Booster Pack (€590 net - Free Website)')}</option>
-                    <option value="custom">{tr(lang, 'Indywidualny zakres działania', 'Custom Project')}</option>
-                    <option value="audyt-ai">{tr(lang, 'Audyt widoczności w AI (990 zł netto)', 'AI visibility audit (€235 net)')}</option>
-                    <option value="przeglad-agencji">{tr(lang, 'Bezpłatny przegląd po poprzedniej agencji (30 min)', 'Free review after your previous agency (30 min)')}</option>
-                    {ENTRY_OFFER === 'audyt' && lang !== 'de' && (
-                      <option value="audyt">{lang === 'pl' ? `Audyt SEO (${ENTRY_OFFER_PRICE_PLN.toLocaleString('pl-PL')} zł netto, odliczany od abonamentu)` : `SEO audit (PLN ${ENTRY_OFFER_PRICE_PLN.toLocaleString('pl-PL')} net, deducted from subscription)`}</option>
-                    )}
+                    {PAKIETY.map(([id, nazwa]) => <option key={id} value={id}>{nazwa}</option>)}
                   </select>
                 </div>
 
@@ -456,33 +501,46 @@ export default function KontaktFormularz() {
             {/* Art. 13 GDPR information duty: the form collects personal data,
                 so the notice has to appear where the data is entered, not only
                 in a policy the user may never open. */}
-            <p className="nk-rodo">
-              {lang === 'pl' ? (
-                <>
-                  Administratorem Twoich danych jest AI SIGNALS COMPANY Prosta Spółka Akcyjna (marka AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'pl'))}.
-                  Dane z formularza przetwarzamy, żeby odpowiedzieć na zapytanie i przygotować ofertę. Wysyłamy je e-mailem do naszego zespołu (dostawca poczty: Resend) i zapisujemy w arkuszu Google.
-                  Po wysłaniu formularza przeglądarka przekazuje Google zdarzenie zapytania z zahaszowanym adresem e-mail, żeby mierzyć skuteczność reklam.
-                  Przysługuje Ci dostęp do danych, ich sprostowanie, usunięcie oraz sprzeciw wobec przetwarzania.
-                  Szczegóły znajdziesz w <Link href="/cookies">polityce prywatności</Link>.
-                </>
-              ) : lang === 'de' ? (
-                <>
-                  Verantwortlich für Ihre Daten ist AI SIGNALS COMPANY Prosta Spółka Akcyjna (Marke: AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'de'))}, Polen.
-                  Wir verarbeiten die Formulardaten, um Ihre Anfrage zu beantworten und ein Angebot vorzubereiten. Wir senden sie per E-Mail an unser Team (E-Mail-Dienstleister: Resend) und speichern sie in einer Google-Tabelle.
-                  Nur wenn Sie im Cookie-Banner der Marketing-Einwilligung zugestimmt haben, übermittelt Ihr Browser nach dem Absenden an Google ein Anfrage-Ereignis mit gehashter E-Mail-Adresse, um die Wirkung von Werbung zu messen.
-                  Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten sowie auf Widerspruch gegen die Verarbeitung.
-                  Einzelheiten finden Sie in der <Link href="/cookies">Datenschutzerklärung</Link>.
-                </>
-              ) : (
-                <>
-                  The controller of your data is AI SIGNALS COMPANY Prosta Spółka Akcyjna (brand: AI SEO COMPANY), {bezLamania(SIEDZIBA.ulica)}, {bezLamania(SIEDZIBA.kod)} Warsaw, Poland.
-                  We process the form data to answer your enquiry and prepare an offer. We send it by e-mail to our team (e-mail provider: Resend) and store it in a Google spreadsheet.
-                  After you submit the form, your browser passes Google an enquiry event with your hashed e-mail address, to measure ad performance.
-                  You have the right to access, rectify and erase your data, and to object to processing.
-                  Details are in our <Link href="/cookies">privacy policy</Link>.
-                </>
-              )}
-            </p>
+            {/* Najważniejsze zdania stoją od razu, pełna informacja (art. 13 RODO) bez zmian w rozwinięciu. Cały tekst jest w HTML. */}
+            <div className="nk-rodo">
+              <p>
+                {t3(
+                  'Administratorem Twoich danych jest AI SIGNALS COMPANY Prosta Spółka Akcyjna. Używamy ich, żeby odpowiedzieć na zapytanie, przygotować ofertę i mierzyć skuteczność reklam. Masz prawo dostępu do danych, ich usunięcia i sprzeciwu.',
+                  'The controller of your data is AI SIGNALS COMPANY Prosta Spółka Akcyjna. We use it to answer your enquiry, prepare an offer and measure ad performance. You have the right to access and erase your data, and to object.',
+                  'Verantwortlich für Ihre Daten ist AI SIGNALS COMPANY Prosta Spółka Akcyjna. Wir nutzen sie, um Ihre Anfrage zu beantworten, ein Angebot vorzubereiten und, mit Ihrer Einwilligung, die Wirkung von Werbung zu messen. Sie haben das Recht auf Auskunft, Löschung und Widerspruch.'
+                )}
+              </p>
+              <details>
+                <summary>{t3('Pełna informacja o danych', 'Full data notice', 'Vollständiger Datenschutzhinweis')}</summary>
+                <p>
+                  {lang === 'pl' ? (
+                    <>
+                      Administratorem Twoich danych jest AI SIGNALS COMPANY Prosta Spółka Akcyjna (marka AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'pl'))}.
+                      Dane z formularza przetwarzamy, żeby odpowiedzieć na zapytanie i przygotować ofertę. Wysyłamy je e-mailem do naszego zespołu (dostawca poczty: Resend) i zapisujemy w arkuszu Google.
+                      Po wysłaniu formularza przeglądarka przekazuje Google zdarzenie zapytania z zahaszowanym adresem e-mail, żeby mierzyć skuteczność reklam.
+                      Przysługuje Ci dostęp do danych, ich sprostowanie, usunięcie oraz sprzeciw wobec przetwarzania.
+                      Szczegóły znajdziesz w <Link href="/cookies">polityce prywatności</Link>.
+                    </>
+                  ) : lang === 'de' ? (
+                    <>
+                      Verantwortlich für Ihre Daten ist AI SIGNALS COMPANY Prosta Spółka Akcyjna (Marke: AI SEO COMPANY), {bezLamania(adresLinia(SIEDZIBA, 'de'))}, Polen.
+                      Wir verarbeiten die Formulardaten, um Ihre Anfrage zu beantworten und ein Angebot vorzubereiten. Wir senden sie per E-Mail an unser Team (E-Mail-Dienstleister: Resend) und speichern sie in einer Google-Tabelle.
+                      Nur wenn Sie im Cookie-Banner der Marketing-Einwilligung zugestimmt haben, übermittelt Ihr Browser nach dem Absenden an Google ein Anfrage-Ereignis mit gehashter E-Mail-Adresse, um die Wirkung von Werbung zu messen.
+                      Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten sowie auf Widerspruch gegen die Verarbeitung.
+                      Einzelheiten finden Sie in der <Link href="/cookies">Datenschutzerklärung</Link>.
+                    </>
+                  ) : (
+                    <>
+                      The controller of your data is AI SIGNALS COMPANY Prosta Spółka Akcyjna (brand: AI SEO COMPANY), {bezLamania(SIEDZIBA.ulica)}, {bezLamania(SIEDZIBA.kod)} Warsaw, Poland.
+                      We process the form data to answer your enquiry and prepare an offer. We send it by e-mail to our team (e-mail provider: Resend) and store it in a Google spreadsheet.
+                      After you submit the form, your browser passes Google an enquiry event with your hashed e-mail address, to measure ad performance.
+                      You have the right to access, rectify and erase your data, and to object to processing.
+                      Details are in our <Link href="/cookies">privacy policy</Link>.
+                    </>
+                  )}
+                </p>
+              </details>
+            </div>
 
             <Guzik as="button" type="submit" className="nk-wyslij" ikona={isSubmitting ? 'pierscien' : przyciskWyslane ? 'ptaszek' : 'sluchawka'} aria-busy={isSubmitting || undefined} disabled={isSubmitting || !hydrated}>
               {isSubmitting ? t3('Wysyłam…', 'Sending…', 'Wird gesendet…') : przyciskWyslane ? t3('Wysłane ✓', 'Sent ✓', 'Gesendet ✓') : t('btnSend').replace(/\s*→$/, '')}

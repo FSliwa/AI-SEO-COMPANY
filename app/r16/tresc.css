@@ -87,3 +87,8 @@ html.stary-uklad.stary-uklad.stary-uklad .breadcrumbs > :is(a, span):not(:last-c
   html.stary-uklad.stary-uklad.stary-uklad main .ob-metka { padding-inline: 0.5rem; font-size: 0.75rem; }
   html.stary-uklad.stary-uklad.stary-uklad main .cwv-suwak-wartosc { flex: none; white-space: nowrap; }
 }
+/* 1100-1299 px: dwa miejsca, w których kolumna jest węższa niż przy 1024 i 1440 px. */
+@media (min-width: 62.5em) and (max-width: 81.1875em) {
+  html.stary-uklad.stary-uklad.stary-uklad main .article-content .blog-cta p.blog-cta-tytul { font-size: var(--t-h3) !important; }
+  html.stary-uklad.stary-uklad.stary-uklad main .seria-slupki .seria-wysw { white-space: normal; line-height: 1.25; }
+}

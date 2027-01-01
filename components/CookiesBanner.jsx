@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import { tr } from '@/lib/shellDe';
 import { Link } from '@/i18n/routing';
@@ -127,6 +128,8 @@ export default function CookiesBanner() {
     };
   }, [bannerShown]);
 
+  // Wybór padł (teraz albo wcześniej): baner nie wraca ani po przewinięciu, ani po przejściu na inną podstronę.
+  const wybrano = useRef(Boolean(zapisanaZgoda));
   useEffect(() => {
     if (zapisanaZgoda) {
       // Consent Mode resets to denied on every page load, so a previously
@@ -134,12 +137,36 @@ export default function CookiesBanner() {
       applyConsentToGtag(zapisanaZgoda);
       return undefined;
     }
-    const timer = setTimeout(() => setIsVisible(true), 1000);
-    return () => clearTimeout(timer);
+    // Telefon (1.01.2027): baner zasłaniał dół pierwszego ekranu po sekundzie, więc na pierwszej odsłonie czeka,
+    // aż ktoś przewinie o ćwierć ekranu. Przy wejściu z innej strony serwisu i na większych ekranach jest jak dotąd.
+    // Do decyzji zgoda jest odmówiona (Consent Mode), więc późniejszy baner niczego nie zapisuje wcześniej.
+    // Nie liczymy odsłon w pamięci przeglądarki: to też wymagałoby zgody.
+    const zSerwisu = (() => { try { return new URL(document.referrer).origin === window.location.origin; } catch (err) { return false; } })();
+    if (!window.matchMedia('(max-width: 40em)').matches || zSerwisu) {
+      const timer = setTimeout(() => setIsVisible(true), 1000);
+      return () => clearTimeout(timer);
+    }
+    // Klawiatura (też komputer z powiększeniem 400%): baner przy pierwszym Tab, bo stoi na początku kolejności fokusu.
+    const sprzatnij = () => { window.removeEventListener('scroll', sprawdz); window.removeEventListener('keydown', naTab, true); };
+    const pokaz = () => { sprzatnij(); if (!wybrano.current) setIsVisible(true); };
+    const sprawdz = () => { if (wybrano.current || window.scrollY >= window.innerHeight * 0.25) pokaz(); };
+    const naTab = (e) => { if (e.key === 'Tab') pokaz(); };
+    window.addEventListener('scroll', sprawdz, { passive: true });
+    window.addEventListener('keydown', naTab, true);
+    sprawdz();
+    return sprzatnij;
   }, [zapisanaZgoda]);
+
+  // Przejście na drugą podstronę bez przeładowania: baner pokazuje się od razu, jeśli wybór jeszcze nie padł.
+  const sciezka = usePathname();
+  const pierwszaSciezka = useRef(sciezka);
+  useEffect(() => {
+    if (sciezka !== pierwszaSciezka.current && !wybrano.current) setIsVisible(true);
+  }, [sciezka]);
 
   const saveConsent = (analytics, marketing) => {
     const newState = { essential: true, analytics, marketing };
+    wybrano.current = true;
     setConsentState(newState);
     applyConsentToGtag(newState);
     // Odsetek odmów mówi, ile konwersji z reklam będzie modelowanych zamiast

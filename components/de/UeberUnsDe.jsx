@@ -42,6 +42,19 @@ export default function UeberUnsDe() {
         <Hero kicker="Über uns" h1={w.h1} lead={ENTITAET} cta="Kontakt aufnehmen" bok={<PortretPole imie="Filip Śliwa" rola="CEO, AI SEO COMPANY" />} />
       </div>
 
+      {zespol('de').osoby.length > 0 && (
+      <section className="om-sekcja">
+        <div className="om-szer" lang="de">
+          <div className="section-header om-glowa">
+            <div className="section-tag">Unser Team</div>
+            <h2>Die Menschen hinter Ihrem SEO</h2>
+            <p>Filip leitet das Projekt und beantwortet Ihre Nachrichten. Diese Menschen arbeiten mit ihm an Ihrer Website. Bei jedem Namen steht, was die Person in Ihrem Projekt macht.</p>
+          </div>
+          <ZespolOsoby lang="de" />
+        </div>
+      </section>
+      )}
+
       <section className="om-sekcja">
         <div className="om-szer" lang="de">
           <div className="section-header om-glowa">
@@ -89,19 +102,6 @@ export default function UeberUnsDe() {
           </div>
         </div>
       </section>
-
-      {zespol('de').osoby.length > 0 && (
-      <section className="om-sekcja">
-        <div className="om-szer" lang="de">
-          <div className="section-header om-glowa">
-            <div className="section-tag">Unser Team</div>
-            <h2>Die Menschen hinter Ihrem SEO</h2>
-            <p>Filip leitet das Projekt und beantwortet Ihre Nachrichten. Diese Menschen arbeiten mit ihm an Ihrer Website. Bei jedem Namen steht, was die Person in Ihrem Projekt macht.</p>
-          </div>
-          <ZespolOsoby lang="de" />
-        </div>
-      </section>
-      )}
 
       <section className="om-sekcja om-wartosci-pole">
         <div className="om-szer r12-wartosci-uklad" lang="de">

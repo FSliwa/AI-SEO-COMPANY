@@ -85,3 +85,7 @@ html.stary-uklad.stary-uklad.stary-uklad main.sz .sz-faq > .zrodla-sekcja { marg
   html[lang|='en'].stary-uklad.stary-uklad.stary-uklad main .r12w-kol li { padding-inline: 1rem; }
   html[lang|='en'].stary-uklad.stary-uklad.stary-uklad main .r12w-kol b { font-size: var(--t-h4); }
 }
+/* Panel klienta, porównanie: dopłata pod nazwą wiersza o widoczności w AI (kolumna „tak” jest na to za wąska). */
+html.stary-uklad.stary-uklad.stary-uklad main .panel-doplata { display: block; margin-top: 0.25rem; font-size: var(--t-przypis); font-weight: 500; line-height: 1.35; letter-spacing: 0; }
+/* 1000-1279 px: nagłówek „Typowy panel z pozycjami” wchodził ostatnią literą pod czarną kolumnę. */
+@media (min-width: 62.5em) and (max-width: 79.99875em) { html.stary-uklad.stary-uklad.stary-uklad main .panel-tabela thead th:nth-child(-n + 3) { font-size: 0.875rem; letter-spacing: -0.02em; } }

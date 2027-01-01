@@ -375,7 +375,7 @@ export function Referenzen({ titel = 'Referenzen mit Messwerten', untertitel = '
 }
 
 /** Zeile mit Button zwischen Abschnitten. */
-export function CtaZeile({ text = 'Angebot anfragen\u00a0- Antwort innerhalb von 24\u00a0Stunden' }) {
+export function CtaZeile({ text = 'Angebot anfragen\u00a0- Antwort innerhalb von 24\u00a0Stunden an Werktagen' }) {
   return (
     <div className="container cta-zeile">
       <a href="#kontakt" className="btn btn-primary" style={{ maxWidth: '100%', whiteSpace: 'normal' }} data-cta="de_mid">{angebot(text)}</a>

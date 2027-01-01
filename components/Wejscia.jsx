@@ -3,10 +3,14 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { wlaczWejscia } from '@/lib/wejscia';
+import { dociagnijDoKotwicy, wlaczSkoki } from '@/lib/skok';
 
 /** Wejścia sekcji przy przewijaniu na każdej podstronie. Zasady i role: lib/wejscia.js, style: app/wejscia.css. */
 export default function Wejscia() {
   const sciezka = usePathname();
+
+  useEffect(() => wlaczSkoki(), []);
+  useEffect(() => dociagnijDoKotwicy(), []);
 
   useEffect(() => {
     let wylacz = () => {};

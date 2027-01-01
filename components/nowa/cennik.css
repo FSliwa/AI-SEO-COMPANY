@@ -12,6 +12,7 @@
   .nc-okres { font-weight: 600; }
   .nc-pasek { align-self: start; max-width: calc(100% + var(--do-krawedzi) + var(--lewa)); margin-top: 1.125rem; font-size: var(--t-tekst); letter-spacing: -0.035em; }
   .nc-skrot { display: grid; align-content: start; gap: 2px; margin-block: 1rem 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.45; }
+  .nc-slownik { max-width: 44ch; margin-top: 0.5rem; font-size: var(--t-przypis); font-weight: 500; letter-spacing: 0; color: var(--drugi); }
   .nc-pole .guzik { justify-self: start; }
   .nc-opis { margin-top: 1.25rem; color: var(--drugi); }
   .nc-zakres { margin-top: 0.75rem; }

@@ -372,7 +372,7 @@ export default function PricingClient() {
                 a pierwszy przycisk był wcześniej na 4. ekranie telefonu (pomiar 24.09.2026). */}
             <div className="hero-cta-row">
               <a href={hash('kontakt', lang)} className="hero-btn-primary" data-cta="service_hero_cennik">
-                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h')}{' '}<span aria-hidden="true">→</span>
+                {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h on business days')}{' '}<span aria-hidden="true">→</span>
               </a>
               <a href="tel:+48518815055" className="hero-btn-secondary" data-cta="service_hero_cennik_tel">
                 {lang === 'pl' ? 'Zadzwoń: 518 815 055' : 'Call: +48 518 815 055'}
@@ -623,7 +623,7 @@ export default function PricingClient() {
             </div>
             {/* CTA w środku strony: między hero a #kontakt były sekcje bez żadnego przycisku. */}
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_cennik_1">
-              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h')}
+              {lang === 'pl' ? zPodpisem('Wyceń projekt', 'Odpowiedź w\u00a024\u00a0h w dni robocze') : zPodpisem('Get Proposal', 'Reply within 24\u00a0h on business days')}
             </a>
           </div>
         </div>

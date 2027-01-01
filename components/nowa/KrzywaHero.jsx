@@ -70,11 +70,14 @@ export default function KrzywaHero({ lang }) {
   return (
     <div className="nh-pas" data-ruszane={ruszane ? '' : undefined} style={{ '--x': tx, '--y': naKrzywej(cel, tx) }}>
       <div className="nh-podstawa" aria-hidden="true" />
-      <div className="nh-szczyt" aria-hidden="true" />
-      <div className="nh-wykres" onPointerMove={zMyszy} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setDzien(ostatni); }}>
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {/* Krzywa i pole za nią odsłaniają się jednym ruchem od lewej, więc mają wspólną maskę. */}
+      <div className="nh-fala" aria-hidden="true">
+        <svg className="nh-krzywa" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
           <path ref={pole} d={sciezka(cel)} suppressHydrationWarning />
         </svg>
+        <div className="nh-szczyt" />
+      </div>
+      <div className="nh-wykres" onPointerMove={zMyszy} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setDzien(ostatni); }}>
         <span className="kropka nh-start" aria-hidden="true" />
         <span className="nh-punkt" aria-hidden="true">
           <span className="kropka" />

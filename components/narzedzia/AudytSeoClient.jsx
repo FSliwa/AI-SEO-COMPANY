@@ -159,6 +159,9 @@ function zbudujFallbackFixPack(domena, urlDocelowy, en) {
   };
 }
 
+// Przykład wczytuje się przy najechaniu albo fokusie, więc po kliknięciu wynik jest od razu.
+const wczytajDemo = () => import('@/lib/narzedziaDemo');
+
 function wzbogacDemoAudytu(obiekt, zakres, urzadzenie, en) {
   if (!obiekt) return obiekt;
   const domena = obiekt.domena || 'przyklad.pl';
@@ -488,13 +491,14 @@ export default function AudytSeoClient() {
               className="narz-link narz-link-demo"
               disabled={stan.status === 'loading'}
               data-cta="narzedzie_audyt_demo"
+              onPointerEnter={wczytajDemo}
+              onFocus={wczytajDemo}
               onClick={async () => {
-                const mod = await import('@/lib/narzedziaDemo');
-                const r = await mod.demoNarzedzia('audyt_seo', { url: adres.trim() || (en ? 'example.com' : 'przyklad.pl'), zakres, urzadzenie, lang: en ? 'en' : 'pl' });
-                if (!r?.podglad) return;
-                const demoPodglad = wzbogacDemoAudytu({ ...r.podglad, zablokowane: [] }, zakres, urzadzenie, en);
+                const { demoAudytu } = await wczytajDemo();
+                const demoPodglad = wzbogacDemoAudytu(demoAudytu(en ? 'en' : 'pl'), zakres, urzadzenie, en);
                 track('narzedzie_demo', { narzedzie: 'audyt_seo', lang: en ? 'en' : 'pl' });
                 setStan({ status: 'done', blad: null, id: null, podglad: demoPodglad, pelny: demoPodglad, historia: null, trybDemo: true });
+                requestAnimationFrame(przewinDoNarzedzia);
               }}
             >
               {en ? 'Load DEMO audit' : 'Załaduj przykładowy audyt DEMO'}

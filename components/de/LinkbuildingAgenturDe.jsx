@@ -105,7 +105,7 @@ export default function LinkbuildingAgenturDe() {
           items={LB_SAEULEN}
         />
 
-        <CtaZeile text="Linkprofil prüfen & Angebot in 24 Std. erhalten" />
+        <CtaZeile text="Linkprofil prüfen & Angebot erhalten - in 24 Std. an Werktagen" />
 
         <DeSek id="qualitaetscheck" klasa="">
 <UmGlowa tag="Qualität" h2="White-Hat-Filter: Welche Quellen wir gewinnen und was wir ablehnen">

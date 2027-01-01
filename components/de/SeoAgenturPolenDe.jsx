@@ -90,7 +90,7 @@ export default function SeoAgenturPolenDe() {
             </div>
           </div>
         </Pas>
-      <CtaZeile text={'Unverbindlich anfragen\u00a0- Antwort in 24\u00a0Stunden'} />
+      <CtaZeile text={'Unverbindlich anfragen\u00a0- Antwort in 24\u00a0Stunden an Werktagen'} />
 
       <Preise />
       <Faq eintraege={POLEN_FAQ} titel="Häufige Fragen zu SEO in Polen" />

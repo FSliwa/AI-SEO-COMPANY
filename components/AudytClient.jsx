@@ -67,7 +67,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
 
             <p className="hero-lead">
               {lang === 'pl' 
-                ? <>Techniczny <span style={{ fontWeight: 'bold' }}>audyt SEO</span> strony lub sklepu w 3-5 dni roboczych: ponad 50 czynników, każdy błąd z priorytetem i instrukcją naprawy dla programisty. <span style={{ color: 'var(--w-tusz)' }}>Bez PDF-a na 90 stron - lista napraw, którą ktoś przeczyta.</span> Wycena w 24 h, bez handlowca.</>
+                ? <>Techniczny <span style={{ fontWeight: 'bold' }}>audyt SEO</span> strony lub sklepu w 3-5 dni roboczych: ponad 50 czynników, każdy błąd z priorytetem i instrukcją naprawy dla programisty. <span style={{ color: 'var(--w-tusz)' }}>Bez PDF-a na 90 stron - lista napraw, którą ktoś przeczyta.</span> Wycena w 24 h w dni robocze, bez handlowca.</>
                 : <>Discover the real reasons for your lack of visibility. As <strong>search engine optimization consultants</strong> providing expert <strong>search engine optimisation consultancy</strong>, <span style={{ color: 'var(--w-tusz)' }}>we verify over 50 critical technical factors blocking your Google potential</span>.</>}
             </p>
             
@@ -150,7 +150,7 @@ export default function AudytClient({ faqData, portfolioCases, carouselItems }) 
             <a href={hash('kontakt', lang)} className="btn btn-primary" data-cta="service_mid_audyt_1">
               {lang === 'pl' ? 'Wyceń projekt' : 'Get Proposal'}
             </a>
-            <p style={{ marginTop: 8, fontSize: 'var(--t-przypis)' }}>{lang === 'pl' ? 'Odpowiedź w\u00a024\u00a0h' : 'Reply within 24\u00a0h'}</p>
+            <p style={{ marginTop: 8, fontSize: 'var(--t-przypis)' }}>{lang === 'pl' ? 'Odpowiedź w\u00a024\u00a0h w dni robocze' : 'Reply within 24\u00a0h on business days'}</p>
           </div>
         </div>
       </section>
